@@ -4,6 +4,7 @@
  *
  * - Desktop (>= 1024px, fluid-scaled from the 1440 frame): logo + 5 tabs (label + sub-label). "Services" opens a dropdown.
  * - Tablet + mobile (< 1024px): logo + menu button → full-screen overlay menu.
+ *   `data-fixed-scale` keeps mobile px values here while the tablet page is scaled.
  *
  * No Figma frames exist for: dropdown, open mobile menu, hover/current states, scroll behaviour.
  * Those replicate the live site (owner's decision); tablet uses the mobile header (our decision).
@@ -27,7 +28,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
 const servicesCurrent = services.some((s) => isCurrent(s.href));
 ---
 
-<header class="site-header" data-header>
+<header class="site-header" data-header data-fixed-scale>
   <div class="container site-header__inner">
     <a href="/" class="site-header__logo" aria-label="Varti Studio — home">
       <Logo class="site-header__logo-img" aria-hidden="true" />
@@ -136,6 +137,8 @@ const servicesCurrent = services.some((s) => isCurrent(s.href));
     };
 
     burger.addEventListener('click', () => {
+      // Animate the overlay only for user toggles, not when crossing the breakpoint.
+      header.classList.add('is-menu-animated');
       setMenu(burger.getAttribute('aria-expanded') !== 'true');
     });
 
@@ -144,6 +147,7 @@ const servicesCurrent = services.some((s) => isCurrent(s.href));
     });
 
     desktop.addEventListener('change', () => {
+      header.classList.remove('is-menu-animated');
       setMenu(false);
       setDropdown(false);
     });
@@ -386,6 +390,9 @@ const servicesCurrent = services.some((s) => isCurrent(s.href));
       opacity: 0;
       visibility: hidden;
       translate: 0 -100%;
+    }
+
+    .site-header.is-menu-animated .site-nav {
       transition:
         opacity var(--duration) var(--ease),
         visibility var(--duration) var(--ease),

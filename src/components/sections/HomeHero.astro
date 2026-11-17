@@ -5,10 +5,10 @@
  * - The fixed site header overlays the top of this section (the Figma frame includes it).
  * - Desktop: planet + orbit on the right, cropped by the section (overflow: hidden).
  * - Mobile: planet hidden, two blurred "fire" glows instead (as in the mobile frame).
- * - Tablet (768–1023px): OUR DECISION — desktop typography, planet scaled to 75%
- *   and pinned to the right edge, behind the text.
  * - Desktop (>= 1024px): every dimension is fluid via `--px` (1440 frame = 1:1).
- *   Below 1024px `--px` is a plain 1px, so the same rules give fixed values.
+ * - Tablet (768–1023px): OUR DECISION — the desktop layout frozen at its 1024 size
+ *   (`--px` = 0.711px), so there is no jump at 1024.
+ * - Mobile (< 768px): `--px` is 1px, mobile frame values.
  * - Static for now; planet/orbit animation is a separate task.
  */
 import { Image } from 'astro:assets';
@@ -43,7 +43,7 @@ const { nextId = 'next' } = Astro.props;
           width={620}
           height={621}
           widths={[620, 1240, 1860, 2480]}
-          sizes="(min-width: 1024px) 43.0556vw, 620px"
+          sizes="(min-width: 1024px) 43.0556vw, 441px"
           alt=""
           loading="eager"
           fetchpriority="high"
@@ -264,8 +264,8 @@ const { nextId = 'next' } = Astro.props;
   }
 
   /* ======================================================================
-     Tablet 768–1023px — OUR DECISION (no Figma frame).
-     These rules also serve desktop; there `--px` makes them fluid.
+     Tablet + desktop >= 768px (Figma main_banner 1440×800).
+     Fluid from 1024px; frozen at the 1024 size on tablet (our decision).
      ====================================================================== */
   @media (min-width: 768px) {
     .hero {
@@ -278,10 +278,6 @@ const { nextId = 'next' } = Astro.props;
 
     .hero__planet {
       display: block;
-      /* 75% scale; the planet's straight cut edge lands just past the right viewport edge. */
-      left: calc(100% - 300px);
-      scale: 0.75;
-      transform-origin: 0 0;
     }
 
     .hero__content {
@@ -314,13 +310,4 @@ const { nextId = 'next' } = Astro.props;
     }
   }
 
-  /* ======================================================================
-     Desktop >= 1024px (Figma main_banner 1440×800, fluid)
-     ====================================================================== */
-  @media (min-width: 1024px) {
-    .hero__planet {
-      left: calc(50% + 189 * var(--px));
-      scale: none;
-    }
-  }
 </style>
