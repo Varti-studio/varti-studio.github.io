@@ -5,10 +5,13 @@
  * - The fixed site header overlays the top of this section (the Figma frame includes it).
  * - Desktop: planet + orbit on the right, cropped by the section (overflow: hidden).
  * - Mobile: planet hidden, two blurred "fire" glows instead (as in the mobile frame).
+ * Breakpoints follow the live site:
  * - Desktop (>= 1024px): every dimension is fluid via `--px` (1440 frame = 1:1).
- * - Tablet (768–1023px): OUR DECISION — the desktop layout frozen at its 1024 size
- *   (`--px` = 0.711px), so there is no jump at 1024.
- * - Mobile (< 768px): `--px` is 1px, mobile frame values.
+ * - Tablet (661–1023px): desktop layout frozen at its 1024 size (`--px` = 0.711px) with the
+ *   live site's readability tweaks: 14px paragraph (max 400px), 40px button; <= 768px:
+ *   32px heading, 60px indent.
+ * - Mobile (< 661px): `--px` is 1px, mobile frame values; <= 359px: 22px heading, 25px indent (live).
+ * - Planet + orbit from 481px, scaled with the viewport (`--vw-px`); glows up to 480px (live).
  * - TEMPORARY fixed mode (`<html data-scale="fixed">`, see dev/ScaleToggle): Figma px values;
  *   planet pinned to the right edge (531px @1440, 526px @1920); from 1920px the
  *   `Home_page_desktop_1920` frame (qwFb1FZdeyem4FdRrPxkGT 332:2008): 590px paragraph + left glow.
@@ -48,7 +51,7 @@ const { nextId = 'next' } = Astro.props;
           width={620}
           height={621}
           widths={[620, 1240, 1860, 2480]}
-          sizes="(min-width: 1024px) 43.0556vw, 441px"
+          sizes="43.0556vw"
           alt=""
           loading="eager"
           fetchpriority="high"
@@ -131,31 +134,32 @@ const { nextId = 'next' } = Astro.props;
     rotate: -166.016deg;
   }
 
-  /* ---------- Planet + orbit (desktop / tablet) ---------- */
+  /* ---------- Planet + orbit (>= 481px) ----------
+     Scales with the viewport on every width (live: full-width banner video), `--vw-px`. */
   .hero__planet {
     display: none;
     position: absolute;
-    top: calc(66 * var(--px));
-    left: calc(50% + 189 * var(--px)); /* x = 909 in the 1440 frame */
-    width: calc(726 * var(--px));
-    height: calc(822 * var(--px));
+    top: calc(66 * var(--vw-px));
+    left: calc(50% + 189 * var(--vw-px)); /* x = 909 in the 1440 frame */
+    width: calc(726 * var(--vw-px));
+    height: calc(822 * var(--vw-px));
   }
 
   .hero__orbit {
     position: absolute;
-    left: calc(32.5 * var(--px));
-    top: calc(33.5 * var(--px));
-    width: calc(673 * var(--px));
-    height: calc(655 * var(--px));
+    left: calc(32.5 * var(--vw-px));
+    top: calc(33.5 * var(--vw-px));
+    width: calc(673 * var(--vw-px));
+    height: calc(655 * var(--vw-px));
     max-width: none;
   }
 
   .hero__planet-clip {
     position: absolute;
-    left: calc(104 * var(--px));
-    top: calc(103 * var(--px));
-    width: calc(530 * var(--px));
-    height: calc(530 * var(--px));
+    left: calc(104 * var(--vw-px));
+    top: calc(103 * var(--vw-px));
+    width: calc(530 * var(--vw-px));
+    height: calc(530 * var(--vw-px));
     border-radius: 50%;
     overflow: hidden;
     /* Same colour as the page: the photo's black background disappears via `lighten`. */
@@ -163,15 +167,15 @@ const { nextId = 'next' } = Astro.props;
     isolation: isolate;
     /* Figma renders the planet cut by a straight vertical edge 302px into the circle,
        identically in the 1440 and 1920 frames (x = 1315 and x = 1800). */
-    clip-path: inset(0 calc(228 * var(--px)) 0 0);
+    clip-path: inset(0 calc(228 * var(--vw-px)) 0 0);
   }
 
   .hero__planet-clip :global(.hero__planet-img) {
     position: absolute;
-    left: calc(-163 * var(--px));
-    top: calc(-53 * var(--px));
-    width: calc(620 * var(--px));
-    height: calc(621 * var(--px));
+    left: calc(-163 * var(--vw-px));
+    top: calc(-53 * var(--vw-px));
+    width: calc(620 * var(--vw-px));
+    height: calc(621 * var(--vw-px));
     max-width: none;
     scale: -1 1;
     mix-blend-mode: lighten;
@@ -281,20 +285,36 @@ const { nextId = 'next' } = Astro.props;
   }
 
   /* ======================================================================
-     Tablet + desktop >= 768px (Figma main_banner 1440×800).
-     Fluid from 1024px; frozen at the 1024 size on tablet (our decision).
+     Planet instead of glows from 481px (live)
      ====================================================================== */
-  @media (min-width: 768px) {
-    .hero {
-      height: calc(800 * var(--px));
-    }
-
+  @media (min-width: 481px) {
     .hero__fire {
       display: none;
     }
 
     .hero__planet {
       display: block;
+    }
+  }
+
+  /* Very small phones (live) */
+  @media (max-width: 359px) {
+    .hero__heading {
+      font-size: 22px; /* (live) */
+    }
+
+    .hero__body {
+      padding-left: 25px; /* (live) */
+    }
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661px (Figma main_banner 1440×800).
+     Fluid from 1024px; frozen at the 1024 size on tablet (live).
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .hero {
+      height: calc(800 * var(--px));
     }
 
     .hero__content {
@@ -324,6 +344,25 @@ const { nextId = 'next' } = Astro.props;
 
     .hero__scroll {
       top: calc(583 * var(--px));
+    }
+  }
+
+  /* Tablet only: live-site readability tweaks */
+  @media (min-width: 661px) and (max-width: 1023.98px) {
+    .hero__text {
+      max-width: 400px; /* (live) */
+      font-size: var(--text-body-m); /* 14px (live), Figma mobile text style */
+      line-height: var(--lh-body-m);
+    }
+  }
+
+  @media (min-width: 661px) and (max-width: 768px) {
+    .hero__heading {
+      font-size: 32px; /* (live) */
+    }
+
+    .hero__body {
+      padding-left: 60px; /* (live) */
     }
   }
 

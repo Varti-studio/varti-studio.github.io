@@ -2,9 +2,10 @@
 /**
  * Global site header (Figma `Master/Nav/Header/Desktop` + `Master/Nav/Header/Mobile`).
  *
- * - Desktop (>= 1024px, fluid-scaled from the 1440 frame): logo + 5 tabs (label + sub-label). "Services" opens a dropdown.
- * - Tablet + mobile (< 1024px): logo + menu button → full-screen overlay menu.
- *   `data-fixed-scale` keeps mobile px values here while the tablet page is scaled.
+ * Breakpoints follow the live site:
+ * - Desktop + tablet (>= 661px): logo + 5 tabs (label + sub-label). "Services" opens a dropdown.
+ *   Fluid from 1024px, frozen at the 1024 size on tablet; live tweaks at 661–768px.
+ * - Mobile (< 661px): logo + menu button → full-screen overlay menu.
  *
  * No Figma frames exist for: dropdown, open mobile menu, hover/current states, scroll behaviour.
  * Those replicate the live site (owner's decision); tablet uses the mobile header (our decision).
@@ -28,7 +29,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
 const servicesCurrent = services.some((s) => isCurrent(s.href));
 ---
 
-<header class="site-header" data-header data-fixed-scale>
+<header class="site-header" data-header>
   <div class="container site-header__inner">
     <a href="/" class="site-header__logo" aria-label="Varti Studio — home">
       <Logo class="site-header__logo-img" aria-hidden="true" />
@@ -105,7 +106,7 @@ const servicesCurrent = services.some((s) => isCurrent(s.href));
   const nav = document.querySelector<HTMLElement>('[data-nav]');
   const dropdown = document.querySelector<HTMLElement>('[data-dropdown]');
   const dropdownToggle = document.querySelector<HTMLButtonElement>('[data-dropdown-toggle]');
-  const desktop = window.matchMedia('(min-width: 1024px)');
+  const desktop = window.matchMedia('(min-width: 661px)');
 
   if (header && burger && nav && dropdown && dropdownToggle) {
     /* ---------- Services dropdown (desktop) / accordion (mobile) ---------- */
@@ -375,9 +376,9 @@ const servicesCurrent = services.some((s) => isCurrent(s.href));
   }
 
   /* ======================================================================
-     Mobile + tablet (< 1024px): overlay menu (live behaviour), fixed px values
+     Mobile (< 661px): overlay menu (live behaviour), fixed px values
      ====================================================================== */
-  @media (max-width: 1023.98px) {
+  @media (max-width: 660.98px) {
     .site-nav {
       position: fixed;
       inset: 0;
@@ -478,16 +479,18 @@ const servicesCurrent = services.some((s) => isCurrent(s.href));
   }
 
   /* ======================================================================
-     Desktop (>= 1024px): Figma Master/Nav/Header/Desktop, fluid (--px)
+     Desktop + tablet (>= 661px): Figma Master/Nav/Header/Desktop
+     (fluid from 1024px, frozen at the 1024 size on tablet)
      ====================================================================== */
-  @media (min-width: 1024px) {
+  @media (min-width: 661px) {
+    /* Logo follows the viewport on tablet too (live: 3.8889vw = 56 @1440). */
     .site-header__logo {
-      width: calc(56 * var(--px));
-      height: calc(56 * var(--px));
+      width: calc(56 * var(--vw-px));
+      height: calc(56 * var(--vw-px));
     }
 
     .site-header__logo-img {
-      width: calc(56 * var(--px));
+      width: calc(56 * var(--vw-px));
     }
 
     .site-header__burger {
@@ -570,6 +573,36 @@ const servicesCurrent = services.some((s) => isCurrent(s.href));
       .site-nav__item--has-sub:hover .site-nav__chevron :global(path:first-of-type) {
         fill: var(--color-orange);
       }
+    }
+  }
+
+  /* ======================================================================
+     Small tablet 661–768px: live-site tweaks so the full nav fits
+     ====================================================================== */
+  @media (min-width: 661px) and (max-width: 768px) {
+    .site-header__logo,
+    .site-header__logo-img {
+      width: 29.8667px; /* (live) = 56 @1440 scaled to 768 */
+    }
+
+    .site-header__logo {
+      height: 29.8667px;
+    }
+
+    .site-nav__list {
+      gap: 70px; /* (live) */
+    }
+
+    .site-nav__link {
+      width: auto;
+    }
+
+    .site-nav__label {
+      font-size: 12px; /* (live) */
+    }
+
+    .site-nav__sub {
+      font-size: 10px; /* (live) */
     }
   }
 </style>

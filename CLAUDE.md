@@ -28,14 +28,15 @@ npm run build    # static build to dist/
 npm run preview  # serve dist/ locally
 ```
 
-Breakpoints (literal values in `@media`, list kept in `tokens.css`): mobile `<768` (fixed px), tablet `768–1023` (desktop layout frozen at its 1024 size — our decision), desktop `>=1024` (Figma 1440 frame, fluid).
+Breakpoints follow the **live site** (literal values in `@media`, list kept in `tokens.css`): mobile `<661` (fixed px, Figma 375 frame; planet from 481px, glows up to 480px; `<=359` live tweaks), tablet `661–1023` (full desktop nav, desktop layout frozen at its 1024 size + live readability tweaks; extra tweaks at `661–768`), desktop `>=1024` (Figma 1440 frame, fluid).
 
 **Fluid desktop scaling (>= 1024px).** The 1440 frame is the 1:1 reference; every desktop size (type, spacing, gaps, radii, component dimensions, container) scales linearly with `100vw`, unbounded — no px caps, no `clamp()`:
 `calc(BASE_1024 + DELTA * ((100vw - 1024px) / 4096))`, `BASE_1024 = S·1024/1440`, `DELTA = S·5120/1440 − BASE_1024` (exactly `S` at 1440).
 - Everything is written in design pixels of the 1440 frame: `calc(N * var(--px))` — scale tokens in `tokens.css` (`--text-*`, `--lh-*`, `--space-*`, `--header-h-desktop`, `--btn-*`, shadows) and one-off component dimensions alike.
 - **Exception — page container** (`.container`, owner's request): copies the live site's `.wrap` — full width on mobile, `90%` up to `1172px` at 768–1440, `81.388%` above 1440, `16px` side padding always (1140px content at 1440).
-- `--px` = `1px` on mobile, `0.711111px` on tablet (frozen at 1024 → no jump at the breakpoint, as on the live site), and `calc(0.711111px + 2.844444 * ((100vw - 1024px) / 4096))` on desktop.
-- Elements that must keep mobile values on tablet (the header + overlay menu) carry `data-fixed-scale`; `tokens.css` re-declares the scale tokens for them.
+- `--px` = `1px` on mobile, `0.711111px` on tablet (frozen at 1024, as on the live site), and `calc(0.711111px + 2.844444 * ((100vw - 1024px) / 4096))` on desktop.
+- `--vw-px` = `100vw / 1440` at every width (equals `--px` from 1024): for things the live site scales with the screen everywhere — hero planet/orbit (live: full-width banner video) and the header logo on tablet.
+- Tablet readability tweaks (live): button 14px / 40px high (tokens), hero paragraph 14px (Figma `body-m`), max 400px; at 661–768: hero heading 32px, indent 60px, nav labels 12px / sub 10px, nav gap 70px, logo 29.87px. Like the live site, paragraph and button jump to the fluid size at 1024.
 - Mobile-only values (mobile H1, mobile body, overlay menu labels, gutters) are fixed px tokens. Only 1px hairlines and focus outlines stay static.
 - Raster images on desktop need `widths` up to ~4× the 1440 size and a `vw`-based `sizes` (e.g. planet: `43.0556vw`).
 - **TEMPORARY fixed/fluid toggle** (owner's request, for comparison): `?scale=fixed` / `?scale=fluid` on any page shows a switch (bottom-left, `components/dev/ScaleToggle.astro`); "Fixed" = first version, Figma 1440 values in plain px from 1200px up (1140px column). Remove the component, its `BaseLayout` usage/inline script and the `data-scale` rules in `tokens.css`/`global.css` once a mode is chosen.
@@ -118,12 +119,12 @@ Static routes win over `[slug].astro`; a blog slug must never equal a page slug.
 - 6 older projects (listed above) are not shown in the live `/projects` list → `listed: false`; their Industries/Services are unknown.
 
 ## Block decisions (not in Figma)
-- **Header** (block 1): fixed; hides on scroll down, shows on scroll up; `rgb(24 24 24 / .9)` background after scroll (live). Tablet (<1024) uses the mobile header with mobile values (`data-fixed-scale`, our decision); the overlay only animates after a user toggle, not when crossing 1024.
+- **Header** (block 1): fixed; hides on scroll down, shows on scroll up; `rgb(24 24 24 / .9)` background after scroll (live). Full nav from 661px, menu button + overlay below (live breakpoints); the overlay only animates after a user toggle, not when crossing 661.
 - **Services dropdown** (live): white 312px panel, 2px orange top border, 18px Medium items, hover/current → orange ExtraBold with `/ ` prefix; opens on hover/click, closes on Esc/outside click.
 - **Mobile/tablet menu** (live): full-screen overlay, 26px Bold labels, Services as accordion; menu icon (Figma geometry) morphs into ×. Live socials/fire decorations not added.
 - **Nav current page** (live): sub-label replaced by a 50×2 orange glowing bar.
 - **Button secondary hover** (live): fill disappears, 1px white frame is drawn around.
-- **Home hero**: H1 = eyebrow `<span>` + heading; mobile uses desktop copy (“…” quotes) and Urbanist Light for "Scroll down" (owner). Planet has a straight vertical cut 302px into the circle (`clip-path`), the same in the 1440 and 1920 frames. Figma 1920 uses «…» quotes; we keep “…” (owner's earlier decision). Tablet (768–1023): desktop layout frozen at the 1024 size (H1 35.6px, body 11.4px), planet included (our decision; owner chose this over pure scaling down to 768).
+- **Home hero**: H1 = eyebrow `<span>` + heading; mobile uses desktop copy (“…” quotes) and Urbanist Light for "Scroll down" (owner). Planet has a straight vertical cut 302px into the circle (`clip-path`), the same in the 1440 and 1920 frames. Figma 1920 uses «…» quotes; we keep “…” (owner's earlier decision). Tablet (661–1023): desktop layout frozen at the 1024 size (H1 35.6px; 32px at <=768) with live tweaks (paragraph 14px, button 40px); planet scales with the viewport from 481px (live).
 
 ## Progress log
 Statuses: `done` / `in progress` / `waiting for design`.

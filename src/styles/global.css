@@ -19,7 +19,7 @@ body.is-locked {
 
 /*
  * Page container — same rule as the live site's `.wrap`:
- *   mobile: full width; 768–1440: 90% up to 1172px; > 1440: 81.388%; 16px side padding always.
+ *   mobile: full width; 661–1440: 90% up to 1172px; > 1440: 81.388%; 16px side padding always.
  * Content width at 1440 = 1172 - 2 x 16 = 1140px (Figma).
  */
 .container {
@@ -28,7 +28,7 @@ body.is-locked {
   padding-inline: var(--gutter);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 661px) {
   .container {
     width: var(--container-w);
     max-width: var(--container-max);

@@ -49,7 +49,7 @@
   /* ---------- Layout: fixed parts ---------- */
   /* Page container (live site `.wrap`): side padding + width rule per breakpoint. */
   --gutter: 16px; /* (live) container side padding at every width */
-  --container-w: 90%; /* (live) 768–1440px */
+  --container-w: 90%; /* (live) 661–1440px */
   --container-max: 1172px; /* (live) incl. padding → 1140px content at 1440, as in Figma */
   --container-w-wide: 81.388%; /* (live) > 1440px; = 1172 / 1440 */
   --header-h-mobile: 56px;
@@ -64,21 +64,22 @@
 /*
  * ---------- Scale tokens ----------
  * Every value is written in design pixels of the 1440 desktop frame: `calc(N * var(--px))`.
- * `--px` decides how big a design pixel is:
- *   - mobile  (< 768px):     1px                       → plain Figma values
- *   - tablet  (768–1023px):  0.711111px (= 1024/1440)  → frozen at the 1024 size (live-site behaviour)
+ * `--px` decides how big a design pixel is (breakpoints follow the live site):
+ *   - mobile  (< 661px):     1px                       → plain Figma values
+ *   - tablet  (661–1023px):  0.711111px (= 1024/1440)  → frozen at the 1024 size (live-site behaviour)
  *   - desktop (>= 1024px):   unbounded fluid, 1440 = 1:1:
  *       calc(BASE_1024 + DELTA * ((100vw - 1024px) / 4096))
  *       BASE_1024 = S * 1024 / 1440,  DELTA = S * 5120 / 1440 - BASE_1024
  *     For S = 1px: calc(0.711111px + 2.844444 * ((100vw - 1024px) / 4096)).
  *     So every token N·px equals N at 1440 exactly. No px caps, no clamp().
  *
- * `[data-fixed-scale]` re-declares the tokens on an element that must keep mobile values
- * below 1024px (the header with its overlay menu); from 1024px it scales like the page.
+ * `--vw-px` = one design pixel that always follows the viewport (100vw / 1440). Used where the
+ * live site scales with the screen on every width (hero planet, header logo on tablet).
+ * From 1024px it is identical to `--px`.
  */
-:root,
-[data-fixed-scale] {
+:root {
   --px: 1px;
+  --vw-px: calc(100vw / 1440);
 
   /* Typography */
   --text-display-l: calc(50 * var(--px)); /* desktop H1 */
@@ -116,22 +117,28 @@
   --btn-pad-x: calc(25 * var(--px)); /* (live) */
 }
 
-/* Tablet: frozen at the 1024 size (header keeps mobile values via [data-fixed-scale]). */
-@media (min-width: 768px) {
+/* Tablet: desktop layout frozen at the 1024 size (live). */
+@media (min-width: 661px) {
   :root {
     --px: 0.711111px;
+    --header-h: var(--header-h-desktop);
+  }
+}
+
+/* Tablet only: the live site keeps the button readable (14px, 40px high) below 1024. */
+@media (min-width: 661px) and (max-width: 1023.98px) {
+  :root {
+    --text-button: 14px; /* (live) */
+    --btn-h: 40px; /* (live) */
+    --btn-min-w: 140px; /* Figma Button/Secondary/40 */
+    --btn-pad-x: 25px; /* (live) */
   }
 }
 
 /* Desktop: unbounded fluid scaling (see formula above). */
 @media (min-width: 1024px) {
-  :root,
-  [data-fixed-scale] {
-    --px: calc(0.711111px + 2.844444 * ((100vw - 1024px) / 4096)); /* 1px @1440 */
-  }
-
   :root {
-    --header-h: var(--header-h-desktop);
+    --px: calc(0.711111px + 2.844444 * ((100vw - 1024px) / 4096)); /* 1px @1440 */
   }
 }
 
@@ -141,16 +148,18 @@
  * components/dev/ScaleToggle.astro. Remove together with the toggle once a mode is chosen.
  */
 @media (min-width: 1200px) {
-  :root[data-scale='fixed'],
-  :root[data-scale='fixed'] [data-fixed-scale] {
+  :root[data-scale='fixed'] {
     --px: 1px;
+    --vw-px: 1px;
   }
 }
 
 /*
  * Breakpoints (CSS custom properties cannot be used in media queries;
- * keep the canonical list here and use the literal values in @media rules):
- * - mobile:  < 768px            (Figma frame 375, fixed px)
- * - tablet:  768px – 1023px     (no Figma frame — desktop layout frozen at the 1024 size, our decision)
+ * keep the canonical list here and use the literal values in @media rules).
+ * Same structure as the live site:
+ * - mobile:  < 661px            (Figma frame 375, fixed px); planet from 481px, glows up to 480px
+ * - tablet:  661px – 1023px     (no Figma frame — live behaviour: full nav, 1024-frozen sizes;
+ *                                extra live tweaks at <= 768px)
  * - desktop: >= 1024px          (Figma frame 1440 = 1:1, fluid-scaled with 100vw)
  */
