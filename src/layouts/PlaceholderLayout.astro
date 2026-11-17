@@ -21,7 +21,6 @@ const { h1, ...seo } = Astro.props;
 <style>
   /* Neutral, token-free placeholder styling; deleted once designs land. */
   .placeholder {
-    padding: 4rem 1rem;
-    font-family: system-ui, sans-serif;
+    padding: calc(var(--header-h) + 4rem) 1rem 4rem; /* clear the fixed header */
   }
 </style>

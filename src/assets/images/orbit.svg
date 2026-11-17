@@ -1,0 +1,23 @@
+<svg width="673" height="655" viewBox="0 0 673 655" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Orbit">
+<circle id="Oval" cx="336.5" cy="334.5" r="320" stroke="#3C3A3A"/>
+<g id="Path" filter="url(#filter0_d_0_3168)">
+<path d="M656.5 336.5C656.5 159.769 513.231 16.5 336.5 16.5C159.769 16.5 16.5 159.769 16.5 336.5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint0_linear_0_3168)"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_3168" x="0" y="0" width="673" height="353" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="7"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.964706 0 0 0 0 0.34902 0 0 0 0 0.2 0 0 0 1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_3168"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_3168" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_0_3168" x1="192.163" y1="-58.6635" x2="32.5416" y2="337.486" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F27109" stop-opacity="0.01"/>
+<stop offset="1" stop-color="#F65933"/>
+</linearGradient>
+</defs>
+</svg>

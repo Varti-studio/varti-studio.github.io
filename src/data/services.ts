@@ -69,3 +69,15 @@ export const SERVICE_PAGES = {
 } as const satisfies Record<string, Service>;
 
 export type ServiceSlug = keyof typeof SERVICE_PAGES;
+
+/** Header "Services" dropdown: labels as on the live site, order as on the live site. */
+export const NAV_SERVICES: ReadonlyArray<{ label: string; slug: ServiceSlug }> = [
+  { label: 'Website design', slug: 'website-design-services' },
+  { label: 'Mobile App Design', slug: 'mobile-application-design' },
+  { label: 'Web App Design', slug: 'web-application-design' },
+  { label: 'Branding and Identity', slug: 'branding-and-identity' },
+  { label: 'Graphics and illustration', slug: 'graphics-and-illustration' },
+  { label: 'UX Expertise', slug: 'user-experience-expertise' },
+  { label: '2D & 3D Animation', slug: '2d-3d-animation' },
+  { label: 'White Label', slug: 'white-label' },
+];

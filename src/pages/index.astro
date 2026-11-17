@@ -1,9 +1,15 @@
 ---
-import PlaceholderLayout from '../layouts/PlaceholderLayout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeHero from '../components/sections/HomeHero.astro';
 ---
 
-<PlaceholderLayout
+<BaseLayout
   title="Varti Studio - Creative Design Agency"
   description="Get in touch with an outstanding design agency from Ukraine in Canada ✅ Take advantage of the best contemporary UI/UX practices and partner with true masters of their craft"
-  h1="Creative UI/UX design studio"
-/>
+>
+  <main>
+    <HomeHero nextId="next" />
+    <!-- TODO(figma): block 2 section goes here and takes over id="next". -->
+    <div id="next"></div>
+  </main>
+</BaseLayout>

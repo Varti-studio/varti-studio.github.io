@@ -1,7 +1,48 @@
 /*
  * Global element styles. Use tokens from tokens.css only — no raw values.
- * Populated as Figma blocks are implemented.
  */
+
+html {
+  scroll-behavior: smooth; /* disabled under prefers-reduced-motion in reset.css */
+}
+
+body {
+  background-color: var(--color-black);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-weight: var(--fw-regular);
+}
+
+body.is-locked {
+  overflow: hidden;
+}
+
+/* Page container: 1140px on desktop, gutters below. */
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter-mobile));
+  margin-inline: auto;
+  padding-inline: var(--gutter-mobile);
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: calc(var(--container) + 2 * var(--gutter-tablet));
+    padding-inline: var(--gutter-tablet);
+  }
+}
+
+@media (min-width: 1200px) {
+  .container {
+    max-width: var(--container);
+    padding-inline: 0;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 2px;
+}
 
 .visually-hidden {
   position: absolute;

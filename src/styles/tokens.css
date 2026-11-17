@@ -3,32 +3,109 @@
  *
  * Rules:
  * - Values come ONLY from Figma (get_variable_defs / frame values). Never invent them.
+ *   Exceptions are marked "(live)" — taken from the live site where Figma has no frame
+ *   (owner's decision, block 1) — or "(our decision)".
  * - Before adding a token, check whether an identical or very similar one already exists.
  * - Name tokens by role, keep Figma variable names in a trailing comment when they differ.
- *
- * Sections are intentionally empty until the first Figma block is implemented.
  */
 
 :root {
   /* ---------- Colors ---------- */
+  --color-black: #181818; /* Color/Primary/Black */
+  --color-white: #ffffff; /* Color/Primary/White */
+  --color-orange: #f65933; /* Color/Primary/Orange */
+  --color-red: #ff5959; /* Color/Secondary/Red */
+  --color-grey: #2b2c2d; /* Color/Secondary/Grey */
+  --color-white-60: rgb(255 255 255 / 0.6); /* Opasity/White_60 */
+  --color-orbit: #3c3a3a; /* Orbit ring stroke (main_banner) */
+  --color-header-scrolled: rgb(24 24 24 / 0.9); /* (live) header background after scroll */
+  --color-white-20: rgb(255 255 255 / 0.2); /* (live) button :active */
 
   /* ---------- Typography: families ---------- */
+  --font-body: 'Urbanist', system-ui, sans-serif;
+  --font-display: 'Encode Sans Expanded', 'Urbanist', system-ui, sans-serif;
 
-  /* ---------- Typography: scale (size / line-height / letter-spacing / weight) ---------- */
+  /* ---------- Typography: weights ---------- */
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+  --fw-black: 900;
+
+  /* ---------- Typography: scale (size / line-height / letter-spacing) ---------- */
+  /* Display — Encode Sans Expanded Black, uppercase */
+  --text-display-l: 50px; /* desktop H1 */
+  --text-display-s: 26px; /* mobile H1 */
+  --lh-display: normal;
+
+  /* Eyebrow — Urbanist Regular, uppercase */
+  --text-eyebrow: 12px;
+  --lh-eyebrow: 20px;
+  --ls-eyebrow: 2px;
+
+  /* Body — Urbanist Light */
+  --text-body-l: 16px;
+  --lh-body-l: 24px;
+  --text-body-m: 14px;
+  --lh-body-m: 18px;
+
+  /* Caption — Urbanist Light ("Scroll down") */
+  --text-caption: 12px;
+  --lh-caption: normal;
+
+  /* Navigation — Urbanist */
+  --text-nav-label: 16px; /* SemiBold */
+  --lh-nav-label: 20px;
+  --text-nav-sub: 12px; /* Regular */
+  --lh-nav-sub: normal;
+  --text-menu-item: 18px; /* (live) Services dropdown / mobile submenu, Medium */
+  --text-menu-label-mobile: 26px; /* (live) mobile menu top-level items, Bold */
+
+  /* Button — Urbanist SemiBold, uppercase */
+  --text-button: 14px;
+  --lh-button: normal;
 
   /* ---------- Spacing ---------- */
+  --space-2: 2px;
+  --space-8: 8px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-96: 96px;
 
   /* ---------- Radii ---------- */
 
   /* ---------- Shadows ---------- */
+  --shadow-dropdown: 0 24px 100px -15px #000; /* (live) */
+  --shadow-orange: 0 0 5px var(--color-orange); /* Shadow/Orange */
 
   /* ---------- Layout (container widths, gutters) ---------- */
+  --container: 1140px; /* 1440 frame - 2 x 150 */
+  --gutter-mobile: 16px;
+  --gutter-tablet: 40px; /* (our decision) */
+  --header-h-desktop: 96px;
+  --header-h-mobile: 56px;
+  --header-h: var(--header-h-mobile);
 
   /* ---------- Motion (durations, easings) ---------- */
+  --duration: 0.3s; /* (live) */
+  --duration-slow: 0.6s; /* (live) */
+  --ease: ease-in-out;
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --header-h: var(--header-h-desktop);
+  }
 }
 
 /*
  * Breakpoints (CSS custom properties cannot be used in media queries;
  * keep the canonical list here and use the literal values in @media rules):
- * - (to be defined from Figma frames)
+ * - mobile:  < 768px            (Figma frame 375)
+ * - tablet:  768px – 1199px     (no Figma frame — our decision)
+ * - desktop: >= 1200px          (Figma frame 1440, 1140px container)
  */

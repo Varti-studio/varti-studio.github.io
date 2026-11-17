@@ -1,0 +1,20 @@
+/*
+ * Self-hosted fonts (SIL OFL 1.1, licenses in src/assets/fonts/OFL-*.txt).
+ * Source files: Fontsource (Google Fonts builds), latin subset.
+ */
+
+@font-face {
+  font-family: 'Urbanist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../assets/fonts/urbanist-latin-wght-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Encode Sans Expanded';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url('../assets/fonts/encode-sans-expanded-latin-900-normal.woff2') format('woff2');
+}

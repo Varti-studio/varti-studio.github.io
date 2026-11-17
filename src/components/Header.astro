@@ -1,0 +1,566 @@
+---
+/**
+ * Global site header (Figma `Master/Nav/Header/Desktop` + `Master/Nav/Header/Mobile`).
+ *
+ * - Desktop (>= 1200px): logo + 5 tabs (label + sub-label). "Services" opens a dropdown.
+ * - Tablet + mobile (< 1200px): logo + menu button → full-screen overlay menu.
+ *
+ * No Figma frames exist for: dropdown, open mobile menu, hover/current states, scroll behaviour.
+ * Those replicate the live site (owner's decision); tablet uses the mobile header (our decision).
+ */
+import Logo from '../assets/images/logo.svg';
+import Chevron from '../assets/images/icon-chevron-down.svg';
+import { NAV_SERVICES } from '../data/services';
+
+const NAV_LINKS = [
+  { label: 'Projects', sub: 'Our works', href: '/projects' },
+  { label: 'Blog', sub: 'Our articles', href: '/blog' },
+  { label: 'About', sub: 'Why us', href: '/about-us' },
+  { label: 'Contacts', sub: 'Hire us', href: '/contacts' },
+] as const;
+
+const services = NAV_SERVICES.map((s) => ({ label: s.label, href: `/${s.slug}` }));
+
+// Normalise `/projects/`, `/projects.html` → `/projects`.
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
+const servicesCurrent = services.some((s) => isCurrent(s.href));
+---
+
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    <a href="/" class="site-header__logo" aria-label="Varti Studio — home">
+      <Logo class="site-header__logo-img" aria-hidden="true" />
+    </a>
+
+    <button
+      type="button"
+      class="site-header__burger"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      aria-label="Open menu"
+      data-burger
+    >
+      <span class="site-header__burger-bar"></span>
+      <span class="site-header__burger-bar"></span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Main" data-nav>
+      <ul class="site-nav__list" role="list">
+        <li class="site-nav__item site-nav__item--has-sub" data-dropdown>
+          <button
+            type="button"
+            class="site-nav__link"
+            aria-expanded="false"
+            aria-controls="site-nav-services"
+            data-current={servicesCurrent ? '' : undefined}
+            data-dropdown-toggle
+          >
+            <span class="site-nav__label">
+              Services
+              <Chevron class="site-nav__chevron" aria-hidden="true" />
+            </span>
+            <span class="site-nav__sub">What we do</span>
+          </button>
+          <ul id="site-nav-services" class="site-nav__dropdown" role="list">
+            {
+              services.map((s) => (
+                <li>
+                  <a
+                    class="site-nav__dropdown-link"
+                    href={s.href}
+                    aria-current={isCurrent(s.href) ? 'page' : undefined}
+                  >
+                    {s.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </li>
+        {
+          NAV_LINKS.map((l) => (
+            <li class="site-nav__item">
+              <a
+                class="site-nav__link"
+                href={l.href}
+                aria-current={isCurrent(l.href) ? 'page' : undefined}
+                data-current={isCurrent(l.href) ? '' : undefined}
+              >
+                <span class="site-nav__label">{l.label}</span>
+                <span class="site-nav__sub">{l.sub}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const burger = document.querySelector<HTMLButtonElement>('[data-burger]');
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+  const dropdown = document.querySelector<HTMLElement>('[data-dropdown]');
+  const dropdownToggle = document.querySelector<HTMLButtonElement>('[data-dropdown-toggle]');
+  const desktop = window.matchMedia('(min-width: 1200px)');
+
+  if (header && burger && nav && dropdown && dropdownToggle) {
+    /* ---------- Services dropdown (desktop) / accordion (mobile) ---------- */
+    const setDropdown = (open: boolean) => {
+      dropdownToggle.setAttribute('aria-expanded', String(open));
+      dropdown.classList.toggle('is-open', open);
+    };
+
+    dropdownToggle.addEventListener('click', () => {
+      setDropdown(dropdownToggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    dropdown.addEventListener('focusout', (e) => {
+      if (desktop.matches && !dropdown.contains(e.relatedTarget as Node | null)) setDropdown(false);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (desktop.matches && !dropdown.contains(e.target as Node)) setDropdown(false);
+    });
+
+    /* ---------- Mobile / tablet overlay menu ---------- */
+    const setMenu = (open: boolean) => {
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      nav.classList.toggle('is-open', open);
+      header.classList.toggle('is-menu-open', open);
+      document.body.classList.toggle('is-locked', open);
+      if (!open) setDropdown(false);
+    };
+
+    burger.addEventListener('click', () => {
+      setMenu(burger.getAttribute('aria-expanded') !== 'true');
+    });
+
+    nav.addEventListener('click', (e) => {
+      if ((e.target as Element).closest('a')) setMenu(false);
+    });
+
+    desktop.addEventListener('change', () => {
+      setMenu(false);
+      setDropdown(false);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (nav.classList.contains('is-open')) {
+        setMenu(false);
+        burger.focus();
+      } else if (dropdown.classList.contains('is-open')) {
+        setDropdown(false);
+        dropdownToggle.focus();
+      }
+    });
+
+    /* ---------- Hide on scroll down, show on scroll up (live behaviour) ---------- */
+    let lastY = window.scrollY;
+    let ticking = false;
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      header.classList.toggle('is-scrolled', y > 0);
+      if (!nav.classList.contains('is-open')) {
+        if (y > lastY && y > header.offsetHeight) {
+          header.classList.add('is-hidden');
+          setDropdown(false);
+        } else if (y < lastY) {
+          header.classList.remove('is-hidden');
+        }
+      }
+      lastY = y;
+      ticking = false;
+    };
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(onScroll);
+        }
+      },
+      { passive: true },
+    );
+    onScroll();
+  }
+</script>
+
+<style>
+  /* ======================================================================
+     Shell
+     ====================================================================== */
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 100;
+    transition:
+      background-color var(--duration-slow),
+      translate var(--duration-slow);
+  }
+
+  .site-header.is-scrolled {
+    background-color: var(--color-header-scrolled);
+  }
+
+  /* `translate` (not `transform`) only while hidden, so the fixed overlay menu
+     inside the header stays relative to the viewport. */
+  .site-header.is-hidden {
+    translate: 0 -100%;
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-h);
+  }
+
+  .site-header__logo {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+  }
+
+  .site-header__logo-img {
+    width: 40px;
+    height: auto;
+  }
+
+  /* ---------- Menu button (Figma icon/32/menu geometry, morphs into ×) ---------- */
+  .site-header__burger {
+    position: relative;
+    z-index: 2;
+    width: 32px;
+    height: 32px;
+  }
+
+  .site-header__burger-bar {
+    position: absolute;
+    right: 3px;
+    height: 2px;
+    background-color: var(--color-white);
+    transition:
+      width var(--duration),
+      top var(--duration),
+      rotate var(--duration);
+  }
+
+  .site-header__burger-bar:first-child {
+    top: 10px;
+    width: 26px;
+  }
+
+  .site-header__burger-bar:last-child {
+    top: 19.19px;
+    width: 17px;
+  }
+
+  .site-header__burger:hover .site-header__burger-bar:last-child {
+    width: 26px;
+  }
+
+  .site-header.is-menu-open .site-header__burger-bar {
+    top: 15px;
+    width: 26px;
+  }
+
+  .site-header.is-menu-open .site-header__burger-bar:first-child {
+    rotate: 45deg;
+  }
+
+  .site-header.is-menu-open .site-header__burger-bar:last-child {
+    rotate: -45deg;
+  }
+
+  /* ======================================================================
+     Nav — shared
+     ====================================================================== */
+  .site-nav__list {
+    margin: 0;
+  }
+
+  .site-nav__link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-block: var(--space-2);
+    color: var(--color-white);
+  }
+
+  .site-nav__label {
+    position: relative;
+    font-weight: var(--fw-semibold);
+    font-size: var(--text-nav-label);
+    line-height: var(--lh-nav-label);
+  }
+
+  .site-nav__sub {
+    position: relative;
+    font-weight: var(--fw-regular);
+    font-size: var(--text-nav-sub);
+    line-height: var(--lh-nav-sub);
+    color: var(--color-white-60);
+    transition: color var(--duration);
+  }
+
+  .site-nav__link:hover .site-nav__sub {
+    color: var(--color-white);
+  }
+
+  /* Current page: sub-label replaced by an orange glowing bar (live). */
+  .site-nav__link[data-current] .site-nav__sub {
+    color: transparent;
+  }
+
+  .site-nav__link[data-current] .site-nav__sub::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50px;
+    height: 2px;
+    background-color: var(--color-orange);
+    box-shadow: var(--shadow-orange);
+  }
+
+  .site-nav__chevron {
+    position: absolute;
+    top: 2px;
+    right: -24px; /* 8px gap + 16px icon */
+    transition: rotate var(--duration);
+  }
+
+  .site-nav__chevron :global(path) {
+    transition: fill var(--duration);
+  }
+
+  .site-nav__dropdown {
+    margin: 0;
+  }
+
+  .site-nav__dropdown-link {
+    display: inline-block;
+    font-size: var(--text-menu-item);
+    line-height: normal;
+    font-weight: var(--fw-medium);
+    transition: color var(--duration);
+  }
+
+  .site-nav__dropdown-link:hover,
+  .site-nav__dropdown-link[aria-current='page'] {
+    color: var(--color-orange);
+    font-weight: var(--fw-extrabold);
+  }
+
+  .site-nav__dropdown-link:hover::before,
+  .site-nav__dropdown-link[aria-current='page']::before {
+    content: '/ ';
+  }
+
+  /* ======================================================================
+     Mobile + tablet (< 1200px): overlay menu (live behaviour)
+     ====================================================================== */
+  @media (max-width: 1199.98px) {
+    .site-nav {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      height: 100svh;
+      padding: var(--space-96) var(--space-40) var(--space-40);
+      overflow-y: auto;
+      background-color: var(--color-black);
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      translate: 0 -100%;
+      transition:
+        opacity var(--duration) var(--ease),
+        visibility var(--duration) var(--ease),
+        translate var(--duration) var(--ease);
+    }
+
+    .site-nav.is-open {
+      opacity: 1;
+      visibility: visible;
+      translate: 0 0;
+    }
+
+    .site-nav__list {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-40);
+    }
+
+    .site-nav__item {
+      width: 100%;
+    }
+
+    .site-nav__link {
+      align-items: center;
+      width: 100%;
+    }
+
+    .site-nav__label {
+      font-size: var(--text-menu-label-mobile);
+      line-height: 1.25;
+      font-weight: var(--fw-bold);
+    }
+
+    .site-nav__link[data-current] .site-nav__sub::before,
+    .site-nav__item.is-open .site-nav__sub::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      right: auto;
+      width: 48px;
+      height: 2px;
+      translate: -50% 0;
+      background-color: var(--color-orange);
+      box-shadow: var(--shadow-orange);
+    }
+
+    .site-nav__item.is-open .site-nav__sub {
+      color: transparent;
+    }
+
+    .site-nav__chevron {
+      top: 10px;
+    }
+
+    .site-nav__item--has-sub {
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-nav__item--has-sub.is-open {
+      border-bottom-color: var(--color-grey);
+    }
+
+    .site-nav__item.is-open .site-nav__chevron {
+      rotate: 180deg;
+    }
+
+    .site-nav__dropdown {
+      display: none;
+      padding: var(--space-24) 0 var(--space-40);
+    }
+
+    .site-nav__item.is-open .site-nav__dropdown {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-32);
+    }
+
+    .site-nav__dropdown-link {
+      color: var(--color-white);
+    }
+  }
+
+  /* ======================================================================
+     Desktop (>= 1200px): Figma Master/Nav/Header/Desktop
+     ====================================================================== */
+  @media (min-width: 1200px) {
+    .site-header__logo {
+      width: 56px;
+      height: 56px;
+    }
+
+    .site-header__logo-img {
+      width: 56px;
+    }
+
+    .site-header__burger {
+      display: none;
+    }
+
+    .site-nav__list {
+      display: flex;
+      gap: 104px; /* tab pitch 172px - tab width 68px */
+    }
+
+    .site-nav__item {
+      position: relative;
+    }
+
+    .site-nav__link {
+      width: 68px;
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    /* Dropdown panel (live) */
+    .site-nav__dropdown {
+      position: absolute;
+      top: calc(100% + 28px); /* below the 96px header bar */
+      left: 50%;
+      width: 312px;
+      padding: var(--space-40) var(--space-48);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-24);
+      background-color: var(--color-white);
+      border-top: 2px solid var(--color-orange);
+      box-shadow: var(--shadow-dropdown);
+      translate: -50% 10px;
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity var(--duration),
+        visibility var(--duration),
+        translate var(--duration);
+    }
+
+    /* Hover bridge between the tab and the panel. */
+    .site-nav__dropdown::before {
+      content: '';
+      position: absolute;
+      inset: -30px 0 100%;
+    }
+
+    .site-nav__dropdown-link {
+      color: var(--color-black);
+    }
+
+    .site-nav__item.is-open .site-nav__dropdown {
+      opacity: 1;
+      visibility: visible;
+      translate: -50% 0;
+    }
+
+    .site-nav__item.is-open .site-nav__chevron {
+      rotate: 180deg;
+    }
+
+    .site-nav__item.is-open .site-nav__chevron :global(path:first-of-type) {
+      fill: var(--color-orange);
+    }
+
+    @media (hover: hover) {
+      .site-nav__item--has-sub:hover .site-nav__dropdown {
+        opacity: 1;
+        visibility: visible;
+        translate: -50% 0;
+      }
+
+      .site-nav__item--has-sub:hover .site-nav__chevron {
+        rotate: 180deg;
+      }
+
+      .site-nav__item--has-sub:hover .site-nav__chevron :global(path:first-of-type) {
+        fill: var(--color-orange);
+      }
+    }
+  }
+</style>

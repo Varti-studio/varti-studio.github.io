@@ -1,0 +1,136 @@
+---
+/**
+ * Button / link-button.
+ * Variants map to Figma `Button/*` components. Add a new variant by extending
+ * `Variant` and adding a `.btn--<name>` block below.
+ *
+ * - secondary: Figma `Button/Secondary/40` (white fill, black label).
+ *   Hover: live-site behaviour (fill disappears, a 1px white frame is drawn around).
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+type Variant = 'secondary';
+
+type Props = {
+  variant?: Variant;
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  class?: string;
+} & Omit<HTMLAttributes<'a'>, 'type' | 'class'>;
+
+const { variant = 'secondary', href, type = 'button', class: className, ...rest } = Astro.props;
+const classes = ['btn', `btn--${variant}`, className];
+---
+
+{
+  href ? (
+    <a href={href} class:list={classes} {...rest}>
+      <span class="btn__label"><slot /></span>
+    </a>
+  ) : (
+    <button type={type} class:list={classes} {...(rest as HTMLAttributes<'button'>)}>
+      <span class="btn__label"><slot /></span>
+    </button>
+  )
+}
+
+<style>
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-body);
+    font-size: var(--text-button);
+    line-height: var(--lh-button);
+    font-weight: var(--fw-semibold);
+    text-transform: uppercase;
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color var(--duration) var(--ease),
+      color var(--duration) var(--ease);
+  }
+
+  /* Animated 1px frame: top/bottom lines on .btn, left/right lines on .btn__label.
+     The label stays position: static, so its lines are positioned against .btn. */
+  .btn::before,
+  .btn::after,
+  .btn__label::before,
+  .btn__label::after {
+    content: '';
+    position: absolute;
+    background-color: currentColor;
+    transition:
+      width var(--duration) var(--ease),
+      height var(--duration) var(--ease);
+  }
+
+  .btn::before {
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+  }
+
+  .btn::after {
+    right: 0;
+    bottom: 0;
+    width: 0;
+    height: 1px;
+  }
+
+  .btn__label::before {
+    left: 0;
+    bottom: 0;
+    width: 1px;
+    height: 0;
+  }
+
+  .btn__label::after {
+    right: 0;
+    top: 0;
+    width: 1px;
+    height: 0;
+  }
+
+  .btn:hover::before,
+  .btn:hover::after {
+    width: 100%;
+  }
+
+  .btn:hover .btn__label::before,
+  .btn:hover .btn__label::after {
+    height: 100%;
+  }
+
+  /* Draw order on hover: top + right, then bottom + left. */
+  .btn:hover::after,
+  .btn:hover .btn__label::before {
+    transition-delay: var(--duration);
+  }
+
+  .btn:hover::before,
+  .btn:hover .btn__label::after {
+    transition-delay: 0s;
+  }
+
+  /* ---------- Variant: secondary (Button/Secondary/40) ---------- */
+  .btn--secondary {
+    min-width: 140px;
+    height: 40px;
+    padding-inline: 25px;
+    background-color: var(--color-white);
+    color: var(--color-black);
+  }
+
+  .btn--secondary:hover {
+    background-color: transparent;
+    color: var(--color-white);
+  }
+
+  .btn--secondary:active {
+    background-color: var(--color-white-20);
+  }
+</style>

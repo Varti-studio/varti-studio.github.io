@@ -13,7 +13,8 @@ Communication with the owner: **Ukrainian**, concise. Code, comments and this fi
 - Plain CSS in Astro components + global tokens (`src/styles/tokens.css`). No Tailwind, no UI libraries.
 - Content Collections (Markdown) for blog and projects.
 - Images via `astro:assets` (`<Image>` / `<Picture>`): width/height, lazy loading, optimisation.
-- Fonts self-hosted only (woff2 in `src/assets/fonts` or `@fontsource`). No Google Fonts CDN.
+- Fonts self-hosted only (woff2 in `src/assets/fonts`, `@font-face` in `src/styles/fonts.css`, preloaded in `BaseLayout`). No Google Fonts CDN.
+  - **Urbanist** (variable 100–900, latin) — body/UI. **Encode Sans Expanded 900** (latin) — display headings. Both SIL OFL (licenses next to the files).
 - Analytics: Google Tag Manager `GTM-P77B255` (`src/components/seo/GTM.astro`).
 - Inquiry form endpoint: `PUBLIC_FORM_ENDPOINT` env var (service TBD; see `.env.example`).
 - Hosting: Cloudflare Pages (to be configured). Redirects in `public/_redirects`.
@@ -27,13 +28,16 @@ npm run build    # static build to dist/
 npm run preview  # serve dist/ locally
 ```
 
+Breakpoints (literal values in `@media`, list kept in `tokens.css`): mobile `<768`, tablet `768–1199` (no Figma frames — our decisions), desktop `>=1200` (1140px container, Figma 1440 frame).
+
 ## Folder structure
 ```
 public/                 robots.txt, _redirects, favicon (served as-is)
 src/
   assets/fonts/         self-hosted woff2
   assets/images/        images exported from Figma (2x), processed by astro:assets
-  components/sections/  one component per page section (Hero, Services, ...)
+  components/Header.astro  global header (in BaseLayout): desktop nav + Services dropdown, mobile/tablet overlay menu
+  components/sections/  one component per page section (HomeHero, ...)
   components/ui/        small reusable pieces (Button, Card, Badge, ...)
   components/seo/       SEO.astro (meta/OG/Twitter/canonical), GTM.astro
   config/site.ts        site-wide constants (URL, name, GTM id, default description)
@@ -54,6 +58,7 @@ src/
 - Recurring values go into `tokens.css` (colors, type scale, spacing, radii, shadows). Check for an identical/similar token before adding one. Components use tokens, not raw values.
 - Missing or contradictory info (no mobile frame, unclear hover states, etc.) → **ask** before implementing. If a mobile frame is missing, propose an adaptation and mark it clearly as our own decision.
 - Text and images come only from Figma. Export images at 2x.
+- Where Figma has no frame/state, the owner may point to the **live site** as the reference; such values are marked `(live)` in code/tokens, our own adaptations `(our decision)`.
 - Each section = its own component in `src/components/sections/`. Small elements in `src/components/ui/`. Reuse before creating new components.
 
 ## Figma workflow (per block)
@@ -101,19 +106,27 @@ Static routes win over `[slug].astro`; a blog slug must never equal a page slug.
 - No meta description on live: `/about-us`, `/contacts`, `/blog`, `/blog/page/2`, `/projects`, and projects `slimmys-fitness`, `gallery-of-art`, `10-food-app`, `easy-way`, `logofolio`, `nft-digital-gallery`.
 - 6 older projects (listed above) are not shown in the live `/projects` list → `listed: false`; their Industries/Services are unknown.
 
+## Block decisions (not in Figma)
+- **Header** (block 1): fixed; hides on scroll down, shows on scroll up; `rgb(24 24 24 / .9)` background after scroll (live). Tablet uses the mobile header (our decision).
+- **Services dropdown** (live): white 312px panel, 2px orange top border, 18px Medium items, hover/current → orange ExtraBold with `/ ` prefix; opens on hover/click, closes on Esc/outside click.
+- **Mobile/tablet menu** (live): full-screen overlay, 26px Bold labels, Services as accordion; menu icon (Figma geometry) morphs into ×. Live socials/fire decorations not added.
+- **Nav current page** (live): sub-label replaced by a 50×2 orange glowing bar.
+- **Button secondary hover** (live): fill disappears, 1px white frame is drawn around.
+- **Home hero**: H1 = eyebrow `<span>` + heading; mobile uses desktop copy (“…” quotes) and Urbanist Light for "Scroll down" (owner). Planet has a straight vertical cut at x≈1315 (from Figma render, `clip-path`) — needs review. Tablet: desktop typography, planet scaled 75% and pinned right (our decision).
+
 ## Progress log
 Statuses: `done` / `in progress` / `waiting for design`.
 
 | Block / page | Status | Notes |
 |---|---|---|
 | Project scaffold (Astro, routes, SEO, GTM, sitemap, robots, redirects) | done | Placeholder pages via `PlaceholderLayout` |
-| Design tokens (`tokens.css`) | waiting for design | Empty sections, filled from Figma variables |
-| Fonts | waiting for design | |
+| Design tokens (`tokens.css`) | in progress | Colors, type scale, layout, motion from block 1; extended per block |
+| Fonts | done | Urbanist (variable) + Encode Sans Expanded 900, self-hosted |
 | Favicon set | waiting for design | Temporary `public/favicon.svg` |
-| Header / navigation | waiting for design | |
+| Header / navigation | done | `components/Header.astro`; dropdown/mobile menu/hover from live site |
 | Footer | waiting for design | |
 | Inquiry form (+ "Thanks for your application" state) | waiting for design | `PUBLIC_FORM_ENDPOINT` |
-| Home `/` | waiting for design | |
+| Home `/` | in progress | Block 1 hero done (`HomeHero.astro`, `ui/Button.astro`); next sections pending (`#next` placeholder) |
 | Services template (8 pages) | waiting for design | |
 | Projects list `/projects` (filters, load more) | waiting for design | |
 | Case study `/projects/[slug]` (16) | waiting for design | Stubs with live metadata |

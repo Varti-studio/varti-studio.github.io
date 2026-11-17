@@ -1,0 +1,316 @@
+---
+/**
+ * Home hero (Figma `main_banner` 5126:32315 desktop, `Main_banner` 5126:33927 mobile).
+ *
+ * - The fixed site header overlays the top of this section (the Figma frame includes it).
+ * - Desktop: planet + orbit on the right, cropped by the section (overflow: hidden).
+ * - Mobile: planet hidden, two blurred "fire" glows instead (as in the mobile frame).
+ * - Tablet (768–1199px): OUR DECISION — desktop typography, planet scaled to 75%
+ *   and pinned to the right edge, behind the text.
+ * - Static for now; planet/orbit animation is a separate task.
+ */
+import { Image } from 'astro:assets';
+import Button from '../ui/Button.astro';
+
+import planet from '../../assets/images/planet.jpg';
+import orbit from '../../assets/images/orbit.svg';
+import scrollBorder from '../../assets/images/scroll-border.svg';
+import scrollArrow from '../../assets/images/scroll-arrow.svg';
+import fire1 from '../../assets/images/fire-1.svg';
+import fire2 from '../../assets/images/fire-2.svg';
+
+interface Props {
+  /** Anchor of the next section for the "Scroll down" link. */
+  nextId?: string;
+}
+
+const { nextId = 'next' } = Astro.props;
+---
+
+<section class="hero">
+  <div class="hero__fx" aria-hidden="true">
+    <img class="hero__fire hero__fire--1" src={fire1.src} width={fire1.width} height={fire1.height} alt="" />
+    <img class="hero__fire hero__fire--2" src={fire2.src} width={fire2.width} height={fire2.height} alt="" />
+
+    <div class="hero__planet">
+      <img class="hero__orbit" src={orbit.src} width={orbit.width} height={orbit.height} alt="" />
+      <div class="hero__planet-clip">
+        <Image
+          class="hero__planet-img"
+          src={planet}
+          width={620}
+          height={621}
+          densities={[1, 2]}
+          alt=""
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div class="container hero__content">
+    <h1 class="hero__title">
+      <span class="hero__eyebrow">Creative UI/UX design studio</span>
+      <span class="hero__heading">We are worthy<br />of your<br />attention</span>
+    </h1>
+
+    <div class="hero__body">
+      <p class="hero__text">
+        You’ve got to the space of a creative Ukrainian design studio with an authentic title.
+        “Varti” in Ukrainian means “Worthy.” We are putting all our efforts into living up to our
+        name, so we create only the best design solutions for businesses of any type.
+      </p>
+      <Button variant="secondary" href="/contacts" class="hero__cta">Contact us</Button>
+    </div>
+  </div>
+
+  <a class="hero__scroll" href={`#${nextId}`}>
+    <span class="hero__scroll-icon" aria-hidden="true">
+      <img class="hero__scroll-border" src={scrollBorder.src} width={scrollBorder.width} height={scrollBorder.height} alt="" />
+      <span class="hero__scroll-arrow">
+        <img src={scrollArrow.src} width={scrollArrow.width} height={scrollArrow.height} alt="" />
+      </span>
+    </span>
+    <span class="hero__scroll-text">Scroll down</span>
+  </a>
+</section>
+
+<style>
+  /* ======================================================================
+     Base = mobile (Figma Main_banner 375×661)
+     ====================================================================== */
+  .hero {
+    position: relative;
+    height: 661px;
+    overflow: hidden;
+    background-color: var(--color-black);
+  }
+
+  .hero__fx {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  /* ---------- Fire glows (mobile only) ---------- */
+  .hero__fire {
+    position: absolute;
+    max-width: none;
+  }
+
+  .hero__fire--1 {
+    left: -202px;
+    top: 51px;
+    rotate: -166deg;
+  }
+
+  .hero__fire--2 {
+    right: -328px;
+    top: 152px;
+    rotate: -19deg;
+  }
+
+  /* ---------- Planet + orbit (desktop / tablet) ---------- */
+  .hero__planet {
+    display: none;
+    position: absolute;
+    top: 66px;
+    left: calc(50% + 189px); /* x = 909 in the 1440 frame */
+    width: 726px;
+    height: 822px;
+  }
+
+  .hero__orbit {
+    position: absolute;
+    left: 32.5px;
+    top: 33.5px;
+    max-width: none;
+  }
+
+  .hero__planet-clip {
+    position: absolute;
+    left: 104px;
+    top: 103px;
+    width: 530px;
+    height: 530px;
+    border-radius: 50%;
+    overflow: hidden;
+    /* Same colour as the page: the photo's black background disappears via `lighten`. */
+    background-color: var(--color-black);
+    isolation: isolate;
+    /* Figma render shows the planet cut by a straight vertical edge at x ≈ 1315 in the
+       1440 frame (302px into the circle). NEEDS REVIEW against the Figma image crop. */
+    clip-path: inset(0 228px 0 0);
+  }
+
+  .hero__planet-clip :global(.hero__planet-img) {
+    position: absolute;
+    left: -163px;
+    top: -53px;
+    width: 620px;
+    height: 621px;
+    max-width: none;
+    scale: -1 1;
+    mix-blend-mode: lighten;
+  }
+
+  /* ---------- Content ---------- */
+  .hero__content {
+    position: relative;
+    padding-top: 112px;
+  }
+
+  .hero__title {
+    margin: 0;
+  }
+
+  .hero__eyebrow {
+    display: block;
+    font-family: var(--font-body);
+    font-weight: var(--fw-regular);
+    font-size: var(--text-eyebrow);
+    line-height: var(--lh-eyebrow);
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-red);
+  }
+
+  .hero__heading {
+    display: block;
+    height: 93px; /* Figma text-box height; glyphs may overflow it, as in Figma */
+    margin-top: 16px;
+    font-family: var(--font-display);
+    font-weight: var(--fw-black);
+    font-size: var(--text-display-s);
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+    text-align: left;
+  }
+
+  .hero__body {
+    margin-top: 24px;
+    padding-left: 56px;
+  }
+
+  .hero__text {
+    max-width: 287px;
+    font-weight: var(--fw-light);
+    font-size: var(--text-body-m);
+    line-height: var(--lh-body-m);
+  }
+
+  .hero__body :global(.hero__cta) {
+    margin-top: 56px;
+  }
+
+  /* ---------- Scroll down ---------- */
+  .hero__scroll {
+    position: absolute;
+    left: 50%;
+    top: 517px;
+    width: 75px;
+    height: 88px;
+    translate: -50% 0;
+  }
+
+  .hero__scroll-border {
+    position: absolute;
+    left: 18px;
+    top: 18px;
+  }
+
+  .hero__scroll-arrow {
+    position: absolute;
+    left: 22px;
+    top: 3px;
+    width: 32px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: translate var(--duration) var(--ease);
+  }
+
+  .hero__scroll-arrow img {
+    flex: none;
+    max-width: none;
+    rotate: 90deg;
+  }
+
+  .hero__scroll:hover .hero__scroll-arrow {
+    translate: 0 4px;
+  }
+
+  .hero__scroll-text {
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    white-space: nowrap;
+    font-weight: var(--fw-light);
+    font-size: var(--text-caption);
+    line-height: var(--lh-caption);
+  }
+
+  /* ======================================================================
+     Tablet 768–1199px — OUR DECISION (no Figma frame)
+     ====================================================================== */
+  @media (min-width: 768px) {
+    .hero {
+      height: 800px;
+    }
+
+    .hero__fire {
+      display: none;
+    }
+
+    .hero__planet {
+      display: block;
+      /* 75% scale; the planet's straight cut edge lands just past the right viewport edge. */
+      left: calc(100% - 300px);
+      scale: 0.75;
+      transform-origin: 0 0;
+    }
+
+    .hero__content {
+      padding-top: 168px;
+    }
+
+    .hero__heading {
+      height: 216px;
+      max-width: 750px;
+      font-size: var(--text-display-l);
+    }
+
+    .hero__body {
+      margin-top: 0;
+      padding-left: 98px;
+    }
+
+    .hero__text {
+      max-width: 454px;
+      font-size: var(--text-body-l);
+      line-height: var(--lh-body-l);
+    }
+
+    .hero__body :global(.hero__cta) {
+      margin-top: 40px;
+    }
+
+    .hero__scroll {
+      top: 583px;
+    }
+  }
+
+  /* ======================================================================
+     Desktop >= 1200px (Figma main_banner 1440×800)
+     ====================================================================== */
+  @media (min-width: 1200px) {
+    .hero__planet {
+      left: calc(50% + 189px);
+      scale: none;
+    }
+  }
+</style>
