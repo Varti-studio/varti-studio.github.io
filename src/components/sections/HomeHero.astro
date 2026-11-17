@@ -9,6 +9,9 @@
  * - Tablet (768–1023px): OUR DECISION — the desktop layout frozen at its 1024 size
  *   (`--px` = 0.711px), so there is no jump at 1024.
  * - Mobile (< 768px): `--px` is 1px, mobile frame values.
+ * - TEMPORARY fixed mode (`<html data-scale="fixed">`, see dev/ScaleToggle): Figma px values;
+ *   planet pinned to the right edge (531px @1440, 526px @1920); from 1920px the
+ *   `Home_page_desktop_1920` frame (qwFb1FZdeyem4FdRrPxkGT 332:2008): 590px paragraph + left glow.
  * - Static for now; planet/orbit animation is a separate task.
  */
 import { Image } from 'astro:assets';
@@ -20,6 +23,7 @@ import scrollBorder from '../../assets/images/scroll-border.svg';
 import scrollArrow from '../../assets/images/scroll-arrow.svg';
 import fire1 from '../../assets/images/fire-1.svg';
 import fire2 from '../../assets/images/fire-2.svg';
+import fireLeft from '../../assets/images/fire-left.svg';
 
 interface Props {
   /** Anchor of the next section for the "Scroll down" link. */
@@ -33,6 +37,7 @@ const { nextId = 'next' } = Astro.props;
   <div class="hero__fx" aria-hidden="true">
     <img class="hero__fire hero__fire--1" src={fire1.src} width={fire1.width} height={fire1.height} alt="" />
     <img class="hero__fire hero__fire--2" src={fire2.src} width={fire2.width} height={fire2.height} alt="" />
+    <img class="hero__fire-left" src={fireLeft.src} width={fireLeft.width} height={fireLeft.height} alt="" />
 
     <div class="hero__planet">
       <img class="hero__orbit" src={orbit.src} width={orbit.width} height={orbit.height} alt="" />
@@ -114,6 +119,18 @@ const { nextId = 'next' } = Astro.props;
     rotate: -19deg;
   }
 
+  /* Left glow — only in the 1920 frame (fixed mode, >= 1920px). Page-level `fire-left` in Figma:
+     ellipse centre (116.66, 604.11), rotation 166.016° (CSS -166.016deg), opacity/blur in the SVG.
+     The part below 800px belongs to the next section and is clipped here. */
+  .hero__fire-left {
+    display: none;
+    position: absolute;
+    left: -264.73px; /* 116.66 - 762.783 / 2 */
+    top: 266.03px; /* 604.11 - 676.147 / 2 */
+    max-width: none;
+    rotate: -166.016deg;
+  }
+
   /* ---------- Planet + orbit (desktop / tablet) ---------- */
   .hero__planet {
     display: none;
@@ -144,8 +161,8 @@ const { nextId = 'next' } = Astro.props;
     /* Same colour as the page: the photo's black background disappears via `lighten`. */
     background-color: var(--color-black);
     isolation: isolate;
-    /* Figma render shows the planet cut by a straight vertical edge at x ≈ 1315 in the
-       1440 frame (302px into the circle). NEEDS REVIEW against the Figma image crop. */
+    /* Figma renders the planet cut by a straight vertical edge 302px into the circle,
+       identically in the 1440 and 1920 frames (x = 1315 and x = 1800). */
     clip-path: inset(0 calc(228 * var(--px)) 0 0);
   }
 
@@ -310,4 +327,32 @@ const { nextId = 'next' } = Astro.props;
     }
   }
 
+  /* ======================================================================
+     TEMPORARY fixed mode (data-scale="fixed", >= 1200px; --px is 1px here)
+     ====================================================================== */
+  @media (min-width: 1200px) {
+    :global([data-scale='fixed']) .hero__planet {
+      left: calc(100% - 531px); /* x = 909 in the 1440 frame */
+    }
+  }
+
+  /* Figma Home_page_desktop_1920 */
+  @media (min-width: 1920px) {
+    :global([data-scale='fixed']) .hero__planet {
+      left: calc(100% - 526px); /* x = 1394 in the 1920 frame */
+    }
+
+    :global([data-scale='fixed']) .hero__text {
+      max-width: 590px;
+    }
+
+    /* Button stays at y = 556 while the paragraph is 3 lines (420 + 72 + 64). */
+    :global([data-scale='fixed']) .hero__body :global(.hero__cta) {
+      margin-top: 64px;
+    }
+
+    :global([data-scale='fixed']) .hero__fire-left {
+      display: block;
+    }
+  }
 </style>

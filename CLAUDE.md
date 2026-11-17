@@ -39,7 +39,7 @@ Breakpoints (literal values in `@media`, list kept in `tokens.css`): mobile `<76
 - Mobile-only values (mobile H1, mobile body, overlay menu labels, gutters) are fixed px tokens. Only 1px hairlines and focus outlines stay static.
 - Raster images on desktop need `widths` up to ~4× the 1440 size and a `vw`-based `sizes` (e.g. planet: `43.0556vw`).
 - **TEMPORARY fixed/fluid toggle** (owner's request, for comparison): `?scale=fixed` / `?scale=fluid` on any page shows a switch (bottom-left, `components/dev/ScaleToggle.astro`); "Fixed" = first version, Figma 1440 values in plain px from 1200px up (1140px column). Remove the component, its `BaseLayout` usage/inline script and the `data-scale` rules in `tokens.css`/`global.css` once a mode is chosen.
-- A Figma 1920 frame exists: `Home_page_desktop_1920` (node `2749-3552`) — wider hero paragraph, extra left fire glow, planet pinned to the right edge; not implemented yet.
+- Figma 1920 frame `Home_page_desktop_1920`: original file node `2749-3552` (Starter team — MCP rate-limited); **use the copy in the Pro team file `qwFb1FZdeyem4FdRrPxkGT`, node `332:1937`** (banner `332:2008`). Implemented in fixed mode only, from 1920px: 590px hero paragraph (3 lines, button kept at y=556), page-level `fire-left` glow, planet pinned to the right edge (526px; 531px @1440, also used 1200–1919).
 
 ## Folder structure
 ```
@@ -123,7 +123,7 @@ Static routes win over `[slug].astro`; a blog slug must never equal a page slug.
 - **Mobile/tablet menu** (live): full-screen overlay, 26px Bold labels, Services as accordion; menu icon (Figma geometry) morphs into ×. Live socials/fire decorations not added.
 - **Nav current page** (live): sub-label replaced by a 50×2 orange glowing bar.
 - **Button secondary hover** (live): fill disappears, 1px white frame is drawn around.
-- **Home hero**: H1 = eyebrow `<span>` + heading; mobile uses desktop copy (“…” quotes) and Urbanist Light for "Scroll down" (owner). Planet has a straight vertical cut at x≈1315 (from Figma render, `clip-path`) — needs review. Tablet (768–1023): desktop layout frozen at the 1024 size (H1 35.6px, body 11.4px), planet included (our decision; owner chose this over pure scaling down to 768).
+- **Home hero**: H1 = eyebrow `<span>` + heading; mobile uses desktop copy (“…” quotes) and Urbanist Light for "Scroll down" (owner). Planet has a straight vertical cut 302px into the circle (`clip-path`), the same in the 1440 and 1920 frames. Figma 1920 uses «…» quotes; we keep “…” (owner's earlier decision). Tablet (768–1023): desktop layout frozen at the 1024 size (H1 35.6px, body 11.4px), planet included (our decision; owner chose this over pure scaling down to 768).
 
 ## Progress log
 Statuses: `done` / `in progress` / `waiting for design`.
