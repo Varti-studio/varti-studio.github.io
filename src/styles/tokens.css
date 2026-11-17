@@ -47,8 +47,11 @@
   --lh-button: normal;
 
   /* ---------- Layout: fixed parts ---------- */
-  --gutter-mobile: 16px;
-  --gutter-tablet: 40px; /* (our decision) */
+  /* Page container (live site `.wrap`): side padding + width rule per breakpoint. */
+  --gutter: 16px; /* (live) container side padding at every width */
+  --container-w: 90%; /* (live) 768–1440px */
+  --container-max: 1172px; /* (live) incl. padding → 1140px content at 1440, as in Figma */
+  --container-w-wide: 81.388%; /* (live) > 1440px; = 1172 / 1440 */
   --header-h-mobile: 56px;
   --header-h: var(--header-h-mobile);
 
@@ -105,7 +108,6 @@
   --shadow-orange: 0 0 calc(5 * var(--px)) var(--color-orange); /* Shadow/Orange */
 
   /* Layout */
-  --container: calc(1140 * var(--px)); /* 1440 frame - 2 x 150 */
   --header-h-desktop: calc(96 * var(--px));
 
   /* Components */

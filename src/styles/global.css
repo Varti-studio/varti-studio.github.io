@@ -17,25 +17,28 @@ body.is-locked {
   overflow: hidden;
 }
 
-/* Page container: 1140px @1440 (fluid) on desktop, fixed gutters below 1024px. */
+/*
+ * Page container — same rule as the live site's `.wrap`:
+ *   mobile: full width; 768–1440: 90% up to 1172px; > 1440: 81.388%; 16px side padding always.
+ * Content width at 1440 = 1172 - 2 x 16 = 1140px (Figma).
+ */
 .container {
   width: 100%;
-  max-width: calc(var(--container) + 2 * var(--gutter-mobile));
   margin-inline: auto;
-  padding-inline: var(--gutter-mobile);
+  padding-inline: var(--gutter);
 }
 
 @media (min-width: 768px) {
   .container {
-    max-width: calc(var(--container) + 2 * var(--gutter-tablet));
-    padding-inline: var(--gutter-tablet);
+    width: var(--container-w);
+    max-width: var(--container-max);
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1441px) {
   .container {
-    max-width: var(--container);
-    padding-inline: 0;
+    width: var(--container-w-wide);
+    max-width: none;
   }
 }
 

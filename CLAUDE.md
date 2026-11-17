@@ -32,7 +32,8 @@ Breakpoints (literal values in `@media`, list kept in `tokens.css`): mobile `<76
 
 **Fluid desktop scaling (>= 1024px).** The 1440 frame is the 1:1 reference; every desktop size (type, spacing, gaps, radii, component dimensions, container) scales linearly with `100vw`, unbounded — no px caps, no `clamp()`:
 `calc(BASE_1024 + DELTA * ((100vw - 1024px) / 4096))`, `BASE_1024 = S·1024/1440`, `DELTA = S·5120/1440 − BASE_1024` (exactly `S` at 1440).
-- Everything is written in design pixels of the 1440 frame: `calc(N * var(--px))` — scale tokens in `tokens.css` (`--text-*`, `--lh-*`, `--space-*`, `--container`, `--header-h-desktop`, `--btn-*`, shadows) and one-off component dimensions alike.
+- Everything is written in design pixels of the 1440 frame: `calc(N * var(--px))` — scale tokens in `tokens.css` (`--text-*`, `--lh-*`, `--space-*`, `--header-h-desktop`, `--btn-*`, shadows) and one-off component dimensions alike.
+- **Exception — page container** (`.container`, owner's request): copies the live site's `.wrap` — full width on mobile, `90%` up to `1172px` at 768–1440, `81.388%` above 1440, `16px` side padding always (1140px content at 1440).
 - `--px` = `1px` on mobile, `0.711111px` on tablet (frozen at 1024 → no jump at the breakpoint, as on the live site), and `calc(0.711111px + 2.844444 * ((100vw - 1024px) / 4096))` on desktop.
 - Elements that must keep mobile values on tablet (the header + overlay menu) carry `data-fixed-scale`; `tokens.css` re-declares the scale tokens for them.
 - Mobile-only values (mobile H1, mobile body, overlay menu labels, gutters) are fixed px tokens. Only 1px hairlines and focus outlines stay static.
