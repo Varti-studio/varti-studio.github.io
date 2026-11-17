@@ -38,6 +38,8 @@ Breakpoints (literal values in `@media`, list kept in `tokens.css`): mobile `<76
 - Elements that must keep mobile values on tablet (the header + overlay menu) carry `data-fixed-scale`; `tokens.css` re-declares the scale tokens for them.
 - Mobile-only values (mobile H1, mobile body, overlay menu labels, gutters) are fixed px tokens. Only 1px hairlines and focus outlines stay static.
 - Raster images on desktop need `widths` up to ~4× the 1440 size and a `vw`-based `sizes` (e.g. planet: `43.0556vw`).
+- **TEMPORARY fixed/fluid toggle** (owner's request, for comparison): `?scale=fixed` / `?scale=fluid` on any page shows a switch (bottom-left, `components/dev/ScaleToggle.astro`); "Fixed" = first version, Figma 1440 values in plain px from 1200px up (1140px column). Remove the component, its `BaseLayout` usage/inline script and the `data-scale` rules in `tokens.css`/`global.css` once a mode is chosen.
+- A Figma 1920 frame exists: `Home_page_desktop_1920` (node `2749-3552`) — wider hero paragraph, extra left fire glow, planet pinned to the right edge; not implemented yet.
 
 ## Folder structure
 ```

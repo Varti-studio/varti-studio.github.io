@@ -42,6 +42,14 @@ body.is-locked {
   }
 }
 
+/* TEMPORARY comparison mode (see tokens.css): fixed 1140px content column from 1200px. */
+@media (min-width: 1200px) {
+  [data-scale='fixed'] .container {
+    width: 100%;
+    max-width: var(--container-max);
+  }
+}
+
 :focus-visible {
   outline: 2px solid var(--color-orange);
   outline-offset: 2px;
