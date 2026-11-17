@@ -5,8 +5,10 @@
  * - The fixed site header overlays the top of this section (the Figma frame includes it).
  * - Desktop: planet + orbit on the right, cropped by the section (overflow: hidden).
  * - Mobile: planet hidden, two blurred "fire" glows instead (as in the mobile frame).
- * - Tablet (768–1199px): OUR DECISION — desktop typography, planet scaled to 75%
+ * - Tablet (768–1023px): OUR DECISION — desktop typography, planet scaled to 75%
  *   and pinned to the right edge, behind the text.
+ * - Desktop (>= 1024px): every dimension is fluid via `--px` (1440 frame = 1:1).
+ *   Below 1024px `--px` is a plain 1px, so the same rules give fixed values.
  * - Static for now; planet/orbit animation is a separate task.
  */
 import { Image } from 'astro:assets';
@@ -40,7 +42,8 @@ const { nextId = 'next' } = Astro.props;
           src={planet}
           width={620}
           height={621}
-          densities={[1, 2]}
+          widths={[620, 1240, 1860, 2480]}
+          sizes="(min-width: 1024px) 43.0556vw, 620px"
           alt=""
           loading="eager"
           fetchpriority="high"
@@ -115,25 +118,27 @@ const { nextId = 'next' } = Astro.props;
   .hero__planet {
     display: none;
     position: absolute;
-    top: 66px;
-    left: calc(50% + 189px); /* x = 909 in the 1440 frame */
-    width: 726px;
-    height: 822px;
+    top: calc(66 * var(--px));
+    left: calc(50% + 189 * var(--px)); /* x = 909 in the 1440 frame */
+    width: calc(726 * var(--px));
+    height: calc(822 * var(--px));
   }
 
   .hero__orbit {
     position: absolute;
-    left: 32.5px;
-    top: 33.5px;
+    left: calc(32.5 * var(--px));
+    top: calc(33.5 * var(--px));
+    width: calc(673 * var(--px));
+    height: calc(655 * var(--px));
     max-width: none;
   }
 
   .hero__planet-clip {
     position: absolute;
-    left: 104px;
-    top: 103px;
-    width: 530px;
-    height: 530px;
+    left: calc(104 * var(--px));
+    top: calc(103 * var(--px));
+    width: calc(530 * var(--px));
+    height: calc(530 * var(--px));
     border-radius: 50%;
     overflow: hidden;
     /* Same colour as the page: the photo's black background disappears via `lighten`. */
@@ -141,15 +146,15 @@ const { nextId = 'next' } = Astro.props;
     isolation: isolate;
     /* Figma render shows the planet cut by a straight vertical edge at x ≈ 1315 in the
        1440 frame (302px into the circle). NEEDS REVIEW against the Figma image crop. */
-    clip-path: inset(0 228px 0 0);
+    clip-path: inset(0 calc(228 * var(--px)) 0 0);
   }
 
   .hero__planet-clip :global(.hero__planet-img) {
     position: absolute;
-    left: -163px;
-    top: -53px;
-    width: 620px;
-    height: 621px;
+    left: calc(-163 * var(--px));
+    top: calc(-53 * var(--px));
+    width: calc(620 * var(--px));
+    height: calc(621 * var(--px));
     max-width: none;
     scale: -1 1;
     mix-blend-mode: lighten;
@@ -179,7 +184,7 @@ const { nextId = 'next' } = Astro.props;
   .hero__heading {
     display: block;
     height: 93px; /* Figma text-box height; glyphs may overflow it, as in Figma */
-    margin-top: 16px;
+    margin-top: calc(16 * var(--px));
     font-family: var(--font-display);
     font-weight: var(--fw-black);
     font-size: var(--text-display-s);
@@ -209,23 +214,25 @@ const { nextId = 'next' } = Astro.props;
     position: absolute;
     left: 50%;
     top: 517px;
-    width: 75px;
-    height: 88px;
+    width: calc(75 * var(--px));
+    height: calc(88 * var(--px));
     translate: -50% 0;
   }
 
   .hero__scroll-border {
     position: absolute;
-    left: 18px;
-    top: 18px;
+    left: calc(18 * var(--px));
+    top: calc(18 * var(--px));
+    width: calc(39 * var(--px));
+    height: calc(39 * var(--px));
   }
 
   .hero__scroll-arrow {
     position: absolute;
-    left: 22px;
-    top: 3px;
-    width: 32px;
-    height: 38px;
+    left: calc(22 * var(--px));
+    top: calc(3 * var(--px));
+    width: calc(32 * var(--px));
+    height: calc(38 * var(--px));
     display: flex;
     align-items: center;
     justify-content: center;
@@ -234,17 +241,19 @@ const { nextId = 'next' } = Astro.props;
 
   .hero__scroll-arrow img {
     flex: none;
+    width: calc(38 * var(--px));
+    height: calc(32 * var(--px));
     max-width: none;
     rotate: 90deg;
   }
 
   .hero__scroll:hover .hero__scroll-arrow {
-    translate: 0 4px;
+    translate: 0 calc(4 * var(--px));
   }
 
   .hero__scroll-text {
     position: absolute;
-    top: 72px;
+    top: calc(72 * var(--px));
     left: 0;
     right: 0;
     text-align: center;
@@ -255,11 +264,12 @@ const { nextId = 'next' } = Astro.props;
   }
 
   /* ======================================================================
-     Tablet 768–1199px — OUR DECISION (no Figma frame)
+     Tablet 768–1023px — OUR DECISION (no Figma frame).
+     These rules also serve desktop; there `--px` makes them fluid.
      ====================================================================== */
   @media (min-width: 768px) {
     .hero {
-      height: 800px;
+      height: calc(800 * var(--px));
     }
 
     .hero__fire {
@@ -275,41 +285,41 @@ const { nextId = 'next' } = Astro.props;
     }
 
     .hero__content {
-      padding-top: 168px;
+      padding-top: calc(168 * var(--px));
     }
 
     .hero__heading {
-      height: 216px;
-      max-width: 750px;
+      height: calc(216 * var(--px));
+      max-width: calc(750 * var(--px));
       font-size: var(--text-display-l);
     }
 
     .hero__body {
       margin-top: 0;
-      padding-left: 98px;
+      padding-left: calc(98 * var(--px));
     }
 
     .hero__text {
-      max-width: 454px;
+      max-width: calc(454 * var(--px));
       font-size: var(--text-body-l);
       line-height: var(--lh-body-l);
     }
 
     .hero__body :global(.hero__cta) {
-      margin-top: 40px;
+      margin-top: calc(40 * var(--px));
     }
 
     .hero__scroll {
-      top: 583px;
+      top: calc(583 * var(--px));
     }
   }
 
   /* ======================================================================
-     Desktop >= 1200px (Figma main_banner 1440×800)
+     Desktop >= 1024px (Figma main_banner 1440×800, fluid)
      ====================================================================== */
-  @media (min-width: 1200px) {
+  @media (min-width: 1024px) {
     .hero__planet {
-      left: calc(50% + 189px);
+      left: calc(50% + 189 * var(--px));
       scale: none;
     }
   }

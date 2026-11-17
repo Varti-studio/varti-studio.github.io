@@ -2,8 +2,8 @@
 /**
  * Global site header (Figma `Master/Nav/Header/Desktop` + `Master/Nav/Header/Mobile`).
  *
- * - Desktop (>= 1200px): logo + 5 tabs (label + sub-label). "Services" opens a dropdown.
- * - Tablet + mobile (< 1200px): logo + menu button → full-screen overlay menu.
+ * - Desktop (>= 1024px, fluid-scaled from the 1440 frame): logo + 5 tabs (label + sub-label). "Services" opens a dropdown.
+ * - Tablet + mobile (< 1024px): logo + menu button → full-screen overlay menu.
  *
  * No Figma frames exist for: dropdown, open mobile menu, hover/current states, scroll behaviour.
  * Those replicate the live site (owner's decision); tablet uses the mobile header (our decision).
@@ -104,7 +104,7 @@ const servicesCurrent = services.some((s) => isCurrent(s.href));
   const nav = document.querySelector<HTMLElement>('[data-nav]');
   const dropdown = document.querySelector<HTMLElement>('[data-dropdown]');
   const dropdownToggle = document.querySelector<HTMLButtonElement>('[data-dropdown-toggle]');
-  const desktop = window.matchMedia('(min-width: 1200px)');
+  const desktop = window.matchMedia('(min-width: 1024px)');
 
   if (header && burger && nav && dropdown && dropdownToggle) {
     /* ---------- Services dropdown (desktop) / accordion (mobile) ---------- */
@@ -328,16 +328,18 @@ const servicesCurrent = services.some((s) => isCurrent(s.href));
     position: absolute;
     top: 0;
     right: 0;
-    width: 50px;
-    height: 2px;
+    width: calc(50 * var(--px));
+    height: calc(2 * var(--px));
     background-color: var(--color-orange);
     box-shadow: var(--shadow-orange);
   }
 
   .site-nav__chevron {
     position: absolute;
-    top: 2px;
-    right: -24px; /* 8px gap + 16px icon */
+    top: calc(2 * var(--px));
+    right: calc(-24 * var(--px)); /* 8px gap + 16px icon */
+    width: calc(16 * var(--px));
+    height: calc(16 * var(--px));
     transition: rotate var(--duration);
   }
 
@@ -369,9 +371,9 @@ const servicesCurrent = services.some((s) => isCurrent(s.href));
   }
 
   /* ======================================================================
-     Mobile + tablet (< 1200px): overlay menu (live behaviour)
+     Mobile + tablet (< 1024px): overlay menu (live behaviour), fixed px values
      ====================================================================== */
-  @media (max-width: 1199.98px) {
+  @media (max-width: 1023.98px) {
     .site-nav {
       position: fixed;
       inset: 0;
@@ -469,16 +471,16 @@ const servicesCurrent = services.some((s) => isCurrent(s.href));
   }
 
   /* ======================================================================
-     Desktop (>= 1200px): Figma Master/Nav/Header/Desktop
+     Desktop (>= 1024px): Figma Master/Nav/Header/Desktop, fluid (--px)
      ====================================================================== */
-  @media (min-width: 1200px) {
+  @media (min-width: 1024px) {
     .site-header__logo {
-      width: 56px;
-      height: 56px;
+      width: calc(56 * var(--px));
+      height: calc(56 * var(--px));
     }
 
     .site-header__logo-img {
-      width: 56px;
+      width: calc(56 * var(--px));
     }
 
     .site-header__burger {
@@ -487,7 +489,7 @@ const servicesCurrent = services.some((s) => isCurrent(s.href));
 
     .site-nav__list {
       display: flex;
-      gap: 104px; /* tab pitch 172px - tab width 68px */
+      gap: calc(104 * var(--px)); /* tab pitch 172 - tab width 68 */
     }
 
     .site-nav__item {
@@ -495,7 +497,7 @@ const servicesCurrent = services.some((s) => isCurrent(s.href));
     }
 
     .site-nav__link {
-      width: 68px;
+      width: calc(68 * var(--px));
       align-items: flex-end;
       text-align: right;
     }
@@ -503,17 +505,17 @@ const servicesCurrent = services.some((s) => isCurrent(s.href));
     /* Dropdown panel (live) */
     .site-nav__dropdown {
       position: absolute;
-      top: calc(100% + 28px); /* below the 96px header bar */
+      top: calc(100% + 28 * var(--px)); /* below the header bar */
       left: 50%;
-      width: 312px;
+      width: calc(312 * var(--px));
       padding: var(--space-40) var(--space-48);
       display: flex;
       flex-direction: column;
       gap: var(--space-24);
       background-color: var(--color-white);
-      border-top: 2px solid var(--color-orange);
+      border-top: calc(2 * var(--px)) solid var(--color-orange);
       box-shadow: var(--shadow-dropdown);
-      translate: -50% 10px;
+      translate: -50% calc(10 * var(--px));
       opacity: 0;
       visibility: hidden;
       transition:
@@ -526,7 +528,7 @@ const servicesCurrent = services.some((s) => isCurrent(s.href));
     .site-nav__dropdown::before {
       content: '';
       position: absolute;
-      inset: -30px 0 100%;
+      inset: calc(-30 * var(--px)) 0 100%;
     }
 
     .site-nav__dropdown-link {

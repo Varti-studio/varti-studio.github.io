@@ -53,7 +53,7 @@ const classes = ['btn', `btn--${variant}`, className];
       color var(--duration) var(--ease);
   }
 
-  /* Animated 1px frame: top/bottom lines on .btn, left/right lines on .btn__label.
+  /* Animated 1px hairline frame (stays 1px at every width): top/bottom lines on .btn, left/right lines on .btn__label.
      The label stays position: static, so its lines are positioned against .btn. */
   .btn::before,
   .btn::after,
@@ -118,9 +118,9 @@ const classes = ['btn', `btn--${variant}`, className];
 
   /* ---------- Variant: secondary (Button/Secondary/40) ---------- */
   .btn--secondary {
-    min-width: 140px;
-    height: 40px;
-    padding-inline: 25px;
+    min-width: var(--btn-min-w);
+    height: var(--btn-h);
+    padding-inline: var(--btn-pad-x);
     background-color: var(--color-white);
     color: var(--color-black);
   }

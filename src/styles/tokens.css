@@ -67,6 +67,13 @@
   --text-button: 14px;
   --lh-button: normal;
 
+  /* ---------- Fluid scaling ----------
+   * --px = one design pixel of the 1440 desktop frame.
+   * Below 1024px it is a plain 1px (fixed mobile/tablet values);
+   * from 1024px it scales linearly with 100vw (see the desktop block below).
+   * One-off component dimensions use `calc(N * var(--px))`. */
+  --px: 1px;
+
   /* ---------- Spacing ---------- */
   --space-2: 2px;
   --space-8: 8px;
@@ -78,9 +85,9 @@
 
   /* ---------- Radii ---------- */
 
-  /* ---------- Shadows ---------- */
-  --shadow-dropdown: 0 24px 100px -15px #000; /* (live) */
-  --shadow-orange: 0 0 5px var(--color-orange); /* Shadow/Orange */
+  /* ---------- Shadows (geometry follows --px) ---------- */
+  --shadow-dropdown: 0 calc(24 * var(--px)) calc(100 * var(--px)) calc(-15 * var(--px)) #000; /* (live) */
+  --shadow-orange: 0 0 calc(5 * var(--px)) var(--color-orange); /* Shadow/Orange */
 
   /* ---------- Layout (container widths, gutters) ---------- */
   --container: 1140px; /* 1440 frame - 2 x 150 */
@@ -90,15 +97,61 @@
   --header-h-mobile: 56px;
   --header-h: var(--header-h-mobile);
 
+  /* ---------- Components ---------- */
+  --btn-h: 40px; /* Button/Secondary/40 */
+  --btn-min-w: 140px;
+  --btn-pad-x: 25px; /* (live) */
+
   /* ---------- Motion (durations, easings) ---------- */
   --duration: 0.3s; /* (live) */
   --duration-slow: 0.6s; /* (live) */
   --ease: ease-in-out;
 }
 
-@media (min-width: 1200px) {
+/*
+ * Desktop (>= 1024px): unbounded fluid scaling, 1440 frame = 1:1 reference.
+ * Every size is a linear interpolation between 1024px and 5120px (span 4096px):
+ *   calc(BASE_1024 + DELTA * ((100vw - 1024px) / 4096))
+ *   BASE_1024 = S * 1024 / 1440,  DELTA = S * 5120 / 1440 - BASE_1024
+ * so it equals S at 1440px exactly. No px caps, no clamp().
+ */
+@media (min-width: 1024px) {
   :root {
+    --fluid-t: calc((100vw - 1024px) / 4096);
+    --px: calc(0.711111px + 2.844444 * var(--fluid-t)); /* 1px @1440 */
+
+    /* Typography */
+    --text-display-l: calc(35.5556px + 142.2222 * var(--fluid-t)); /* 50px @1440 */
+    --text-eyebrow: calc(8.5333px + 34.1333 * var(--fluid-t)); /* 12px @1440 */
+    --lh-eyebrow: calc(14.2222px + 56.8889 * var(--fluid-t)); /* 20px @1440 */
+    --ls-eyebrow: calc(1.4222px + 5.6889 * var(--fluid-t)); /* 2px @1440 */
+    --text-body-l: calc(11.3778px + 45.5111 * var(--fluid-t)); /* 16px @1440 */
+    --lh-body-l: calc(17.0667px + 68.2667 * var(--fluid-t)); /* 24px @1440 */
+    --text-caption: calc(8.5333px + 34.1333 * var(--fluid-t)); /* 12px @1440 */
+    --text-nav-label: calc(11.3778px + 45.5111 * var(--fluid-t)); /* 16px @1440 */
+    --lh-nav-label: calc(14.2222px + 56.8889 * var(--fluid-t)); /* 20px @1440 */
+    --text-nav-sub: calc(8.5333px + 34.1333 * var(--fluid-t)); /* 12px @1440 */
+    --text-menu-item: calc(12.8px + 51.2 * var(--fluid-t)); /* 18px @1440 */
+    --text-button: calc(9.9556px + 39.8222 * var(--fluid-t)); /* 14px @1440 */
+
+    /* Spacing */
+    --space-2: calc(1.4222px + 5.6889 * var(--fluid-t)); /* 2px @1440 */
+    --space-8: calc(5.6889px + 22.7556 * var(--fluid-t)); /* 8px @1440 */
+    --space-24: calc(17.0667px + 68.2667 * var(--fluid-t)); /* 24px @1440 */
+    --space-32: calc(22.7556px + 91.0222 * var(--fluid-t)); /* 32px @1440 */
+    --space-40: calc(28.4444px + 113.7778 * var(--fluid-t)); /* 40px @1440 */
+    --space-48: calc(34.1333px + 136.5333 * var(--fluid-t)); /* 48px @1440 */
+    --space-96: calc(68.2667px + 273.0667 * var(--fluid-t)); /* 96px @1440 */
+
+    /* Layout */
+    --container: calc(810.6667px + 3242.6667 * var(--fluid-t)); /* 1140px @1440 */
+    --header-h-desktop: calc(68.2667px + 273.0667 * var(--fluid-t)); /* 96px @1440 */
     --header-h: var(--header-h-desktop);
+
+    /* Components */
+    --btn-h: calc(28.4444px + 113.7778 * var(--fluid-t)); /* 40px @1440 */
+    --btn-min-w: calc(99.5556px + 398.2222 * var(--fluid-t)); /* 140px @1440 */
+    --btn-pad-x: calc(17.7778px + 71.1111 * var(--fluid-t)); /* 25px @1440 */
   }
 }
 
@@ -106,6 +159,6 @@
  * Breakpoints (CSS custom properties cannot be used in media queries;
  * keep the canonical list here and use the literal values in @media rules):
  * - mobile:  < 768px            (Figma frame 375)
- * - tablet:  768px – 1199px     (no Figma frame — our decision)
- * - desktop: >= 1200px          (Figma frame 1440, 1140px container)
+ * - tablet:  768px – 1023px     (no Figma frame — our decision)
+ * - desktop: >= 1024px          (Figma frame 1440 = 1:1, fluid-scaled with 100vw)
  */

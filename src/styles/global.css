@@ -17,7 +17,7 @@ body.is-locked {
   overflow: hidden;
 }
 
-/* Page container: 1140px on desktop, gutters below. */
+/* Page container: 1140px @1440 (fluid) on desktop, fixed gutters below 1024px. */
 .container {
   width: 100%;
   max-width: calc(var(--container) + 2 * var(--gutter-mobile));
@@ -32,7 +32,7 @@ body.is-locked {
   }
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1024px) {
   .container {
     max-width: var(--container);
     padding-inline: 0;

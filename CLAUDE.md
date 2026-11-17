@@ -28,7 +28,14 @@ npm run build    # static build to dist/
 npm run preview  # serve dist/ locally
 ```
 
-Breakpoints (literal values in `@media`, list kept in `tokens.css`): mobile `<768`, tablet `768–1199` (no Figma frames — our decisions), desktop `>=1200` (1140px container, Figma 1440 frame).
+Breakpoints (literal values in `@media`, list kept in `tokens.css`): mobile `<768`, tablet `768–1023` (no Figma frames — our decisions), desktop `>=1024` (Figma 1440 frame, fluid).
+
+**Fluid desktop scaling (>= 1024px).** The 1440 frame is the 1:1 reference; every desktop size (type, spacing, gaps, radii, component dimensions, container) scales linearly with `100vw`, unbounded — no px caps, no `clamp()`:
+`calc(BASE_1024 + DELTA * ((100vw - 1024px) / 4096))`, `BASE_1024 = S·1024/1440`, `DELTA = S·5120/1440 − BASE_1024` (exactly `S` at 1440).
+- Named tokens in `tokens.css` (`--text-*`, `--lh-*`, `--space-*`, `--container`, `--header-h`, `--btn-*`) are redefined with this formula inside `@media (min-width: 1024px)`.
+- One-off component dimensions: `calc(N * var(--px))`, where `N` = the value in the 1440 frame. `--px` is `1px` below 1024 (fixed mobile/tablet values) and the formula for 1px above it.
+- Below 1024px use plain px / the non-fluid token values. Only 1px hairlines and focus outlines stay static.
+- Raster images on desktop need `widths` up to ~4× the 1440 size and a `vw`-based `sizes` (e.g. planet: `43.0556vw`).
 
 ## Folder structure
 ```
@@ -107,12 +114,12 @@ Static routes win over `[slug].astro`; a blog slug must never equal a page slug.
 - 6 older projects (listed above) are not shown in the live `/projects` list → `listed: false`; their Industries/Services are unknown.
 
 ## Block decisions (not in Figma)
-- **Header** (block 1): fixed; hides on scroll down, shows on scroll up; `rgb(24 24 24 / .9)` background after scroll (live). Tablet uses the mobile header (our decision).
+- **Header** (block 1): fixed; hides on scroll down, shows on scroll up; `rgb(24 24 24 / .9)` background after scroll (live). Tablet (<1024) uses the mobile header (our decision).
 - **Services dropdown** (live): white 312px panel, 2px orange top border, 18px Medium items, hover/current → orange ExtraBold with `/ ` prefix; opens on hover/click, closes on Esc/outside click.
 - **Mobile/tablet menu** (live): full-screen overlay, 26px Bold labels, Services as accordion; menu icon (Figma geometry) morphs into ×. Live socials/fire decorations not added.
 - **Nav current page** (live): sub-label replaced by a 50×2 orange glowing bar.
 - **Button secondary hover** (live): fill disappears, 1px white frame is drawn around.
-- **Home hero**: H1 = eyebrow `<span>` + heading; mobile uses desktop copy (“…” quotes) and Urbanist Light for "Scroll down" (owner). Planet has a straight vertical cut at x≈1315 (from Figma render, `clip-path`) — needs review. Tablet: desktop typography, planet scaled 75% and pinned right (our decision).
+- **Home hero**: H1 = eyebrow `<span>` + heading; mobile uses desktop copy (“…” quotes) and Urbanist Light for "Scroll down" (owner). Planet has a straight vertical cut at x≈1315 (from Figma render, `clip-path`) — needs review. Tablet (768–1023): desktop typography in fixed px, planet scaled 75% and pinned right (our decision) — note the jump to fluid scaling at 1024 (H1 50px → 35.6px).
 
 ## Progress log
 Statuses: `done` / `in progress` / `waiting for design`.
@@ -120,7 +127,7 @@ Statuses: `done` / `in progress` / `waiting for design`.
 | Block / page | Status | Notes |
 |---|---|---|
 | Project scaffold (Astro, routes, SEO, GTM, sitemap, robots, redirects) | done | Placeholder pages via `PlaceholderLayout` |
-| Design tokens (`tokens.css`) | in progress | Colors, type scale, layout, motion from block 1; extended per block |
+| Design tokens (`tokens.css`) | in progress | Colors, type scale, layout, motion from block 1; fluid desktop scaling (>= 1024); extended per block |
 | Fonts | done | Urbanist (variable) + Encode Sans Expanded 900, self-hosted |
 | Favicon set | waiting for design | Temporary `public/favicon.svg` |
 | Header / navigation | done | `components/Header.astro`; dropdown/mobile menu/hover from live site |
