@@ -1,0 +1,16 @@
+---
+/**
+ * Shared template for all service pages (see src/data/services.ts).
+ * Sections will be composed here from src/components/sections once the Figma design arrives.
+ */
+import PlaceholderLayout from './PlaceholderLayout.astro';
+import { SERVICE_PAGES, type ServiceSlug } from '../data/services';
+
+export interface Props {
+  slug: ServiceSlug;
+}
+
+const service = SERVICE_PAGES[Astro.props.slug];
+---
+
+<PlaceholderLayout title={service.seoTitle} description={service.description} h1={service.h1} />

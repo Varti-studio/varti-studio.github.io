@@ -1,0 +1,70 @@
+---
+/**
+ * <head> SEO tags: title, description, canonical, robots, Open Graph, Twitter Card.
+ * Titles/descriptions must be unique per page and taken from the live site (AIOSEO).
+ */
+import { SITE } from '../../config/site';
+
+export interface Props {
+  title: string;
+  description?: string | undefined;
+  /** Absolute or root-relative URL, or an imported image's `src`. */
+  image?: string | undefined;
+  imageAlt?: string | undefined;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  /** Override the auto-generated canonical path (root-relative, no trailing slash). */
+  canonicalPath?: string | undefined;
+  publishedTime?: Date | undefined;
+  modifiedTime?: Date | undefined;
+}
+
+const {
+  title,
+  description,
+  image,
+  imageAlt,
+  type = 'website',
+  noindex = false,
+  canonicalPath,
+  publishedTime,
+  modifiedTime,
+} = Astro.props;
+
+if (!description) {
+  console.warn(`[SEO] Missing description on "${Astro.url.pathname}" — falling back to the site default.`);
+}
+const metaDescription = description ?? SITE.defaultDescription;
+
+// Canonical: no trailing slash, no `.html`; home is the bare origin (matches live site).
+const rawPath = canonicalPath ?? Astro.url.pathname;
+const path = rawPath.replace(/\.html$/, '').replace(/\/+$/, '').replace(/\/index$/, '');
+const canonical = path ? `${SITE.url}${path}` : SITE.url;
+
+const imageUrl = image ? new URL(image, SITE.url).href : undefined;
+---
+
+<title>{title}</title>
+<meta name="description" content={metaDescription} />
+{!noindex && <link rel="canonical" href={canonical} />}
+<meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
+
+<meta property="og:locale" content={SITE.ogLocale} />
+<meta property="og:site_name" content={SITE.ogSiteName} />
+<meta property="og:type" content={type} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={metaDescription} />
+<meta property="og:url" content={canonical} />
+{imageUrl && <meta property="og:image" content={imageUrl} />}
+{imageUrl && imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+{type === 'article' && publishedTime && (
+  <meta property="article:published_time" content={publishedTime.toISOString()} />
+)}
+{type === 'article' && modifiedTime && (
+  <meta property="article:modified_time" content={modifiedTime.toISOString()} />
+)}
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={metaDescription} />
+{imageUrl && <meta name="twitter:image" content={imageUrl} />}

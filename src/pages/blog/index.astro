@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import PlaceholderLayout from '../../layouts/PlaceholderLayout.astro';
+
+const posts = (await getCollection('blog')).sort((a, b) => +b.data.pubDate - +a.data.pubDate);
+---
+
+<!-- Live page has no meta description: needs one before launch. -->
+<PlaceholderLayout title="Blog - Varti Studio" h1="Our blog">
+  <ul>
+    {posts.map((post) => <li><a href={`/${post.id}`}>{post.data.title}</a></li>)}
+  </ul>
+</PlaceholderLayout>

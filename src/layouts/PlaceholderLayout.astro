@@ -1,0 +1,27 @@
+---
+/**
+ * TEMPORARY: renders a route before its Figma design is implemented.
+ * Remove usages page by page as real sections land.
+ */
+import BaseLayout, { type Props as BaseProps } from './BaseLayout.astro';
+
+export type Props = BaseProps & { h1: string };
+
+const { h1, ...seo } = Astro.props;
+---
+
+<BaseLayout {...seo}>
+  <main class="placeholder">
+    <h1>{h1}</h1>
+    <p>Design pending.</p>
+    <slot />
+  </main>
+</BaseLayout>
+
+<style>
+  /* Neutral, token-free placeholder styling; deleted once designs land. */
+  .placeholder {
+    padding: 4rem 1rem;
+    font-family: system-ui, sans-serif;
+  }
+</style>

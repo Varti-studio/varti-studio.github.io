@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import PlaceholderLayout from '../../layouts/PlaceholderLayout.astro';
+
+const projects = (await getCollection('projects', ({ data }) => data.listed)).sort(
+  (a, b) => (a.data.order ?? Infinity) - (b.data.order ?? Infinity),
+);
+---
+
+<!-- Live page has no meta description: needs one before launch. -->
+<PlaceholderLayout title="Projects - Varti Studio" h1="Our Projects">
+  <ul>
+    {projects.map((p) => <li><a href={`/projects/${p.id}`}>{p.data.title}</a></li>)}
+  </ul>
+</PlaceholderLayout>

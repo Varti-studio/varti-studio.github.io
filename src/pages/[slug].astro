@@ -1,0 +1,31 @@
+---
+/** Blog articles live at the site root: /{slug} (matches the live site). */
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import PlaceholderLayout from '../layouts/PlaceholderLayout.astro';
+
+export const getStaticPaths = (async () => {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<PlaceholderLayout
+  title={post.data.seoTitle}
+  description={post.data.description}
+  h1={post.data.title}
+  type="article"
+  image={post.data.cover?.src}
+  imageAlt={post.data.coverAlt}
+  publishedTime={post.data.pubDate}
+  modifiedTime={post.data.updatedDate}
+>
+  <Content />
+</PlaceholderLayout>

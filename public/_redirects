@@ -1,0 +1,17 @@
+# Cloudflare Pages redirects. Legacy WordPress URLs -> new routes (301 to keep SEO weight).
+/homepage            /                    301
+/homepage-dev        /                    301
+/our-projects        /projects            301
+
+# WP taxonomy archives (not migrated)
+/category/*          /blog                301
+/tag/*               /projects            301
+
+# Live /projects filter URLs (e.g. /projects/tag-finance, /projects/cat-web-app)
+/projects/tag-*      /projects            301
+/projects/cat-*      /projects            301
+/projects/page/*     /projects            301
+
+# Old sitemap locations (AIOSEO) -> Astro sitemap
+/sitemap.xml         /sitemap-index.xml   301
+/sitemap_index.xml   /sitemap-index.xml   301

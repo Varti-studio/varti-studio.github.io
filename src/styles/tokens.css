@@ -1,0 +1,34 @@
+/*
+ * Design tokens — the single source for recurring design values.
+ *
+ * Rules:
+ * - Values come ONLY from Figma (get_variable_defs / frame values). Never invent them.
+ * - Before adding a token, check whether an identical or very similar one already exists.
+ * - Name tokens by role, keep Figma variable names in a trailing comment when they differ.
+ *
+ * Sections are intentionally empty until the first Figma block is implemented.
+ */
+
+:root {
+  /* ---------- Colors ---------- */
+
+  /* ---------- Typography: families ---------- */
+
+  /* ---------- Typography: scale (size / line-height / letter-spacing / weight) ---------- */
+
+  /* ---------- Spacing ---------- */
+
+  /* ---------- Radii ---------- */
+
+  /* ---------- Shadows ---------- */
+
+  /* ---------- Layout (container widths, gutters) ---------- */
+
+  /* ---------- Motion (durations, easings) ---------- */
+}
+
+/*
+ * Breakpoints (CSS custom properties cannot be used in media queries;
+ * keep the canonical list here and use the literal values in @media rules):
+ * - (to be defined from Figma frames)
+ */

@@ -1,0 +1,28 @@
+---
+/** Case study pages: /projects/{slug}. */
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import PlaceholderLayout from '../../layouts/PlaceholderLayout.astro';
+
+export const getStaticPaths = (async () => {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+
+<PlaceholderLayout
+  title={project.data.seoTitle}
+  description={project.data.description}
+  h1={project.data.title}
+  image={project.data.cover?.src}
+  imageAlt={project.data.coverAlt}
+>
+  <Content />
+</PlaceholderLayout>

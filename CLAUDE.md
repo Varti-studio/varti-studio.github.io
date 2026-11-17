@@ -1,0 +1,126 @@
+# Varti Studio — website
+
+## Project overview
+Migration of the Varti Studio design-studio website ([varti-studio.com](https://varti-studio.com)) from WordPress to a static Astro site hosted on Cloudflare Pages.
+
+- **Figma** is the source of truth for visuals, text and imagery (delivered block by block, or whole pages for similar page types).
+- **Live site** is the reference for structure, behaviour, URL paths and SEO data (titles, descriptions, slugs, dates).
+
+Communication with the owner: **Ukrainian**, concise. Code, comments and this file: **English**.
+
+## Stack & commands
+- Astro (latest stable), TypeScript strict, `output: 'static'`, `trailingSlash: 'never'`, `build.format: 'file'`.
+- Plain CSS in Astro components + global tokens (`src/styles/tokens.css`). No Tailwind, no UI libraries.
+- Content Collections (Markdown) for blog and projects.
+- Images via `astro:assets` (`<Image>` / `<Picture>`): width/height, lazy loading, optimisation.
+- Fonts self-hosted only (woff2 in `src/assets/fonts` or `@fontsource`). No Google Fonts CDN.
+- Analytics: Google Tag Manager `GTM-P77B255` (`src/components/seo/GTM.astro`).
+- Inquiry form endpoint: `PUBLIC_FORM_ENDPOINT` env var (service TBD; see `.env.example`).
+- Hosting: Cloudflare Pages (to be configured). Redirects in `public/_redirects`.
+- Dependencies: `astro`, `@astrojs/sitemap`. Do not add others without a stated reason.
+- Requires Node `>=22.23.4` (see `package.json` `engines`).
+
+```bash
+npm install
+npm run dev      # dev server, http://localhost:4321
+npm run build    # static build to dist/
+npm run preview  # serve dist/ locally
+```
+
+## Folder structure
+```
+public/                 robots.txt, _redirects, favicon (served as-is)
+src/
+  assets/fonts/         self-hosted woff2
+  assets/images/        images exported from Figma (2x), processed by astro:assets
+  components/sections/  one component per page section (Hero, Services, ...)
+  components/ui/        small reusable pieces (Button, Card, Badge, ...)
+  components/seo/       SEO.astro (meta/OG/Twitter/canonical), GTM.astro
+  config/site.ts        site-wide constants (URL, name, GTM id, default description)
+  content/blog/         articles (*.md, file name = live slug)
+  content/projects/     case studies (*.md, file name = live slug)
+  content.config.ts     collection schemas
+  data/services.ts      service pages data (slug, H1, SEO)
+  data/taxonomies.ts    project filters: Industries, Services
+  layouts/              BaseLayout (head + body), ServiceLayout (shared services template),
+                        PlaceholderLayout (TEMPORARY, until a page's design lands)
+  pages/                routes (see URL map)
+  styles/               tokens.css, reset.css, global.css
+```
+
+## Design rules
+- Figma is the source of truth. Use **exact** frame values: font family/weight/size/line-height/letter-spacing, colors, spacing, radii, shadows, dimensions.
+- Do not invent values or "improve" the design.
+- Recurring values go into `tokens.css` (colors, type scale, spacing, radii, shadows). Check for an identical/similar token before adding one. Components use tokens, not raw values.
+- Missing or contradictory info (no mobile frame, unclear hover states, etc.) → **ask** before implementing. If a mobile frame is missing, propose an adaptation and mark it clearly as our own decision.
+- Text and images come only from Figma. Export images at 2x.
+- Each section = its own component in `src/components/sections/`. Small elements in `src/components/ui/`. Reuse before creating new components.
+
+## Figma workflow (per block)
+1. Fetch via Figma MCP for the given `node-id`: `get_design_context`, `get_variable_defs`, `get_screenshot`.
+2. Use the frame's values strictly (see Design rules).
+3. Extract recurring values to `tokens.css`; reuse existing tokens.
+4. Ask about anything missing/contradictory; for missing mobile frames propose an adaptation and label it as our decision.
+5. Take all text and images from Figma; export images at 2x (`astro:assets` optimises).
+6. For articles and case studies: slugs, publish dates and SEO title/description from the live site.
+7. Sections → `src/components/sections/`; small elements → `src/components/ui/`.
+8. Check for an existing component before creating a new one.
+9. After each block: short report (done / tokens & components added / needs review / questions), update the Progress log below, then `git commit`.
+
+## URL map
+All paths have **no trailing slash**.
+
+| Path | Source | Notes |
+|---|---|---|
+| `/` | `pages/index.astro` | Home |
+| `/website-design-services`, `/mobile-application-design`, `/web-application-design`, `/branding-and-identity`, `/graphics-and-illustration`, `/user-experience-expertise`, `/2d-3d-animation`, `/white-label` | `pages/<slug>.astro` → `layouts/ServiceLayout.astro` + `data/services.ts` | Single shared services template |
+| `/projects` | `pages/projects/index.astro` | Filters (Industries, Services) + "Load more" (live: 6 per load) |
+| `/projects/[slug]` | `pages/projects/[slug].astro` | Case study, `content/projects` |
+| `/blog` | `pages/blog/index.astro` | Article list |
+| `/blog/page/2` | `pages/blog/page/2.astro` | Static for now → paginated `[page].astro` once page size is known |
+| `/[slug]` | `pages/[slug].astro` | Articles at root, `content/blog` |
+| `/about-us`, `/contacts`, `/cookies-policy`, `/privacy-policy`, `/terms-and-conditions` | `pages/<slug>.astro` | |
+| 404 | `pages/404.astro` | `noindex`, excluded from sitemap |
+
+Static routes win over `[slug].astro`; a blog slug must never equal a page slug.
+
+**Redirects** (`public/_redirects`, 301): `/homepage` → `/`, `/homepage-dev` → `/`, `/our-projects` → `/projects`, `/category/*` → `/blog`, `/tag/*` → `/projects`, `/projects/tag-*` & `/projects/cat-*` & `/projects/page/*` (live filter/paging URLs) → `/projects`, `/sitemap.xml` & `/sitemap_index.xml` → `/sitemap-index.xml`.
+
+**Sitemap**: `@astrojs/sitemap` → `/sitemap-index.xml` (referenced in `public/robots.txt`).
+
+## SEO rules
+- Every page: unique `title` and `description` (passed to `BaseLayout` → `SEO.astro`). Missing description prints a build warning and falls back to the site default — fix before launch.
+- Exactly one `<h1>` per page.
+- Every meaningful image has `alt`; decorative images use `alt=""`.
+- Slugs, publish dates and meta (title/description) for articles and case studies come from the live site.
+- Live `<title>` is hard-coded to "Varti Studio" by the WP theme; the real SEO titles are the AIOSEO `og:title` values — those are used as `title`/`seoTitle`.
+- Canonical = `https://varti-studio.com` + path, no trailing slash (home = bare origin). `/blog/page/2` uses a self-referencing canonical (live points to `/blog`).
+- OG/Twitter: `summary_large_image`, `og:locale en_US`, `og:site_name` from `config/site.ts`.
+
+### Known SEO gaps (from live site)
+- No meta description on live: `/about-us`, `/contacts`, `/blog`, `/blog/page/2`, `/projects`, and projects `slimmys-fitness`, `gallery-of-art`, `10-food-app`, `easy-way`, `logofolio`, `nft-digital-gallery`.
+- 6 older projects (listed above) are not shown in the live `/projects` list → `listed: false`; their Industries/Services are unknown.
+
+## Progress log
+Statuses: `done` / `in progress` / `waiting for design`.
+
+| Block / page | Status | Notes |
+|---|---|---|
+| Project scaffold (Astro, routes, SEO, GTM, sitemap, robots, redirects) | done | Placeholder pages via `PlaceholderLayout` |
+| Design tokens (`tokens.css`) | waiting for design | Empty sections, filled from Figma variables |
+| Fonts | waiting for design | |
+| Favicon set | waiting for design | Temporary `public/favicon.svg` |
+| Header / navigation | waiting for design | |
+| Footer | waiting for design | |
+| Inquiry form (+ "Thanks for your application" state) | waiting for design | `PUBLIC_FORM_ENDPOINT` |
+| Home `/` | waiting for design | |
+| Services template (8 pages) | waiting for design | |
+| Projects list `/projects` (filters, load more) | waiting for design | |
+| Case study `/projects/[slug]` (16) | waiting for design | Stubs with live metadata |
+| Blog list `/blog`, `/blog/page/2` | waiting for design | |
+| Article `/[slug]` (9) | waiting for design | Stubs with live metadata |
+| About us | waiting for design | |
+| Contacts | waiting for design | |
+| Cookies / Privacy / Terms | waiting for design | |
+| 404 | waiting for design | |
+| Cloudflare Pages setup | waiting for design | Later |

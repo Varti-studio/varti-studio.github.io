@@ -1,0 +1,35 @@
+---
+/**
+ * Base HTML document: <head> (SEO, GTM, favicon, global styles) + page slot.
+ * Every page renders through this layout.
+ */
+import SEO, { type Props as SEOProps } from '../components/seo/SEO.astro';
+import GTM from '../components/seo/GTM.astro';
+import { SITE } from '../config/site';
+
+import '../styles/reset.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+
+export type Props = SEOProps;
+
+const seo = Astro.props;
+---
+
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <GTM part="head" />
+    <SEO {...seo} />
+    <!-- TODO(figma): replace placeholder favicon with the real set (svg, 96x96 png, apple-touch-icon). -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <slot name="head" />
+  </head>
+  <body>
+    <GTM part="body" />
+    <slot />
+  </body>
+</html>
