@@ -1,0 +1,165 @@
+---
+/**
+ * Blog post card (Figma `post`: desktop 360×489 in `blog` 336:318, mobile 280×420 in 339:2312).
+ * Used by the Home "Recent posts" block; meant to be reused on the /blog list.
+ *
+ * - The whole card is ONE link. Inside: cover image → category → title (`<h3>`).
+ *   `aria-labelledby` makes the link's name the post title (the alt is still read when
+ *   browsing the content) — our decision.
+ * - The full title is always in the HTML; CSS clamps it to 3 lines with "…" (Figma ellipsis).
+ * - Hover (live `.recent_posts-item:hover`, = Figma's first card): 3% white fill, 0.3s.
+ * - Width comes from the parent (list item / grid column); height = Figma card (min-height).
+ * - Image box sits 10 from the top in every card (mobile frame; the desktop frame drifts
+ *   10 / 8 / -2 between cards — mock-up slip, our decision).
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  href: string;
+  title: string;
+  category: string;
+  image: ImageMetadata;
+  alt: string;
+  /** `sizes` for the cover; default = Home "Recent posts" layout. */
+  sizes?: string;
+  /** Override when the same post appears twice on one page. */
+  titleId?: string;
+  class?: string;
+}
+
+const {
+  href,
+  title,
+  category,
+  image,
+  alt,
+  sizes = '(min-width: 1024px) 20.8333vw, (min-width: 661px) 214px, 260px', // 300/1440; 300 × 0.711
+  titleId = `post-${href.replace(/[^a-z0-9]+/gi, '-').replace(/^-+|-+$/g, '')}`,
+  class: className,
+} = Astro.props;
+
+// 1x–4x of the mobile (260) and desktop (300) sizes, limited to the source file.
+const widths = [260, 300, 520, 600, 780, 900, 1040, 1200].filter((w) => w <= image.width);
+---
+
+<a class:list={['post-card', className]} href={href} aria-labelledby={titleId}>
+  <Image
+    class="post-card__img"
+    src={image}
+    alt={alt}
+    widths={widths}
+    sizes={sizes}
+    loading="lazy"
+    decoding="async"
+  />
+  <p class="post-card__cat">{category}</p>
+  <h3 class="post-card__title" id={titleId}>{title}</h3>
+</a>
+
+<style>
+  /* ======================================================================
+     Base = mobile (Figma 280×420, fixed px). Paddings = Figma offsets from the frame edge.
+     The 2px inside stroke is an inset shadow, not a `border`: browsers floor fractional
+     border widths (2 × 0.99999px → 1px at 1440), a shadow scales exactly with `--px`.
+     ====================================================================== */
+  .post-card {
+    --stroke: 2px;
+
+    display: flex;
+    flex-direction: column;
+    min-height: 420px;
+    padding: 10px 24px 24px; /* image top 10; text left 24; title bottom 396 → 420 */
+    box-shadow: inset 0 0 0 var(--stroke) var(--color-grey);
+    color: var(--color-white);
+    text-decoration: none;
+    transition: background-color var(--duration); /* (live) */
+  }
+
+  .post-card:hover {
+    background-color: var(--color-white-03); /* (live) = Figma first card */
+  }
+
+  .post-card:focus-visible {
+    outline-offset: -2px; /* inside, so neighbours / the scroller never clip it */
+  }
+
+  .post-card__img {
+    display: block;
+    align-self: center; /* wider than the text column: overflows both sides equally */
+    width: 260px;
+    max-width: none; /* reset.css caps images at 100% */
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  .post-card__cat {
+    margin: 24px 0 0; /* image bottom 270 → 294 */
+    overflow: hidden;
+    font-weight: var(--fw-light);
+    font-size: var(--text-body-m);
+    line-height: 24px;
+    text-transform: uppercase;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--color-white-80);
+  }
+
+  .post-card__title {
+    display: -webkit-box;
+    margin: 12px 0 0; /* category bottom 318 → 330 */
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    font-weight: var(--fw-semibold);
+    font-size: 18px;
+    line-height: normal; /* Figma */
+    overflow-wrap: break-word;
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661px (Figma 360×489, design px)
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .post-card {
+      min-height: calc(489 * var(--px));
+      --stroke: var(--space-2);
+
+      /* image top 10; text left 32; title bottom 457 → 489 */
+      padding: calc(10 * var(--px)) var(--space-32) var(--space-32);
+    }
+
+    /* 300, but never wider than the card minus Figma's 10 inset (narrow tablet columns:
+       content box + 2 × (32 − 10)) — like live, the image shrinks with the card. */
+    .post-card__img {
+      width: min(calc(300 * var(--px)), calc(100% + 44 * var(--px)));
+    }
+
+    .post-card__cat {
+      margin-top: var(--space-24); /* image bottom 310 → 334 */
+      font-size: calc(14 * var(--px));
+      line-height: var(--lh-body-l); /* 24 */
+    }
+
+    .post-card__title {
+      margin-top: calc(12 * var(--px)); /* category bottom 358 → 370 */
+      font-size: calc(24 * var(--px));
+    }
+  }
+
+  /* Tablet: columns are narrower than the frozen 1024 composition → height follows the
+     content (live `height: auto`), no empty band under the title. */
+  @media (min-width: 661px) and (max-width: 1023.98px) {
+    .post-card {
+      min-height: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .post-card {
+      transition: none;
+    }
+  }
+</style>
