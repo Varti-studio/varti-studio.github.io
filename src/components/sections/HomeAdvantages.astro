@@ -15,7 +15,8 @@
  * - Counter (owner approved; timing our decision — the live site has none): numeric values
  *   (5+, 100+) count up from 0 over 1.5s (ease-out) once, when the value is fully in view.
  *   The real text stays in the DOM (SEO, screen readers, no-JS); the script only hides it
- *   (`is-counting`) under an `aria-hidden` overlay that is removed at the end. Off under
+ *   (`is-counting`) and draws the counting number with `::after { content: attr(data-count) }`
+ *   — no extra text node, so the H3 always reads "5+ years of experience". Off under
  *   reduced motion.
  */
 import { HOME_ADVANTAGES } from '../../data/advantages';
@@ -48,7 +49,7 @@ const { id = 'advantages' } = Astro.props;
   />
 
   <div class="container advantages__inner">
-    <h2 class="advantages__title" id="home-advantages-title">Partner With<br />Varti Studio Today</h2>
+    <h2 class="advantages__title" id="home-advantages-title">Partner With <br />Varti Studio Today</h2>
 
     <ul class="advantages__list">
       {
@@ -141,17 +142,27 @@ const { id = 'advantages' } = Astro.props;
     line-height: normal;
   }
 
-  /* Counter: the real value is hidden (not removed) while the overlay counts. */
+  /* Counter: the real value stays in the DOM (only made transparent) while a pseudo-element
+     shows the counting number from `data-count` — the heading text is always "5+ years of
+     experience" (SEO, screen readers). The `/ ""` alt text keeps the pseudo out of the
+     accessibility tree where supported. */
   .advantages__value.is-counting {
     color: transparent;
   }
 
-  .advantages__value :global(.advantages__counter) {
+  .advantages__value.is-counting::after {
+    content: attr(data-count);
     position: absolute;
     top: 0;
     left: 0;
     white-space: nowrap;
     color: var(--color-white);
+  }
+
+  @supports (content: 'x' / '') {
+    .advantages__value.is-counting::after {
+      content: attr(data-count) / '';
+    }
   }
 
   .advantages__label {
@@ -269,17 +280,17 @@ const { id = 'advantages' } = Astro.props;
   const values = document.querySelectorAll<HTMLElement>('[data-counter]');
 
   if (!reduceMotion && 'IntersectionObserver' in window && values.length) {
-    const run = (el: HTMLElement, overlay: HTMLElement, target: number, suffix: string) => {
+    const run = (el: HTMLElement, target: number, suffix: string) => {
       let start: number | null = null;
       const tick = (now: number) => {
         start ??= now;
         const t = Math.min((now - start) / DURATION, 1);
-        overlay.textContent = `${Math.round(target * easeOut(t))}${suffix}`;
+        el.dataset.count = `${Math.round(target * easeOut(t))}${suffix}`;
         if (t < 1) {
           requestAnimationFrame(tick);
         } else {
-          overlay.remove();
           el.classList.remove('is-counting');
+          delete el.dataset.count;
         }
       };
       requestAnimationFrame(tick);
@@ -304,14 +315,11 @@ const { id = 'advantages' } = Astro.props;
       const target = Number(match[1]);
       const suffix = match[2];
 
-      const overlay = document.createElement('span');
-      overlay.className = 'advantages__counter';
-      overlay.setAttribute('aria-hidden', 'true');
-      overlay.textContent = `0${suffix}`;
-      el.append(overlay);
+      // Shown by CSS (`::after`), never added to the heading's text.
+      el.dataset.count = `0${suffix}`;
       el.classList.add('is-counting');
 
-      pending.set(el, () => run(el, overlay, target, suffix));
+      pending.set(el, () => run(el, target, suffix));
       io.observe(el);
     });
   }

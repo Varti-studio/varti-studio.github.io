@@ -47,7 +47,7 @@ const Rate = RATES[rating - 1];
   />
 
   <blockquote class="review__text">
-    <p>{lines.map((line, i) => (i === 0 ? line : [<br />, line]))}</p>
+    <p>{lines.map((line, i) => (i === 0 ? line : [' ', <br />, line]))}</p>
   </blockquote>
 
   <figcaption class="review__caption">
