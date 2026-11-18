@@ -290,15 +290,16 @@ const dots = Math.min(count, 5);
       display: none;
     }
 
-    /* Figma: 392.79×390.96 ellipse at (1353.73, -84) from the reviews frame top; bleed →
-       754.71×756.2 at (1172.77, -266.62). The section starts 140 above the frame (padding),
-       so top = -266.62 + 140. Anchored to the right edge. */
+    /* Figma fire 336:250 as rendered in the 1440 page (the node's metadata box 392.79×390.96
+       does not match its render): the 566.828×562.828 SVG at its own size, left 1138 of the
+       page, top 170 above the reviews frame (= 30 above the section, which starts 140 above
+       the frame). Fitted against the Figma page render. Anchored to the right edge. */
     .reviews__fire--desktop {
       display: block;
-      top: calc(-126.62 * var(--px));
-      right: calc(-487.48 * var(--px));
-      width: calc(754.71 * var(--px));
-      height: calc(756.2 * var(--px));
+      top: calc(-30 * var(--px));
+      right: calc(-264.83 * var(--px));
+      width: calc(566.828 * var(--px));
+      height: calc(562.828 * var(--px));
     }
 
     .reviews__inner {
