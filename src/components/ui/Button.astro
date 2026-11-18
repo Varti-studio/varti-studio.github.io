@@ -8,10 +8,13 @@
  *   the live site (Regular label, width from padding).
  *   Hover = live-site animation: the fill disappears; the top and right lines are already there
  *   (hidden by the fill), the bottom line grows from 50% to 100%, then the left line grows up.
+ * - primary-border: Figma `Button/Primary/Border` (transparent, white SemiBold label). Its Figma
+ *   frame (top + right full, bottom from 50%, no left) is exactly the shared `.btn` lines at rest;
+ *   hover completes the frame with the same animation (live behaviour reused, no fill).
  */
 import type { HTMLAttributes } from 'astro/types';
 
-type Variant = 'secondary';
+type Variant = 'secondary' | 'primary-border';
 
 type Props = {
   variant?: Variant;
@@ -126,6 +129,20 @@ const classes = ['btn', `btn--${variant}`, className];
   }
 
   .btn--secondary:active {
+    background-color: var(--color-white-20);
+  }
+
+  /* ---------- Variant: primary-border (Button/Primary/Border, 107×40) ---------- */
+  .btn--primary-border {
+    min-width: var(--btn-w-border);
+    height: var(--btn-h);
+    padding-inline: 0;
+    background-color: transparent;
+    color: var(--color-white);
+    font-weight: var(--fw-semibold); /* Figma */
+  }
+
+  .btn--primary-border:active {
     background-color: var(--color-white-20);
   }
 </style>

@@ -21,6 +21,7 @@
   --color-orbit: #3c3a3a; /* Orbit ring stroke (main_banner) */
   --color-header-scrolled: rgb(24 24 24 / 0.9); /* (live) header background after scroll */
   --color-white-20: rgb(255 255 255 / 0.2); /* (live) button :active */
+  --color-overlay: rgb(24 24 24 / 0.8); /* `dark_bg` over unselected project covers */
 
   /* ---------- Typography: families ---------- */
   --font-body: 'Urbanist', system-ui, sans-serif;
@@ -113,6 +114,7 @@
   /* Shadows */
   --shadow-dropdown: 0 calc(24 * var(--px)) calc(100 * var(--px)) calc(-15 * var(--px)) #000; /* (live) */
   --shadow-orange: 0 0 calc(5 * var(--px)) var(--color-orange); /* Shadow/Orange */
+  --shadow-project: 0 calc(12 * var(--px)) calc(60 * var(--px)) rgb(0 0 0 / 0.3); /* Shadow/Project */
 
   /* Layout */
   --header-h-desktop: calc(96 * var(--px));
@@ -120,6 +122,7 @@
   /* Components */
   --btn-h: calc(40 * var(--px)); /* Button/Secondary/40 */
   --btn-pad-x: calc(25 * var(--px)); /* (live) */
+  --btn-w-border: calc(107 * var(--px)); /* Button/Primary/Border: fixed width, label centred */
 }
 
 /* Tablet: desktop layout frozen at the 1024 size (live). */
@@ -137,6 +140,7 @@
     --text-button: 14px; /* (live) */
     --btn-h: 40px; /* (live) */
     --btn-pad-x: 25px; /* (live) */
+    --btn-w-border: 107px; /* follows the fixed 14px label (our decision) */
   }
 }
 

@@ -17,8 +17,7 @@
  */
 import IndustryCard from '../ui/IndustryCard.astro';
 import { HOME_INDUSTRIES } from '../../data/industries';
-import ChevronLeft from '../../assets/images/icon-chevron-left.svg';
-import ChevronRight from '../../assets/images/icon-chevron-right.svg';
+import CarouselArrows from '../ui/CarouselArrows.astro';
 import fire from '../../assets/images/fire-industries.svg';
 
 interface Props {
@@ -48,27 +47,7 @@ const { id = 'industries' } = Astro.props;
       and soul into every pixel and interface element.
     </p>
 
-    <div class="industries__nav">
-      <button
-        class="industries__arrow industries__arrow--prev"
-        type="button"
-        aria-label="Previous"
-        aria-controls="industries-track"
-        aria-disabled="true"
-        data-prev
-      >
-        <ChevronLeft aria-hidden="true" />
-      </button>
-      <button
-        class="industries__arrow industries__arrow--next"
-        type="button"
-        aria-label="Next"
-        aria-controls="industries-track"
-        data-next
-      >
-        <ChevronRight aria-hidden="true" />
-      </button>
-    </div>
+    <CarouselArrows class="industries__nav" controls="industries-track" prevDisabled />
 
     <div
       class="industries__track"
@@ -173,53 +152,7 @@ const { id = 'industries' } = Astro.props;
     .industries__nav {
       display: flex;
       justify-content: flex-end;
-      gap: var(--space-32);
       margin-top: var(--space-8);
-    }
-
-    .industries__arrow {
-      display: block;
-      width: calc(32 * var(--px));
-      height: calc(32 * var(--px));
-      color: var(--color-white);
-      transition:
-        color var(--duration),
-        opacity var(--duration);
-    }
-
-    .industries__arrow :global(svg) {
-      width: 100%;
-      height: 100%;
-      transition: transform var(--duration);
-    }
-
-    .industries__arrow :global(path) {
-      fill: currentColor;
-    }
-
-    .industries__arrow:hover {
-      color: var(--color-orange);
-    }
-
-    .industries__arrow--prev:hover :global(svg) {
-      transform: translateX(calc(-5 * var(--px)));
-    }
-
-    .industries__arrow--next:hover :global(svg) {
-      transform: translateX(calc(5 * var(--px)));
-    }
-
-    .industries__arrow[aria-disabled='true'] {
-      opacity: 0.2;
-      cursor: default;
-    }
-
-    .industries__arrow[aria-disabled='true']:hover {
-      color: var(--color-white);
-    }
-
-    .industries__arrow[aria-disabled='true']:hover :global(svg) {
-      transform: none;
     }
 
     .industries__track {
@@ -246,12 +179,6 @@ const { id = 'industries' } = Astro.props;
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .industries__arrow,
-    .industries__arrow :global(svg) {
-      transition: none;
-    }
-  }
 </style>
 
 <script>

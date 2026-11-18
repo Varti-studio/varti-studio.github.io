@@ -1,0 +1,310 @@
+---
+/**
+ * Home projects — "Our projects"
+ * (Figma qwFb1FZdeyem4FdRrPxkGT: desktop `projects` 336:143, mobile 339:1988).
+ *
+ * - H2; every project name is a visually hidden H3 inside its card (`ui/ProjectCard.astro`).
+ *   Projects, order and covers: live home carousel (`data/projects.ts`, owner's decision).
+ * - Layout (Figma): one selected cover (480 / mobile 204) and small dimmed ones (264 / 130),
+ *   bottom-aligned (live), gap 40 / 12. Desktop: the selected cover's right edge = container
+ *   edge; mobile: centred. The track bleeds past the viewport (section clips x).
+ * - Selection moves by translating the track: every card before the selected one is small, so
+ *   offset = index × (small + gap) — no measuring. Track, size, overlay and shadow all animate
+ *   0.3s (live slick `speed: 300`); none under prefers-reduced-motion.
+ * - Arrows (>= 661px) move the selection one step; they stop at the ends (aria-disabled,
+ *   owner's decision). Click on a dimmed card selects it, click on the selected one opens it
+ *   (live `focusOnSelect`). Keyboard focus on a card selects it (our decision). Swipe / drag
+ *   moves one step (our decision; mobile has no arrows in Figma).
+ * - "View all" (`Button/Primary/Border`) → /projects (owner; live goes to Behance).
+ * - Mobile `fire` glow (339:1989), decorative, < 661px only.
+ */
+import { getCollection } from 'astro:content';
+import Button from '../ui/Button.astro';
+import CarouselArrows from '../ui/CarouselArrows.astro';
+import ProjectCard from '../ui/ProjectCard.astro';
+import { HOME_PROJECTS, HOME_PROJECTS_INITIAL } from '../../data/projects';
+import fire from '../../assets/images/fire-projects-mobile.svg';
+
+interface Props {
+  id?: string;
+}
+
+const { id = 'projects' } = Astro.props;
+
+// Every internal link must point to an existing case study.
+const caseSlugs = new Set((await getCollection('projects')).map((entry) => entry.id));
+const projects = HOME_PROJECTS.map((project) => {
+  if (project.slug !== undefined && !caseSlugs.has(project.slug)) {
+    throw new Error(`HOME_PROJECTS: no case study "${project.slug}" in content/projects`);
+  }
+  return {
+    ...project,
+    href: project.slug !== undefined ? `/projects/${project.slug}` : project.href,
+    external: project.slug === undefined,
+  };
+});
+
+const initial = HOME_PROJECTS_INITIAL;
+const last = projects.length - 1;
+---
+
+<section class="projects" id={id} aria-labelledby="home-projects-title" data-projects>
+  <img
+    class="projects__fire"
+    src={fire.src}
+    width={fire.width}
+    height={fire.height}
+    alt=""
+    aria-hidden="true"
+  />
+
+  <div class="container projects__inner">
+    <h2 class="projects__title" id="home-projects-title">Our projects</h2>
+
+    <CarouselArrows
+      class="projects__nav"
+      controls="projects-track"
+      prevLabel="Previous project"
+      nextLabel="Next project"
+      prevDisabled={initial === 0}
+      nextDisabled={initial === last}
+    />
+
+    <div class="projects__stage" role="region" aria-label="Projects" data-stage>
+      <ul
+        class="projects__track"
+        id="projects-track"
+        style={`--index: ${initial}`}
+        data-track
+        data-index={initial}
+      >
+        {
+          projects.map((project, i) => (
+            <ProjectCard
+              name={project.name}
+              type={project.type}
+              href={project.href}
+              external={project.external}
+              cover={project.cover}
+              selected={i === initial}
+            />
+          ))
+        }
+      </ul>
+    </div>
+
+    <Button class="projects__all" variant="primary-border" href="/projects">View all</Button>
+  </div>
+</section>
+
+<style>
+  /* ======================================================================
+     Base = mobile (Figma Projects 375×477)
+     ====================================================================== */
+  .projects {
+    position: relative;
+    overflow-x: clip; /* the track and the glow bleed past the viewport */
+    padding-block: 56px;
+  }
+
+  /* Figma: 223×121 ellipse at (-146, 2); blur bleed → 336.418×234.418 SVG at (-202.709, -54.709). */
+  .projects__fire {
+    position: absolute;
+    top: -54.709px;
+    left: -202.709px;
+    width: 336.418px;
+    height: 234.418px;
+    max-width: none;
+    pointer-events: none;
+  }
+
+  .projects__inner {
+    position: relative; /* above the glow */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .projects__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: var(--fw-black);
+    font-size: var(--text-display-s);
+    line-height: normal; /* Figma */
+    text-transform: uppercase;
+    color: var(--color-white);
+  }
+
+  .projects__nav {
+    display: none;
+  }
+
+  .projects__stage {
+    --card: 130px;
+    --card-selected: 204px;
+    --gap: 12px;
+
+    height: var(--card-selected);
+    margin-top: 40px;
+    touch-action: pan-y; /* horizontal swipes are handled by the script */
+    user-select: none;
+  }
+
+  .projects__track {
+    position: relative;
+    left: calc(50% - var(--card-selected) / 2); /* selected card centred (Figma) */
+    display: flex;
+    align-items: flex-end;
+    gap: var(--gap);
+    width: max-content;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    transform: translateX(calc(var(--index) * (var(--card) + var(--gap)) * -1));
+    transition: transform var(--duration) ease;
+  }
+
+  .projects__all {
+    justify-self: center;
+    margin-top: 48px;
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661px (Figma projects 1440×754, design px)
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .projects {
+      padding-block: calc(100 * var(--px));
+    }
+
+    .projects__fire {
+      display: none;
+    }
+
+    .projects__inner {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .projects__title {
+      grid-area: 1 / 1;
+      font-size: var(--text-display-m);
+    }
+
+    .projects__nav {
+      display: flex;
+      grid-area: 1 / 2;
+      align-self: start;
+      margin-top: var(--space-2); /* arrows at y 102, title at y 100 */
+    }
+
+    .projects__all {
+      grid-area: 2 / 1;
+      justify-self: start;
+      align-self: start;
+      position: relative;
+      z-index: 1; /* the stage box overlaps it (empty area) */
+      margin-top: calc(38 * var(--px));
+    }
+
+    /* Selected cover top at y 174, i.e. 54 above the button's bottom (228). */
+    .projects__stage {
+      --card: calc(264 * var(--px));
+      --card-selected: calc(480 * var(--px));
+      --gap: var(--space-40);
+
+      grid-area: 3 / 1 / auto / -1;
+      margin-top: calc(-54 * var(--px));
+    }
+
+    /* Selected cover's right edge on the container edge (Figma x 810–1290). */
+    .projects__track {
+      left: calc(100% - var(--card-selected));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .projects__track {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const SWIPE_MIN = 40; // px (our decision)
+
+  document.querySelectorAll<HTMLElement>('[data-projects]').forEach((section) => {
+    const stage = section.querySelector<HTMLElement>('[data-stage]');
+    const track = section.querySelector<HTMLElement>('[data-track]');
+    const prev = section.querySelector<HTMLButtonElement>('[data-prev]');
+    const next = section.querySelector<HTMLButtonElement>('[data-next]');
+    if (!stage || !track || !prev || !next) return;
+
+    const cards = Array.from(track.querySelectorAll<HTMLElement>('.project'));
+    const last = cards.length - 1;
+    let index = Number(track.dataset.index) || 0;
+
+    const select = (i: number) => {
+      index = Math.min(Math.max(i, 0), last);
+      track.dataset.index = String(index);
+      track.style.setProperty('--index', String(index));
+      cards.forEach((card, k) => card.toggleAttribute('data-selected', k === index));
+      prev.setAttribute('aria-disabled', String(index === 0));
+      next.setAttribute('aria-disabled', String(index === last));
+    };
+
+    /* ---------- Arrows ---------- */
+    const step = (dir: 1 | -1, button: HTMLButtonElement) => {
+      if (button.getAttribute('aria-disabled') === 'true') return;
+      select(index + dir);
+    };
+    prev.addEventListener('click', () => step(-1, prev));
+    next.addEventListener('click', () => step(1, next));
+
+    /* ---------- Cards: click selects, click on the selected one opens (live) ---------- */
+    let suppressClick = false;
+
+    cards.forEach((card, k) => {
+      const link = card.querySelector<HTMLAnchorElement>('a');
+      if (!link) return;
+
+      link.addEventListener('click', (e) => {
+        if (suppressClick) {
+          e.preventDefault();
+          suppressClick = false;
+          return;
+        }
+        if (k !== index) {
+          e.preventDefault();
+          select(k);
+        }
+      });
+
+      // Keyboard focus (not a mouse press) brings the card into the selected slot.
+      link.addEventListener('focus', () => {
+        if (link.matches(':focus-visible')) select(k);
+      });
+    });
+
+    /* ---------- Swipe / drag: one step (our decision) ---------- */
+    let start: { id: number; x: number; y: number } | null = null;
+
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      start = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    });
+
+    stage.addEventListener('pointerup', (e) => {
+      if (!start || e.pointerId !== start.id) return;
+      const dx = e.clientX - start.x;
+      const dy = e.clientY - start.y;
+      start = null;
+      if (Math.abs(dx) < SWIPE_MIN || Math.abs(dx) <= Math.abs(dy)) return;
+      select(index + (dx < 0 ? 1 : -1));
+      // A drag that ends on a link must not open it; touch swipes fire no click at all.
+      suppressClick = true;
+      setTimeout(() => (suppressClick = false), 0);
+    });
+
+    stage.addEventListener('pointercancel', () => (start = null));
+  });
+</script>

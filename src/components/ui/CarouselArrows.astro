@@ -1,0 +1,114 @@
+---
+/**
+ * ←/→ buttons for Home carousels (Figma `icon/32/chevron_left|right`, 32×32, gap 32).
+ * Behaviour lives in the section script: it finds `[data-prev]` / `[data-next]` and manages
+ * `aria-disabled` (0.2 opacity at the ends, live). Hover: orange + 5px shift (live).
+ * The wrapper takes `class` for placement. It sets no `display`: the section decides where and
+ * whether it is shown (`display: flex` / `none`), so scoped specificity never conflicts.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import ChevronLeft from '../../assets/images/icon-chevron-left.svg';
+import ChevronRight from '../../assets/images/icon-chevron-right.svg';
+
+type Props = {
+  /** id of the element the arrows scroll / control */
+  controls: string;
+  prevLabel?: string;
+  nextLabel?: string;
+  /** server-rendered state of the arrows at the initial position */
+  prevDisabled?: boolean;
+  nextDisabled?: boolean;
+  class?: string;
+} & Omit<HTMLAttributes<'div'>, 'class'>;
+
+const {
+  controls,
+  prevLabel = 'Previous',
+  nextLabel = 'Next',
+  prevDisabled = false,
+  nextDisabled = false,
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+<div class:list={['arrows', className]} {...rest}>
+  <button
+    class="arrows__btn arrows__btn--prev"
+    type="button"
+    aria-label={prevLabel}
+    aria-controls={controls}
+    aria-disabled={String(prevDisabled)}
+    data-prev
+  >
+    <ChevronLeft aria-hidden="true" />
+  </button>
+  <button
+    class="arrows__btn arrows__btn--next"
+    type="button"
+    aria-label={nextLabel}
+    aria-controls={controls}
+    aria-disabled={String(nextDisabled)}
+    data-next
+  >
+    <ChevronRight aria-hidden="true" />
+  </button>
+</div>
+
+<style>
+  .arrows {
+    gap: var(--space-32);
+  }
+
+  .arrows__btn {
+    display: block;
+    width: calc(32 * var(--px));
+    height: calc(32 * var(--px));
+    color: var(--color-white);
+    transition:
+      color var(--duration),
+      opacity var(--duration);
+  }
+
+  .arrows__btn :global(svg) {
+    width: 100%;
+    height: 100%;
+    transition: transform var(--duration);
+  }
+
+  .arrows__btn :global(path) {
+    fill: currentColor;
+  }
+
+  .arrows__btn:hover {
+    color: var(--color-orange);
+  }
+
+  .arrows__btn--prev:hover :global(svg) {
+    transform: translateX(calc(-5 * var(--px)));
+  }
+
+  .arrows__btn--next:hover :global(svg) {
+    transform: translateX(calc(5 * var(--px)));
+  }
+
+  .arrows__btn[aria-disabled='true'] {
+    opacity: 0.2;
+    cursor: default;
+  }
+
+  .arrows__btn[aria-disabled='true']:hover {
+    color: var(--color-white);
+  }
+
+  .arrows__btn[aria-disabled='true']:hover :global(svg) {
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arrows__btn,
+    .arrows__btn :global(svg) {
+      transition: none;
+    }
+  }
+</style>
