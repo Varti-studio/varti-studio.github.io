@@ -15,7 +15,8 @@
  * - Progress (Figma `Master/Progress_bar`, owner: live logic): 5 indicators, the active one
  *   widens to 142. Reviews 1–2 → indicators 1–2, reviews 3…n-2 → indicator 3 with an orange
  *   fill growing (s - 1) / (n - 4), reviews n-1, n → indicators 4–5. <= 5 reviews → one
- *   indicator each. Visual only: the slides carry "N of M" for assistive tech.
+ *   indicator each. The orange part grows over the 6s autoplay interval (live) and doubles
+ *   as the autoplay timer. Fixed px like live. Visual only: slides carry "N of M".
  * - From 661px the slider column scales with `--vw-px` (live: 38.54vw), = `--px` from 1024.
  * - `fire` glows: desktop 336:250 (>= 661px), mobile 339:2040 (< 661px); decorative.
  */
@@ -184,7 +185,7 @@ const dots = Math.min(count, 5);
     color: var(--color-white-80);
   }
 
-  /* (live) widget 270×45 + 2px white backing = 274×49. */
+  /* (live) fixed size at every width: widget 270×45 + white backing offset 6px = 280×55. */
   .reviews__badge {
     display: block;
     width: fit-content;
@@ -192,13 +193,11 @@ const dots = Math.min(count, 5);
   }
 
   .reviews__badge img {
-    width: 274px;
-    height: 49px;
+    width: 280px;
+    height: 55px;
   }
 
   .reviews__slider {
-    --u: 1px;
-
     display: grid;
     margin-top: 32px;
   }
@@ -227,48 +226,56 @@ const dots = Math.min(count, 5);
     min-width: 0;
   }
 
-  /* Figma Master/Progress_bar: 4px items, gap 8, padding 4; active 142 wide. */
+  /* Figma Master/Progress_bar = live pagination, fixed px like live: 4px items, gap 8,
+     padding 4; active 142 wide. */
   .reviews__progress {
+    --dot: 4px;
+
     display: flex;
-    gap: calc(8 * var(--u));
+    gap: 8px;
     align-items: center;
     justify-self: center;
     margin-top: 40px; /* Figma: card bottom 556, bar frame (incl. padding) at 596 */
-    padding: calc(4 * var(--u));
+    padding: 4px;
   }
 
   .reviews__dot {
     position: relative;
-    overflow: hidden;
-    width: calc(4 * var(--u));
-    height: calc(4 * var(--u));
-    border-radius: calc(2 * var(--u));
+    width: var(--dot);
+    height: var(--dot);
+    border-radius: calc(var(--dot) / 2);
     background: var(--color-grey);
+    transition: width var(--duration); /* (live) */
   }
 
   .reviews__dot[data-active] {
-    width: calc(142 * var(--u));
+    width: 142px;
   }
 
-  /* Orange part (Rectangle_active): full on an active end indicator, `--fill` on the middle one. */
+  /* Orange part (live): grows over the 6s autoplay interval (the script animates it in step
+     with the timer); without the script an active indicator is full. Glow not clipped (live). */
   .reviews__fill {
     position: absolute;
     inset: 0 auto 0 0;
     width: 0;
-    border-radius: calc(9 * var(--u));
+    border-radius: calc(var(--dot) / 2);
     background: var(--color-orange);
     box-shadow: var(--shadow-orange);
-  }
-
-  /* (live) 0.3s width change. Only while switching: Chrome freezes a transitioned
-     viewport-unit width on window resize. */
-  .reviews__progress.is-moving .reviews__dot,
-  .reviews__progress.is-moving .reviews__fill {
-    transition: width var(--duration);
+    opacity: 0;
   }
 
   .reviews__dot[data-active] .reviews__fill {
-    width: var(--fill, 100%);
+    width: 100%;
+    opacity: 1;
+  }
+
+  /* (live) larger items above 1440. */
+  @media (min-width: 1441px) {
+    .reviews__progress {
+      --dot: 6px;
+
+      gap: 6px;
+    }
   }
 
   /* ======================================================================
@@ -315,14 +322,7 @@ const dots = Math.min(count, 5);
       margin-top: var(--space-40);
     }
 
-    .reviews__badge img {
-      width: calc(274 * var(--px));
-      height: calc(49 * var(--px));
-    }
-
     .reviews__slider {
-      --u: var(--vw-px);
-
       margin-top: 0;
     }
 
@@ -337,14 +337,13 @@ const dots = Math.min(count, 5);
     }
 
     .reviews__progress {
-      margin-top: calc(24 * var(--u)); /* Figma: bar frame 24 below the card */
+      margin-top: calc(24 * var(--px)); /* Figma: bar frame 24 below the card */
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .reviews__track,
-    .reviews__progress.is-moving .reviews__dot,
-    .reviews__progress.is-moving .reviews__fill {
+    .reviews__dot {
       transition: none;
     }
   }
@@ -368,40 +367,26 @@ const dots = Math.min(count, 5);
     const last = count - 1;
     let index = 0;
 
-    /* Live pagination: which indicator is active and how full its orange part is. */
-    const indicator = (s: number): { dot: number; fill: number } => {
-      if (count <= 5) return { dot: s, fill: 100 };
-      if (s < 2) return { dot: s, fill: 100 };
-      if (s > count - 3) return { dot: s - (count - 5), fill: 100 };
-      return { dot: 2, fill: ((s - 1) * 100) / (count - 4) };
-    };
-
-    let movingTimer = 0;
-
-    const go = (i: number) => {
-      index = Math.min(Math.max(i, 0), last);
-      progress.classList.add('is-moving');
-      clearTimeout(movingTimer);
-      movingTimer = window.setTimeout(() => progress.classList.remove('is-moving'), 400);
-      track.style.setProperty('--index', String(index));
-      slides.forEach((slide, k) => (slide.inert = k !== index));
-      prev.setAttribute('aria-disabled', String(index === 0));
-      next.setAttribute('aria-disabled', String(index === last));
-
-      const { dot, fill } = indicator(index);
-      dots.forEach((el, k) => {
-        el.toggleAttribute('data-active', k === dot);
-        el.style.setProperty('--fill', k === dot ? `${fill}%` : '');
-      });
+    /* ---------- Progress (live pagination) ----------
+       Which indicator is active and how its orange part grows during the 6s interval:
+       end indicators 0 → 100%, the middle one (reviews 3…n-2) from (s-2)/(n-4) to (s-1)/(n-4). */
+    const indicator = (s: number): { dot: number; from: number; to: number } => {
+      if (count <= 5) return { dot: s, from: 0, to: 100 };
+      if (s < 2) return { dot: s, from: 0, to: 100 };
+      if (s > count - 3) return { dot: s - (count - 5), from: 0, to: 100 };
+      const c = 100 / (count - 4);
+      return { dot: 2, from: (s - 2) * c, to: (s - 1) * c };
     };
 
     /* ---------- Autoplay (live 6s, owner) ----------
-       Next review every 6s; after the last one back to the first (slider has ends).
-       Paused while the section is off screen, the tab is hidden, the pointer is over the
-       slider or focus is inside it (our decision, WCAG 2.2.2); off under reduced motion.
-       Any manual step restarts the 6s. While it runs the track is not a live region. */
+       The fill animation of the active indicator IS the timer (live: 6s linear fill): when it
+       ends, the next review comes (after the last one back to the first — the slider has ends).
+       Paused (fill frozen) while the section is off screen, the tab is hidden, the mouse is over
+       the slider or keyboard focus is inside it (our decision, WCAG 2.2.2); no autoplay under
+       reduced motion. Any manual step restarts the 6s. While it runs the track is not a live
+       region. */
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let timer = 0;
+    let fillAnim: Animation | null = null;
     let visible = false;
     let hovered = false;
     let focused = false;
@@ -409,51 +394,74 @@ const dots = Math.min(count, 5);
     const canPlay = () =>
       !reduceMotion.matches && visible && !hovered && !focused && !document.hidden && count > 1;
 
-    const schedule = () => {
-      clearTimeout(timer);
+    const sync = () => {
       const play = canPlay();
       track.setAttribute('aria-live', play ? 'off' : 'polite');
-      if (play) timer = window.setTimeout(() => {
-        go(index === last ? 0 : index + 1);
-        schedule();
-      }, AUTOPLAY_MS);
+      if (!fillAnim) return;
+      if (play) fillAnim.play();
+      else fillAnim.pause();
     };
 
-    const step = (i: number) => {
-      go(i);
-      schedule();
+    const go = (i: number) => {
+      index = Math.min(Math.max(i, 0), last);
+      track.style.setProperty('--index', String(index));
+      slides.forEach((slide, k) => (slide.inert = k !== index));
+      prev.setAttribute('aria-disabled', String(index === 0));
+      next.setAttribute('aria-disabled', String(index === last));
+
+      const { dot, from, to } = indicator(index);
+      fillAnim?.cancel();
+      fillAnim = null;
+      dots.forEach((el, k) => el.toggleAttribute('data-active', k === dot));
+      const fills = dots.map((el) => el.firstElementChild as HTMLElement);
+      fills.forEach((f) => (f.style.width = ''));
+      const fill = fills[dot];
+
+      if (reduceMotion.matches || count < 2) {
+        fill.style.width = `${to}%`;
+      } else {
+        fillAnim = fill.animate([{ width: `${from}%` }, { width: `${to}%` }], {
+          duration: AUTOPLAY_MS,
+          easing: 'linear',
+          fill: 'forwards',
+        });
+        fillAnim.onfinish = () => go(index === last ? 0 : index + 1);
+      }
+      sync();
     };
 
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
-      schedule();
+      sync();
     }).observe(stage);
-    document.addEventListener('visibilitychange', schedule);
-    reduceMotion.addEventListener('change', schedule);
+    document.addEventListener('visibilitychange', sync);
+    reduceMotion.addEventListener('change', () => go(index));
 
     const slider = stage.parentElement ?? stage;
     slider.addEventListener('pointerenter', (e) => {
       if (e.pointerType !== 'mouse') return; // touch: no hover pause
       hovered = true;
-      schedule();
+      sync();
     });
     slider.addEventListener('pointerleave', () => {
       hovered = false;
-      schedule();
+      sync();
     });
     slider.addEventListener('focusin', (e) => {
       // Keyboard focus only: a mouse click on an arrow must not stop the autoplay.
       focused = (e.target as HTMLElement).matches(':focus-visible');
-      schedule();
+      sync();
     });
     slider.addEventListener('focusout', (e) => {
       if (slider.contains(e.relatedTarget as Node | null)) return;
       focused = false;
-      schedule();
+      sync();
     });
 
-    prev.addEventListener('click', () => step(index - 1));
-    next.addEventListener('click', () => step(index + 1));
+    go(0);
+
+    prev.addEventListener('click', () => go(index - 1));
+    next.addEventListener('click', () => go(index + 1));
 
     /* ---------- Swipe / drag: one step ---------- */
     let start: { id: number; x: number; y: number } | null = null;
@@ -470,7 +478,7 @@ const dots = Math.min(count, 5);
       const dy = e.clientY - start.y;
       start = null;
       if (Math.abs(dx) < SWIPE_MIN || Math.abs(dx) <= Math.abs(dy)) return;
-      step(index + (dx < 0 ? 1 : -1));
+      go(index + (dx < 0 ? 1 : -1));
       // A drag that ends on the platform logo must not open it.
       suppressClick = true;
       setTimeout(() => (suppressClick = false), 0);
