@@ -1,0 +1,193 @@
+---
+/**
+ * Industry card for the Home "Industries" carousel
+ * (Figma: desktop `service` 264×264 / `service_hover` 392×380, mobile `service` 255×328).
+ *
+ * - Name = H3. The description is always in the HTML; on closed desktop cards it is hidden
+ *   with CSS only (height 0 / opacity 0 / visibility hidden), never removed from the DOM.
+ * - `.industry__toggle` is a transparent button stretched over the whole card (click anywhere,
+ *   as on live), labelled by the H3; `aria-expanded` is managed by HomeIndustries' script.
+ *   Below 661px it is `display: none`: every card is open there (mobile frame, live).
+ * - Open state = `data-open` on the <li>. Server renders the first card open.
+ * - Transitions (live): width/height/border 0.3s, text fades in 0.3s after a 0.3s delay.
+ */
+interface Props {
+  id: string;
+  num: string;
+  name: string;
+  text: string;
+  open?: boolean;
+}
+
+const { id, num, name, text, open = false } = Astro.props;
+const nameId = `industry-${id}-name`;
+const textId = `industry-${id}-text`;
+---
+
+<li class="industry" data-open={open ? '' : undefined}>
+  <span class="industry__num" aria-hidden="true">{num}</span>
+  <div class="industry__body">
+    <h3 class="industry__name" id={nameId}>{name}</h3>
+    <p class="industry__text" id={textId}>{text}</p>
+  </div>
+  <button
+    class="industry__toggle"
+    type="button"
+    aria-expanded={open ? 'true' : 'false'}
+    aria-controls={textId}
+    aria-labelledby={nameId}></button>
+</li>
+
+<style>
+  /* ======================================================================
+     Base = mobile (Figma service 255×328): every card open.
+     ====================================================================== */
+  .industry {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    width: 255px;
+    min-height: 328px; /* Figma 328; cards in a row stretch to the tallest (our decision) */
+    padding: 24px 16px;
+    overflow: hidden;
+    background-color: var(--color-grey);
+    color: var(--color-white);
+    scroll-snap-align: start;
+  }
+
+  .industry__num {
+    font-weight: var(--fw-semibold);
+    font-size: var(--text-title-s);
+    line-height: var(--lh-title-s);
+    color: var(--color-orange);
+  }
+
+  .industry__body {
+    margin-top: 40px;
+  }
+
+  .industry__name {
+    margin: 0;
+    font-weight: var(--fw-semibold);
+    font-size: 18px;
+    line-height: 20px;
+  }
+
+  .industry__text {
+    margin: 16px 0 0;
+    font-weight: var(--fw-light);
+    font-size: var(--text-body-m);
+    line-height: var(--lh-body-m);
+  }
+
+  .industry__toggle {
+    display: none;
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661px (Figma 1440, design px).
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .industry {
+      width: calc(264 * var(--px));
+      height: calc(264 * var(--px));
+      min-height: 0;
+      /* 1px border is always there (transparent), so content stays 32 from the outer edge */
+      padding: calc(32 * var(--px) - 1px);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition:
+        width var(--duration),
+        height var(--duration),
+        border-color var(--duration);
+    }
+
+    .industry__num {
+      transition: color var(--duration);
+    }
+
+    .industry__body {
+      margin-top: auto; /* closed: name sits 32 from the bottom */
+    }
+
+    .industry__name {
+      font-size: var(--text-title-s);
+      line-height: var(--lh-title-s);
+    }
+
+    .industry__text {
+      width: calc(328 * var(--px));
+      height: 0;
+      margin: 0;
+      font-size: var(--text-body-l);
+      line-height: var(--lh-body-l);
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .industry__toggle {
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Outline drawn inside the card (the card clips its overflow). */
+    .industry__toggle:focus-visible {
+      outline-offset: -2px;
+    }
+
+    /* Hover / keyboard focus on a closed card: frame (Figma, Fintech) */
+    .industry:not([data-open]):hover,
+    .industry:not([data-open]):has(.industry__toggle:focus-visible) {
+      border-color: var(--color-white-60);
+    }
+
+    /* ---------- Open ---------- */
+    .industry[data-open] {
+      width: calc(392 * var(--px));
+      height: calc(380 * var(--px));
+      cursor: default;
+    }
+
+    .industry[data-open] .industry__num {
+      color: var(--color-white);
+    }
+
+    .industry[data-open] .industry__body {
+      margin-top: calc(56 * var(--px));
+    }
+
+    .industry[data-open] .industry__text {
+      height: auto;
+      margin-top: calc(20 * var(--px));
+      opacity: 1;
+      visibility: visible;
+      transition:
+        opacity var(--duration) var(--duration),
+        visibility var(--duration);
+    }
+
+    .industry[data-open] .industry__toggle {
+      cursor: default;
+    }
+  }
+
+  /* Tablet (live): open card grows with its text instead of a fixed height. */
+  @media (min-width: 661px) and (max-width: 1023.98px) {
+    .industry[data-open] {
+      height: auto;
+      min-height: calc(380 * var(--px));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .industry,
+    .industry__num,
+    .industry[data-open] .industry__text {
+      transition: none;
+    }
+  }
+</style>

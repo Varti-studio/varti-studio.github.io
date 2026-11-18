@@ -1,0 +1,328 @@
+---
+/**
+ * Home industries — "Our expertise extends across industries"
+ * (Figma qwFb1FZdeyem4FdRrPxkGT: desktop `industries` 336:225, mobile 339:1977).
+ *
+ * - H2 + lead; card names are H3 (`ui/IndustryCard.astro`, data in `data/industries.ts`).
+ * - Carousel = native horizontal scroll with scroll-snap (no library). The scroller is a
+ *   focusable region (keyboard scrolling on mobile, where cards have no buttons).
+ * - The scroller bleeds to the right edge of the viewport, as in Figma; its end padding lets
+ *   the last card line up with the container edge (our decision).
+ * - >= 661px: ←/→ buttons scroll to the next / previous card start; `aria-disabled` + 0.2 opacity at
+ *   the ends (live). Hover: orange + 5px shift (live). One card open at a time, Startups by
+ *   default; click / Enter / Space opens another (live, Figma). A newly opened card that is
+ *   partly off-screen is scrolled into view (our decision).
+ * - < 661px: every card open, no arrows (mobile frame, live).
+ * - `fire` glow (336:226) on the right, desktop/tablet only, decorative.
+ */
+import IndustryCard from '../ui/IndustryCard.astro';
+import { HOME_INDUSTRIES } from '../../data/industries';
+import ChevronLeft from '../../assets/images/icon-chevron-left.svg';
+import ChevronRight from '../../assets/images/icon-chevron-right.svg';
+import fire from '../../assets/images/fire-industries.svg';
+
+interface Props {
+  id?: string;
+}
+
+const { id = 'industries' } = Astro.props;
+---
+
+<section class="industries" id={id} aria-labelledby="home-industries-title" data-industries>
+  <img
+    class="industries__fire"
+    src={fire.src}
+    width={fire.width}
+    height={fire.height}
+    alt=""
+    aria-hidden="true"
+  />
+
+  <div class="container industries__inner">
+    <h2 class="industries__title" id="home-industries-title">Our expertise extends across industries</h2>
+    <p class="industries__lead">
+      Our UI/UX design agency has a wealth of experience with UI/UX design across numerous
+      industries. Whatever your niche, by working with our digital product design company you will
+      get a highly functional and engaging design that will make customers choose you over the
+      competitors. Varti Studio gives great care and attention to each project, putting our heart
+      and soul into every pixel and interface element.
+    </p>
+
+    <div class="industries__nav">
+      <button
+        class="industries__arrow industries__arrow--prev"
+        type="button"
+        aria-label="Previous"
+        aria-controls="industries-track"
+        aria-disabled="true"
+        data-prev
+      >
+        <ChevronLeft aria-hidden="true" />
+      </button>
+      <button
+        class="industries__arrow industries__arrow--next"
+        type="button"
+        aria-label="Next"
+        aria-controls="industries-track"
+        data-next
+      >
+        <ChevronRight aria-hidden="true" />
+      </button>
+    </div>
+
+    <div
+      class="industries__track"
+      id="industries-track"
+      role="region"
+      aria-label="Industries"
+      tabindex="0"
+      data-track
+    >
+      <ol class="industries__list">
+        {HOME_INDUSTRIES.map((item, i) => <IndustryCard {...item} open={i === 0} />)}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ======================================================================
+     Base = mobile (Figma industries 375×747)
+     ====================================================================== */
+  .industries {
+    position: relative;
+    overflow-x: clip; /* the track and the glow bleed past the right edge */
+    padding-block: 56px;
+  }
+
+  .industries__inner {
+    position: relative; /* above the glow */
+  }
+
+  .industries__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: var(--fw-black);
+    font-size: var(--text-display-s);
+    line-height: normal; /* Figma */
+    text-transform: uppercase;
+    color: var(--color-white);
+  }
+
+  .industries__lead {
+    margin: 16px 0 0;
+    font-weight: var(--fw-light);
+    font-size: var(--text-body-m);
+    line-height: var(--lh-body-m);
+    color: var(--color-white-80);
+  }
+
+  .industries__nav,
+  .industries__fire {
+    display: none;
+  }
+
+  /* Scroller: from the container's left edge to the viewport's right edge.
+     Margin/padding % = container content width; scroll-padding % = scrollport width. */
+  .industries__track {
+    margin-top: 48px;
+    margin-inline-end: calc((100% - 100vw) / 2);
+    padding-inline-end: calc((100vw - 100%) / 2);
+    scroll-padding-inline-end: calc(100vw - 100%);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none; /* (live) */
+  }
+
+  .industries__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .industries__list {
+    display: flex;
+    gap: 24px;
+    width: max-content;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661px (Figma industries 1440×900, design px)
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .industries {
+      padding-block: calc(100 * var(--px));
+    }
+
+    .industries__title {
+      max-width: calc(815 * var(--px));
+      font-size: var(--text-display-m);
+      line-height: var(--lh-display-m);
+    }
+
+    .industries__lead {
+      max-width: calc(888 * var(--px));
+      margin-top: var(--space-40);
+      font-size: var(--text-body-l);
+      line-height: var(--lh-body-l);
+      color: var(--color-white);
+    }
+
+    .industries__nav {
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--space-32);
+      margin-top: var(--space-8);
+    }
+
+    .industries__arrow {
+      display: block;
+      width: calc(32 * var(--px));
+      height: calc(32 * var(--px));
+      color: var(--color-white);
+      transition:
+        color var(--duration),
+        opacity var(--duration);
+    }
+
+    .industries__arrow :global(svg) {
+      width: 100%;
+      height: 100%;
+      transition: transform var(--duration);
+    }
+
+    .industries__arrow :global(path) {
+      fill: currentColor;
+    }
+
+    .industries__arrow:hover {
+      color: var(--color-orange);
+    }
+
+    .industries__arrow--prev:hover :global(svg) {
+      transform: translateX(calc(-5 * var(--px)));
+    }
+
+    .industries__arrow--next:hover :global(svg) {
+      transform: translateX(calc(5 * var(--px)));
+    }
+
+    .industries__arrow[aria-disabled='true'] {
+      opacity: 0.2;
+      cursor: default;
+    }
+
+    .industries__arrow[aria-disabled='true']:hover {
+      color: var(--color-white);
+    }
+
+    .industries__arrow[aria-disabled='true']:hover :global(svg) {
+      transform: none;
+    }
+
+    .industries__track {
+      margin-top: calc(56 * var(--px));
+      scroll-snap-type: x proximity; /* cards change width; avoid fighting the reveal scroll */
+    }
+
+    .industries__list {
+      gap: var(--space-40);
+      align-items: flex-start;
+    }
+
+    /* Figma: 168×168 ellipse at (1290, 177), blur bleeds 80.9% → 439.828 SVG at (1154.086, 41.086).
+       Anchored to the right edge so tablet keeps it in the corner. */
+    .industries__fire {
+      display: block;
+      position: absolute;
+      top: calc(41.086 * var(--px));
+      right: calc(-153.914 * var(--px));
+      width: calc(439.828 * var(--px));
+      height: calc(439.828 * var(--px));
+      max-width: none;
+      pointer-events: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .industries__arrow,
+    .industries__arrow :global(svg) {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const behavior = (): ScrollBehavior => (reduceMotion.matches ? 'auto' : 'smooth');
+
+  document.querySelectorAll<HTMLElement>('[data-industries]').forEach((section) => {
+    const track = section.querySelector<HTMLElement>('[data-track]');
+    const prev = section.querySelector<HTMLButtonElement>('[data-prev]');
+    const next = section.querySelector<HTMLButtonElement>('[data-next]');
+    if (!track || !prev || !next) return;
+
+    const cards = Array.from(track.querySelectorAll<HTMLElement>('.industry'));
+
+    /* ---------- Arrows ---------- */
+    const updateArrows = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      prev.setAttribute('aria-disabled', String(track.scrollLeft <= 1));
+      next.setAttribute('aria-disabled', String(track.scrollLeft >= max - 1));
+    };
+
+    // One card per click: scroll to the next / previous card start (= the snap points).
+    const go = (dir: 1 | -1, button: HTMLButtonElement) => {
+      if (button.getAttribute('aria-disabled') === 'true') return;
+      const base = track.getBoundingClientRect().left - track.scrollLeft;
+      const starts = cards.map((card) => card.getBoundingClientRect().left - base);
+      const now = track.scrollLeft;
+      const target =
+        dir > 0
+          ? starts.find((x) => x > now + 1)
+          : [...starts].reverse().find((x) => x < now - 1);
+      track.scrollTo({ left: target ?? (dir > 0 ? track.scrollWidth : 0), behavior: behavior() });
+    };
+
+    prev.addEventListener('click', () => go(-1, prev));
+    next.addEventListener('click', () => go(1, next));
+
+    // Cheap reads only (scrollLeft / scrollWidth), so no rAF throttling needed.
+    track.addEventListener('scroll', updateArrows, { passive: true });
+    new ResizeObserver(updateArrows).observe(track);
+
+    /* ---------- Open one card at a time ---------- */
+    const reveal = (card: HTMLElement) => {
+      card.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: behavior() });
+    };
+
+    cards.forEach((card) => {
+      const toggle = card.querySelector<HTMLButtonElement>('.industry__toggle');
+      toggle?.addEventListener('click', () => {
+        if (card.hasAttribute('data-open')) return;
+        cards.forEach((other) => {
+          const isCard = other === card;
+          other.toggleAttribute('data-open', isCard);
+          other.querySelector('.industry__toggle')?.setAttribute('aria-expanded', String(isCard));
+        });
+        // Wait for the width transition so the final size is measured.
+        if (parseFloat(getComputedStyle(card).transitionDuration) > 0) {
+          const onEnd = (e: TransitionEvent) => {
+            if (e.target !== card || e.propertyName !== 'width') return;
+            card.removeEventListener('transitionend', onEnd);
+            reveal(card);
+            updateArrows();
+          };
+          card.addEventListener('transitionend', onEnd);
+        } else {
+          reveal(card);
+          updateArrows();
+        }
+      });
+    });
+
+    updateArrows();
+  });
+</script>
