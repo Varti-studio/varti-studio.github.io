@@ -7,8 +7,8 @@
  *   3 lines by CSS) + "View all" (`Button` primary-border) → /blog.
  * - Mobile (< 661px): native horizontal scroller with scroll-snap (Figma: the 2nd card is cut
  *   at the screen edge), bleeds to the viewport's right edge like Home industries; no glow.
- * - >= 661px: 3-column grid in design px (tablet frozen at the 1024 size). "View all" is 148
- *   wide (Figma desktop; mobile 107, owner) — never narrower than the shared 107.
+ * - >= 661px: 3-column grid in design px (tablet frozen at the 1024 size). "View all" = the
+ *   shared 107 width, as in Home projects (owner; Figma desktop 148 treated as a slip).
  * - Glow (decorative): `fire` 336:346 (Starter 5126-32460) under the button, >= 661px only
  *   (owner). Not clipped vertically — the section clips only horizontally.
  * - Category "Design" is static text for now; categories come with the blog page.
@@ -210,7 +210,6 @@ for (const post of POSTS) {
     }
 
     .blog :global(.blog__all) {
-      min-width: max(var(--btn-w-border), calc(148 * var(--px)));
       margin-top: calc(80 * var(--px)); /* cards bottom 5851 → 5931 */
     }
 
