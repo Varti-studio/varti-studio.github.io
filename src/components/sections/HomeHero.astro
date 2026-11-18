@@ -12,10 +12,10 @@
  *   32px heading, 60px indent.
  * - Mobile (< 661px): `--px` is 1px, mobile frame values; <= 359px: 22px heading, 25px indent (live).
  * - Planet + orbit from 481px, scaled with the viewport (`--vw-px`); glows up to 480px (live).
- * - TEMPORARY fixed mode (`<html data-scale="fixed">`, see dev/ScaleToggle): Figma px values;
- *   planet pinned to the right edge (531px @1440, 526px @1920); from 1920px the
- *   `Home_page_desktop_1920` frame (qwFb1FZdeyem4FdRrPxkGT 332:2008): 590px paragraph + left glow.
- * - Static for now; planet/orbit animation is a separate task.
+ * - Left glow ("spot") from 481px, like the live banner video: Figma `fire-left` from the
+ *   1920 frame (qwFb1FZdeyem4FdRrPxkGT 332:2005), scaled with the viewport.
+ * - "Scroll down" arrow bobs constantly (live `MoveUpDown`: 4s, up 20% and back).
+ * - Planet/orbit static for now; their animation is a separate task.
  */
 import { Image } from 'astro:assets';
 import Button from '../ui/Button.astro';
@@ -122,14 +122,17 @@ const { nextId = 'next' } = Astro.props;
     rotate: -19deg;
   }
 
-  /* Left glow — only in the 1920 frame (fixed mode, >= 1920px). Page-level `fire-left` in Figma:
-     ellipse centre (116.66, 604.11), rotation 166.016° (CSS -166.016deg), opacity/blur in the SVG.
-     The part below 800px belongs to the next section and is clipped here. */
+  /* Left spot (>= 481px). Figma 1920 frame `fire-left`: ellipse centre (116.66, 604.11),
+     SVG 762.783×676.147, rotation 166.016° (CSS -166.016deg); opacity/blur are in the SVG.
+     Converted to 1440 design px (× 1440/1920) and scaled with the viewport (`--vw-px`),
+     like the live banner video. Clipped at the bottom of the hero. */
   .hero__fire-left {
     display: none;
     position: absolute;
-    left: -264.73px; /* 116.66 - 762.783 / 2 */
-    top: 266.03px; /* 604.11 - 676.147 / 2 */
+    left: calc(-198.548 * var(--vw-px)); /* (116.66 - 381.392) × 0.75 */
+    top: calc(199.52 * var(--vw-px)); /* (604.11 - 338.074) × 0.75 */
+    width: calc(572.087 * var(--vw-px));
+    height: calc(507.11 * var(--vw-px));
     max-width: none;
     rotate: -166.016deg;
   }
@@ -199,12 +202,12 @@ const { nextId = 'next' } = Astro.props;
   .hero__eyebrow {
     display: block;
     font-family: var(--font-body);
-    font-weight: var(--fw-medium); /* (live) */
+    font-weight: var(--fw-regular); /* Figma */
     font-size: var(--text-eyebrow);
     line-height: var(--lh-eyebrow);
     letter-spacing: var(--ls-eyebrow);
     text-transform: uppercase;
-    color: var(--color-red);
+    color: var(--color-orange); /* owner's request (Figma: Secondary/Red) */
   }
 
   .hero__heading {
@@ -267,7 +270,18 @@ const { nextId = 'next' } = Astro.props;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: translate var(--duration) var(--ease);
+    animation: hero-scroll-bob 4s ease-in-out infinite; /* (live) */
+  }
+
+  @keyframes hero-scroll-bob {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+
+    50% {
+      translate: 0 -20%;
+    }
   }
 
   .hero__scroll-arrow img {
@@ -276,10 +290,6 @@ const { nextId = 'next' } = Astro.props;
     height: calc(32 * var(--px));
     max-width: none;
     rotate: 90deg;
-  }
-
-  .hero__scroll:hover .hero__scroll-arrow {
-    translate: 0 calc(4 * var(--px));
   }
 
   .hero__scroll-text {
@@ -302,7 +312,8 @@ const { nextId = 'next' } = Astro.props;
       display: none;
     }
 
-    .hero__planet {
+    .hero__planet,
+    .hero__fire-left {
       display: block;
     }
   }
@@ -336,7 +347,7 @@ const { nextId = 'next' } = Astro.props;
     }
 
     .hero__heading {
-      margin-top: calc(28 * var(--px)); /* (live) eyebrow margin-bottom */
+      margin-top: calc(16 * var(--px)); /* Figma: 188 → 204 */
       max-width: calc(750 * var(--px));
       font-size: var(--text-display-l);
     }
@@ -380,35 +391,6 @@ const { nextId = 'next' } = Astro.props;
 
     .hero__body {
       margin-top: 16px; /* (live) */
-    }
-  }
-
-  /* ======================================================================
-     TEMPORARY fixed mode (data-scale="fixed", >= 1200px; --px is 1px here)
-     ====================================================================== */
-  @media (min-width: 1200px) {
-    :global([data-scale='fixed']) .hero__planet {
-      left: calc(100% - 531px); /* x = 909 in the 1440 frame */
-    }
-  }
-
-  /* Figma Home_page_desktop_1920 */
-  @media (min-width: 1920px) {
-    :global([data-scale='fixed']) .hero__planet {
-      left: calc(100% - 526px); /* x = 1394 in the 1920 frame */
-    }
-
-    :global([data-scale='fixed']) .hero__text {
-      max-width: 590px;
-    }
-
-    /* Button stays at y = 556 while the paragraph is 3 lines (420 + 72 + 64). */
-    :global([data-scale='fixed']) .hero__body :global(.hero__cta) {
-      margin-top: 64px;
-    }
-
-    :global([data-scale='fixed']) .hero__fire-left {
-      display: block;
     }
   }
 </style>

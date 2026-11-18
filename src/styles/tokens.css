@@ -143,18 +143,6 @@
 }
 
 /*
- * TEMPORARY comparison mode (owner's request): `<html data-scale="fixed">` restores the first
- * version — Figma 1440 values in plain px (no scaling) from 1200px up. Toggled by
- * components/dev/ScaleToggle.astro. Remove together with the toggle once a mode is chosen.
- */
-@media (min-width: 1200px) {
-  :root[data-scale='fixed'] {
-    --px: 1px;
-    --vw-px: 1px;
-  }
-}
-
-/*
  * Breakpoints (CSS custom properties cannot be used in media queries;
  * keep the canonical list here and use the literal values in @media rules).
  * Same structure as the live site:
