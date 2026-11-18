@@ -41,7 +41,7 @@
   --text-menu-label-mobile: 26px; /* (live) mobile menu top-level items, Bold */
 
   /* Line-heights that follow the font metrics */
-  --lh-display: normal;
+  --lh-display: 1.192; /* (live) mobile H1; = Figma 31px rows at 26px */
   --lh-caption: normal;
   --lh-nav-sub: normal;
   --lh-button: normal;
@@ -56,6 +56,7 @@
   --header-h: var(--header-h-mobile);
 
   /* ---------- Motion (durations, easings) ---------- */
+  --duration-fast: 0.2s; /* (live) button frame lines */
   --duration: 0.3s; /* (live) */
   --duration-slow: 0.6s; /* (live) */
   --ease: ease-in-out;
@@ -113,7 +114,6 @@
 
   /* Components */
   --btn-h: calc(40 * var(--px)); /* Button/Secondary/40 */
-  --btn-min-w: calc(140 * var(--px));
   --btn-pad-x: calc(25 * var(--px)); /* (live) */
 }
 
@@ -122,6 +122,7 @@
   :root {
     --px: 0.711111px;
     --header-h: var(--header-h-desktop);
+    --lh-display: 1.2; /* (live) */
   }
 }
 
@@ -130,7 +131,6 @@
   :root {
     --text-button: 14px; /* (live) */
     --btn-h: 40px; /* (live) */
-    --btn-min-w: 140px; /* Figma Button/Secondary/40 */
     --btn-pad-x: 25px; /* (live) */
   }
 }

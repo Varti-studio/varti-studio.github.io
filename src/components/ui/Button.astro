@@ -4,8 +4,10 @@
  * Variants map to Figma `Button/*` components. Add a new variant by extending
  * `Variant` and adding a `.btn--<name>` block below.
  *
- * - secondary: Figma `Button/Secondary/40` (white fill, black label).
- *   Hover: live-site behaviour (fill disappears, a 1px white frame is drawn around).
+ * - secondary: Figma `Button/Secondary/40` (white fill, black label), typography and size as on
+ *   the live site (Regular label, width from padding).
+ *   Hover = live-site animation: the fill disappears; the top and right lines are already there
+ *   (hidden by the fill), the bottom line grows from 50% to 100%, then the left line grows up.
  */
 import type { HTMLAttributes } from 'astro/types';
 
@@ -43,44 +45,56 @@ const classes = ['btn', `btn--${variant}`, className];
     font-family: var(--font-body);
     font-size: var(--text-button);
     line-height: var(--lh-button);
-    font-weight: var(--fw-semibold);
+    font-weight: var(--fw-regular); /* (live) */
     text-transform: uppercase;
     text-align: center;
     white-space: nowrap;
     cursor: pointer;
     transition:
-      background-color var(--duration) var(--ease),
-      color var(--duration) var(--ease);
+      background-color var(--duration),
+      color var(--duration);
   }
 
-  /* Animated 1px hairline frame (stays 1px at every width): top/bottom lines on .btn, left/right lines on .btn__label.
-     The label stays position: static, so its lines are positioned against .btn. */
+  /* 1px white frame (live). Top/bottom lines on .btn, left/right lines on .btn__label; the label
+     stays position: static, so its lines are positioned against .btn. Hairlines stay 1px. */
   .btn::before,
   .btn::after,
   .btn__label::before,
   .btn__label::after {
     content: '';
     position: absolute;
-    background-color: currentColor;
+    background-color: var(--color-white);
     transition:
-      width var(--duration) var(--ease),
-      height var(--duration) var(--ease);
+      width var(--duration-fast) linear,
+      height var(--duration-fast) linear;
   }
 
+  /* Top: always full width. */
   .btn::before {
     top: 0;
     left: 0;
-    width: 0;
+    width: 100%;
     height: 1px;
   }
 
+  /* Bottom: half width from the right; on leave it shrinks after the left line. */
   .btn::after {
     right: 0;
     bottom: 0;
-    width: 0;
+    width: 50%;
     height: 1px;
+    transition-delay: var(--duration-fast);
   }
 
+  /* Right: always full height. */
+  .btn__label::after {
+    top: 0;
+    right: 0;
+    width: 1px;
+    height: 100%;
+  }
+
+  /* Left: grows bottom-up after the bottom line. */
   .btn__label::before {
     left: 0;
     bottom: 0;
@@ -88,37 +102,18 @@ const classes = ['btn', `btn--${variant}`, className];
     height: 0;
   }
 
-  .btn__label::after {
-    right: 0;
-    top: 0;
-    width: 1px;
-    height: 0;
-  }
-
-  .btn:hover::before,
   .btn:hover::after {
     width: 100%;
-  }
-
-  .btn:hover .btn__label::before,
-  .btn:hover .btn__label::after {
-    height: 100%;
-  }
-
-  /* Draw order on hover: top + right, then bottom + left. */
-  .btn:hover::after,
-  .btn:hover .btn__label::before {
-    transition-delay: var(--duration);
-  }
-
-  .btn:hover::before,
-  .btn:hover .btn__label::after {
     transition-delay: 0s;
+  }
+
+  .btn:hover .btn__label::before {
+    height: 100%;
+    transition-delay: var(--duration-fast);
   }
 
   /* ---------- Variant: secondary (Button/Secondary/40) ---------- */
   .btn--secondary {
-    min-width: var(--btn-min-w);
     height: var(--btn-h);
     padding-inline: var(--btn-pad-x);
     background-color: var(--color-white);

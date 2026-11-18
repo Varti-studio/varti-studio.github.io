@@ -63,7 +63,7 @@ const { nextId = 'next' } = Astro.props;
   <div class="container hero__content">
     <h1 class="hero__title">
       <span class="hero__eyebrow">Creative UI/UX design studio</span>
-      <span class="hero__heading">We are worthy<br />of your<br />attention</span>
+      <span class="hero__heading">We are worthy<br />of your<br /><span class="hero__attention">attention</span></span>
     </h1>
 
     <div class="hero__body">
@@ -191,10 +191,15 @@ const { nextId = 'next' } = Astro.props;
     margin: 0;
   }
 
+  .hero {
+    /* Indent of the paragraph, the button and "ATTENTION" (live: one shared `gap-left`). */
+    --hero-indent: 56px;
+  }
+
   .hero__eyebrow {
     display: block;
     font-family: var(--font-body);
-    font-weight: var(--fw-regular);
+    font-weight: var(--fw-medium); /* (live) */
     font-size: var(--text-eyebrow);
     line-height: var(--lh-eyebrow);
     letter-spacing: var(--ls-eyebrow);
@@ -204,8 +209,7 @@ const { nextId = 'next' } = Astro.props;
 
   .hero__heading {
     display: block;
-    height: 93px; /* Figma text-box height; glyphs may overflow it, as in Figma */
-    margin-top: calc(16 * var(--px));
+    margin-top: 16px;
     font-family: var(--font-display);
     font-weight: var(--fw-black);
     font-size: var(--text-display-s);
@@ -214,9 +218,15 @@ const { nextId = 'next' } = Astro.props;
     text-align: left;
   }
 
+  /* Last line indented like the paragraph (live). */
+  .hero__attention {
+    display: inline-block;
+    margin-left: var(--hero-indent);
+  }
+
   .hero__body {
     margin-top: 24px;
-    padding-left: 56px;
+    padding-left: var(--hero-indent);
   }
 
   .hero__text {
@@ -299,12 +309,12 @@ const { nextId = 'next' } = Astro.props;
 
   /* Very small phones (live) */
   @media (max-width: 359px) {
-    .hero__heading {
-      font-size: 22px; /* (live) */
+    .hero {
+      --hero-indent: 25px; /* (live) */
     }
 
-    .hero__body {
-      padding-left: 25px; /* (live) */
+    .hero__heading {
+      font-size: 22px; /* (live) */
     }
   }
 
@@ -321,15 +331,18 @@ const { nextId = 'next' } = Astro.props;
       padding-top: calc(168 * var(--px));
     }
 
+    .hero {
+      --hero-indent: calc(105 * var(--px)); /* (live) 7.2918vw */
+    }
+
     .hero__heading {
-      height: calc(216 * var(--px));
+      margin-top: calc(28 * var(--px)); /* (live) eyebrow margin-bottom */
       max-width: calc(750 * var(--px));
       font-size: var(--text-display-l);
     }
 
     .hero__body {
-      margin-top: 0;
-      padding-left: calc(98 * var(--px));
+      margin-top: calc(32 * var(--px)); /* (live) heading margin-bottom */
     }
 
     .hero__text {
@@ -357,12 +370,16 @@ const { nextId = 'next' } = Astro.props;
   }
 
   @media (min-width: 661px) and (max-width: 768px) {
+    .hero {
+      --hero-indent: 60px; /* (live) */
+    }
+
     .hero__heading {
       font-size: 32px; /* (live) */
     }
 
     .hero__body {
-      padding-left: 60px; /* (live) */
+      margin-top: 16px; /* (live) */
     }
   }
 
