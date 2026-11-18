@@ -22,6 +22,7 @@
   --color-header-scrolled: rgb(24 24 24 / 0.9); /* (live) header background after scroll */
   --color-white-20: rgb(255 255 255 / 0.2); /* (live) button :active */
   --color-overlay: rgb(24 24 24 / 0.8); /* `dark_bg` over unselected project covers */
+  --color-grey-50: rgb(43 44 45 / 0.5); /* Color/Secondary/Grey at 50% (review card) */
 
   /* ---------- Typography: families ---------- */
   --font-body: 'Urbanist', system-ui, sans-serif;

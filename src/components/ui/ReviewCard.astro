@@ -1,0 +1,205 @@
+---
+/**
+ * Review card for the Home reviews slider
+ * (Figma qwFb1FZdeyem4FdRrPxkGT: desktop `review` 336:252, 555×300 / mobile 339:2007, 343×268).
+ *
+ * - `<figure>` = `<blockquote>` (review text) + `<figcaption>` (author, stars, platform).
+ * - Stars: Figma `Rate` (5 stars, 88×16), clipped to `rating / 5`; screen readers get
+ *   "Rated N out of 5" instead.
+ * - Platform logo links to the studio's profile on that platform (new tab). Clutch = Figma
+ *   `Review/Logo`; Trustpilot = live logo (no Figma variant).
+ * - Figma min height; a longer review grows the card. The slider stretches every card to the
+ *   tallest one (live).
+ * - Geometry unit `--u`: 1px on mobile, `--vw-px` from 661px — the card column scales with the
+ *   viewport on tablet like the live slider (38.54vw); equals `--px` from 1024.
+ */
+import { REVIEW_PLATFORMS, type Review } from '../../data/reviews';
+import quote from '../../assets/images/icon-quote.svg';
+import rate from '../../assets/images/rate-5.svg';
+
+type Props = Review;
+
+const { text, author, rating, platform, link } = Astro.props;
+const { name: platformName, logo } = REVIEW_PLATFORMS[platform];
+const lines = text.split('\n');
+---
+
+<figure class="review" style={`--rating: ${rating}`}>
+  <img
+    class="review__mark"
+    src={quote.src}
+    width={quote.width}
+    height={quote.height}
+    alt=""
+    aria-hidden="true"
+    draggable="false"
+  />
+
+  <blockquote class="review__text">
+    <p>{lines.map((line, i) => (i === 0 ? line : [<br />, line]))}</p>
+  </blockquote>
+
+  <figcaption class="review__caption">
+    <span class="review__author">
+      <span class="review__name">{author}</span>
+      <span class="review__rate">
+        <img src={rate.src} width={rate.width} height={rate.height} alt="" aria-hidden="true" draggable="false" />
+        <span class="visually-hidden">Rated {rating} out of 5</span>
+      </span>
+    </span>
+
+    <a
+      class="review__platform"
+      href={link}
+      target="_blank"
+      rel="noopener"
+      aria-label={`Varti Studio on ${platformName}`}
+      draggable="false"
+    >
+      <img
+        src={logo.src}
+        width={logo.width}
+        height={logo.height}
+        alt={platformName}
+        loading="lazy"
+        draggable="false"
+      />
+    </a>
+  </figcaption>
+</figure>
+
+<style>
+  /* ======================================================================
+     Base = mobile (Figma review 343×268)
+     ====================================================================== */
+  .review {
+    --u: 1px;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    height: 100%;
+    min-height: calc(268 * var(--u));
+    margin: 0;
+    padding: calc(68 * var(--u)) calc(24 * var(--u)) calc(33 * var(--u)) calc(40 * var(--u));
+    background: var(--color-grey-50);
+  }
+
+  .review__mark {
+    position: absolute;
+    top: calc(24 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(24 * var(--u));
+    height: calc(20 * var(--u));
+  }
+
+  .review__text {
+    margin: 0;
+  }
+
+  .review__text p {
+    margin: 0;
+    font-weight: var(--fw-light);
+    font-size: var(--text-body-m);
+    line-height: var(--lh-body-m);
+    color: var(--color-white);
+  }
+
+  /* Bottom row: author left, logo right, both centred (Figma). Min gap to the text: Figma's
+     text box → row distance (25 mobile / 32 desktop). */
+  .review__caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(16 * var(--u)); /* (our decision) long author names never touch the logo */
+    margin-top: auto;
+    padding-top: calc(25 * var(--u));
+  }
+
+  .review__author {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .review__name {
+    font-weight: var(--fw-semibold);
+    font-size: 16px;
+    line-height: 16px;
+    text-transform: uppercase;
+    color: var(--color-white);
+  }
+
+  .review__rate {
+    display: block;
+    width: calc(88px * var(--rating) / 5);
+    height: 16px;
+    overflow: hidden;
+  }
+
+  .review__rate img {
+    width: 88px;
+    max-width: none;
+    height: 16px;
+  }
+
+  .review__platform {
+    flex-shrink: 0;
+    display: block;
+  }
+
+  .review__platform img {
+    width: auto;
+    height: calc(46 * var(--u));
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661px (Figma review 555×300, design px)
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .review {
+      --u: var(--vw-px);
+
+      min-height: calc(300 * var(--u));
+      padding: calc(76 * var(--u)) calc(64 * var(--u)) calc(50 * var(--u));
+    }
+
+    .review__mark {
+      top: calc(32 * var(--u));
+      left: calc(33 * var(--u));
+    }
+
+    .review__caption {
+      padding-top: calc(32 * var(--u));
+    }
+
+    .review__author {
+      gap: calc(4 * var(--px));
+    }
+
+    .review__name {
+      font-size: calc(16 * var(--px));
+      line-height: calc(16 * var(--px));
+    }
+
+    .review__rate {
+      width: calc(88 * var(--px) * var(--rating) / 5);
+      height: calc(16 * var(--px));
+    }
+
+    .review__rate img {
+      width: calc(88 * var(--px));
+      height: calc(16 * var(--px));
+    }
+  }
+
+  /* Desktop: Figma body-l. Tablet keeps body-m 14/18 for readability (live: 14px). */
+  @media (min-width: 1024px) {
+    .review__text p {
+      font-size: var(--text-body-l);
+      line-height: var(--lh-body-l);
+    }
+  }
+</style>

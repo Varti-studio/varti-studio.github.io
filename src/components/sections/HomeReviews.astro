@@ -1,0 +1,433 @@
+---
+/**
+ * Home reviews — "Our customers love what we do"
+ * (Figma qwFb1FZdeyem4FdRrPxkGT: desktop `reviews` 336:251 in Home_page_desktop_1440_new,
+ * mobile `Reviews` 339:2003; the Starter-team original 5126:32365 is MCP rate-limited).
+ *
+ * - H2 + paragraph + Clutch badge on the left, slider on the right (stacked on mobile).
+ * - Reviews: the 8 live reviews (`data/reviews.ts`), one per slide, in `ui/ReviewCard.astro`.
+ * - Clutch badge: (owner) the live "Review us on Clutch" widget as a static SVG linking to the
+ *   Clutch profile — no external script.
+ * - Slider (owner: with ends, as Figma): arrows (>= 661px, shared `CarouselArrows`) disabled at
+ *   the first / last review; swipe / drag >= 40px = one step (our decision, same as projects).
+ *   No autoplay. Track moves by 100% per review, 0.5s ease (live slick `speed: 500`); every
+ *   card is as tall as the tallest one (live), so nothing jumps. Hidden reviews are `inert`.
+ * - Progress (Figma `Master/Progress_bar`, owner: live logic): 5 indicators, the active one
+ *   widens to 142. Reviews 1–2 → indicators 1–2, reviews 3…n-2 → indicator 3 with an orange
+ *   fill growing (s - 1) / (n - 4), reviews n-1, n → indicators 4–5. <= 5 reviews → one
+ *   indicator each. Visual only: the slides carry "N of M" for assistive tech.
+ * - From 661px the slider column scales with `--vw-px` (live: 38.54vw), = `--px` from 1024.
+ * - `fire` glows: desktop 336:250 (>= 661px), mobile 339:2040 (< 661px); decorative.
+ */
+import CarouselArrows from '../ui/CarouselArrows.astro';
+import ReviewCard from '../ui/ReviewCard.astro';
+import { CLUTCH_PROFILE, HOME_REVIEWS } from '../../data/reviews';
+import clutchBadge from '../../assets/images/clutch-review-us.svg';
+import fire from '../../assets/images/fire-reviews.svg';
+import fireMobile from '../../assets/images/fire-reviews-mobile.svg';
+
+interface Props {
+  id?: string;
+}
+
+const { id = 'reviews' } = Astro.props;
+
+const count = HOME_REVIEWS.length;
+const dots = Math.min(count, 5);
+---
+
+<section class="reviews" id={id} aria-labelledby="home-reviews-title" data-reviews>
+  <img
+    class="reviews__fire reviews__fire--desktop"
+    src={fire.src}
+    width={fire.width}
+    height={fire.height}
+    alt=""
+    aria-hidden="true"
+  />
+  <img
+    class="reviews__fire reviews__fire--mobile"
+    src={fireMobile.src}
+    width={fireMobile.width}
+    height={fireMobile.height}
+    alt=""
+    aria-hidden="true"
+  />
+
+  <div class="container reviews__inner">
+    <div class="reviews__intro">
+      <h2 class="reviews__title" id="home-reviews-title">Our customers<br />love what we do</h2>
+      <p class="reviews__lead">
+        We always appreciate any feedback from our clients. But what could be better than a
+        positive review from a happy customer?
+      </p>
+      <a
+        class="reviews__badge"
+        href={CLUTCH_PROFILE}
+        target="_blank"
+        rel="noopener"
+        aria-label="Varti Studio on Clutch"
+      >
+        <img
+          src={clutchBadge.src}
+          width={clutchBadge.width}
+          height={clutchBadge.height}
+          alt="Review us on Clutch"
+          loading="lazy"
+        />
+      </a>
+    </div>
+
+    <div class="reviews__slider">
+      <CarouselArrows
+        class="reviews__nav"
+        controls="reviews-track"
+        prevLabel="Previous review"
+        nextLabel="Next review"
+        prevDisabled={true}
+        nextDisabled={count < 2}
+      />
+
+      <div
+        class="reviews__stage"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Reviews"
+        data-stage
+      >
+        <ul
+          class="reviews__track"
+          id="reviews-track"
+          aria-live="polite"
+          style="--index: 0"
+          data-track
+        >
+          {
+            HOME_REVIEWS.map((review, i) => (
+              <li
+                class="reviews__slide"
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${i + 1} of ${count}`}
+                inert={i !== 0}
+              >
+                <ReviewCard {...review} />
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="reviews__progress" aria-hidden="true" data-progress>
+        {
+          Array.from({ length: dots }, (_, k) => (
+            <span class="reviews__dot" data-active={k === 0 ? '' : undefined}>
+              <span class="reviews__fill" />
+            </span>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ======================================================================
+     Base = mobile (Figma Reviews 375×664)
+     ====================================================================== */
+  .reviews {
+    position: relative;
+    overflow-x: clip; /* the glows bleed past the viewport */
+    padding-block: 56px;
+  }
+
+  .reviews__fire {
+    position: absolute;
+    max-width: none;
+    pointer-events: none;
+  }
+
+  /* Figma: 305×316 ellipse at (280, 22); blur bleed → 459.853×470.853 SVG at (202.56, -55.42).
+     Anchored to the right edge. */
+  .reviews__fire--mobile {
+    top: -55.42px;
+    right: -287.41px;
+    width: 459.853px;
+    height: 470.853px;
+  }
+
+  .reviews__fire--desktop {
+    display: none;
+  }
+
+  .reviews__inner {
+    position: relative; /* above the glows */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .reviews__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: var(--fw-black);
+    font-size: var(--text-display-s);
+    line-height: normal; /* Figma */
+    text-transform: uppercase;
+    color: var(--color-white);
+  }
+
+  .reviews__lead {
+    margin: 16px 0 0;
+    font-weight: var(--fw-light);
+    font-size: var(--text-body-m);
+    line-height: var(--lh-body-m);
+    color: var(--color-white-80);
+  }
+
+  /* (live) widget 270×45 + 2px white backing = 274×49. */
+  .reviews__badge {
+    display: block;
+    width: fit-content;
+    margin-top: 16px;
+  }
+
+  .reviews__badge img {
+    width: 274px;
+    height: 49px;
+  }
+
+  .reviews__slider {
+    --u: 1px;
+
+    display: grid;
+    margin-top: 32px;
+  }
+
+  .reviews__nav {
+    display: none;
+  }
+
+  .reviews__stage {
+    overflow: hidden;
+    touch-action: pan-y; /* horizontal swipes are handled by the script */
+    user-select: none;
+  }
+
+  .reviews__track {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    transform: translateX(calc(var(--index) * -100%));
+    transition: transform 0.5s ease; /* (live) slick speed 500 */
+  }
+
+  .reviews__slide {
+    flex: 0 0 100%;
+    min-width: 0;
+  }
+
+  /* Figma Master/Progress_bar: 4px items, gap 8, padding 4; active 142 wide. */
+  .reviews__progress {
+    display: flex;
+    gap: calc(8 * var(--u));
+    align-items: center;
+    justify-self: center;
+    margin-top: 40px; /* Figma: card bottom 556, bar frame (incl. padding) at 596 */
+    padding: calc(4 * var(--u));
+  }
+
+  .reviews__dot {
+    position: relative;
+    overflow: hidden;
+    width: calc(4 * var(--u));
+    height: calc(4 * var(--u));
+    border-radius: calc(2 * var(--u));
+    background: var(--color-grey);
+  }
+
+  .reviews__dot[data-active] {
+    width: calc(142 * var(--u));
+  }
+
+  /* Orange part (Rectangle_active): full on an active end indicator, `--fill` on the middle one. */
+  .reviews__fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0;
+    border-radius: calc(9 * var(--u));
+    background: var(--color-orange);
+    box-shadow: var(--shadow-orange);
+  }
+
+  /* (live) 0.3s width change. Only while switching: Chrome freezes a transitioned
+     viewport-unit width on window resize. */
+  .reviews__progress.is-moving .reviews__dot,
+  .reviews__progress.is-moving .reviews__fill {
+    transition: width var(--duration);
+  }
+
+  .reviews__dot[data-active] .reviews__fill {
+    width: var(--fill, 100%);
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661px (Figma reviews 1140×408, design px)
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .reviews {
+      padding-block: calc(140 * var(--px)) calc(100 * var(--px));
+    }
+
+    .reviews__fire--mobile {
+      display: none;
+    }
+
+    /* Figma: 392.79×390.96 ellipse at (1353.73, -84); bleed → 754.71×756.2 at (1172.77, -266.62).
+       Anchored to the right edge. */
+    .reviews__fire--desktop {
+      display: block;
+      top: calc(-266.62 * var(--px));
+      right: calc(-487.48 * var(--px));
+      width: calc(754.71 * var(--px));
+      height: calc(756.2 * var(--px));
+    }
+
+    .reviews__inner {
+      grid-template-columns: minmax(0, 1fr) calc(555 * var(--vw-px));
+      column-gap: calc(29 * var(--vw-px)); /* (live) 2.01vw — keeps the tablet heading on 2 lines */
+      align-items: start;
+    }
+
+    .reviews__title {
+      font-size: var(--text-display-m);
+    }
+
+    .reviews__lead {
+      max-width: calc(457 * var(--px));
+      margin-top: var(--space-24);
+      font-size: var(--text-body-l);
+      line-height: var(--lh-body-l);
+      color: var(--color-white);
+    }
+
+    .reviews__badge {
+      margin-top: var(--space-40);
+    }
+
+    .reviews__badge img {
+      width: calc(274 * var(--px));
+      height: calc(49 * var(--px));
+    }
+
+    .reviews__slider {
+      --u: var(--vw-px);
+
+      margin-top: 0;
+    }
+
+    /* Arrows top-right on the section's top line; card 72 below. */
+    .reviews__nav {
+      display: flex;
+      justify-self: end;
+    }
+
+    .reviews__stage {
+      margin-top: calc(40 * var(--px));
+    }
+
+    .reviews__progress {
+      margin-top: calc(24 * var(--u)); /* Figma: bar frame 24 below the card */
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reviews__track,
+    .reviews__progress.is-moving .reviews__dot,
+    .reviews__progress.is-moving .reviews__fill {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const SWIPE_MIN = 40; // px (our decision, as in projects)
+
+  document.querySelectorAll<HTMLElement>('[data-reviews]').forEach((section) => {
+    const stage = section.querySelector<HTMLElement>('[data-stage]');
+    const track = section.querySelector<HTMLElement>('[data-track]');
+    const progress = section.querySelector<HTMLElement>('[data-progress]');
+    const prev = section.querySelector<HTMLButtonElement>('[data-prev]');
+    const next = section.querySelector<HTMLButtonElement>('[data-next]');
+    if (!stage || !track || !progress || !prev || !next) return;
+
+    const slides = Array.from(track.children) as HTMLElement[];
+    const dots = Array.from(progress.children) as HTMLElement[];
+    const count = slides.length;
+    const last = count - 1;
+    let index = 0;
+
+    /* Live pagination: which indicator is active and how full its orange part is. */
+    const indicator = (s: number): { dot: number; fill: number } => {
+      if (count <= 5) return { dot: s, fill: 100 };
+      if (s < 2) return { dot: s, fill: 100 };
+      if (s > count - 3) return { dot: s - (count - 5), fill: 100 };
+      return { dot: 2, fill: ((s - 1) * 100) / (count - 4) };
+    };
+
+    let movingTimer = 0;
+
+    const go = (i: number) => {
+      index = Math.min(Math.max(i, 0), last);
+      progress.classList.add('is-moving');
+      clearTimeout(movingTimer);
+      movingTimer = window.setTimeout(() => progress.classList.remove('is-moving'), 400);
+      track.style.setProperty('--index', String(index));
+      slides.forEach((slide, k) => (slide.inert = k !== index));
+      prev.setAttribute('aria-disabled', String(index === 0));
+      next.setAttribute('aria-disabled', String(index === last));
+
+      const { dot, fill } = indicator(index);
+      dots.forEach((el, k) => {
+        el.toggleAttribute('data-active', k === dot);
+        el.style.setProperty('--fill', k === dot ? `${fill}%` : '');
+      });
+    };
+
+    prev.addEventListener('click', () => go(index - 1));
+    next.addEventListener('click', () => go(index + 1));
+
+    /* ---------- Swipe / drag: one step ---------- */
+    let start: { id: number; x: number; y: number } | null = null;
+    let suppressClick = false;
+
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      start = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    });
+
+    stage.addEventListener('pointerup', (e) => {
+      if (!start || e.pointerId !== start.id) return;
+      const dx = e.clientX - start.x;
+      const dy = e.clientY - start.y;
+      start = null;
+      if (Math.abs(dx) < SWIPE_MIN || Math.abs(dx) <= Math.abs(dy)) return;
+      go(index + (dx < 0 ? 1 : -1));
+      // A drag that ends on the platform logo must not open it.
+      suppressClick = true;
+      setTimeout(() => (suppressClick = false), 0);
+    });
+
+    stage.addEventListener('pointercancel', () => (start = null));
+
+    stage.addEventListener(
+      'click',
+      (e) => {
+        if (!suppressClick) return;
+        e.preventDefault();
+        suppressClick = false;
+      },
+      true,
+    );
+  });
+</script>
