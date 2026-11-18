@@ -1,4 +1,9 @@
 <svg width="56" height="56" viewBox="0 -0.034 56.068 56.068" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M30.1049 14.3174L18.181 41.8643H11.8845L0 14.3174H6.88673L15.2689 33.9938L23.7691 14.3174H30.1049Z" fill="white"/>
+<style>
+  .v { fill: #fff; }
+  /* Owner's decision: dark V (Color/Primary/Black) on light browser themes, where white is invisible. */
+  @media (prefers-color-scheme: light) { .v { fill: #181818; } }
+</style>
+<path class="v" d="M30.1049 14.3174L18.181 41.8643H11.8845L0 14.3174H6.88673L15.2689 33.9938L23.7691 14.3174H30.1049Z"/>
 <path d="M49.3777 41.8643H31.7083H25.1758L37.4538 14.3174H43.7503L56.0677 41.8643H49.3777ZM47.3796 37.1317L40.5627 20.5745L32.9636 37.1317H47.3796Z" fill="#F65933"/>
 </svg>

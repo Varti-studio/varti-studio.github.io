@@ -134,7 +134,7 @@ Statuses: `done` / `in progress` / `waiting for design`.
 | Project scaffold (Astro, routes, SEO, GTM, sitemap, robots, redirects) | done | Placeholder pages via `PlaceholderLayout` |
 | Design tokens (`tokens.css`) | in progress | Colors, type scale, layout, motion from block 1; fluid desktop scaling (>= 1024); extended per block |
 | Fonts | done | Urbanist (variable) + Encode Sans Expanded 900, self-hosted |
-| Favicon set | in progress | `public/favicon.svg` + `favicon-56.png` (56×56, Figma `Logo` component, owner's files; white V — invisible on light browser tabs, open question). Pending: apple-touch-icon 180×180 |
+| Favicon set | in progress | `public/favicon.svg` + `favicon-56.png` (56×56, Figma `Logo` component, owner's files). SVG: V is `#181818` on light browser themes via `prefers-color-scheme` (owner's decision); PNG fallback keeps the white V. Pending: apple-touch-icon 180×180 |
 | Header / navigation | done | `components/Header.astro`; dropdown/mobile menu/hover from live site |
 | Footer | waiting for design | |
 | Inquiry form (+ "Thanks for your application" state) | waiting for design | `PUBLIC_FORM_ENDPOINT` |
