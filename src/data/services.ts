@@ -81,3 +81,30 @@ export const NAV_SERVICES: ReadonlyArray<{ label: string; slug: ServiceSlug }> =
   { label: '2D & 3D Animation', slug: '2d-3d-animation' },
   { label: 'White Label', slug: 'white-label' },
 ];
+
+const servicePath = (slug: ServiceSlug) => `/${slug}`;
+
+/**
+ * Home "Let's create something amazing" block (Figma services 336:167 / mobile 339:1964).
+ * Labels as in Figma (uppercase via CSS). Order = desktop rows; `rowEnd` ends a desktop row.
+ * `mobileOrder` = position in the mobile column (Figma mobile frame follows the nav order).
+ */
+export const HOME_SERVICES: ReadonlyArray<{
+  label: string;
+  href: string;
+  rowEnd?: boolean;
+  mobileOrder: number;
+}> = [
+  { label: 'Website', href: servicePath('website-design-services'), mobileOrder: 1 },
+  { label: 'Mobile App', href: servicePath('mobile-application-design'), mobileOrder: 2 },
+  { label: 'Web app', href: servicePath('web-application-design'), rowEnd: true, mobileOrder: 3 },
+  { label: 'Animation', href: servicePath('2d-3d-animation'), mobileOrder: 7 },
+  { label: 'White label', href: servicePath('white-label'), rowEnd: true, mobileOrder: 8 },
+  { label: 'Branding', href: servicePath('branding-and-identity'), mobileOrder: 4 },
+  { label: 'Illustration', href: servicePath('graphics-and-illustration'), mobileOrder: 5 },
+  { label: 'UX Expertise', href: servicePath('user-experience-expertise'), rowEnd: true, mobileOrder: 6 },
+  // TODO: Webflow / AI Visual Content / AI Engineering have no pages yet — link to /contacts until they exist.
+  { label: 'Webflow', href: '/contacts', mobileOrder: 9 },
+  { label: 'AI Visual Content', href: '/contacts', rowEnd: true, mobileOrder: 10 },
+  { label: 'AI engineering', href: '/contacts', rowEnd: true, mobileOrder: 11 },
+];

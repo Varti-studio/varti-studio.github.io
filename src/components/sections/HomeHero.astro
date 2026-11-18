@@ -13,7 +13,8 @@
  * - Mobile (< 661px): `--px` is 1px, mobile frame values; <= 359px: 22px heading, 25px indent (live).
  * - Planet + orbit from 481px, scaled with the viewport (`--vw-px`); glows up to 480px (live).
  * - Left glow ("spot") from 481px, like the live banner video: Figma `fire-left` from the
- *   1440 frame (qwFb1FZdeyem4FdRrPxkGT 336:198), scaled with the viewport.
+ *   1440 frame (qwFb1FZdeyem4FdRrPxkGT 336:198), scaled with the viewport; it is not clipped
+ *   at the hero bottom and spills into the Services section (owner).
  * - "Scroll down" arrow bobs constantly (live `MoveUpDown`: 4s, up 20% and back).
  * - Planet/orbit static for now; their animation is a separate task.
  */
@@ -37,10 +38,12 @@ const { nextId = 'next' } = Astro.props;
 ---
 
 <section class="hero">
+  <!-- Outside `.hero__fx`: not clipped at the hero bottom, spills into Services (owner). -->
+  <img class="hero__fire-left" src={fireLeft.src} width={fireLeft.width} height={fireLeft.height} alt="" aria-hidden="true" />
+
   <div class="hero__fx" aria-hidden="true">
     <img class="hero__fire hero__fire--1" src={fire1.src} width={fire1.width} height={fire1.height} alt="" />
     <img class="hero__fire hero__fire--2" src={fire2.src} width={fire2.width} height={fire2.height} alt="" />
-    <img class="hero__fire-left" src={fireLeft.src} width={fireLeft.width} height={fireLeft.height} alt="" />
 
     <div class="hero__planet">
       <img class="hero__orbit" src={orbit.src} width={orbit.width} height={orbit.height} alt="" />
@@ -94,13 +97,16 @@ const { nextId = 'next' } = Astro.props;
   .hero {
     position: relative;
     height: 661px;
-    overflow: hidden;
+    /* Horizontal clip only: the `fire-left` glow may run on below the hero (owner). */
+    overflow-x: clip;
     background-color: var(--color-black);
   }
 
+  /* Planet + mobile glows stay clipped to the hero box. */
   .hero__fx {
     position: absolute;
     inset: 0;
+    overflow: hidden;
     pointer-events: none;
   }
 
@@ -125,10 +131,12 @@ const { nextId = 'next' } = Astro.props;
   /* Left spot (>= 481px). Figma 1440 frame `Home_page_desktop_1440_new` (qwFb1FZdeyem4FdRrPxkGT
      336:198), page-level `fire-left`: ellipse 345.07×284.18, centre (46.714, 563.449),
      rotation 166.016° (CSS -166.016deg); SVG 616.897×556.005 with opacity/blur inside.
-     Scaled with the viewport (`--vw-px`), like the live banner video; clipped at the hero bottom. */
+     Scaled with the viewport (`--vw-px`), like the live banner video; not clipped at the hero
+     bottom — runs on into Services, as in the page frame (owner). */
   .hero__fire-left {
     display: none;
     position: absolute;
+    pointer-events: none;
     left: calc(-261.734 * var(--vw-px)); /* 46.714 - 308.448 */
     top: calc(285.447 * var(--vw-px)); /* 563.449 - 278.002 */
     width: calc(616.897 * var(--vw-px));

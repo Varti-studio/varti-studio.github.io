@@ -1,0 +1,182 @@
+---
+/**
+ * Home services — "Let's create something amazing"
+ * (Figma qwFb1FZdeyem4FdRrPxkGT: desktop `services` 336:167, mobile `Services` 339:1964).
+ *
+ * - Caption is the section's H2 (styled as in Figma).
+ * - One <ul>, one <li> + <a> per service; slashes are decorative (aria-hidden).
+ * - Desktop rows exactly as in Figma: DOM order = desktop rows, an empty aria-hidden
+ *   `.services__break` <li> after each row forces the line break.
+ * - Mobile: one centred column in the mobile-frame order (= nav order) via CSS `order`; no slashes.
+ * - Rows from 661px scale with the viewport (`--vw-px`, = `--px` from 1024) so the composition
+ *   stays intact on tablet (our decision); caption/paddings use `--px` like the rest of tablet.
+ * - <= 359px: names 22px so "AI VISUAL CONTENT" fits (our decision, like the hero heading).
+ * - Hover / :focus-visible: orange name, colour transition (Figma hover on MOBILE APP / BRANDING).
+ * - Transparent background: the hero `fire-left` glow spills over the top of this section.
+ * - TODO: Webflow / AI Visual Content / AI Engineering link to /contacts until their pages exist
+ *   (see `HOME_SERVICES` in data/services.ts).
+ */
+import { HOME_SERVICES } from '../../data/services';
+import slash from '../../assets/images/slash.svg';
+
+interface Props {
+  id?: string;
+}
+
+const { id = 'services' } = Astro.props;
+---
+
+<section class="services" id={id} aria-labelledby="home-services-title">
+  <div class="container">
+    <h2 class="services__title" id="home-services-title">Let’s create something amazing</h2>
+
+    <ul class="services__list">
+      {
+        HOME_SERVICES.map((item) => (
+          <>
+            <li class="services__item" style={`--m-order: ${item.mobileOrder}`}>
+              <a class="services__link" href={item.href}>
+                {item.label}
+              </a>
+              {!item.rowEnd && (
+                <span class="services__slash" aria-hidden="true">
+                  <img src={slash.src} width={slash.width} height={slash.height} alt="" />
+                </span>
+              )}
+            </li>
+            {item.rowEnd && <li class="services__break" aria-hidden="true" />}
+          </>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* ======================================================================
+     Base = mobile (Figma Services 375×853)
+     ====================================================================== */
+  .services {
+    position: relative; /* paints above the hero glow that spills into this section */
+    padding-block: 56px;
+    text-align: center;
+  }
+
+  .services__title {
+    margin: 0;
+    font-family: var(--font-body);
+    font-weight: var(--fw-light);
+    font-size: var(--text-body-m);
+    line-height: var(--lh-body-m);
+    color: var(--color-white-80);
+  }
+
+  .services__list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    margin: 40px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .services__item {
+    display: flex;
+    align-items: center;
+    order: var(--m-order);
+  }
+
+  .services__link {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-weight: var(--fw-black);
+    font-size: var(--text-display-s);
+    line-height: normal; /* Figma */
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--color-white);
+    text-decoration: none;
+    transition: color var(--duration) var(--ease);
+  }
+
+  .services__link:hover,
+  .services__link:focus-visible {
+    color: var(--color-orange);
+  }
+
+  .services__slash,
+  .services__break {
+    display: none;
+  }
+
+  /* Very small phones (our decision) */
+  @media (max-width: 359px) {
+    .services__link {
+      font-size: 22px;
+    }
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661px (Figma services 1440×644).
+     Rows use `--vw-px`; caption and paddings use `--px`.
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .services {
+      padding-top: calc(80 * var(--px));
+      padding-bottom: calc(40 * var(--px));
+    }
+
+    .services__title {
+      font-size: var(--text-body-l);
+      line-height: calc(20 * var(--px));
+      color: var(--color-white);
+    }
+
+    /* Row gap 40 split into item margins, so the zero-height breaks add no extra space. */
+    .services__list {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0 calc(40 * var(--vw-px));
+      margin-top: calc(64 * var(--px) - 20 * var(--vw-px));
+      margin-bottom: calc(-20 * var(--vw-px));
+    }
+
+    .services__item {
+      order: 0;
+      gap: calc(40 * var(--vw-px));
+      height: calc(56 * var(--vw-px));
+      margin-block: calc(20 * var(--vw-px));
+    }
+
+    .services__link {
+      font-size: calc(36 * var(--vw-px));
+      line-height: calc(40 * var(--vw-px));
+    }
+
+    .services__break {
+      display: block;
+      flex-basis: 100%;
+      height: 0;
+    }
+
+    /* Figma: 32×56 frame, SVG (with its stroke) overhangs by 1.0233 on each side. */
+    .services__slash {
+      display: block;
+      position: relative;
+      flex: none;
+      width: calc(32 * var(--vw-px));
+      height: calc(56 * var(--vw-px));
+    }
+
+    .services__slash img {
+      position: absolute;
+      left: calc(-1.0233 * var(--vw-px));
+      top: calc(-1.0233 * var(--vw-px));
+      width: calc(34.0466 * var(--vw-px));
+      height: calc(58.0466 * var(--vw-px));
+      max-width: none;
+    }
+  }
+</style>

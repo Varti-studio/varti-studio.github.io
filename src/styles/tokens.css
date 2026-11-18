@@ -17,6 +17,7 @@
   --color-red: #ff5959; /* Color/Secondary/Red */
   --color-grey: #2b2c2d; /* Color/Secondary/Grey */
   --color-white-60: rgb(255 255 255 / 0.6); /* Opasity/White_60 */
+  --color-white-80: rgb(255 255 255 / 0.8); /* 80% (mobile services caption) */
   --color-orbit: #3c3a3a; /* Orbit ring stroke (main_banner) */
   --color-header-scrolled: rgb(24 24 24 / 0.9); /* (live) header background after scroll */
   --color-white-20: rgb(255 255 255 / 0.2); /* (live) button :active */

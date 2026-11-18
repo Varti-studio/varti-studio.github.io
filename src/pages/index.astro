@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeHero from '../components/sections/HomeHero.astro';
+import HomeServices from '../components/sections/HomeServices.astro';
 ---
 
 <BaseLayout
@@ -8,8 +9,7 @@ import HomeHero from '../components/sections/HomeHero.astro';
   description="Get in touch with an outstanding design agency from Ukraine in Canada ✅ Take advantage of the best contemporary UI/UX practices and partner with true masters of their craft"
 >
   <main>
-    <HomeHero nextId="next" />
-    <!-- TODO(figma): block 2 section goes here and takes over id="next". -->
-    <div id="next"></div>
+    <HomeHero nextId="services" />
+    <HomeServices id="services" />
   </main>
 </BaseLayout>
