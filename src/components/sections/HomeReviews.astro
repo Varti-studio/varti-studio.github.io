@@ -10,7 +10,7 @@
  *   Clutch profile — no external script.
  * - Slider (owner: with ends, as Figma): arrows (>= 661px, shared `CarouselArrows`) disabled at
  *   the first / last review; swipe / drag >= 40px = one step (our decision, same as projects).
- *   No autoplay. Track moves by 100% per review, 0.5s ease (live slick `speed: 500`); every
+ *   Autoplay 6s (live, owner), paused on hover / focus / off screen. Track moves by 100% per review, 0.5s ease (live slick `speed: 500`); every
  *   card is as tall as the tallest one (live), so nothing jumps. Hidden reviews are `inert`.
  * - Progress (Figma `Master/Progress_bar`, owner: live logic): 5 indicators, the active one
  *   widens to 142. Reviews 1–2 → indicators 1–2, reviews 3…n-2 → indicator 3 with an orange
@@ -352,6 +352,7 @@ const dots = Math.min(count, 5);
 
 <script>
   const SWIPE_MIN = 40; // px (our decision, as in projects)
+  const AUTOPLAY_MS = 6000; // (live) slick autoplaySpeed, owner approved
 
   document.querySelectorAll<HTMLElement>('[data-reviews]').forEach((section) => {
     const stage = section.querySelector<HTMLElement>('[data-stage]');
@@ -394,8 +395,65 @@ const dots = Math.min(count, 5);
       });
     };
 
-    prev.addEventListener('click', () => go(index - 1));
-    next.addEventListener('click', () => go(index + 1));
+    /* ---------- Autoplay (live 6s, owner) ----------
+       Next review every 6s; after the last one back to the first (slider has ends).
+       Paused while the section is off screen, the tab is hidden, the pointer is over the
+       slider or focus is inside it (our decision, WCAG 2.2.2); off under reduced motion.
+       Any manual step restarts the 6s. While it runs the track is not a live region. */
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let timer = 0;
+    let visible = false;
+    let hovered = false;
+    let focused = false;
+
+    const canPlay = () =>
+      !reduceMotion.matches && visible && !hovered && !focused && !document.hidden && count > 1;
+
+    const schedule = () => {
+      clearTimeout(timer);
+      const play = canPlay();
+      track.setAttribute('aria-live', play ? 'off' : 'polite');
+      if (play) timer = window.setTimeout(() => {
+        go(index === last ? 0 : index + 1);
+        schedule();
+      }, AUTOPLAY_MS);
+    };
+
+    const step = (i: number) => {
+      go(i);
+      schedule();
+    };
+
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      schedule();
+    }).observe(stage);
+    document.addEventListener('visibilitychange', schedule);
+    reduceMotion.addEventListener('change', schedule);
+
+    const slider = stage.parentElement ?? stage;
+    slider.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse') return; // touch: no hover pause
+      hovered = true;
+      schedule();
+    });
+    slider.addEventListener('pointerleave', () => {
+      hovered = false;
+      schedule();
+    });
+    slider.addEventListener('focusin', (e) => {
+      // Keyboard focus only: a mouse click on an arrow must not stop the autoplay.
+      focused = (e.target as HTMLElement).matches(':focus-visible');
+      schedule();
+    });
+    slider.addEventListener('focusout', (e) => {
+      if (slider.contains(e.relatedTarget as Node | null)) return;
+      focused = false;
+      schedule();
+    });
+
+    prev.addEventListener('click', () => step(index - 1));
+    next.addEventListener('click', () => step(index + 1));
 
     /* ---------- Swipe / drag: one step ---------- */
     let start: { id: number; x: number; y: number } | null = null;
@@ -412,7 +470,7 @@ const dots = Math.min(count, 5);
       const dy = e.clientY - start.y;
       start = null;
       if (Math.abs(dx) < SWIPE_MIN || Math.abs(dx) <= Math.abs(dy)) return;
-      go(index + (dx < 0 ? 1 : -1));
+      step(index + (dx < 0 ? 1 : -1));
       // A drag that ends on the platform logo must not open it.
       suppressClick = true;
       setTimeout(() => (suppressClick = false), 0);
