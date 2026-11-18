@@ -5,8 +5,8 @@
  * Projects, order and covers come from the live home carousel (owner's decision), not from the
  * Figma covers. Live order with `initialSlide: 3` → Bookish is selected by default.
  * Live home links point to unpublished WP posts (404), so internal links use the public case
- * slugs; "Happy New Year" and "Interior design studio" have no public case → Behance
- * (TODO: exact gallery URLs).
+ * slugs; "Happy New Year" and "Interior design studio" have no public case → their Behance
+ * galleries (owner). Their alt types follow the Behance titles.
  * Covers: live originals, 1616×1616 (≥ 2× the 480px selected size).
  * `type` completes the alt: "<name> - <type>".
  */
@@ -17,8 +17,6 @@ import neobank from '../assets/images/projects/neobank.jpg';
 import bookish from '../assets/images/projects/bookish.jpg';
 import watchStore from '../assets/images/projects/watch-store.jpg';
 import interiorDesignStudio from '../assets/images/projects/interior-design-studio.jpg';
-
-const BEHANCE = 'https://www.behance.net/varti-studio';
 
 export type HomeProject = {
   name: string;
@@ -31,7 +29,12 @@ export type HomeProject = {
 
 export const HOME_PROJECTS: HomeProject[] = [
   { name: 'Healhub', type: 'medicine search mobile app design', slug: 'healhub', cover: healhub },
-  { name: 'Happy New Year', type: 'holiday 3D illustration', href: BEHANCE, cover: happyNewYear },
+  {
+    name: 'Happy New Year',
+    type: 'graphic design and 3D motion',
+    href: 'https://www.behance.net/gallery/187725261/Happy-New-Year-Graphic-Design-3d-Motion',
+    cover: happyNewYear,
+  },
   { name: 'NeoBank', type: 'banking web app design', slug: 'neobank-2', cover: neobank },
   { name: 'Bookish', type: 'reader mobile app design', slug: 'bookish', cover: bookish },
   {
@@ -42,8 +45,8 @@ export const HOME_PROJECTS: HomeProject[] = [
   },
   {
     name: 'Interior design studio',
-    type: 'website design',
-    href: BEHANCE,
+    type: 'studio website UX/UI design',
+    href: 'https://www.behance.net/gallery/183580107/Interior-Design-UXUI-Design-Studio-Website-Design',
     cover: interiorDesignStudio,
   },
 ];
