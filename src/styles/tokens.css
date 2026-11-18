@@ -129,7 +129,7 @@
   --btn-h: calc(40 * var(--px)); /* Button/Secondary/40 */
   --btn-pad-x: calc(25 * var(--px)); /* (live) */
   --btn-w-border: calc(107 * var(--px)); /* Button/Primary/Border: fixed width, label centred */
-  --btn-w-contact: calc(142 * var(--px)); /* footer "Contact us" (Button/Primary/Border 142×40) */
+  --btn-w-contact: calc(140 * var(--px)); /* footer "Contact us" 140×40 (owner; Figma 142) */
 }
 
 /* Tablet: desktop layout frozen at the 1024 size (live). */
@@ -148,7 +148,7 @@
     --btn-h: 40px; /* (live) */
     --btn-pad-x: 25px; /* (live) */
     --btn-w-border: 107px; /* follows the fixed 14px label (our decision) */
-    --btn-w-contact: 142px; /* follows the fixed 14px label (our decision) */
+    --btn-w-contact: 140px; /* follows the fixed 14px label (our decision) */
     --text-body-s: 14px; /* (live) footer bottom bar stays 14px below 1024 */
   }
 }
