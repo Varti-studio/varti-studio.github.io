@@ -19,7 +19,8 @@
  *   (live `focusOnSelect`). Keyboard focus on a card selects it (our decision). Swipe / drag
  *   moves one step (our decision; mobile has no arrows in Figma).
  * - "View all" (`Button/Primary/Border`) → /projects (owner; live goes to Behance).
- * - Mobile `fire` glow (339:1989), decorative, < 661px only.
+ * - Glows (decorative): mobile `fire` (339:1989) < 661px; desktop/tablet page-level `fire`
+ *   (336:142, Home_page_desktop_1440_new) >= 661px, behind the title, may spill above the block.
  */
 import { getCollection } from 'astro:content';
 import Button from '../ui/Button.astro';
@@ -27,6 +28,7 @@ import CarouselArrows from '../ui/CarouselArrows.astro';
 import ProjectCard from '../ui/ProjectCard.astro';
 import { HOME_PROJECTS, HOME_PROJECTS_INITIAL } from '../../data/projects';
 import fire from '../../assets/images/fire-projects-mobile.svg';
+import spot from '../../assets/images/fire-projects.svg';
 
 interface Props {
   id?: string;
@@ -62,6 +64,14 @@ const initial = count + HOME_PROJECTS_INITIAL;
     src={fire.src}
     width={fire.width}
     height={fire.height}
+    alt=""
+    aria-hidden="true"
+  />
+  <img
+    class="projects__spot"
+    src={spot.src}
+    width={spot.width}
+    height={spot.height}
     alt=""
     aria-hidden="true"
   />
@@ -124,6 +134,10 @@ const initial = count + HOME_PROJECTS_INITIAL;
     height: 234.418px;
     max-width: none;
     pointer-events: none;
+  }
+
+  .projects__spot {
+    display: none;
   }
 
   .projects__inner {
@@ -194,6 +208,19 @@ const initial = count + HOME_PROJECTS_INITIAL;
 
     .projects__fire {
       display: none;
+    }
+
+    /* Figma 336:142: 535×290 ellipse at (-250, -28) relative to the block; blur bleed
+       135.914 → 806.828×561.828 SVG at (-385.914, -163.914). Left-anchored like the frame. */
+    .projects__spot {
+      display: block;
+      position: absolute;
+      top: calc(-163.914 * var(--px));
+      left: calc(-385.914 * var(--px));
+      width: calc(806.828 * var(--px));
+      height: calc(561.828 * var(--px));
+      max-width: none;
+      pointer-events: none;
     }
 
     .projects__inner {
