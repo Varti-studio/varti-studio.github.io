@@ -106,6 +106,7 @@ const Rate = RATES[rating - 1];
   }
 
   .review__text {
+    max-width: 520px; /* line length on large phones (our decision; no effect at 375) */
     margin: 0;
   }
 
@@ -197,6 +198,14 @@ const Rate = RATES[rating - 1];
     .review__rate {
       width: calc(88 * var(--px));
       height: calc(16 * var(--px));
+    }
+  }
+
+  /* Tablet: name 14px readability floor (our decision; 16 design px = 11.4px). */
+  @media (min-width: 661px) and (max-width: 1023.98px) {
+    .review__name {
+      font-size: 14px;
+      line-height: 16px;
     }
   }
 

@@ -213,6 +213,27 @@ for (const post of POSTS) {
       margin-top: calc(80 * var(--px)); /* cards bottom 5851 → 5931 */
     }
 
+    /* Small tablet 661–768: three columns are too narrow for the titles (3-line clamp cuts
+       them) → the mobile scroller with 280px cards, bleeding to the viewport edge
+       (our decision). */
+    @media (max-width: 768px) {
+      .blog__track {
+        margin-inline-end: calc((100% - 100vw) / 2);
+        padding-inline-end: calc((100vw - 100%) / 2);
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+      }
+
+      .blog__list {
+        display: flex;
+        width: max-content;
+      }
+
+      .blog__item {
+        width: 280px;
+      }
+    }
+
     /* Figma 336:346: 148×148 ellipse at page (706, 5938); blur bleed 135.914 → 419.828 SVG at
        page (570.086, 5802.086) = 770.086 below the section top (incl. the 200 padding),
        149.914 left of the page centre. Centre-anchored, like the button above it. */

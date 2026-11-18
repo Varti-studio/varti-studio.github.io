@@ -572,6 +572,14 @@ const servicesCurrent = services.some((s) => isCurrent(s.href));
     }
   }
 
+  /* Tablet: labels use the 14 / 11px readability floors (tokens) → links size to their text
+     instead of the fixed 68-design-px tab (our decision). */
+  @media (min-width: 661px) and (max-width: 1023.98px) {
+    .site-nav__link {
+      width: auto;
+    }
+  }
+
   /* ======================================================================
      Small tablet 661–768px: live-site tweaks so the full nav fits
      ====================================================================== */

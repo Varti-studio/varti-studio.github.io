@@ -198,6 +198,15 @@ const initial = count + HOME_PROJECTS_INITIAL;
     margin-top: 48px;
   }
 
+  /* Large mobile 481–660: cards scale with the viewport (our decision; = ProjectCard). */
+  @media (min-width: 481px) and (max-width: 660.98px) {
+    .projects__stage {
+      --card: calc(130 / 375 * 100vw);
+      --card-selected: calc(204 / 375 * 100vw);
+      --gap: calc(12 / 375 * 100vw);
+    }
+  }
+
   /* ======================================================================
      Tablet + desktop >= 661px (Figma projects 1440×754, design px)
      ====================================================================== */

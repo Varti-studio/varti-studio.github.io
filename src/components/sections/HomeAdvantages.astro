@@ -168,6 +168,16 @@ const { id = 'advantages' } = Astro.props;
     color: var(--color-white-80);
   }
 
+  /* Large mobile 481–660: two columns instead of very long single-column lines
+     (our decision). */
+  @media (min-width: 481px) and (max-width: 660.98px) {
+    .advantages__list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 40px 24px;
+    }
+  }
+
   /* (live) `.title-3` at <= 359px: keeps the heading on 2 lines. */
   @media (max-width: 359.98px) {
     .advantages__title {
@@ -236,11 +246,17 @@ const { id = 'advantages' } = Astro.props;
     }
   }
 
-  /* Tablet only: the live site keeps the description readable (14px / 1.5). */
+  /* Tablet only: description 14 / 21 (live; = the tablet `--text-body-l` floor). Four columns
+     of 14px text are too narrow below 1024 → 2 × 2 grid, full-width descriptions
+     (our decision). */
   @media (min-width: 661px) and (max-width: 1023.98px) {
+    .advantages__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 48px calc(60 * var(--px));
+    }
+
     .advantages__text {
-      font-size: 14px; /* (live) */
-      line-height: 21px; /* (live) */
+      max-width: 340px;
     }
   }
 </style>

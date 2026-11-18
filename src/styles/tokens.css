@@ -150,6 +150,22 @@
     --btn-w-border: 107px; /* follows the fixed 14px label (our decision) */
     --btn-w-contact: 140px; /* follows the fixed 14px label (our decision) */
     --text-body-s: 14px; /* (live) footer bottom bar stays 14px below 1024 */
+
+    /* Readability floors (our decision, owner asked for our own tablet adaptive): the frozen
+       0.711 scale made body text 11.4px and small labels 8.5px. Layout stays frozen. */
+    --text-body-l: 14px;
+    --lh-body-l: 21px;
+    --text-eyebrow: 12px;
+    --lh-eyebrow: 16px;
+    --text-caption: 12px;
+    --text-nav-label: 14px;
+    --lh-nav-label: 18px;
+    --text-nav-sub: 11px;
+    --text-title-s: 16px;
+    --lh-title-s: 20px;
+    --text-contact: 16px;
+    --lh-contact: 20px;
+    --text-menu-item: 16px;
   }
 }
 

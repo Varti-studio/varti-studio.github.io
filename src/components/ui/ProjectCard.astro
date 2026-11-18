@@ -49,7 +49,7 @@ const { name, type, href, external = false, cover, selected = false, clone = fal
       src={cover}
       alt={clone ? '' : `${name} - ${type}`}
       widths={[204, 264, 408, 528, 960, 1280, 1616]}
-      sizes="(min-width: 1024px) 33.3333vw, (min-width: 661px) 342px, 204px"
+      sizes="(min-width: 1024px) 33.3333vw, (min-width: 661px) 342px, (min-width: 481px) 54.4vw, 204px"
       loading="lazy"
       draggable="false"
     />
@@ -112,6 +112,15 @@ const { name, type, href, external = false, cover, selected = false, clone = fal
   /* The card is fully visible; draw the focus ring inside so neighbours never cover it. */
   .project__link:focus-visible {
     outline-offset: -2px;
+  }
+
+  /* Large mobile 481–660: the 375 frame scales with the viewport so the strip is not mostly
+     empty (our decision; exactly Figma at 375). Keep in sync with HomeProjects `.projects__stage`. */
+  @media (min-width: 481px) and (max-width: 660.98px) {
+    .project {
+      --size: calc(130 / 375 * 100vw);
+      --size-selected: calc(204 / 375 * 100vw);
+    }
   }
 
   /* Tablet + desktop (Figma 1440, design px): 264 → 480. */
