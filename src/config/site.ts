@@ -10,4 +10,8 @@ export const SITE = {
   defaultDescription:
     'Get in touch with an outstanding design agency from Ukraine in Canada ✅ Take advantage of the best contemporary UI/UX practices and partner with true masters of their craft',
   gtmId: 'GTM-P77B255',
+  /** Contacts (footer "Get in touch", Organization JSON-LD) — live site. */
+  email: 'info@varti-studio.com',
+  location: 'Ukraine',
+  addressCountry: 'UA',
 } as const;

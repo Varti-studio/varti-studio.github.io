@@ -24,6 +24,7 @@
   --color-overlay: rgb(24 24 24 / 0.8); /* `dark_bg` over unselected project covers */
   --color-grey-50: rgb(43 44 45 / 0.5); /* Color/Secondary/Grey at 50% (review card) */
   --color-white-03: rgb(255 255 255 / 0.03); /* banner fill (AI Visuals adv_2.1) */
+  --color-silver-02: rgb(217 217 217 / 0.02); /* #D9D9D9 at 2% (footer Place_for_animation circle) */
 
   /* ---------- Typography: families ---------- */
   --font-body: 'Urbanist', system-ui, sans-serif;
@@ -103,6 +104,9 @@
   --text-nav-sub: calc(12 * var(--px)); /* Regular */
   --text-menu-item: calc(18 * var(--px)); /* (live) Services dropdown / mobile submenu, Medium */
   --text-button: calc(14 * var(--px)); /* SemiBold, uppercase */
+  --text-contact: calc(20 * var(--px)); /* footer email / location value, Regular */
+  --lh-contact: calc(22 * var(--px)); /* footer email / location label + value */
+  --text-body-s: calc(14 * var(--px)); /* footer copyright (Light) / legal links (Regular) */
 
   /* Spacing */
   --space-2: calc(2 * var(--px));
@@ -125,6 +129,7 @@
   --btn-h: calc(40 * var(--px)); /* Button/Secondary/40 */
   --btn-pad-x: calc(25 * var(--px)); /* (live) */
   --btn-w-border: calc(107 * var(--px)); /* Button/Primary/Border: fixed width, label centred */
+  --btn-w-contact: calc(142 * var(--px)); /* footer "Contact us" (Button/Primary/Border 142×40) */
 }
 
 /* Tablet: desktop layout frozen at the 1024 size (live). */
@@ -143,6 +148,8 @@
     --btn-h: 40px; /* (live) */
     --btn-pad-x: 25px; /* (live) */
     --btn-w-border: 107px; /* follows the fixed 14px label (our decision) */
+    --btn-w-contact: 142px; /* follows the fixed 14px label (our decision) */
+    --text-body-s: 14px; /* (live) footer bottom bar stays 14px below 1024 */
   }
 }
 

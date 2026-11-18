@@ -19,6 +19,7 @@
 import type { ImageMetadata } from 'astro';
 import clutchLogo from '../assets/images/logo-clutch.svg';
 import trustpilotLogo from '../assets/images/logo-trustpilot.svg';
+import { socialUrl } from './socials';
 
 export type ReviewPlatform = 'clutch' | 'trustpilot';
 
@@ -27,13 +28,9 @@ export const REVIEW_PLATFORMS: Record<
   { name: string; profile: string; logo: ImageMetadata }
 > = {
   // Figma `Review/Logo` (Clutch) = the live clutch.svg, 67×46.
-  clutch: { name: 'Clutch', profile: 'https://clutch.co/profile/varti-studio', logo: clutchLogo },
+  clutch: { name: 'Clutch', profile: socialUrl('clutch'), logo: clutchLogo },
   // (live) no Trustpilot variant in Figma; live trustpilot.svg, 86×46, same style.
-  trustpilot: {
-    name: 'Trustpilot',
-    profile: 'https://www.trustpilot.com/review/varti-studio.com',
-    logo: trustpilotLogo,
-  },
+  trustpilot: { name: 'Trustpilot', profile: socialUrl('trustpilot'), logo: trustpilotLogo },
 };
 
 export type Review = {

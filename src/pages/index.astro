@@ -8,12 +8,14 @@ import HomeReviews from '../components/sections/HomeReviews.astro';
 import HomeAdvantages from '../components/sections/HomeAdvantages.astro';
 import HomeAiBanner from '../components/sections/HomeAiBanner.astro';
 import HomeBlog from '../components/sections/HomeBlog.astro';
+import OrganizationSchema from '../components/seo/OrganizationSchema.astro';
 ---
 
 <BaseLayout
   title="Varti Studio - Creative Design Agency"
   description="Get in touch with an outstanding design agency from Ukraine in Canada ✅ Take advantage of the best contemporary UI/UX practices and partner with true masters of their craft"
 >
+  <OrganizationSchema slot="head" />
   <main>
     <HomeHero nextId="services" />
     <HomeServices id="services" />

@@ -49,13 +49,16 @@ src/
   assets/fonts/         self-hosted woff2
   assets/images/        images exported from Figma (2x), processed by astro:assets
   components/Header.astro  global header (in BaseLayout): desktop nav + Services dropdown, mobile/tablet overlay menu
+  components/Footer.astro  global footer (in BaseLayout): contacts, socials, footer nav + Services dropdown, legal links
   components/sections/  one component per page section (HomeHero, ...)
   components/ui/        small reusable pieces (Button, CarouselArrows, IndustryCard, PostCard, ProjectCard, ReviewCard, ...)
-  components/seo/       SEO.astro (meta/OG/Twitter/canonical), GTM.astro
-  config/site.ts        site-wide constants (URL, name, GTM id, default description)
+  components/seo/       SEO.astro (meta/OG/Twitter/canonical), GTM.astro, OrganizationSchema.astro (home JSON-LD)
+  config/site.ts        site-wide constants (URL, name, GTM id, default description, email, location)
   content/blog/         articles (*.md, file name = live slug)
   content/projects/     case studies (*.md, file name = live slug)
   content.config.ts     collection schemas
+  data/navigation.ts    header + footer menu (Services list, top links), legal links, current-page helpers
+  data/socials.ts       studio profiles (footer icons + Organization `sameAs`; review platform URLs)
   data/services.ts      service pages data (slug, H1, SEO)
   data/taxonomies.ts    project filters: Industries, Services
   data/industries.ts    Home industries carousel cards
@@ -138,12 +141,15 @@ Static routes win over `[slug].astro`; a blog slug must never equal a page slug.
 
 - **Home recent posts** (block 8, Figma 336:318 / mobile 339:2312): `HomeBlog.astro` + `ui/PostCard.astro` (shared with the future `/blog` list). H2 "Recent posts"; one `<ul>`, each card = ONE `<a>` (image → category `<p>` → title `<h3>`), `aria-labelledby` = the title, so the link name is the post title (our decision). **Temporary** `POSTS` array in `HomeBlog.astro` (TODO: 3 latest from `getCollection('blog')`); slugs checked against `content/blog` at build time; titles/images from Figma, category "Design" static text, alts ours (descriptions of the 3D illustrations). Full title in the HTML, clamped to 3 lines by CSS (`line-clamp`). Images = Figma fills (3000² downscaled to 1200² = 4x, `assets/images/blog/<slug>.png`), `<Image>` lazy, `widths` 260–1200. Card 360×489 / mobile 280×420, image 300 / 260 at top 10 in every card (Figma desktop drifts 10 / 8 / −2 — slip, our decision). **2px stroke = inset `box-shadow`**, not `border`: browsers floor fractional border widths (2 × 0.99999px → 1px at 1440). Hover (live `.recent_posts-item:hover`, = Figma's first card): `--color-white-03` fill, 0.3s. >= 661: 3-column grid, gap 30, 200 above (after the AI banner), 80 title→cards→button; "View all" (`primary-border` → `/blog`) = shared 107 width (`--btn-w-border`) at every size, as in Home projects (owner; Figma desktop 148 = slip). **Tablet 661–1023**: 3 columns like live; columns are narrower than the frozen 1024 composition → image capped to the card minus the 10 inset, card height auto (live). **Mobile**: native horizontal scroller with mandatory snap, bleeds to the viewport's right edge (as Home industries), 56 top / bottom, 48 title→cards→button. Glow `fire` 336:346 (Starter 5126-32460, own asset `fire-blog.svg`) under the button, >= 661 only (owner), centre-anchored, not clipped vertically (section `overflow-x: clip`). Bottom spacing to the footer (Figma 140) — with the footer block.
 
+- **Footer** (block 9, global; Figma 336:347 / mobile 339:2325 + 339:3567): `components/Footer.astro` in `BaseLayout`. `<footer>`: H2 "Get in touch with us by"; `<dl>` Email (`mailto:` from `SITE.email`) / Location (text); socials `<ul>` from `data/socials.ts` (live URLs, Figma order; `<a aria-label="Varti Studio on …" target="_blank" rel="noopener">`, inline 32×32 SVGs in `assets/images/social/`, `currentColor`; Figma LinkedIn is a masked bitmap → vector "in" mark in the same 22×20 box, our decision); "Contact us" = `Button` primary-border at Figma width 142 (`--btn-w-contact`, owner) → `/contacts`; `<nav aria-label="Footer">` from `data/navigation.ts` (shared with the header) >= 661 only (mobile frame has none, owner); copyright `©<build year>. With ♥ from Varti Studio` (heart `aria-hidden` + visually hidden "love") + legal links. Desktop = Figma in design px; tablet frozen at 1024, menu wraps right-aligned (owner, row gap 24 ours), columns 48 apart (ours); bottom bar 14px / heart 16 / gap 20 below 1024 (live). Mobile: legal links centred one column (Figma's sideways offsets = slip, ours), above the copyright (live). Services dropdown = the header's white panel, downward (owner), hover / click, Esc / outside click / focus leaving closes. Hover / focus = orange 0.3s (ours). VA circle (`Place_for_animation`) static: `--color-silver-02` circle + 4x Figma export of `Group 15` (`footer-va.png`, dotted texture), animation later. Glows: desktop `fire` 336:348 (rotated 14° + flipped), mobile 339:2326 (same) + 339:3566 (rotated 50.5°); each SVG centred on the ellipse centre from its Figma transform; glow layer may spill 100px above the footer, clipped at the page bottom. Home blog → footer 140 (desktop units). Organization JSON-LD (`OrganizationSchema.astro`, home only): name, url, email, address country, `sameAs` = socials.
+
 ## TODO
 - Home services: **Webflow**, **AI Visual Content**, **AI Engineering** link to `/contacts` — no pages yet; point them to their own pages once they exist (`HOME_SERVICES` in `src/data/services.ts`).
 - Home projects: **Happy New Year** and **Interior design studio** link to Behance — switch to case slugs if those cases get published (`HOME_PROJECTS` in `src/data/projects.ts`). Owner to review the alt "types" (esp. NeoBank).
 - Home reviews: autoplay has no visible pause button (Figma has none; hover / focus pause only) — strict WCAG 2.2.2 wants one. Badge links to the Clutch profile (live widget's text part opened "leave a review"). Owner may want single-review links instead of profiles (`data/reviews.ts`).
 - Home AI banner: **Let's talk** links to `/contacts` — point it to the AI Visual Content page once it exists (`HomeAiBanner.astro`). Collage files are the owner's 4x Figma exports (desktop 3236×1520, mobile 1372×1349); a re-export of the same area drops in without code changes.
-- Home recent posts: replace the temporary `POSTS` array (`HomeBlog.astro`) with the 3 latest posts from the blog collection (covers/alts from the entries); real categories with the blog page; bottom padding (Figma 140 desktop) with the footer block.
+- Home recent posts: replace the temporary `POSTS` array (`HomeBlog.astro`) with the 3 latest posts from the blog collection (covers/alts from the entries); real categories with the blog page.
+- Footer: VA circle animation (to be discussed); Organization JSON-LD has no `logo` yet (needs a raster >= 112×112); copyright year is the build year (rebuild each year).
 
 ## Progress log
 Statuses: `done` / `in progress` / `waiting for design`.
@@ -155,7 +161,7 @@ Statuses: `done` / `in progress` / `waiting for design`.
 | Fonts | done | Urbanist (variable) + Encode Sans Expanded 900, self-hosted |
 | Favicon set | in progress | `public/favicon.svg` + `favicon-56.png` (56×56, Figma `Logo` component, owner's files). SVG: V is `#181818` on light browser themes via `prefers-color-scheme` (owner's decision); PNG fallback keeps the white V. Pending: apple-touch-icon 180×180 |
 | Header / navigation | done | `components/Header.astro`; dropdown/mobile menu/hover from live site |
-| Footer | waiting for design | |
+| Footer | done | `components/Footer.astro`, `data/navigation.ts`, `data/socials.ts`, Organization JSON-LD; VA circle static (animation later) |
 | Inquiry form (+ "Thanks for your application" state) | waiting for design | `PUBLIC_FORM_ENDPOINT` |
 | Home `/` | in progress | Block 1 hero done (`HomeHero.astro`, `ui/Button.astro`); block 2 services done (`HomeServices.astro`, hero "Scroll down" → `#services`); block 3 industries done (`HomeIndustries.astro`, `ui/IndustryCard.astro`); block 4 projects done (`HomeProjects.astro`, `ui/ProjectCard.astro`, `ui/CarouselArrows.astro`, Button `primary-border`); block 5 reviews done (`HomeReviews.astro`, `ui/ReviewCard.astro`, `data/reviews.ts`); block 6 advantages done (`HomeAdvantages.astro`, `data/advantages.ts`, count-up for 5+ / 100+); block 7 AI banner done (`HomeAiBanner.astro`, collage images 4x); block 8 recent posts done (`HomeBlog.astro`, `ui/PostCard.astro`, temporary posts array); next sections pending |
 | Services template (8 pages) | waiting for design | |

@@ -1,11 +1,13 @@
 ---
 /**
- * Base HTML document: <head> (SEO, GTM, fonts, favicon, global styles) + global Header + page slot.
+ * Base HTML document: <head> (SEO, GTM, fonts, favicon, global styles) + global Header + page slot
+ * + global Footer.
  * Every page renders through this layout.
  */
 import SEO, { type Props as SEOProps } from '../components/seo/SEO.astro';
 import GTM from '../components/seo/GTM.astro';
 import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 import { SITE } from '../config/site';
 
 import urbanistWoff2 from '../assets/fonts/urbanist-latin-wght-normal.woff2?url';
@@ -40,5 +42,6 @@ const seo = Astro.props;
     <GTM part="body" />
     <Header />
     <slot />
+    <Footer />
   </body>
 </html>

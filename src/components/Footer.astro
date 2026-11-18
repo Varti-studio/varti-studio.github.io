@@ -1,0 +1,692 @@
+---
+/**
+ * Global site footer (Figma qwFb1FZdeyem4FdRrPxkGT: desktop `footer` 336:347 in
+ * Home_page_desktop_1440_new, mobile `Get_in_touch` 339:2325 + `Master/Nav/Footer/Mobile` 339:3567).
+ *
+ * - "Get in touch with us by" (H2), Email (mailto) / Location, socials (data/socials.ts),
+ *   "Contact us" → /contacts, footer menu (data/navigation.ts, >= 661px only — the mobile frame
+ *   has none, owner), static VA circle (animation later), copyright + legal links.
+ * - Desktop (>= 1024) = Figma 1440 in design px (fluid); tablet frozen at the 1024 size, the menu
+ *   wraps right-aligned when it doesn't fit (owner); bottom bar 14px below 1024 (live).
+ * - Services dropdown (our decision): the header's white panel, opens downward on hover / click,
+ *   closes on Esc / outside click / focus leaving.
+ * - Hover / focus (our decision, Figma has no states): orange, 0.3s.
+ * - Glows (decorative): desktop `fire` 336:348 (>= 661), mobile 339:2326 + 339:3566 (< 661).
+ *   Positions = each ellipse's centre from its Figma transform; the SVG (incl. blur bleed) is
+ *   centred there and gets the same rotation / flip. Clipped at the page bottom only.
+ */
+import { Image } from 'astro:assets';
+import Button from './ui/Button.astro';
+import Chevron from '../assets/images/icon-chevron-down-footer.svg';
+import Heart from '../assets/images/icon-heart.svg';
+import vaLogo from '../assets/images/footer-va.png';
+import fire from '../assets/images/fire-footer.svg';
+import fireMobileTop from '../assets/images/fire-footer-mobile-top.svg';
+import fireMobileBottom from '../assets/images/fire-footer-mobile-bottom.svg';
+import IconBehance from '../assets/images/social/behance.svg';
+import IconDribbble from '../assets/images/social/dribbble.svg';
+import IconLinkedin from '../assets/images/social/linkedin.svg';
+import IconX from '../assets/images/social/x.svg';
+import IconTrustpilot from '../assets/images/social/trustpilot.svg';
+import IconClutch from '../assets/images/social/clutch.svg';
+import IconUi8 from '../assets/images/social/ui8.svg';
+import IconWebflow from '../assets/images/social/webflow.svg';
+import { SITE } from '../config/site';
+import { SOCIALS, type SocialId } from '../data/socials';
+import {
+  LEGAL_LINKS,
+  NAV_LINKS,
+  NAV_SERVICES,
+  NAV_SERVICES_ITEM,
+  isCurrentPath,
+  normalizePath,
+} from '../data/navigation';
+
+const ICONS: Record<SocialId, typeof IconBehance> = {
+  behance: IconBehance,
+  dribbble: IconDribbble,
+  linkedin: IconLinkedin,
+  x: IconX,
+  trustpilot: IconTrustpilot,
+  clutch: IconClutch,
+  ui8: IconUi8,
+  webflow: IconWebflow,
+};
+
+const path = normalizePath(Astro.url.pathname);
+const isCurrent = (href: string) => isCurrentPath(path, href);
+const servicesCurrent = NAV_SERVICES.some((s) => isCurrent(s.href));
+
+// Build year (static site: updates with every deploy).
+const year = new Date().getFullYear();
+
+// VA logo: 4x Figma export (501×261) of `Group 15` 336:352 (125.03 design px wide; mobile 82).
+// 100vw / 1440 = 1 design px from 1024px → 125.034 / 1440 = 8.683vw.
+const vaWidths = [82, 125, 164, 250, 376, 501].filter((w) => w <= vaLogo.width);
+---
+
+<footer class="site-footer">
+  <div class="site-footer__fx" aria-hidden="true">
+    <img class="site-footer__fire" src={fire.src} width={fire.width} height={fire.height} alt="" />
+    <img
+      class="site-footer__fire-m site-footer__fire-m--top"
+      src={fireMobileTop.src}
+      width={fireMobileTop.width}
+      height={fireMobileTop.height}
+      alt=""
+    />
+    <img
+      class="site-footer__fire-m site-footer__fire-m--bottom"
+      src={fireMobileBottom.src}
+      width={fireMobileBottom.width}
+      height={fireMobileBottom.height}
+      alt=""
+    />
+  </div>
+
+  <div class="container site-footer__inner">
+    <h2 class="site-footer__title">Get in touch with us by</h2>
+
+    <div class="site-footer__main">
+      <div class="site-footer__contacts">
+        <dl class="site-footer__info">
+          <div class="site-footer__info-item">
+            <dt class="site-footer__info-label">Email</dt>
+            <dd class="site-footer__info-value">
+              <a class="site-footer__link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            </dd>
+          </div>
+          <div class="site-footer__info-item">
+            <dt class="site-footer__info-label">Location</dt>
+            <dd class="site-footer__info-value">{SITE.location}</dd>
+          </div>
+        </dl>
+
+        <ul class="site-footer__socials" role="list">
+          {
+            SOCIALS.map((s) => {
+              const Icon = ICONS[s.id];
+              return (
+                <li>
+                  <a
+                    class="site-footer__social"
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label={`${SITE.name} on ${s.name}`}
+                  >
+                    <Icon class="site-footer__social-icon" aria-hidden="true" />
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+
+        <Button class="site-footer__cta" variant="primary-border" href="/contacts">Contact us</Button>
+      </div>
+
+      <div class="site-footer__aside">
+        <nav class="site-footer__nav" aria-label="Footer">
+          <ul class="site-footer__nav-list" role="list">
+            <li class="site-footer__nav-item site-footer__nav-item--has-sub" data-footer-dropdown>
+              <button
+                type="button"
+                class="site-footer__nav-link"
+                aria-expanded="false"
+                aria-controls="site-footer-services"
+                data-current={servicesCurrent ? '' : undefined}
+                data-footer-dropdown-toggle
+              >
+                {NAV_SERVICES_ITEM.label}
+                <Chevron class="site-footer__chevron" aria-hidden="true" />
+              </button>
+              <ul id="site-footer-services" class="site-footer__dropdown" role="list">
+                {
+                  NAV_SERVICES.map((s) => (
+                    <li>
+                      <a
+                        class="site-footer__dropdown-link"
+                        href={s.href}
+                        aria-current={isCurrent(s.href) ? 'page' : undefined}
+                      >
+                        {s.label}
+                      </a>
+                    </li>
+                  ))
+                }
+              </ul>
+            </li>
+            {
+              NAV_LINKS.map((l) => (
+                <li class="site-footer__nav-item">
+                  <a
+                    class="site-footer__nav-link"
+                    href={l.href}
+                    aria-current={isCurrent(l.href) ? 'page' : undefined}
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+
+        <div class="site-footer__circle" aria-hidden="true">
+          <Image
+            class="site-footer__va"
+            src={vaLogo}
+            alt=""
+            widths={vaWidths}
+            sizes="(min-width: 1024px) 8.683vw, (min-width: 661px) 89px, 82px"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p class="site-footer__copy">
+        ©{year}. With <Heart class="site-footer__heart" aria-hidden="true" /><span
+          class="visually-hidden">love</span
+        > from {SITE.name}
+      </p>
+      <ul class="site-footer__legal" role="list">
+        {
+          LEGAL_LINKS.map((l) => (
+            <li>
+              <a
+                class="site-footer__legal-link"
+                href={l.href}
+                aria-current={isCurrent(l.href) ? 'page' : undefined}
+              >
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const dropdown = document.querySelector<HTMLElement>('[data-footer-dropdown]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-footer-dropdown-toggle]');
+
+  if (dropdown && toggle) {
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      dropdown.classList.toggle('is-open', open);
+    };
+
+    toggle.addEventListener('click', () => setOpen(!isOpen()));
+
+    dropdown.addEventListener('focusout', (e) => {
+      if (!dropdown.contains(e.relatedTarget as Node | null)) setOpen(false);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (isOpen() && !dropdown.contains(e.target as Node)) setOpen(false);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen()) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  /* ======================================================================
+     Base = mobile (Figma Get_in_touch 375×898 + Master/Nav/Footer/Mobile 375×200), fixed px
+     ====================================================================== */
+  .site-footer {
+    position: relative;
+  }
+
+  /* Glow layer: may spill 100px above the footer (Figma frames don't clip), clipped at the
+     page bottom. */
+  .site-footer__fx {
+    position: absolute;
+    inset: -100px 0 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .site-footer__fx img {
+    position: absolute;
+    max-width: none;
+  }
+
+  .site-footer__fire {
+    display: none;
+  }
+
+  /* 339:2326: 289.19×270.73 ellipse, centre (-5.298, 115.199), rotate 14° + flip (Figma matrix
+     [-0.9703 -0.2419; -0.2419 0.9703]); SVG 405.627×387.167 incl. blur bleed. */
+  .site-footer__fire-m--top {
+    top: calc(100px - 78.385px);
+    left: -208.112px;
+    width: 405.627px;
+    height: 387.167px;
+    transform: rotate(14deg) scaleX(-1);
+  }
+
+  /* 339:3566: 232.91×322.39 ellipse, centre (373.409, 1060.389), rotate 50.505°;
+     SVG 350.8×440.281. Right-anchored. */
+  .site-footer__fire-m--bottom {
+    top: calc(100px + 840.248px);
+    right: -173.809px;
+    width: 350.8px;
+    height: 440.281px;
+    transform: rotate(50.505deg);
+  }
+
+  .site-footer__inner {
+    position: relative; /* above the glows */
+    padding-top: 56px;
+    padding-bottom: 24px; /* copyright bottom 176 → frame 200 */
+  }
+
+  .site-footer__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: var(--fw-black);
+    font-size: var(--text-display-s);
+    line-height: normal; /* Figma */
+    text-transform: uppercase;
+    color: var(--color-white);
+  }
+
+  .site-footer__main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 48px; /* title bottom 122 → email 170 */
+  }
+
+  .site-footer__contacts {
+    display: grid;
+    align-content: start; /* the aside column is taller — don't stretch the rows */
+    justify-items: start;
+  }
+
+  /* ---------- Email / Location ---------- */
+  .site-footer__info {
+    display: grid;
+    gap: 40px;
+    margin: 0;
+  }
+
+  .site-footer__info-item {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .site-footer__info-label {
+    font-size: var(--text-body-l);
+    line-height: var(--lh-contact);
+    color: var(--color-white-60);
+  }
+
+  .site-footer__info-value {
+    margin: 0;
+    font-size: var(--text-contact);
+    line-height: var(--lh-contact);
+    color: var(--color-white);
+  }
+
+  /* ---------- Socials ---------- */
+  .site-footer__socials {
+    display: grid;
+    grid-template-columns: repeat(5, 32px);
+    gap: 24px 32px;
+    margin: 40px 0 0; /* location bottom 314 → icons 354 */
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer__social {
+    display: block;
+    width: 32px;
+    height: 32px;
+    color: var(--color-white);
+    transition: color var(--duration);
+  }
+
+  .site-footer__social-icon {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ---------- Hover (our decision) ---------- */
+  .site-footer__link,
+  .site-footer__nav-link,
+  .site-footer__legal-link {
+    color: var(--color-white);
+    transition: color var(--duration);
+  }
+
+  .site-footer__link:hover,
+  .site-footer__social:hover,
+  .site-footer__nav-link:hover,
+  .site-footer__legal-link:hover,
+  .site-footer__legal-link[aria-current='page'] {
+    color: var(--color-orange);
+  }
+
+  /* ---------- Contact us (Button/Primary/Border 142×40) ---------- */
+  .site-footer :global(.site-footer__cta) {
+    justify-self: center;
+    width: var(--btn-w-contact);
+    margin-top: 56px; /* icons bottom 442 → button 498 */
+  }
+
+  /* ---------- Menu: none on mobile (Figma mobile frame, owner) ---------- */
+  .site-footer__nav {
+    display: none;
+  }
+
+  /* ---------- VA circle (Place_for_animation 200) ---------- */
+  .site-footer__circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 200px;
+    height: 200px;
+    margin: 80px auto 0; /* button bottom 538 → circle 618 */
+    border-radius: 50%;
+    background-color: var(--color-silver-02);
+  }
+
+  .site-footer__circle :global(.site-footer__va) {
+    width: 81.989px;
+    height: auto;
+  }
+
+  /* ---------- Bottom bar ---------- */
+  .site-footer__bottom {
+    display: flex;
+    flex-direction: column-reverse; /* links above the copyright (Figma mobile, live) */
+    align-items: center;
+    gap: 41.5px; /* Terms box bottom 117.5 → copyright 159 */
+    margin-top: 94.5px; /* circle bottom 818 → Cookies box 912.5 */
+  }
+
+  .site-footer__copy {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    font-size: var(--text-body-s);
+    line-height: normal;
+    font-weight: var(--fw-light);
+  }
+
+  .site-footer__heart {
+    flex: none;
+    width: 16px;
+    height: 16px;
+  }
+
+  .site-footer__legal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px; /* box pitch 37 (Figma's sideways offsets = slip, our decision) */
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer__legal-link {
+    display: block;
+    padding: 6px 4px;
+    font-size: var(--text-body-s);
+    line-height: normal;
+  }
+
+  /* <= 359px: H2 like the other sections' small-phone size (live `.title-3`) */
+  @media (max-width: 359.98px) {
+    .site-footer__title {
+      font-size: 22px;
+    }
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661px (Figma footer 1440×819, design px)
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .site-footer__fire-m {
+      display: none;
+    }
+
+    /* 336:348: 809×632 ellipse, centre (232.932, 511.471) from the page's left edge, rotate 14°
+       + flip; SVG 1080.83×903.828 incl. the 135.914 blur bleed. */
+    .site-footer__fire {
+      display: block;
+      top: calc(100px + 59.557 * var(--px));
+      left: calc(-307.482 * var(--px));
+      width: calc(1080.83 * var(--px));
+      height: calc(903.828 * var(--px));
+      transform: rotate(14deg) scaleX(-1);
+    }
+
+    .site-footer__inner {
+      padding-top: calc(80 * var(--px));
+      padding-bottom: calc(60 * var(--px)); /* links bottom 759 → footer 819 */
+    }
+
+    .site-footer__title {
+      font-size: var(--text-display-m);
+    }
+
+    .site-footer__main {
+      grid-template-columns: auto minmax(0, 1fr);
+      column-gap: calc(48 * var(--px)); /* our decision (Figma: 306 at 1440) */
+      margin-top: calc(64 * var(--px)); /* title bottom 130 → 194 */
+    }
+
+    .site-footer__info {
+      gap: calc(40 * var(--px));
+    }
+
+    .site-footer__socials {
+      grid-template-columns: repeat(5, calc(32 * var(--px)));
+      gap: calc(32 * var(--px)) calc(48 * var(--px));
+      margin-top: calc(40 * var(--px)); /* location bottom 338 → icons 378 */
+    }
+
+    .site-footer__social {
+      width: calc(32 * var(--px));
+      height: calc(32 * var(--px));
+    }
+
+    .site-footer :global(.site-footer__cta) {
+      justify-self: start;
+      margin-top: calc(64 * var(--px)); /* icons bottom 474 → button 538 */
+    }
+
+    .site-footer__aside {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    /* ---------- Menu (tabs 632×24, gap 80, right edge = container) ---------- */
+    .site-footer__nav {
+      display: block;
+    }
+
+    .site-footer__nav-list {
+      display: flex;
+      flex-wrap: wrap; /* tablet: wraps right-aligned (owner) */
+      justify-content: flex-end;
+      gap: calc(24 * var(--px)) calc(80 * var(--px)); /* row gap: our decision */
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .site-footer__nav-item {
+      position: relative;
+    }
+
+    .site-footer__nav-link {
+      display: flex;
+      align-items: center;
+      gap: var(--space-8);
+      font-weight: var(--fw-semibold);
+      font-size: var(--text-menu-item);
+      line-height: var(--lh-body-l);
+      white-space: nowrap;
+    }
+
+    .site-footer__chevron {
+      flex: none;
+      width: calc(16 * var(--px));
+      height: calc(16 * var(--px));
+      transition: rotate var(--duration);
+    }
+
+    .site-footer__chevron :global(path) {
+      transition: fill var(--duration);
+    }
+
+    /* Dropdown panel = the header's (live), below the item (our decision). */
+    .site-footer__dropdown {
+      position: absolute;
+      z-index: 2;
+      top: calc(100% + 16 * var(--px));
+      left: 50%;
+      width: calc(312 * var(--px));
+      margin: 0;
+      padding: var(--space-40) var(--space-48);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-24);
+      list-style: none;
+      background-color: var(--color-white);
+      border-top: calc(2 * var(--px)) solid var(--color-orange);
+      box-shadow: var(--shadow-dropdown);
+      translate: -50% calc(10 * var(--px));
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity var(--duration),
+        visibility var(--duration),
+        translate var(--duration);
+    }
+
+    /* Hover bridge between the item and the panel. */
+    .site-footer__dropdown::before {
+      content: '';
+      position: absolute;
+      inset: calc(-28 * var(--px)) 0 100%;
+    }
+
+    .site-footer__dropdown-link {
+      display: inline-block;
+      font-size: var(--text-menu-item);
+      line-height: normal;
+      font-weight: var(--fw-medium);
+      color: var(--color-black);
+      transition: color var(--duration);
+    }
+
+    .site-footer__dropdown-link:hover,
+    .site-footer__dropdown-link[aria-current='page'] {
+      color: var(--color-orange);
+      font-weight: var(--fw-extrabold);
+    }
+
+    .site-footer__dropdown-link:hover::before,
+    .site-footer__dropdown-link[aria-current='page']::before {
+      content: '/ ';
+    }
+
+    .site-footer__nav-item.is-open .site-footer__dropdown {
+      opacity: 1;
+      visibility: visible;
+      translate: -50% 0;
+    }
+
+    .site-footer__nav-item.is-open .site-footer__chevron {
+      rotate: 180deg;
+    }
+
+    .site-footer__nav-item.is-open .site-footer__chevron :global(path:first-of-type) {
+      fill: var(--color-orange);
+    }
+
+    @media (hover: hover) {
+      .site-footer__nav-item--has-sub:hover .site-footer__dropdown {
+        opacity: 1;
+        visibility: visible;
+        translate: -50% 0;
+      }
+
+      .site-footer__nav-item--has-sub:hover .site-footer__chevron {
+        rotate: 180deg;
+      }
+
+      .site-footer__nav-item--has-sub:hover .site-footer__chevron :global(path:first-of-type) {
+        fill: var(--color-orange);
+      }
+    }
+
+    /* ---------- VA circle (305, 30 in from the container's right edge) ---------- */
+    .site-footer__circle {
+      width: calc(305 * var(--px));
+      height: calc(305 * var(--px));
+      margin: calc(116 * var(--px)) calc(30 * var(--px)) 0 0; /* tabs bottom 218 → 334 */
+    }
+
+    .site-footer__circle :global(.site-footer__va) {
+      width: calc(125.034 * var(--px));
+    }
+
+    /* ---------- Bottom bar (Master/Nav/Footer/Desktop) ---------- */
+    .site-footer__bottom {
+      flex-direction: row;
+      justify-content: space-between;
+      gap: var(--space-24);
+      margin-top: calc(91 * var(--px)); /* circle bottom 639 → link boxes 730 */
+    }
+
+    .site-footer__copy {
+      gap: calc(4 * var(--px));
+    }
+
+    .site-footer__heart {
+      width: calc(16 * var(--px));
+      height: calc(16 * var(--px));
+    }
+
+    .site-footer__legal {
+      flex-direction: row;
+      gap: var(--space-24);
+    }
+
+    .site-footer__legal-link {
+      padding: calc(6 * var(--px)) calc(4 * var(--px));
+    }
+  }
+
+  /* Tablet: bottom bar readable like the live footer (14px text, 16px heart, gap 20). */
+  @media (min-width: 661px) and (max-width: 1023.98px) {
+    .site-footer__heart {
+      width: 16px;
+      height: 16px;
+    }
+
+    .site-footer__legal {
+      gap: 20px; /* (live) */
+    }
+  }
+</style>

@@ -12,20 +12,16 @@
  */
 import Logo from '../assets/images/logo.svg';
 import Chevron from '../assets/images/icon-chevron-down.svg';
-import { NAV_SERVICES } from '../data/services';
+import {
+  NAV_LINKS,
+  NAV_SERVICES as services,
+  NAV_SERVICES_ITEM,
+  isCurrentPath,
+  normalizePath,
+} from '../data/navigation';
 
-const NAV_LINKS = [
-  { label: 'Projects', sub: 'Our works', href: '/projects' },
-  { label: 'Blog', sub: 'Our articles', href: '/blog' },
-  { label: 'About', sub: 'Why us', href: '/about-us' },
-  { label: 'Contacts', sub: 'Hire us', href: '/contacts' },
-] as const;
-
-const services = NAV_SERVICES.map((s) => ({ label: s.label, href: `/${s.slug}` }));
-
-// Normalise `/projects/`, `/projects.html` → `/projects`.
-const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
-const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
+const path = normalizePath(Astro.url.pathname);
+const isCurrent = (href: string) => isCurrentPath(path, href);
 const servicesCurrent = services.some((s) => isCurrent(s.href));
 ---
 
@@ -59,10 +55,10 @@ const servicesCurrent = services.some((s) => isCurrent(s.href));
             data-dropdown-toggle
           >
             <span class="site-nav__label">
-              Services
+              {NAV_SERVICES_ITEM.label}
               <Chevron class="site-nav__chevron" aria-hidden="true" />
             </span>
-            <span class="site-nav__sub">What we do</span>
+            <span class="site-nav__sub">{NAV_SERVICES_ITEM.sub}</span>
           </button>
           <ul id="site-nav-services" class="site-nav__dropdown" role="list">
             {
