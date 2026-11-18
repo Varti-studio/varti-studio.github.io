@@ -4,7 +4,8 @@
  * (Figma qwFb1FZdeyem4FdRrPxkGT: desktop `review` 336:252, 555×300 / mobile 339:2007, 343×268).
  *
  * - `<figure>` = `<blockquote>` (review text) + `<figcaption>` (author, stars, platform).
- * - Stars: Figma `Rate` (5 stars, 88×16), clipped to `rating / 5`; screen readers get
+ * - Stars: Figma `Rate` component (353:4037) — the variant for the rating (1–5 orange stars,
+ *   the rest `Opasity/White_20`), 88×16, inline SVG icon group; screen readers get
  *   "Rated N out of 5" instead.
  * - Platform logo links to the studio's profile on that platform (new tab). Clutch = Figma
  *   `Review/Logo`; Trustpilot = live logo (no Figma variant).
@@ -15,16 +16,26 @@
  */
 import { REVIEW_PLATFORMS, type Review } from '../../data/reviews';
 import quote from '../../assets/images/icon-quote.svg';
-import rate from '../../assets/images/rate-5.svg';
+import Rate1 from '../../assets/images/rate-1.svg';
+import Rate2 from '../../assets/images/rate-2.svg';
+import Rate3 from '../../assets/images/rate-3.svg';
+import Rate4 from '../../assets/images/rate-4.svg';
+import Rate5 from '../../assets/images/rate-5.svg';
 
 type Props = Review;
 
 const { text, author, rating, platform, link } = Astro.props;
 const { name: platformName, logo } = REVIEW_PLATFORMS[platform];
 const lines = text.split('\n');
+
+const RATES = [Rate1, Rate2, Rate3, Rate4, Rate5];
+if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+  throw new Error(`ReviewCard: rating must be 1–5, got ${rating} (${author})`);
+}
+const Rate = RATES[rating - 1];
 ---
 
-<figure class="review" style={`--rating: ${rating}`}>
+<figure class="review">
   <img
     class="review__mark"
     src={quote.src}
@@ -43,7 +54,7 @@ const lines = text.split('\n');
     <span class="review__author">
       <span class="review__name">{author}</span>
       <span class="review__rate">
-        <img src={rate.src} width={rate.width} height={rate.height} alt="" aria-hidden="true" draggable="false" />
+        <Rate aria-hidden="true" focusable="false" />
         <span class="visually-hidden">Rated {rating} out of 5</span>
       </span>
     </span>
@@ -134,15 +145,14 @@ const lines = text.split('\n');
 
   .review__rate {
     display: block;
-    width: calc(88px * var(--rating) / 5);
+    width: 88px;
     height: 16px;
-    overflow: hidden;
   }
 
-  .review__rate img {
-    width: 88px;
-    max-width: none;
-    height: 16px;
+  .review__rate :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 
   .review__platform {
@@ -185,11 +195,6 @@ const lines = text.split('\n');
     }
 
     .review__rate {
-      width: calc(88 * var(--px) * var(--rating) / 5);
-      height: calc(16 * var(--px));
-    }
-
-    .review__rate img {
       width: calc(88 * var(--px));
       height: calc(16 * var(--px));
     }
