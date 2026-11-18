@@ -11,8 +11,11 @@
  * - Selection moves by translating the track: every card before the selected one is small, so
  *   offset = index × (small + gap) — no measuring. Track, size, overlay and shadow all animate
  *   0.3s (live slick `speed: 300`); none under prefers-reduced-motion.
- * - Arrows (>= 661px) move the selection one step; they stop at the ends (aria-disabled,
- *   owner's decision). Click on a dimmed card selects it, click on the selected one opens it
+ * - Infinite loop (owner, live slick `infinite`): one full set of clones before and one after
+ *   the real cards (enough for every viewport: at most 3 cards show left of the selected one).
+ *   Moving into a clone animates normally; on `transitionend` (and before every next move)
+ *   the track jumps without transitions to the same project in the real set.
+ * - Arrows (>= 661px) move the selection one step. Click on a dimmed card selects it, click on the selected one opens it
  *   (live `focusOnSelect`). Keyboard focus on a card selects it (our decision). Swipe / drag
  *   moves one step (our decision; mobile has no arrows in Figma).
  * - "View all" (`Button/Primary/Border`) → /projects (owner; live goes to Behance).
@@ -44,8 +47,13 @@ const projects = HOME_PROJECTS.map((project) => {
   };
 });
 
-const initial = HOME_PROJECTS_INITIAL;
-const last = projects.length - 1;
+// Loop track: [clones][real][clones]; indexes below are positions in this extended list.
+const count = projects.length;
+const slides = [...projects, ...projects, ...projects].map((project, i) => ({
+  ...project,
+  clone: i < count || i >= count * 2,
+}));
+const initial = count + HOME_PROJECTS_INITIAL;
 ---
 
 <section class="projects" id={id} aria-labelledby="home-projects-title" data-projects>
@@ -66,8 +74,6 @@ const last = projects.length - 1;
       controls="projects-track"
       prevLabel="Previous project"
       nextLabel="Next project"
-      prevDisabled={initial === 0}
-      nextDisabled={initial === last}
     />
 
     <div class="projects__stage" role="region" aria-label="Projects" data-stage>
@@ -77,9 +83,10 @@ const last = projects.length - 1;
         style={`--index: ${initial}`}
         data-track
         data-index={initial}
+        data-count={count}
       >
         {
-          projects.map((project, i) => (
+          slides.map((project, i) => (
             <ProjectCard
               name={project.name}
               type={project.type}
@@ -87,6 +94,7 @@ const last = projects.length - 1;
               external={project.external}
               cover={project.cover}
               selected={i === initial}
+              clone={project.clone}
             />
           ))
         }
@@ -164,6 +172,13 @@ const last = projects.length - 1;
     transition: transform var(--duration) ease;
   }
 
+  /* Loop jump clone → real: no transitions on the track, the cards and their overlays. */
+  .projects__track.is-jumping,
+  .projects__track.is-jumping :global(*),
+  .projects__track.is-jumping :global(*::after) {
+    transition: none;
+  }
+
   .projects__all {
     justify-self: center;
     margin-top: 48px;
@@ -239,26 +254,46 @@ const last = projects.length - 1;
     const next = section.querySelector<HTMLButtonElement>('[data-next]');
     if (!stage || !track || !prev || !next) return;
 
+    // Extended list: [clones 0…n-1][real n…2n-1][clones 2n…3n-1].
     const cards = Array.from(track.querySelectorAll<HTMLElement>('.project'));
+    const count = Number(track.dataset.count) || cards.length;
     const last = cards.length - 1;
-    let index = Number(track.dataset.index) || 0;
+    let index = Number(track.dataset.index) || count;
 
-    const select = (i: number) => {
+    const apply = (i: number) => {
       index = Math.min(Math.max(i, 0), last);
       track.dataset.index = String(index);
       track.style.setProperty('--index', String(index));
       cards.forEach((card, k) => card.toggleAttribute('data-selected', k === index));
-      prev.setAttribute('aria-disabled', String(index === 0));
-      next.setAttribute('aria-disabled', String(index === last));
     };
 
-    /* ---------- Arrows ---------- */
-    const step = (dir: 1 | -1, button: HTMLButtonElement) => {
-      if (button.getAttribute('aria-disabled') === 'true') return;
+    // Clone → the same project in the real set, without any visible movement.
+    const normalize = () => {
+      const real = count + (((index - count) % count) + count) % count;
+      if (real === index) return;
+      track.classList.add('is-jumping');
+      apply(real);
+      void track.offsetWidth; // commit the jump before transitions come back
+      track.classList.remove('is-jumping');
+    };
+
+    const select = (i: number) => {
+      apply(i);
+      // No transition (reduced motion) → no transitionend: settle right away.
+      if (parseFloat(getComputedStyle(track).transitionDuration) === 0) normalize();
+    };
+
+    track.addEventListener('transitionend', (e) => {
+      if (e.target === track && e.propertyName === 'transform') normalize();
+    });
+
+    /* ---------- Arrows (loop: never disabled) ---------- */
+    const step = (dir: 1 | -1) => {
+      normalize(); // a fast second click may come before transitionend
       select(index + dir);
     };
-    prev.addEventListener('click', () => step(-1, prev));
-    next.addEventListener('click', () => step(1, next));
+    prev.addEventListener('click', () => step(-1));
+    next.addEventListener('click', () => step(1));
 
     /* ---------- Cards: click selects, click on the selected one opens (live) ---------- */
     let suppressClick = false;
@@ -299,7 +334,7 @@ const last = projects.length - 1;
       const dy = e.clientY - start.y;
       start = null;
       if (Math.abs(dx) < SWIPE_MIN || Math.abs(dx) <= Math.abs(dy)) return;
-      select(index + (dx < 0 ? 1 : -1));
+      step(dx < 0 ? 1 : -1);
       // A drag that ends on a link must not open it; touch swipes fire no click at all.
       suppressClick = true;
       setTimeout(() => (suppressClick = false), 0);

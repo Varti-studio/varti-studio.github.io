@@ -10,6 +10,9 @@
  * - Unselected: Figma `dark_bg` overlay (80% black + background blur 2 / mobile 1) over the
  *   colour cover — no separate black & white images.
  * - Size, overlay and shadow animate together with the track (0.3s, live slick `speed`).
+ * - `clone`: loop copy (HomeProjects renders one set before and one after the real cards).
+ *   Hidden from assistive tech and the tab order, no H3 and an empty alt, so the HTML keeps
+ *   one heading / one alt per project. Still clickable like the real card.
  */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -21,29 +24,36 @@ interface Props {
   external?: boolean;
   cover: ImageMetadata;
   selected?: boolean;
+  clone?: boolean;
 }
 
-const { name, type, href, external = false, cover, selected = false } = Astro.props;
+const { name, type, href, external = false, cover, selected = false, clone = false } = Astro.props;
 ---
 
-<li class="project" data-selected={selected ? '' : undefined}>
+<li
+  class="project"
+  data-selected={selected ? '' : undefined}
+  data-clone={clone ? '' : undefined}
+  aria-hidden={clone ? 'true' : undefined}
+>
   <a
     class="project__link"
     href={href}
     target={external ? '_blank' : undefined}
     rel={external ? 'noopener' : undefined}
+    tabindex={clone ? -1 : undefined}
     draggable="false"
   >
     <Image
       class="project__cover"
       src={cover}
-      alt={`${name} - ${type}`}
+      alt={clone ? '' : `${name} - ${type}`}
       widths={[204, 264, 408, 528, 960, 1280, 1616]}
       sizes="(min-width: 1024px) 33.3333vw, (min-width: 661px) 342px, 204px"
       loading="lazy"
       draggable="false"
     />
-    <h3 class="visually-hidden">{name}</h3>
+    {!clone && <h3 class="visually-hidden">{name}</h3>}
   </a>
 </li>
 
