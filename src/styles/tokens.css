@@ -65,6 +65,8 @@
   --duration: 0.3s; /* (live) */
   --duration-slow: 0.6s; /* (live) */
   --ease: ease-in-out;
+  --ease-out: ease-out; /* scroll reveal (our decision) */
+  --reveal-shift: 40px; /* scroll reveal: sections rise by this much (our decision) */
 }
 
 /*

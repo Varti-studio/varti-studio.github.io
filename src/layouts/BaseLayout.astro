@@ -28,6 +28,8 @@ const seo = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Before first paint: lets CSS hide `[data-reveal]` blocks only when JS runs. -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <GTM part="head" />
     <link rel="preload" href={urbanistWoff2} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={encodeSansWoff2} as="font" type="font/woff2" crossorigin />
@@ -43,5 +45,29 @@ const seo = Astro.props;
     <Header />
     <slot />
     <Footer />
+    <script>
+      // Scroll reveal (see global.css): reveal each block once when its top enters the lower
+      // 90% of the viewport. Reduced motion / no IntersectionObserver → reveal everything.
+      const blocks = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      const reveal = (el: Element) => el.classList.add('is-revealed');
+      if (
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        !('IntersectionObserver' in window)
+      ) {
+        blocks.forEach(reveal);
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              reveal(entry.target);
+              io.unobserve(entry.target);
+            }
+          },
+          { rootMargin: '0px 0px -10% 0px' },
+        );
+        blocks.forEach((el) => io.observe(el));
+      }
+    </script>
   </body>
 </html>
