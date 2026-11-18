@@ -1,0 +1,230 @@
+---
+/**
+ * Home "AI Visuals" banner (Figma qwFb1FZdeyem4FdRrPxkGT: desktop `adv_2.1` 336:1599 in
+ * Home_page_desktop_1440_new, mobile `adv_2.1` 339:2062). Hidden `Group 39954` / `Frame 11` ignored.
+ *
+ * - Logo (decorative, same file as the header) + H2 + paragraph + "Let's talk" (`Button` secondary).
+ * - Collage (Figma `Frame 2147223801` 336:1614 / 339:2126) = ONE pre-rendered transparent image
+ *   per breakpoint: 3 rotated email mock-ups with ~20 cropped/masked photos, gradients, shadows and
+ *   tiny text in fonts we don't ship — rebuilding it from parts would be heavy and less exact, and
+ *   its text is picture, not content. Files are the Figma renders clipped to the banner (desktop
+ *   809×380 at banner x 331 → right edge; mobile 343×338 at 0,0). Widths above the file size are
+ *   skipped, so higher-res exports drop in without code changes.
+ * - >= 1024: exactly the Figma frame (design px). Tablet 661–1023: desktop composition frozen at
+ *   1024, paragraph 14px / 297px (readability, our decision); the collage keeps to the right of
+ *   the text and is cropped on its right side (`object-fit: cover`, owner).
+ * - Mobile < 661: collage on top, scales with the banner width (exactly Figma at 375, owner);
+ *   content starts below it (padding-top in % of the width).
+ * - Content left edge aligned to the title: 56 / 24 (Figma 55–56.5 / 22–24, our decision).
+ */
+import { getImage } from 'astro:assets';
+import Button from '../ui/Button.astro';
+import Logo from '../../assets/images/logo.svg';
+import collage from '../../assets/images/ai-visuals-collage.png';
+import collageMobile from '../../assets/images/ai-visuals-collage-mobile.png';
+
+interface Props {
+  id?: string;
+}
+
+const { id = 'ai-visuals' } = Astro.props;
+
+const ALT =
+  'AI-generated product visuals for Chris Collins perfumes: email campaign layouts with fragrance bottles';
+
+/** 1x–4x of the design size, limited to what the source file has. */
+const scaleWidths = (base: number, max: number) =>
+  [1, 2, 3, 4].map((k) => Math.round(base * k)).filter((w, i) => i === 0 || w <= max);
+
+const [desktop, mobile] = await Promise.all([
+  getImage({
+    src: collage,
+    width: 809,
+    widths: scaleWidths(809, collage.width),
+    sizes: '(min-width: 1024px) 56.1806vw, 576px', // 809/1440; 809 × 0.711 on tablet
+    format: 'webp',
+  }),
+  getImage({
+    src: collageMobile,
+    width: 343,
+    widths: scaleWidths(343, collageMobile.width),
+    sizes: 'calc(100vw - 32px)',
+    format: 'webp',
+  }),
+]);
+---
+
+<section class="ai-banner" id={id} aria-labelledby="home-ai-banner-title">
+  <div class="container">
+    <div class="ai-banner__box">
+      <picture class="ai-banner__collage">
+        <source
+          media="(min-width: 661px)"
+          srcset={desktop.srcSet.attribute}
+          sizes={desktop.attributes.sizes}
+          width={desktop.attributes.width}
+          height={desktop.attributes.height}
+          type="image/webp"
+        />
+        <img
+          class="ai-banner__collage-img"
+          src={mobile.src}
+          srcset={mobile.srcSet.attribute}
+          sizes={mobile.attributes.sizes}
+          width={mobile.attributes.width}
+          height={mobile.attributes.height}
+          alt={ALT}
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+
+      <div class="ai-banner__content">
+        <Logo class="ai-banner__logo" aria-hidden="true" />
+        <h2 class="ai-banner__title" id="home-ai-banner-title">AI Visuals</h2>
+        <p class="ai-banner__text">
+          We use AI tools to create striking, on-brand visuals and video, product images, campaigns,
+          social media content
+        </p>
+        {/* TODO: point to the "AI Visual Content" page once it exists. */}
+        <Button class="ai-banner__btn" href="/contacts">Let's talk</Button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ======================================================================
+     Base = mobile (Figma 339:2062, banner box 343×508, fixed px)
+     ====================================================================== */
+  .ai-banner__box {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-white-03);
+    border: 1px solid var(--color-grey); /* hairline stays 1px */
+  }
+
+  .ai-banner__collage {
+    /* Render covers the whole box incl. the 1px stroke; overflow clips it to the padding box,
+       so the border stays visible on top (as in Figma). */
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: calc(100% + 2px);
+    max-width: none; /* reset.css caps pictures at 100% */
+    pointer-events: none;
+  }
+
+  .ai-banner__collage-img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .ai-banner__content {
+    position: relative; /* above the collage */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    /* Figma positions include the 1px inside stroke → paddings minus the CSS border.
+       Logo top 224.33 of 343 → follows the box width (owner); bottom 508 - 484.74. */
+    padding: calc((100% + 2px) * 0.65402 - 1px) 23px 22.26px; /* % = padding box, 2px narrower */
+  }
+
+  .ai-banner__logo {
+    display: block;
+    width: 59.398px;
+    height: auto;
+  }
+
+  .ai-banner__title {
+    margin: 24.49px 0 0; /* logo bottom 253.51 → 278 */
+    font-family: var(--font-display);
+    font-weight: var(--fw-black);
+    font-size: 32px;
+    line-height: 55px;
+    text-transform: uppercase;
+    color: var(--color-white);
+  }
+
+  .ai-banner__text {
+    max-width: 295px;
+    margin: 11px 0 0; /* title bottom 333 → 344 */
+    font-weight: var(--fw-light);
+    font-size: var(--text-body-m);
+    line-height: 17px; /* Figma "normal" for Urbanist 14: 3 lines = 51 */
+    color: var(--color-white);
+  }
+
+  .ai-banner :global(.ai-banner__btn) {
+    margin-top: 49.74px; /* text box bottom 395 → 444.74 */
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661px (Figma 336:1599, 1140×380, design px)
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .ai-banner {
+      --ai-pad-x: calc(56 * var(--px));
+      --ai-text-w: calc(297 * var(--px));
+
+      padding-top: calc(120 * var(--px)); /* about_us bottom 4532 → banner 4652 */
+    }
+
+    .ai-banner__box {
+      min-height: calc(380 * var(--px));
+    }
+
+    /* Render 809×380 at banner x 331 (shadow bleed included), anchored to the top-right corner.
+       The box border is drawn over it, as in Figma. Never further left than 22 design px into
+       the text column (= Figma: 353 → 331); narrower boxes crop the right side (owner). */
+    .ai-banner__collage {
+      inset: -1px -1px -1px auto;
+      width: calc(809 * var(--px));
+      max-width: calc(100% + 2px - var(--ai-pad-x) - var(--ai-text-w) + 22 * var(--px));
+    }
+
+    .ai-banner__collage-img {
+      height: 100%;
+      object-fit: cover;
+      object-position: left top;
+    }
+
+    .ai-banner__content {
+      padding: calc(40.39 * var(--px) - 1px) calc(var(--ai-pad-x) - 1px) calc(39.4 * var(--px) - 1px);
+    }
+
+    .ai-banner__logo {
+      width: calc(71.276 * var(--px));
+    }
+
+    .ai-banner__title {
+      margin-top: calc(68.59 * var(--px)); /* logo bottom 75.41 → 144 */
+      font-size: var(--text-display-m);
+      line-height: calc(55 * var(--px));
+    }
+
+    .ai-banner__text {
+      max-width: var(--ai-text-w);
+      margin-top: calc(11 * var(--px)); /* title bottom 199 → 210 */
+      font-size: calc(14 * var(--px));
+      line-height: calc(17 * var(--px));
+    }
+
+    .ai-banner :global(.ai-banner__btn) {
+      margin-top: calc(39.6 * var(--px)); /* text box bottom 261 → 300.6 */
+    }
+  }
+
+  /* Tablet only: readable paragraph (our decision, like hero / advantages). */
+  @media (min-width: 661px) and (max-width: 1023.98px) {
+    .ai-banner {
+      --ai-text-w: 297px;
+    }
+
+    .ai-banner__text {
+      font-size: var(--text-body-m);
+      line-height: 17px;
+    }
+  }
+</style>

@@ -23,6 +23,7 @@
   --color-white-20: rgb(255 255 255 / 0.2); /* (live) button :active */
   --color-overlay: rgb(24 24 24 / 0.8); /* `dark_bg` over unselected project covers */
   --color-grey-50: rgb(43 44 45 / 0.5); /* Color/Secondary/Grey at 50% (review card) */
+  --color-white-03: rgb(255 255 255 / 0.03); /* banner fill (AI Visuals adv_2.1) */
 
   /* ---------- Typography: families ---------- */
   --font-body: 'Urbanist', system-ui, sans-serif;
