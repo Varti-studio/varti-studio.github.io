@@ -20,6 +20,7 @@
  */
 import { HOME_ADVANTAGES } from '../../data/advantages';
 import fire from '../../assets/images/fire-left.svg';
+import fireWide from '../../assets/images/fire-left-1920.svg';
 import fireMobile from '../../assets/images/fire-reviews-mobile.svg';
 
 interface Props {
@@ -35,6 +36,14 @@ const { id = 'advantages' } = Astro.props;
     src={fire.src}
     width={fire.width}
     height={fire.height}
+    alt=""
+    aria-hidden="true"
+  />
+  <img
+    class="advantages__fire advantages__fire--wide"
+    src={fireWide.src}
+    width={fireWide.width}
+    height={fireWide.height}
     alt=""
     aria-hidden="true"
   />
@@ -93,7 +102,8 @@ const { id = 'advantages' } = Astro.props;
     height: 470.853px;
   }
 
-  .advantages__fire--desktop {
+  .advantages__fire--desktop,
+  .advantages__fire--wide {
     display: none;
   }
 
@@ -233,6 +243,29 @@ const { id = 'advantages' } = Astro.props;
       margin-top: var(--space-32);
       font-size: var(--text-body-l);
       line-height: var(--lh-body-l);
+    }
+  }
+
+  /* > 1440px (owner: match the Figma 1920 frame `Home_page_desktop_1920`, fire-left 332:3349).
+     Figma 1920 keeps the blur (stdDeviation 67.957) but enlarges the ellipse to 428.86×353.19
+     (×1.2428, not the ×1.333 of `--px`), centre (144.42, 623.95) of the section → its own
+     asset `fire-left-1920.svg` (700.693×625.013). Linear in the viewport width (unbounded):
+     at 1440 the ellipse = the 1440 one (asset scaled ×0.80461, centre 46.714 / 637.552),
+     at 1920 = the Figma 1920 values 1:1. */
+  @media (min-width: 1441px) {
+    .advantages__fire--desktop {
+      display: none;
+    }
+
+    .advantages__fire--wide {
+      --t: ((100vw - 1440px) / 480); /* 0 at 1440, 1px at 1920 */
+
+      display: block;
+      left: calc(-235.178px + 29.252 * var(--t));
+      top: calc(386.106px - 74.663 * var(--t));
+      width: calc(563.784px + 136.909 * var(--t));
+      height: calc(502.891px + 122.122 * var(--t));
+      rotate: -166.016deg;
     }
   }
 
