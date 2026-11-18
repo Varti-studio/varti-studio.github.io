@@ -12,7 +12,11 @@
  * - Glows (decorative): desktop `fire-left` 336:316 (>= 661px) = the hero `fire-left`
  *   ellipse/asset, not clipped at the section bottom (owner) — the section clips only
  *   horizontally. Mobile `fire` 339:2040 (< 661px) = the reviews mobile glow asset.
- * - Counter animation for 5+ / 100+: not implemented (pending the owner's approval).
+ * - Counter (owner approved; timing our decision — the live site has none): numeric values
+ *   (5+, 100+) count up from 0 over 1.5s (ease-out) once, when the value is fully in view.
+ *   The real text stays in the DOM (SEO, screen readers, no-JS); the script only hides it
+ *   (`is-counting`) under an `aria-hidden` overlay that is removed at the end. Off under
+ *   reduced motion.
  */
 import { HOME_ADVANTAGES } from '../../data/advantages';
 import fire from '../../assets/images/fire-left.svg';
@@ -51,7 +55,9 @@ const { id = 'advantages' } = Astro.props;
         HOME_ADVANTAGES.map((item) => (
           <li class="advantages__item">
             <h3 class="advantages__name">
-              <span class="advantages__value">{item.value}</span>{' '}
+              <span class="advantages__value" data-counter={/^\d/.test(item.value) ? '' : undefined}>
+                {item.value}
+              </span>{' '}
               <span class="advantages__label">{item.label}</span>
             </h3>
             <p class="advantages__text">{item.text}</p>
@@ -130,8 +136,22 @@ const { id = 'advantages' } = Astro.props;
   }
 
   .advantages__value {
+    position: relative; /* counter overlay */
     font-size: 40px;
     line-height: normal;
+  }
+
+  /* Counter: the real value is hidden (not removed) while the overlay counts. */
+  .advantages__value.is-counting {
+    color: transparent;
+  }
+
+  .advantages__value :global(.advantages__counter) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    white-space: nowrap;
+    color: var(--color-white);
   }
 
   .advantages__label {
@@ -224,3 +244,59 @@ const { id = 'advantages' } = Astro.props;
     }
   }
 </style>
+
+<script>
+  const DURATION = 1500; // ms (our decision)
+  const easeOut = (t: number) => 1 - (1 - t) ** 3;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const values = document.querySelectorAll<HTMLElement>('[data-counter]');
+
+  if (!reduceMotion && 'IntersectionObserver' in window && values.length) {
+    const run = (el: HTMLElement, overlay: HTMLElement, target: number, suffix: string) => {
+      let start: number | null = null;
+      const tick = (now: number) => {
+        start ??= now;
+        const t = Math.min((now - start) / DURATION, 1);
+        overlay.textContent = `${Math.round(target * easeOut(t))}${suffix}`;
+        if (t < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          overlay.remove();
+          el.classList.remove('is-counting');
+        }
+      };
+      requestAnimationFrame(tick);
+    };
+
+    const pending = new Map<Element, () => void>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          io.unobserve(entry.target);
+          pending.get(entry.target)?.();
+          pending.delete(entry.target);
+        }
+      },
+      { threshold: 1 },
+    );
+
+    values.forEach((el) => {
+      const match = /^(\d+)(.*)$/.exec(el.textContent?.trim() ?? '');
+      if (!match) return;
+      const target = Number(match[1]);
+      const suffix = match[2];
+
+      const overlay = document.createElement('span');
+      overlay.className = 'advantages__counter';
+      overlay.setAttribute('aria-hidden', 'true');
+      overlay.textContent = `0${suffix}`;
+      el.append(overlay);
+      el.classList.add('is-counting');
+
+      pending.set(el, () => run(el, overlay, target, suffix));
+      io.observe(el);
+    });
+  }
+</script>
