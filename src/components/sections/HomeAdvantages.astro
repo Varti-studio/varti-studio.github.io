@@ -1,0 +1,226 @@
+---
+/**
+ * Home advantages — "Partner with Varti Studio today"
+ * (Figma qwFb1FZdeyem4FdRrPxkGT: desktop `about_us` 336:290 in Home_page_desktop_1440_new,
+ * mobile `Fit` 339:2039).
+ *
+ * - H2 + one `<ul>` of 4 advantages; each = `<h3>` (value + label, e.g. "5+ years of
+ *   experience") + `<p>` description. Data: `HOME_ADVANTAGES` in `data/advantages.ts`.
+ * - Mobile (< 661px): one column, every item at least 170px tall, 40px apart (Figma boxes,
+ *   owner's choice). From 661px: 4 columns in design px (`--px`), tablet frozen at the
+ *   1024 size; description 14/21 on tablet (live).
+ * - Glows (decorative): desktop `fire-left` 336:316 (>= 661px) = the hero `fire-left`
+ *   ellipse/asset, not clipped at the section bottom (owner) — the section clips only
+ *   horizontally. Mobile `fire` 339:2040 (< 661px) = the reviews mobile glow asset.
+ * - Counter animation for 5+ / 100+: not implemented (pending the owner's approval).
+ */
+import { HOME_ADVANTAGES } from '../../data/advantages';
+import fire from '../../assets/images/fire-left.svg';
+import fireMobile from '../../assets/images/fire-reviews-mobile.svg';
+
+interface Props {
+  id?: string;
+}
+
+const { id = 'advantages' } = Astro.props;
+---
+
+<section class="advantages" id={id} aria-labelledby="home-advantages-title">
+  <img
+    class="advantages__fire advantages__fire--desktop"
+    src={fire.src}
+    width={fire.width}
+    height={fire.height}
+    alt=""
+    aria-hidden="true"
+  />
+  <img
+    class="advantages__fire advantages__fire--mobile"
+    src={fireMobile.src}
+    width={fireMobile.width}
+    height={fireMobile.height}
+    alt=""
+    aria-hidden="true"
+  />
+
+  <div class="container advantages__inner">
+    <h2 class="advantages__title" id="home-advantages-title">Partner With<br />Varti Studio Today</h2>
+
+    <ul class="advantages__list">
+      {
+        HOME_ADVANTAGES.map((item) => (
+          <li class="advantages__item">
+            <h3 class="advantages__name">
+              <span class="advantages__value">{item.value}</span>{' '}
+              <span class="advantages__label">{item.label}</span>
+            </h3>
+            <p class="advantages__text">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* ======================================================================
+     Base = mobile (Figma Fit 375×1034)
+     ====================================================================== */
+  .advantages {
+    position: relative;
+    overflow-x: clip; /* glows bleed past the viewport; vertical spill allowed (owner) */
+    padding-block: 56px;
+  }
+
+  .advantages__fire {
+    position: absolute;
+    max-width: none;
+    pointer-events: none;
+  }
+
+  /* Figma fire 339:2040: 305×316 ellipse at (280, 22); blur bleed → 459.853×470.853 SVG at
+     (202.56, -55.42) — same geometry and asset as the reviews mobile glow. Right-anchored. */
+  .advantages__fire--mobile {
+    top: -55.42px;
+    right: -287.41px;
+    width: 459.853px;
+    height: 470.853px;
+  }
+
+  .advantages__fire--desktop {
+    display: none;
+  }
+
+  .advantages__inner {
+    position: relative; /* above the glows */
+  }
+
+  .advantages__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: var(--fw-black);
+    font-size: var(--text-display-s);
+    line-height: normal; /* Figma */
+    text-transform: uppercase;
+    color: var(--color-white);
+  }
+
+  .advantages__list {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    margin: 56px 0 0; /* Figma: title ends at 122, first item at 178 */
+    padding: 0;
+    list-style: none;
+  }
+
+  .advantages__item {
+    min-height: 170px; /* Figma item boxes (owner) */
+  }
+
+  .advantages__name {
+    margin: 0;
+    font-weight: var(--fw-semibold);
+    color: var(--color-white);
+  }
+
+  .advantages__value,
+  .advantages__label {
+    display: block;
+  }
+
+  .advantages__value {
+    font-size: 40px;
+    line-height: normal;
+  }
+
+  .advantages__label {
+    margin-top: 8px;
+    font-size: var(--text-body-l);
+    line-height: 22px;
+  }
+
+  .advantages__text {
+    margin: 20px 0 0;
+    font-weight: var(--fw-light);
+    font-size: var(--text-body-m);
+    line-height: var(--lh-body-m);
+    color: var(--color-white-80);
+  }
+
+  /* (live) `.title-3` at <= 359px: keeps the heading on 2 lines. */
+  @media (max-width: 359.98px) {
+    .advantages__title {
+      font-size: 22px;
+    }
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661px (Figma about_us 1440×666, design px)
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .advantages {
+      padding-block: calc(100 * var(--px));
+    }
+
+    .advantages__fire--mobile {
+      display: none;
+    }
+
+    /* Figma fire-left 336:316 = the hero `fire-left` (336:198): ellipse 403.667×359.102,
+       rotation 166.016° (CSS -166.016deg), centre (46.714, 637.552) of the frame; SVG
+       616.897×556.005 with opacity/blur inside. Runs ~250 below the section (owner). */
+    .advantages__fire--desktop {
+      display: block;
+      left: calc(-261.734 * var(--px)); /* 46.714 - 308.448 */
+      top: calc(359.549 * var(--px)); /* 637.552 - 278.003 */
+      width: calc(616.897 * var(--px));
+      height: calc(556.005 * var(--px));
+      rotate: -166.016deg;
+    }
+
+    .advantages__title {
+      font-size: var(--text-display-m);
+      line-height: calc(55 * var(--px));
+    }
+
+    .advantages__list {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0 calc(30 * var(--px)); /* Figma columns 262.5 + 30 */
+      margin-top: calc(80 * var(--px)); /* Figma: title 100–210, columns at 290 */
+    }
+
+    .advantages__item {
+      min-height: 0;
+    }
+
+    .advantages__name {
+      padding-block: calc(7 * var(--px)); /* Figma value frame py-7 */
+    }
+
+    .advantages__value {
+      font-size: calc(48 * var(--px));
+    }
+
+    .advantages__label {
+      font-weight: var(--fw-medium);
+      line-height: calc(20 * var(--px));
+    }
+
+    .advantages__text {
+      max-width: calc(245 * var(--px));
+      margin-top: var(--space-32);
+      font-size: var(--text-body-l);
+      line-height: var(--lh-body-l);
+    }
+  }
+
+  /* Tablet only: the live site keeps the description readable (14px / 1.5). */
+  @media (min-width: 661px) and (max-width: 1023.98px) {
+    .advantages__text {
+      font-size: 14px; /* (live) */
+      line-height: 21px; /* (live) */
+    }
+  }
+</style>
