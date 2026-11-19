@@ -1,8 +1,8 @@
 /**
  * About page team data (Figma qwFb1FZdeyem4FdRrPxkGT, `About_us_desktop_new` 372:1828).
  *
- * TEAM — "Meet our team" cards (372:1941 …), Figma order (= live). Photos = the live site's
- * `p-team-1…8.png` (522×560 card renders incl. fill + frame, owner), one file per person.
+ * TEAM — "Meet our team" cards (372:1941 …), Figma order (= live). Photos = 2× renders of the
+ * Figma card (522×560: fill + frame + photo, built from the Figma fills, owner), one per person.
  * TEAM_PHOTOS — group photos under the cards (372:2001 / 2019 / 2021 / 2011; mobile 372:3409 …),
  * in DOM order = desktop rows (wide + narrow, narrow + wide) = mobile flow (wide, 2 narrow, wide).
  */

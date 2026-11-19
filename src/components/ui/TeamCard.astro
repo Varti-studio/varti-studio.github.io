@@ -5,11 +5,11 @@
  *
  * - Photo → `<h3>` name → `<p>` job title; name and title are HTML text, never in the image.
  *   Alt = "[Name], [Job Title] at Varti Studio" (owner).
- * - Photo files = the live site's `p-team-1…8.png` (owner: look like the website): 522×560 = 2×
- *   the 261×280 card, the complete Figma card render — Grey 50% fill, the 1px #373738 frame and
- *   the photo are baked in, so no CSS fill / stroke here. Shown edge to edge
- *   (`object-fit: fill`; the mobile 164/173 box differs from the file by 1.7%, not visible).
- *   Above 1440 the 522 file is upscaled, as on live.
+ * - Photo files = 2× renders of the Figma card (owner: look like Figma / the site; the live files
+ *   are outdated photos): 522×560 = 2× the 261×280 card, built from the Figma fills with the
+ *   card geometry. Grey 50% fill, the 1px #373738 frame and the photo are baked in, so no CSS
+ *   fill / stroke here. Shown edge to edge (`object-fit: fill`; the mobile 164/173 box differs
+ *   from the file by 1.7%, not visible). Above 1440 the 522 file is upscaled, as on live.
  * - No hover (Figma's hidden layer in 372:1981 is another crop of the same photo, not a state;
  *   live has none).
  * - Width comes from the parent grid column; the box keeps Figma's ratio (261/280, mobile 164/173).
