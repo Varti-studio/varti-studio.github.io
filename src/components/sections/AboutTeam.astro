@@ -1,0 +1,149 @@
+---
+/**
+ * About "Meet our team" — H2 + subheading + 8 member cards (Figma qwFb1FZdeyem4FdRrPxkGT:
+ * desktop 372:1918 / 372:1860 / cards 372:1941 … in `About_us_desktop_new`, mobile `Team`
+ * 372:3342 (its lower part = the gallery, `AboutGallery`)).
+ *
+ * - H2 (SEO) + `<p>` + one `<ul>`, each `<li>` = `ui/TeamCard` (`<h3>` name + `<p>` title).
+ *   Data: `TEAM` in `data/team.ts`. Copy = Figma (= live).
+ * - From 661px (design px): 120 top (best fit ends 2334, title 2454), H2 40 (box 50) → 32 →
+ *   paragraph Light 16/24 White, box 494 → 56 → grid 4 × 261 + 32 gaps, rows 48 apart → 80 to
+ *   the gallery. Tablet: 4 columns following the container (live).
+ * - Mobile (< 661): 56 top, H2 26 (22 at <=359) → 16 → paragraph Light 14/18 White 80% → 32 →
+ *   2 columns 15 apart, rows 26 apart (Figma 251 step with the 40 text block) → 66 to the
+ *   gallery (text bottom 1151 → 1217). 2 columns below 661 = live.
+ * - Glow `fire` 372:1917 (305×309 ellipse at page x 1290 / y 2331; SVG 576.828×580.828 with the
+ *   blur bleed): >= 661, `--px`, right-anchored, spills 139 design px into the best-fit block
+ *   (above it in Figma's layer order too); section clips only sideways. Mobile frame: no glow.
+ */
+import TeamCard from '../ui/TeamCard.astro';
+import { TEAM } from '../../data/team';
+import fire from '../../assets/images/fire-about-team.svg';
+
+interface Props {
+  id?: string;
+}
+
+const { id = 'team' } = Astro.props;
+---
+
+<section class="team" id={id} data-reveal aria-labelledby={`${id}-title`}>
+  <img
+    class="team__glow"
+    src={fire.src}
+    width={fire.width}
+    height={fire.height}
+    alt=""
+    aria-hidden="true"
+  />
+
+  <div class="container team__inner">
+    <h2 class="team__title" id={`${id}-title`}>Meet our team</h2>
+    <p class="team__lead">
+      Our team are not just design experts, but true artists in love with their work and mission.
+    </p>
+
+    <ul class="team__list">
+      {
+        TEAM.map((member) => (
+          <li>
+            <TeamCard member={member} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* ======================================================================
+     Base = mobile (Figma Team 372:3342, fixed px)
+     ====================================================================== */
+  .team {
+    position: relative;
+    overflow-x: clip; /* the glow bleeds past the viewport */
+    padding: 56px 0 66px;
+  }
+
+  .team__glow {
+    display: none;
+  }
+
+  .team__inner {
+    position: relative; /* above the glow */
+    color: var(--color-white);
+  }
+
+  .team__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: var(--fw-black);
+    font-size: var(--text-display-s);
+    line-height: normal; /* Figma */
+    text-transform: uppercase;
+  }
+
+  .team__lead {
+    margin: 16px 0 0; /* title box 56–89, text at 105 */
+    font-weight: var(--fw-light);
+    font-size: var(--text-body-m);
+    line-height: var(--lh-body-m);
+    color: var(--color-white-80);
+  }
+
+  .team__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 15px;
+    margin: 32px 0 0; /* text ends 141, cards at 173 */
+    padding: 0;
+    list-style: none;
+  }
+
+  /* <= 359: smaller H2, as every section title (live `.title-3`). */
+  @media (max-width: 359.98px) {
+    .team__title {
+      font-size: 22px;
+    }
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661px (Figma 1440 frame, design px)
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .team {
+      padding: calc(120 * var(--px)) 0 calc(80 * var(--px));
+    }
+
+    /* 372:1917: ellipse right edge at 1595 → SVG right edge 1730.914 (bleed 135.914 / 135.914). */
+    .team__glow {
+      position: absolute;
+      top: calc(-138.914 * var(--px)); /* SVG top 2195.086 − section top 2334 */
+      right: calc(-290.914 * var(--px));
+      display: block;
+      width: calc(576.828 * var(--px));
+      height: calc(580.828 * var(--px));
+      max-width: none;
+      pointer-events: none;
+    }
+
+    .team__title {
+      font-size: var(--text-display-m);
+      line-height: calc(50 * var(--px)); /* Figma box */
+    }
+
+    .team__lead {
+      max-width: calc(494 * var(--px)); /* Figma text box */
+      margin-top: var(--space-32); /* title ends 2504, text at 2536 */
+      font-size: var(--text-body-l);
+      line-height: var(--lh-body-l);
+      color: var(--color-white);
+    }
+
+    .team__list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-48) var(--space-32);
+      margin-top: calc(56 * var(--px)); /* text ends 2584, cards at 2640 */
+    }
+  }
+</style>

@@ -1,7 +1,7 @@
 ---
 /**
- * About page (Figma `About_us_desktop_new` 372:1828). Sections land block by block;
- * until then each one is an empty anchor in the Figma order.
+ * About page (Figma `About_us_desktop_new` 372:1828), sections in the Figma order; A6 reviews
+ * is still an empty anchor until its block lands.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WebPageSchema from '../components/seo/WebPageSchema.astro';
@@ -9,15 +9,35 @@ import AboutHero from '../components/sections/AboutHero.astro';
 import AboutIntro from '../components/sections/AboutIntro.astro';
 import AboutStats from '../components/sections/AboutStats.astro';
 import AboutBestFit from '../components/sections/AboutBestFit.astro';
+import AboutTeam from '../components/sections/AboutTeam.astro';
+import AboutGallery from '../components/sections/AboutGallery.astro';
+import { getImage } from 'astro:assets';
+import { TEAM_PHOTOS } from '../data/team';
 
 const PATH = '/about-us';
 const TITLE = 'About Varti Studio — Ukrainian UI/UX Design Team';
 const DESCRIPTION =
   'Meet Varti Studio: a team of 10+ UI/UX designers from Ukraine. 100+ projects for clients in the USA, Canada, Europe and Asia. See how we work.';
-// TODO: og:image = 1200×630 crop of the team group photo once the team gallery block lands.
+// og:image = 1200×630 centre crop of the first team group photo (gallery), no logo (owner).
+const OG_PHOTO = TEAM_PHOTOS[0]!;
+const og = await getImage({
+  src: OG_PHOTO.image,
+  width: 1200,
+  height: 630,
+  fit: 'cover',
+  position: 'center',
+  format: 'jpg',
+});
 ---
 
-<BaseLayout title={TITLE} description={DESCRIPTION}>
+<BaseLayout
+  title={TITLE}
+  description={DESCRIPTION}
+  image={og.src}
+  imageWidth={1200}
+  imageHeight={630}
+  imageAlt={OG_PHOTO.alt}
+>
   <WebPageSchema
     slot="head"
     type="AboutPage"
@@ -38,10 +58,10 @@ const DESCRIPTION =
     <AboutStats id="statistics" />
     <!-- A3 · When Varti Studio is the best fit (372:1898) -->
     <AboutBestFit id="best-fit" />
-    <!-- A4 · Meet our team (372:1918, cards) -->
-    <section id="team"></section>
-    <!-- A5 · Team photo gallery (372:2001 …) -->
-    <section id="gallery"></section>
+    <!-- A4 · Meet our team (372:1918 / 372:1860, cards 372:1941 …) -->
+    <AboutTeam id="team" />
+    <!-- A5 · Team photo gallery (372:2001 / 2019 / 2021 / 2011) -->
+    <AboutGallery id="gallery" />
     <!-- A6 · Our customers love what we do (372:1844) -->
     <section id="reviews"></section>
   </main>

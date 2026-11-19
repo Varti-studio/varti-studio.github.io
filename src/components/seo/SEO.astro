@@ -11,6 +11,9 @@ export interface Props {
   /** Absolute or root-relative URL, or an imported image's `src`. */
   image?: string | undefined;
   imageAlt?: string | undefined;
+  /** Pixel size of `image` → og:image:width / og:image:height. */
+  imageWidth?: number | undefined;
+  imageHeight?: number | undefined;
   type?: 'website' | 'article';
   noindex?: boolean;
   /** Override the auto-generated canonical path (root-relative, no trailing slash). */
@@ -24,6 +27,8 @@ const {
   description,
   image,
   imageAlt,
+  imageWidth,
+  imageHeight,
   type = 'website',
   noindex = false,
   canonicalPath,
@@ -56,6 +61,8 @@ const imageUrl = image ? new URL(image, SITE.url).href : undefined;
 <meta property="og:description" content={metaDescription} />
 <meta property="og:url" content={canonical} />
 {imageUrl && <meta property="og:image" content={imageUrl} />}
+{imageUrl && imageWidth && <meta property="og:image:width" content={String(imageWidth)} />}
+{imageUrl && imageHeight && <meta property="og:image:height" content={String(imageHeight)} />}
 {imageUrl && imageAlt && <meta property="og:image:alt" content={imageAlt} />}
 {type === 'article' && publishedTime && (
   <meta property="article:published_time" content={publishedTime.toISOString()} />
@@ -68,3 +75,4 @@ const imageUrl = image ? new URL(image, SITE.url).href : undefined;
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={metaDescription} />
 {imageUrl && <meta name="twitter:image" content={imageUrl} />}
+{imageUrl && imageAlt && <meta name="twitter:image:alt" content={imageAlt} />}

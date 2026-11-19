@@ -1,0 +1,201 @@
+---
+/**
+ * About team photo gallery — 4 group photos under the team cards (Figma qwFb1FZdeyem4FdRrPxkGT:
+ * desktop 372:2001 / 372:2019 / 372:2021 / 372:2011 in `About_us_desktop_new`; mobile 372:3409 /
+ * 372:3416 / 372:3414 / 372:3418 in `Team` 372:3342). Hidden 372:2006 and hidden layers of
+ * 372:2011 ignored.
+ *
+ * - No heading in the design → `<section aria-label>`; one `<ul>` of 4 photos (data
+ *   `TEAM_PHOTOS` in `data/team.ts`, alts ours except the first = owner's example).
+ * - Desktop / tablet (>= 661): two rows, wide 700 + narrow 416 then narrow + wide, gaps 24
+ *   (design px) = a 416fr / 260fr / 416fr grid; wide boxes keep 700/340, narrow ones stretch to
+ *   the row. Tablet follows the container (live keeps the rows). 140 below (gallery end 4200 →
+ *   reviews title 4340).
+ * - Mobile (< 661): wide 343/156, two narrow 165/156 (13 apart), wide; rows 12 apart (Figma,
+ *   live 12); 56 below (Team frame end).
+ * - Crops = Figma image-fill geometry per breakpoint (rendered width / left / top in % of the
+ *   box, height from the file's aspect), so one file serves both layouts exactly as in Figma.
+ *   `sizes` = box width × crop width; widths = 1x/2x mobile and 1x–4x of the 1440 size, capped
+ *   at the file. Files: Figma fills downscaled to 4× their 1440 render width.
+ * - Logo on the first photo: separate SVG (Figma `logo` 372:2003, 88×31 / mobile 45×16),
+ *   decorative (`aria-hidden`), centred; width / top in % of the box so it follows the photo
+ *   (our decision).
+ */
+import { getImage } from 'astro:assets';
+import Logo from '../../assets/images/logo-wordmark.svg';
+import { TEAM_PHOTOS } from '../../data/team';
+
+interface Props {
+  id?: string;
+}
+
+const { id = 'gallery' } = Astro.props;
+
+/* Box widths: desktop in design px of the 1440 frame (container 1140); tablet as a share of
+   the container (90vw − 32); mobile from the 343 column (100vw − 32) and 13 px gap. */
+const box = (wide: boolean) => ({
+  d: wide ? 700 : 416,
+  t: (wide ? 700 : 416) / 1140,
+  m: (vw: number) => (wide ? vw - 32 : (vw - 45) / 2),
+  mSizes: wide ? '(100vw - 32px)' : '(100vw - 45px) * 0.5',
+});
+
+const photos = await Promise.all(
+  TEAM_PHOTOS.map(async (p) => {
+    const b = box(p.wide);
+    const { desktop: d, mobile: m } = p.crop;
+    const atD = (b.d * d.w) / 100; // rendered width at 1440
+    const atM = (vw: number) => (b.m(vw) * m.w) / 100;
+    const wanted = [atM(375), atM(375) * 2, atM(660), atM(660) * 2, atD, atD * 2, atD * 3, atD * 4];
+    const widths = [
+      ...new Set([...wanted.map((w) => Math.ceil(w)).filter((w) => w < p.image.width), p.image.width]),
+    ].sort((x, y) => x - y);
+    const sizes = [
+      `(min-width: 1024px) ${((atD / 1440) * 100).toFixed(3)}vw`,
+      `(min-width: 661px) calc((90vw - 32px) * ${((b.t * d.w) / 100).toFixed(4)})`,
+      `calc(${b.mSizes} * ${(m.w / 100).toFixed(4)})`,
+    ].join(', ');
+    const img = await getImage({ src: p.image, widths, sizes });
+    const style = [
+      `--d-w: ${d.w}%`,
+      `--d-l: ${d.left}%`,
+      `--d-t: ${d.top}%`,
+      `--m-w: ${m.w}%`,
+      `--m-l: ${m.left}%`,
+      `--m-t: ${m.top}%`,
+    ].join('; ');
+    return { ...p, img, style };
+  }),
+);
+---
+
+<section class="gallery" id={id} data-reveal aria-label="Varti Studio team photos">
+  <div class="container">
+    <ul class="gallery__list">
+      {
+        photos.map((p) => (
+          <li class:list={['gallery__item', p.wide ? 'gallery__item--wide' : 'gallery__item--narrow']} style={p.style}>
+            <img
+              class="gallery__img"
+              src={p.img.src}
+              srcset={p.img.srcSet.attribute}
+              sizes={p.img.attributes.sizes}
+              width={p.img.attributes.width}
+              height={p.img.attributes.height}
+              alt={p.alt}
+              loading="lazy"
+              decoding="async"
+            />
+            {p.logo && <Logo class="gallery__logo" aria-hidden="true" />}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* ======================================================================
+     Base = mobile (Figma 372:3409 …, 343-wide column)
+     ====================================================================== */
+  .gallery {
+    padding-bottom: 56px;
+  }
+
+  .gallery__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 13px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gallery__item {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-grey); /* Figma frame fill */
+  }
+
+  .gallery__item--wide {
+    grid-column: 1 / -1;
+    aspect-ratio: 343 / 156;
+  }
+
+  .gallery__item--narrow {
+    aspect-ratio: 165 / 156;
+  }
+
+  .gallery__img {
+    position: absolute;
+    top: var(--m-t);
+    left: var(--m-l);
+    display: block;
+    width: var(--m-w);
+    max-width: none; /* reset.css caps images at 100% */
+    height: auto;
+  }
+
+  /* Figma mobile logo 45×16 at x 149 / y 16 of 343×156 (centred). */
+  .gallery__logo {
+    position: absolute;
+    top: 10.256%;
+    left: 50%;
+    display: block;
+    width: 13.12%;
+    height: auto;
+    transform: translateX(-50%);
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661px (Figma 1140 column, design px)
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .gallery {
+      padding-bottom: calc(140 * var(--px));
+    }
+
+    /* Row 1: wide (cols 1–2) + narrow (col 3); row 2: narrow (col 1) + wide (cols 2–3).
+       416 + 24 + 260 = 700. */
+    .gallery__list {
+      grid-template-columns: 416fr 260fr 416fr;
+      gap: var(--space-24);
+    }
+
+    .gallery__item--wide {
+      aspect-ratio: 700 / 340;
+    }
+
+    .gallery__item--narrow {
+      aspect-ratio: auto; /* stretches to the wide neighbour's row */
+    }
+
+    .gallery__item:nth-child(1) {
+      grid-column: 1 / 3;
+    }
+
+    .gallery__item:nth-child(2) {
+      grid-column: 3;
+    }
+
+    .gallery__item:nth-child(3) {
+      grid-column: 1;
+    }
+
+    .gallery__item:nth-child(4) {
+      grid-column: 2 / 4;
+    }
+
+    .gallery__img {
+      top: var(--d-t);
+      left: var(--d-l);
+      width: var(--d-w);
+    }
+
+    /* Figma 88×31 at x 306 / y 32 of 700×340. */
+    .gallery__logo {
+      top: 9.412%;
+      width: 12.571%;
+    }
+  }
+</style>
