@@ -237,6 +237,14 @@ import Button from './ui/Button.astro';
 
   /* ---------- Mobile (Figma 375 frame, fixed px): 343 wide, 24 side padding ---------- */
   @media (max-width: 660.98px) {
+    /* Top-anchored like Figma (window 102 from the top of the 812 frame), not centred: mobile
+       browsers centre fixed boxes in the full viewport incl. hidden toolbars, which pushed the
+       window down (owner). Shorter screens shrink the gap down to the 16px gutter. */
+    .contact-modal {
+      margin-top: clamp(var(--gutter), calc(100dvh - 644px - var(--gutter)), 102px);
+      margin-bottom: auto;
+    }
+
     .contact-modal__panel {
       padding: 32px 24px;
     }
