@@ -7,14 +7,6 @@
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
 <feGaussianBlur stdDeviation="67.957" result="effect1_foregroundBlur_0_4"/>
-<!-- Dither (our decision): +-noise where the glow exists breaks 8-bit gradient banding -->
-<feColorMatrix in="effect1_foregroundBlur_0_4" type="matrix" values="0 0 0 60 0 0 0 0 60 0 0 0 0 60 0 0 0 0 60 0" result="gate"/>
-<feTurbulence type="fractalNoise" baseFrequency="0.9" seed="3" stitchTiles="stitch" result="n1"/>
-<feTurbulence type="fractalNoise" baseFrequency="0.9" seed="7" stitchTiles="stitch" result="n2"/>
-<feComposite in="gate" in2="n1" operator="arithmetic" k1="1" result="g1"/>
-<feComposite in="gate" in2="n2" operator="arithmetic" k1="1" result="g2"/>
-<feComposite in="effect1_foregroundBlur_0_4" in2="g1" operator="arithmetic" k2="1" k3="0.03" result="d1"/>
-<feComposite in="d1" in2="g2" operator="arithmetic" k2="1" k3="-0.03"/>
 </filter>
 <linearGradient id="paint0_linear_0_4" x1="291.623" y1="81.5732" x2="128.023" y2="297.001" gradientUnits="userSpaceOnUse">
 <stop stop-color="#E3D3A1"/>
