@@ -1,0 +1,229 @@
+---
+/**
+ * About "When Varti Studio is the best fit" — H2 + three columns (Figma qwFb1FZdeyem4FdRrPxkGT:
+ * desktop `Group 37` 372:1898 in `About_us_desktop_new`, mobile `Fit` 372:3321).
+ *
+ * - H2 + one `<ul>`; each `<li>` = decorative arrow (inline SVG, `aria-hidden`) + `<h3>` + `<p>`.
+ *   H3 line breaks as Figma (the same in both frames), a space before each `<br />` → clean
+ *   `textContent`. Copy = Figma desktop (= live); the mobile frame's 3rd text ("…your product.")
+ *   is not used (owner); apostrophes curly.
+ * - No hover (owner): the Figma `service_hover` layers are plain frames without a hover variant,
+ *   the live site has none, the columns are not links.
+ * - Arrow = Figma `carbon:arrow-up` (40 desktop / 32 mobile box, the same vector scaled 1.25×),
+ *   frame rotated 180° + vector −40° = the arrow turned 140° clockwise about its centre.
+ *   `currentColor` = Color/Primary/Orange.
+ * - Mobile (< 661px, owner: stacked like Figma and live): 56 top / bottom, H2 26 (22 at <=359,
+ *   live `.title-3`), 48 to the list, items 32 apart: arrow 32 → 8 → H3 SemiBold 20/24 → 16 →
+ *   paragraph Light 14/18 White 80%. 481–660: paragraphs capped at 520px (our decision, as the
+ *   Home industries lead / review text).
+ * - From 661px (design px, `--px`): 100 top / bottom (the stats block above ends with its own
+ *   130), H2 40 one line (box 50), 80 to the list, 3 columns 360 + 30 gap = 1140, columns 280
+ *   tall (Figma frames = min-height): arrow 40 → 16 → H3 SemiBold 24/28 → 24 → paragraph Light
+ *   16/24 White 80%. Tablet 661–1023 (our decision, live keeps 3 columns): columns follow the
+ *   container, paragraph 14/21 (body-l floor), height from content.
+ * - Mobile glow `fire` 372:3322 (< 661, decorative) = the Home reviews mobile asset (identical
+ *   export): ellipse 305×316 at `right: -210px; top: 82px` of the block. Desktop has no glow in
+ *   this group; page glow 372:1917 (x 1290, y 2331) belongs to the team block below.
+ */
+import fireMobile from '../../assets/images/fire-reviews-mobile.svg';
+
+interface Props {
+  id?: string;
+}
+
+const { id = 'best-fit' } = Astro.props;
+
+/* `title` lines are joined with ' <br />' (see the SEO rule in the header comment). */
+const ITEMS = [
+  {
+    title: ['You need profound design', 'expertise'],
+    text: 'From mobile apps to web products, our UI/UX team creates inimitable designs tailored to your specific demands. Our in-depth expertise and extensive experience are evident in many positive reviews from our customers.',
+  },
+  {
+    title: ['Your project should be ready', 'yesterday'],
+    text: 'An aesthetic and functional interface is a sure way to draw attention to your brand. It is better to have it done sooner in order to be ahead of the competition. Working with our company, you’ll get UI/UX design services in the shortest possible time without compromising the quality.',
+  },
+  {
+    title: ['Your business', 'is growing'],
+    text: 'Company growth is always a good thing, but it also presents new challenges. Varti Studio is a close-knit team of experts in building intuitive and user-centered design solutions, taking into account every aspect of your existing product. We’ll develop an attractive design for you!',
+  },
+];
+---
+
+<section class="best-fit" id={id} data-reveal>
+  <img
+    class="best-fit__glow"
+    src={fireMobile.src}
+    width={fireMobile.width}
+    height={fireMobile.height}
+    alt=""
+    aria-hidden="true"
+  />
+
+  <div class="container best-fit__inner">
+    <h2 class="best-fit__title">When Varti Studio is the best fit</h2>
+
+    <ul class="best-fit__list">
+      {
+        ITEMS.map((item) => (
+          <li class="best-fit__item">
+            <svg
+              class="best-fit__arrow"
+              viewBox="0 0 32 32"
+              width="32"
+              height="32"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                transform="rotate(140 16 16)"
+                d="M16 4 6 14l1.41 1.41L15 7.83V28h2V7.83l7.59 7.58L26 14 16 4Z"
+                fill="currentColor"
+              />
+            </svg>
+            <h3 class="best-fit__name">
+              {item.title[0]} <br />
+              {item.title[1]}
+            </h3>
+            <p class="best-fit__text">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* ======================================================================
+     Base = mobile (Figma Fit 372:3321, 375×872)
+     ====================================================================== */
+  .best-fit {
+    position: relative;
+    overflow-x: clip; /* the glow bleeds past the viewport */
+    padding-block: 56px;
+  }
+
+  /* 372:3322: SVG 459.853×470.853 (blur bleed 77.427) around the 305×316 ellipse at
+     right -210 / top 82. */
+  .best-fit__glow {
+    position: absolute;
+    right: -287.427px; /* -210 - 77.427 */
+    top: 4.573px; /* 82 - 77.427 */
+    width: 459.853px;
+    height: 470.853px;
+    max-width: none;
+    pointer-events: none;
+  }
+
+  .best-fit__inner {
+    position: relative; /* above the glow */
+    color: var(--color-white);
+  }
+
+  .best-fit__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: var(--fw-black);
+    font-size: var(--text-display-s);
+    line-height: normal; /* Figma */
+    text-transform: uppercase;
+  }
+
+  .best-fit__list {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    margin: 48px 0 0; /* title box ends 122, list at 170 */
+    padding: 0;
+    list-style: none;
+  }
+
+  .best-fit__arrow {
+    display: block;
+    width: 32px;
+    height: 32px;
+    color: var(--color-orange);
+  }
+
+  .best-fit__name {
+    margin: 8px 0 0;
+    font-weight: var(--fw-semibold);
+    font-size: var(--text-title-s); /* 20 / 24 */
+    line-height: var(--lh-title-s);
+  }
+
+  .best-fit__text {
+    margin: 16px 0 0;
+    font-weight: var(--fw-light);
+    font-size: var(--text-body-m);
+    line-height: var(--lh-body-m);
+    color: var(--color-white-80);
+  }
+
+  /* <= 359: smaller H2, as every section title (live `.title-3`). */
+  @media (max-width: 359.98px) {
+    .best-fit__title {
+      font-size: 22px;
+    }
+  }
+
+  /* Large phones 481–660: keep the lines readable (our decision). */
+  @media (min-width: 481px) and (max-width: 660.98px) {
+    .best-fit__text {
+      max-width: 520px;
+    }
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661px (Figma Group 37 1440×610, design px)
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .best-fit {
+      padding-block: calc(100 * var(--px));
+    }
+
+    .best-fit__glow {
+      display: none;
+    }
+
+    .best-fit__title {
+      font-size: var(--text-display-m);
+      line-height: calc(50 * var(--px)); /* Figma box */
+    }
+
+    .best-fit__list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0 calc(30 * var(--px));
+      margin-top: calc(80 * var(--px)); /* title 1824–1874, list at 1954 */
+    }
+
+    .best-fit__item {
+      min-height: calc(280 * var(--px)); /* Figma column frames */
+    }
+
+    .best-fit__arrow {
+      width: calc(40 * var(--px));
+      height: calc(40 * var(--px));
+    }
+
+    .best-fit__name {
+      margin-top: calc(16 * var(--px)); /* arrow 0–40, title at 56 */
+      font-size: var(--text-title-m);
+      line-height: var(--lh-title-m);
+    }
+
+    .best-fit__text {
+      margin-top: var(--space-24); /* title ends 112, text at 136 */
+      font-size: var(--text-body-l);
+      line-height: var(--lh-body-l);
+    }
+  }
+
+  /* Tablet: the columns are narrower than the frozen 1024 composition → height from content. */
+  @media (min-width: 661px) and (max-width: 1023.98px) {
+    .best-fit__item {
+      min-height: 0;
+    }
+  }
+</style>
