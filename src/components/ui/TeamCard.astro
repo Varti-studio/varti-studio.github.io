@@ -3,16 +3,15 @@
  * Team member card (Figma `card`: desktop 261×364 in `About_us_desktop_new`, e.g. 372:1941;
  * mobile 164×(173 + text) in `Team` 372:3342). Used by the About "Meet our team" block.
  *
- * - Photo box → `<h3>` name → `<p>` job title; name and title are HTML text, never in the image.
+ * - Photo → `<h3>` name → `<p>` job title; name and title are HTML text, never in the image.
  *   Alt = "[Name], [Job Title] at Varti Studio" (owner).
- * - Photo box: Color/Secondary/Grey at 50% fill + 1px #373738 stroke drawn OVER the photo (Figma
- *   layer order) as an inset shadow on `::after` (browsers floor fractional `border` widths;
- *   mobile 0.5px = Figma). No hover (Figma's hidden layer in 372:1981 is another crop of the same
- *   photo, not a state; live has none).
- * - Photos are transparent cut-outs. Figma (and live) stretch the 2:3 files into the card; the
- *   owner chose undistorted, filling the width: full card width, natural height, anchored at the
- *   top, the rest cropped at the bottom (= Figma for Tetiana, whose file has the card's shape).
- *   `sizes` = the card column (≤ 2× of the displayed size at DPR 2).
+ * - Photo files = the live site's `p-team-1…8.png` (owner: look like the website): 522×560 = 2×
+ *   the 261×280 card, the complete Figma card render — Grey 50% fill, the 1px #373738 frame and
+ *   the photo are baked in, so no CSS fill / stroke here. Shown edge to edge
+ *   (`object-fit: fill`; the mobile 164/173 box differs from the file by 1.7%, not visible).
+ *   Above 1440 the 522 file is upscaled, as on live.
+ * - No hover (Figma's hidden layer in 372:1981 is another crop of the same photo, not a state;
+ *   live has none).
  * - Width comes from the parent grid column; the box keeps Figma's ratio (261/280, mobile 164/173).
  */
 import { Image } from 'astro:assets';
@@ -27,30 +26,28 @@ interface Props {
 const { member, class: className } = Astro.props;
 const { photo } = member;
 
-/* The raster is as wide as the card column. Columns: desktop 261/1440 of the viewport; tablet
+/* The photo is as wide as the card column. Columns: desktop 261/1440 of the viewport; tablet
    (container 90% − 32, 3 gaps of 32 × 0.711) / 4; mobile (100% − 32 − 15 gap) / 2. */
 const sizes =
   '(min-width: 1024px) 18.125vw, (min-width: 661px) calc((90vw - 100.27px) / 4), calc((100vw - 47px) / 2)';
 
-/* 1x / 2x of the mobile column at 375 / 660 and 1x–4x of the 1440 column, capped at the file. */
-const wanted = [164, 307, 328, 614, 261, 522, 783, 1044];
+/* 1x / 2x of the mobile column at 375 / 660 and 1x / 2x of the 1440 column, capped at the file. */
+const wanted = [164, 261, 307, 328, 522];
 const widths = [...new Set([...wanted.filter((w) => w < photo.width), photo.width])].sort(
   (x, y) => x - y,
 );
 ---
 
 <div class:list={['team-card', className]}>
-  <div class="team-card__photo">
-    <Image
-      class="team-card__img"
-      src={photo}
-      alt={teamAlt(member)}
-      widths={widths}
-      sizes={sizes}
-      loading="lazy"
-      decoding="async"
-    />
-  </div>
+  <Image
+    class="team-card__img"
+    src={photo}
+    alt={teamAlt(member)}
+    widths={widths}
+    sizes={sizes}
+    loading="lazy"
+    decoding="async"
+  />
   <h3 class="team-card__name">{member.name}</h3>
   <p class="team-card__role">{member.role}</p>
 </div>
@@ -60,35 +57,15 @@ const widths = [...new Set([...wanted.filter((w) => w < photo.width), photo.widt
      Base = mobile (Figma 372:3345 …, fixed px)
      ====================================================================== */
   .team-card {
-    --stroke: 0.5px; /* Figma mobile */
-
     color: var(--color-white);
   }
 
-  .team-card__photo {
-    position: relative;
-    overflow: hidden;
-    aspect-ratio: 164 / 173;
-    background-color: var(--color-grey-50);
-  }
-
-  /* Stroke above the photo (Figma `stroke` layer). */
-  .team-card__photo::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    box-shadow: inset 0 0 0 var(--stroke) var(--color-grey-stroke);
-    pointer-events: none;
-  }
-
-  /* Full box width, natural height, from the top: the overflow below the box is clipped. */
   .team-card__img {
-    position: absolute;
-    top: 0;
-    left: 0;
     display: block;
     width: 100%;
     height: auto;
+    aspect-ratio: 164 / 173;
+    object-fit: fill; /* the file is the whole card render (frame included) */
   }
 
   .team-card__name {
@@ -110,11 +87,7 @@ const widths = [...new Set([...wanted.filter((w) => w < photo.width), photo.widt
      Tablet + desktop >= 661px (Figma 261×364, design px)
      ====================================================================== */
   @media (min-width: 661px) {
-    .team-card {
-      --stroke: calc(1 * var(--px));
-    }
-
-    .team-card__photo {
+    .team-card__img {
       aspect-ratio: 261 / 280;
     }
 
