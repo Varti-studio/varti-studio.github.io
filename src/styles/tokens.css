@@ -31,6 +31,7 @@
   --color-handle: #595959; /* bottom sheet handle (Projects mobile `indicator`) */
   --color-backdrop-sheet: rgb(0 0 0 / 0.7); /* page shade under the filter sheet (Projects mobile `shadow`) */
   --shadow-sheet: 0 20px 70px -12px rgb(0 0 0 / 0.6); /* filter bottom sheet (Projects mobile `drop-down`) */
+  --color-behance-hover: #484849; /* Projects card "Behance" button, hover (Button_state 395:9387) */
 
   /* ---------- Typography: families ---------- */
   --font-body: 'Urbanist', system-ui, sans-serif;
@@ -136,6 +137,7 @@
   --shadow-project: 0 calc(12 * var(--px)) calc(60 * var(--px)) rgb(0 0 0 / 0.3); /* Shadow/Project */
   --shadow-filter: 0 calc(24 * var(--px)) calc(80 * var(--px)) calc(-15 * var(--px)) rgb(0 0 0 / 0.8); /* Projects filter drop-down */
   --text-shadow-glow: 0 calc(2 * var(--px)) calc(12 * var(--px)) rgb(255 255 255 / 0.4); /* Shadow/Button (as text shadow) */
+  --shadow-behance: 0 calc(12 * var(--px)) calc(45 * var(--px)) calc(-12 * var(--px)) rgb(44 40 40 / 0.7); /* Projects card "Behance" button */
 
   /* Layout */
   --header-h-desktop: calc(96 * var(--px));

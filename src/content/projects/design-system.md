@@ -3,7 +3,7 @@ title: "Design System"
 slug: "design-system"
 order: 4
 cover: ../../assets/images/projects/list/design-system.jpg
-coverAlt: "Design System - design system built with the atomic design method"
+coverAlt: "Design System — design system"
 services: ["Design System"]
 industries: []
 hasCaseStudy: true

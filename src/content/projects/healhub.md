@@ -3,7 +3,7 @@ title: "Healhub"
 slug: "healhub"
 order: 2
 cover: ../../assets/images/projects/list/healhub.jpg
-coverAlt: "Healhub - medicine search mobile app design"
+coverAlt: "Healhub — mobile app and product design"
 services: ["Mobile App", "Product Design"]
 industries: ["Healthcare"]
 hasCaseStudy: true

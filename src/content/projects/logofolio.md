@@ -3,7 +3,7 @@ title: "Logofolio"
 slug: "logofolio"
 order: 15
 cover: ../../assets/images/projects/list/logofolio.png
-coverAlt: "Logofolio - logo animation set, vol. 1"
+coverAlt: "Logofolio — branding & identity and 2D & 3D motion"
 services: ["Branding & Identity", "2D & 3D Motion"]
 industries: []
 hasCaseStudy: false

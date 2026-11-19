@@ -12,8 +12,9 @@
  * - Filtering (client side, no reload): OR inside a group, AND between groups. Targets are
  *   `[data-project]` elements with `data-industries` / `data-services` = space-separated slugs
  *   (`data/taxonomy.ts`); non-matching ones get `hidden`. `[data-projects-empty]` shows when none
- *   match. After every change: `projects-filter:change` on `document` { visible: HTMLElement[] }
- *   (for Load more in P2).
+ *   match. After every change: `projects-filter:change` on `document`
+ *   { visible: HTMLElement[], reason: 'init' | 'user' | 'history' } (Load more in `ProjectsGrid`).
+ *   `replaceState` keeps `history.state` (the grid stores its Load more limit there).
  * - URL: `?industry=finance,crypto&service=web-app` (taxonomy order, empty group = no param);
  *   unknown values are dropped and the URL normalised on load. History: one entry per menu opening
  *   (first change pushes, later ones replace), one per chip removal / reset; Back / Forward
@@ -121,7 +122,7 @@ const GROUPS = [
       const url = buildUrl();
       if (url === `${location.pathname}${location.search}${location.hash}`) return;
       if (mode === 'push') history.pushState(null, '', url);
-      else history.replaceState(null, '', url);
+      else history.replaceState(history.state, '', url); // keep the grid's Load more limit
     };
 
     /* ---------- Render ---------- */
@@ -134,7 +135,9 @@ const GROUPS = [
       });
     };
 
-    const render = (announce: boolean) => {
+    type Reason = 'init' | 'user' | 'history';
+    const render = (reason: Reason) => {
+      const announce = reason !== 'init';
       for (const g of GROUPS) {
         inputs(g).forEach((i) => (i.checked = state[g].has(i.value)));
         bar
@@ -155,10 +158,10 @@ const GROUPS = [
       if (empty) empty.hidden = visible.length > 0;
       if (status && announce) {
         status.textContent = visible.length
-          ? `${visible.length} ${visible.length === 1 ? 'project' : 'projects'} shown`
+          ? `${visible.length} ${visible.length === 1 ? 'project' : 'projects'} found`
           : 'No projects match these filters';
       }
-      document.dispatchEvent(new CustomEvent('projects-filter:change', { detail: { visible } }));
+      document.dispatchEvent(new CustomEvent('projects-filter:change', { detail: { visible, reason } }));
     };
 
     /* ---------- Interaction ---------- */
@@ -178,7 +181,7 @@ const GROUPS = [
       const g = input.name as Group;
       if (input.checked) state[g].add(input.value);
       else state[g].delete(input.value);
-      render(true);
+      render('user');
       commitMenuChange();
     });
 
@@ -194,13 +197,13 @@ const GROUPS = [
         const which = reset.dataset.filterReset;
         if (which === 'all') {
           GROUPS.forEach((g) => state[g].clear());
-          render(true);
+          render('user');
           commit('push');
           toggleOf('industry')?.focus();
         } else if (which === 'industry' || which === 'service') {
           if (!state[which].size) return;
           state[which].clear();
-          render(true);
+          render('user');
           commitMenuChange();
         }
         return;
@@ -216,7 +219,7 @@ const GROUPS = [
         const i = siblings.indexOf(chip);
         const next = siblings[i + 1] ?? siblings[i - 1] ?? toggleOf(g);
         state[g].delete(chip.dataset.value ?? '');
-        render(true);
+        render('user');
         commit('push');
         next?.focus();
       }
@@ -225,13 +228,13 @@ const GROUPS = [
     window.addEventListener('popstate', () => {
       document.dispatchEvent(new CustomEvent('filter-dropdown:close-all'));
       readUrl();
-      render(true);
+      render('history');
     });
 
     /* ---------- Initial state from the URL ---------- */
     readUrl();
     commit('replace'); // drop unknown / duplicate values, canonical order
-    render(false);
+    render('init');
   }
 </script>
 

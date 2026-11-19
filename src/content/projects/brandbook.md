@@ -3,7 +3,7 @@ title: "BrandBook"
 slug: "brandbook"
 order: 6
 cover: ../../assets/images/projects/list/brandbook.jpg
-coverAlt: "BrandBook - Varti Studio brand book"
+coverAlt: "BrandBook — branding & identity"
 services: ["Branding & Identity"]
 industries: []
 hasCaseStudy: true

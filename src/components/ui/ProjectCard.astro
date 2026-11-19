@@ -1,8 +1,9 @@
 ---
 /**
- * Project cover for the Home "Our projects" carousel
- * (Figma: desktop `project` 264×264 / `select project` 480×480; mobile 130 / 204).
+ * Project card — two variants of one component:
  *
+ * `carousel` (default) — cover for the Home "Our projects" carousel
+ * (Figma: desktop `project` 264×264 / `select project` 480×480; mobile 130 / 204).
  * - The whole cover is a link. The project name is a visually hidden H3 (so the name is in
  *   the HTML, not only in the picture); the cover alt is "<name> - <type>".
  * - Selected = `data-selected` on the <li> (server renders the initial one; HomeProjects'
@@ -13,11 +14,27 @@
  * - `clone`: loop copy (HomeProjects renders one set before and one after the real cards).
  *   Hidden from assistive tech and the tab order, no H3 and an empty alt, so the HTML keeps
  *   one heading / one alt per project. Still clickable like the real card.
+ *
+ * `grid` — /projects list card (Figma `Master/Card/Project` 396:14563, mobile `Project` 396:14913;
+ * block P2, used by `sections/ProjectsGrid.astro`).
+ * - ONE link per card: cover → H2 title → tags `<p>`. `aria-labelledby` = the title, so the link
+ *   name is the project name (PostCard pattern). Behance cards (`external`) open in a new tab and get
+ *   an `aria-describedby` note "Opens Behance in a new tab" (our decision).
+ * - Cover: greyscale at rest (Figma). Hover (pointer devices), keyboard focus and press (touch,
+ *   owner) → colour + zoom 1.03 inside the square (owner approved), 0.3s; Behance cards also show
+ *   the "Behance ↗" button (Figma `behance_btn`, states 395:9387: default Grey, hover #484849,
+ *   pressed Black). The button is decorative (`aria-hidden`), the card link does the job.
+ * - Extra attributes (`data-project`, `data-industries`, `data-services` for the filters) go on the <li>.
  */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import behanceWordmark from '../../assets/images/behance-wordmark.svg';
+import behanceArrow from '../../assets/images/behance-arrow.svg';
 
-interface Props {
+type DataAttributes = { [key: `data-${string}`]: string | boolean | undefined };
+
+type CarouselProps = {
+  variant?: 'carousel';
   name: string;
   type: string;
   href: string;
@@ -25,41 +42,130 @@ interface Props {
   cover: ImageMetadata;
   selected?: boolean;
   clone?: boolean;
-}
+};
 
-const { name, type, href, external = false, cover, selected = false, clone = false } = Astro.props;
+type GridProps = {
+  variant: 'grid';
+  name: string;
+  /** "Web App, Finance, Product Design" (`projectTags()` in data/projects.ts) */
+  tags: string;
+  href: string;
+  external?: boolean;
+  cover: ImageMetadata;
+  alt: string;
+  /** id of the H2 (the link's accessible name) */
+  titleId: string;
+  /** first two cards: `eager` (above the fold), the rest `lazy` */
+  loading?: 'eager' | 'lazy';
+  /** first card: `fetchpriority="high"` */
+  priority?: boolean;
+} & DataAttributes;
+
+type Props = CarouselProps | GridProps;
+
+const props = Astro.props;
+
+/* Grid cover: 1x / 2x of the mobile (343) and desktop (458) cards, never above the file (max 916 = 2 × 458). */
+const GRID_WIDTHS = [343, 458, 652, 686, 916];
+/* 458/1440 · desktop; tablet 458 × 0.711 (columns shrink with the container below 768);
+   481–660 one column, max 458; mobile = container. */
+const GRID_SIZES =
+  '(min-width: 1024px) 31.8056vw, (min-width: 768px) 326px, (min-width: 661px) calc(50vw - 27px), (min-width: 481px) min(458px, calc(100vw - 32px)), calc(100vw - 32px)';
+
+/* Grid: the `data-*` attributes (filters) go on the <li>. */
+const grid = props.variant === 'grid' ? props : null;
+const gridRest = grid ? Object.fromEntries(Object.entries(grid).filter(([key]) => key.startsWith('data-'))) : {};
+const gridExternal = grid?.external ?? false;
 ---
 
-<li
-  class="project"
-  data-selected={selected ? '' : undefined}
-  data-clone={clone ? '' : undefined}
-  aria-hidden={clone ? 'true' : undefined}
->
-  <a
-    class="project__link"
-    href={href}
-    target={external ? '_blank' : undefined}
-    rel={external ? 'noopener' : undefined}
-    tabindex={clone ? -1 : undefined}
-    draggable="false"
-  >
-    <Image
-      class="project__cover"
-      src={cover}
-      alt={clone ? '' : `${name} - ${type}`}
-      widths={[204, 264, 408, 528, 960, 1280, 1616]}
-      sizes="(min-width: 1024px) 33.3333vw, (min-width: 661px) 342px, (min-width: 481px) 54.4vw, 204px"
-      loading="lazy"
-      draggable="false"
-    />
-    {!clone && <h3 class="visually-hidden">{name}</h3>}
-  </a>
-</li>
+{
+  grid ? (
+    <li class="project project--grid" {...gridRest}>
+      <a
+        class="project__link"
+        href={grid.href}
+        aria-labelledby={grid.titleId}
+        aria-describedby={gridExternal ? `${grid.titleId}-note` : undefined}
+        target={gridExternal ? '_blank' : undefined}
+        rel={gridExternal ? 'noopener' : undefined}
+      >
+        <span class="project__media">
+          <Image
+            class="project__cover"
+            src={grid.cover}
+            alt={grid.alt}
+            widths={GRID_WIDTHS.filter((w) => w <= grid.cover.width)}
+            sizes={GRID_SIZES}
+            loading={grid.loading ?? 'lazy'}
+            fetchpriority={grid.priority ? 'high' : undefined}
+            decoding="async"
+          />
+          {gridExternal && (
+            <span class="project__behance" aria-hidden="true">
+              <img
+                class="project__behance-logo"
+                src={behanceWordmark.src}
+                width={behanceWordmark.width}
+                height={behanceWordmark.height}
+                alt=""
+              />
+              <img
+                class="project__behance-arrow"
+                src={behanceArrow.src}
+                width={behanceArrow.width}
+                height={behanceArrow.height}
+                alt=""
+              />
+            </span>
+          )}
+        </span>
+        <h2 class="project__title" id={grid.titleId}>
+          {grid.name}
+        </h2>
+        <p class="project__tags">{grid.tags}</p>
+        {gridExternal && (
+          <span class="visually-hidden" id={`${grid.titleId}-note`}>
+            Opens Behance in a new tab
+          </span>
+        )}
+      </a>
+    </li>
+  ) : (
+    <li
+      class="project project--carousel"
+      data-selected={props.selected ? '' : undefined}
+      data-clone={props.clone ? '' : undefined}
+      aria-hidden={props.clone ? 'true' : undefined}
+    >
+      <a
+        class="project__link"
+        href={props.href}
+        target={props.external ? '_blank' : undefined}
+        rel={props.external ? 'noopener' : undefined}
+        tabindex={props.clone ? -1 : undefined}
+        draggable="false"
+      >
+        <Image
+          class="project__cover"
+          src={props.cover}
+          alt={props.clone ? '' : `${props.name} - ${props.type}`}
+          widths={[204, 264, 408, 528, 960, 1280, 1616]}
+          sizes="(min-width: 1024px) 33.3333vw, (min-width: 661px) 342px, (min-width: 481px) 54.4vw, 204px"
+          loading="lazy"
+          draggable="false"
+        />
+        {!props.clone && <h3 class="visually-hidden">{props.name}</h3>}
+      </a>
+    </li>
+  )
+}
 
 <style>
-  /* Base = mobile (Figma 339:1988): 130 → 204 when selected. */
-  .project {
+  /* ======================================================================
+     Variant: carousel (Home "Our projects")
+     Base = mobile (Figma 339:1988): 130 → 204 when selected.
+     ====================================================================== */
+  .project--carousel {
     --size: 130px;
     --size-selected: 204px;
     --blur: 1px;
@@ -73,13 +179,13 @@ const { name, type, href, external = false, cover, selected = false, clone = fal
       box-shadow var(--duration) ease;
   }
 
-  .project[data-selected] {
+  .project--carousel[data-selected] {
     width: var(--size-selected);
     height: var(--size-selected);
     box-shadow: var(--shadow-project);
   }
 
-  .project__link {
+  .project--carousel .project__link {
     position: relative;
     display: block;
     width: 100%;
@@ -87,7 +193,7 @@ const { name, type, href, external = false, cover, selected = false, clone = fal
     -webkit-user-drag: none;
   }
 
-  .project__cover {
+  .project--carousel .project__cover {
     display: block;
     width: 100%;
     height: 100%;
@@ -95,7 +201,7 @@ const { name, type, href, external = false, cover, selected = false, clone = fal
   }
 
   /* Figma `dark_bg`: rgba(24,24,24,.8) + background blur. */
-  .project__link::after {
+  .project--carousel .project__link::after {
     content: '';
     position: absolute;
     inset: 0;
@@ -105,19 +211,19 @@ const { name, type, href, external = false, cover, selected = false, clone = fal
     transition: opacity var(--duration) ease;
   }
 
-  .project[data-selected] .project__link::after {
+  .project--carousel[data-selected] .project__link::after {
     opacity: 0;
   }
 
   /* The card is fully visible; draw the focus ring inside so neighbours never cover it. */
-  .project__link:focus-visible {
+  .project--carousel .project__link:focus-visible {
     outline-offset: -2px;
   }
 
   /* Large mobile 481–660: the 375 frame scales with the viewport so the strip is not mostly
      empty (our decision; exactly Figma at 375). Keep in sync with HomeProjects `.projects__stage`. */
   @media (min-width: 481px) and (max-width: 660.98px) {
-    .project {
+    .project--carousel {
       --size: calc(130 / 375 * 100vw);
       --size-selected: calc(204 / 375 * 100vw);
     }
@@ -125,17 +231,145 @@ const { name, type, href, external = false, cover, selected = false, clone = fal
 
   /* Tablet + desktop (Figma 1440, design px): 264 → 480. */
   @media (min-width: 661px) {
-    .project {
+    .project--carousel {
       --size: calc(264 * var(--px));
       --size-selected: calc(480 * var(--px));
       --blur: calc(2 * var(--px));
     }
   }
 
+  /* ======================================================================
+     Variant: grid (/projects). Base = mobile (Figma 375: cover 343, 16 → title 20 → 4 → tags 14);
+     >= 661 design px (Figma 1440: cover 458, 24 → title 24 → 4 → tags 24). --px = 1px on mobile,
+     so the shared Behance button rules below give the Figma 250×72 there too.
+     ====================================================================== */
+  .project--grid {
+    min-width: 0;
+  }
+
+  .project--grid .project__link {
+    display: block;
+    color: var(--color-white);
+  }
+
+  .project__media {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+  }
+
+  .project--grid .project__cover {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1); /* Figma: covers are black & white at rest */
+    transition:
+      filter var(--duration) ease,
+      scale var(--duration) ease;
+  }
+
+  /* Figma `behance_btn`: 250×72 centred in the cover; logo 108×24 + 4 + arrow 32 (53 padding). */
+  .project__behance {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(4 * var(--px));
+    width: calc(250 * var(--px));
+    height: calc(72 * var(--px));
+    translate: -50% -50%;
+    background-color: var(--color-grey);
+    box-shadow: var(--shadow-behance);
+    opacity: 0;
+    transition:
+      opacity var(--duration) ease,
+      background-color var(--duration) ease;
+  }
+
+  .project__behance-logo {
+    width: calc(108 * var(--px));
+    height: calc(24 * var(--px));
+  }
+
+  /* Figma: the `carbon:arrow-up` frame is flipped (scale-y −1 + rotate 180 = mirror) → ↗. */
+  .project__behance-arrow {
+    width: calc(32 * var(--px));
+    height: calc(32 * var(--px));
+    scale: -1 1;
+  }
+
+  /* Active card: pointer hover, keyboard focus, touch press (owner). */
+  @media (hover: hover) {
+    .project__link:hover .project__cover {
+      filter: grayscale(0);
+      scale: 1.03;
+    }
+
+    .project__link:hover .project__behance {
+      opacity: 1;
+    }
+
+    .project__behance:hover {
+      background-color: var(--color-behance-hover);
+    }
+  }
+
+  .project__link:focus-visible .project__cover,
+  .project__link:active .project__cover {
+    filter: grayscale(0);
+    scale: 1.03;
+  }
+
+  .project__link:focus-visible .project__behance,
+  .project__link:active .project__behance {
+    opacity: 1;
+  }
+
+  .project__behance:active {
+    background-color: var(--color-black);
+  }
+
+  .project__title {
+    margin-top: 16px;
+    font-size: 20px;
+    font-weight: var(--fw-semibold);
+    line-height: normal;
+  }
+
+  .project__tags {
+    margin-top: 4px;
+    color: var(--color-white-60);
+    font-size: 14px;
+    line-height: normal;
+  }
+
+  @media (min-width: 661px) {
+    .project__title {
+      margin-top: calc(24 * var(--px));
+      font-size: var(--text-title-m);
+      text-shadow: var(--text-shadow-glow); /* Shadow/Button (desktop frame only) */
+    }
+
+    .project__tags {
+      margin-top: calc(4 * var(--px));
+      font-size: var(--text-title-m);
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .project,
-    .project__link::after {
+    .project--carousel,
+    .project--carousel .project__link::after,
+    .project--grid .project__cover,
+    .project__behance {
       transition: none;
+    }
+
+    .project--grid .project__cover {
+      scale: none !important; /* colour change only, no zoom */
     }
   }
 </style>

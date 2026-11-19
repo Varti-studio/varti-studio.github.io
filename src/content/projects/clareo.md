@@ -3,7 +3,7 @@ title: "Clareo"
 slug: "clareo"
 order: 10
 cover: ../../assets/images/projects/list/clareo.jpg
-coverAlt: "Clareo - cosmetics branding and 3D visuals"
+coverAlt: "Clareo — 2D & 3D motion and branding & identity"
 services: ["2D & 3D Motion", "Branding & Identity"]
 industries: ["Beauty"]
 hasCaseStudy: true

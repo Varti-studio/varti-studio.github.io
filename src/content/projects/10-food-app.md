@@ -3,7 +3,7 @@ title: "10 Food App"
 slug: "10-food-app"
 order: 13
 cover: ../../assets/images/projects/list/10-food-app.png
-coverAlt: "10 Food App - food delivery mobile app design"
+coverAlt: "10 Food App — mobile app and product design"
 services: ["Mobile App", "Product Design"]
 industries: ["Delivery"]
 hasCaseStudy: false

@@ -3,7 +3,7 @@ title: "NeoBank"
 slug: "neobank-2"
 order: 1
 cover: ../../assets/images/projects/list/neobank-2.jpg
-coverAlt: "NeoBank - banking web app design"
+coverAlt: "NeoBank — web app and product design"
 services: ["Web App", "Product Design"]
 industries: ["Finance"]
 hasCaseStudy: true

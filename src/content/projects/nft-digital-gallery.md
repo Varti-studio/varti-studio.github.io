@@ -3,7 +3,7 @@ title: "NFT digital gallery"
 slug: "nft-digital-gallery"
 order: 16
 cover: ../../assets/images/projects/list/nft-digital-gallery.jpg
-coverAlt: "NFT digital gallery - NFT marketplace website design"
+coverAlt: "NFT digital gallery — website & landings and Webflow"
 services: ["Website & Landings", "Webflow"]
 industries: ["Crypto"]
 hasCaseStudy: false

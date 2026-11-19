@@ -1,0 +1,336 @@
+---
+/**
+ * /projects card grid (block P2; Figma `Projects_desktop_new_1` 396:14547, cards 396:14563 …,
+ * Behance button states 395:9387; mobile `Projects_mobile` 396:14856).
+ *
+ * - Data: every project of `content/projects` in `order` (`getProjects()`); cards = `ui/ProjectCard`
+ *   `variant="grid"`: case study → `/projects/<slug>`, otherwise the Behance gallery (new tab, with
+ *   the "Behance ↗" hover button). Title = H2 (the cards follow the page H1 directly), tags =
+ *   `projectTags()`. Cover alt = `coverAlt`. First two covers `eager` (first also high priority).
+ * - Layout >= 661 (design px): 2 columns × 458, gap 30, rows 40 apart, centred; the right column sits
+ *   80 lower (Figma). The offset is a `translate` on every 2nd SHOWN card (`:nth-child(even of …)`
+ *   skips filtered / paged-out ones), so the zig-zag stays intact after filtering, with no empty
+ *   blocks. Translated cards spill 80 below the grid → extra bottom padding only when the last
+ *   shown card is a right one. Tablet: columns shrink with the container below 768 (our decision).
+ *   481–660: one column, max 458 (our decision, keeps the 2x covers sharp). < 481: Figma 375.
+ * - Load more (owner: live behaviour, 6 per load over the FILTERED set; not in Figma → button row is
+ *   ours): cards past the limit get `data-paged-out` (`hidden` stays the filters' attribute).
+ *   A filter change by the user resets to 6; the limit is kept in `history.state` so Back from a case
+ *   study (or Back / Forward between filter states) restores the loaded cards. After a load, focus
+ *   moves to the first new card and a status line reads "12 of 16 projects shown".
+ *   No JS → all cards visible, no Load more.
+ * - "View all" → the Behance profile (`data/socials.ts`), new tab.
+ * - Spacing: list → buttons 80 / mobile 49 (Figma box 413 incl. 9 below the tags → 40), buttons →
+ *   footer 80 / 54 (Figma).
+ * - Glows (Figma page spots, positions relative to the first card row; each shows only once enough
+ *   cards are shown to reach it): desktop 396:14561 (= `fire-about-left`, rotated 166°) and 396:14562
+ *   (= `fire-about-right`, mirrored, 812×447 → 1083.83 wide), >= 661, design px; mobile 396:14861
+ *   (= `fire-1`, rotated 166°) and 396:14857–14860 / 14862 (`fire-projects-grid-mobile`, mirrored),
+ *   < 661, fixed px.
+ */
+import ProjectCard from '../ui/ProjectCard.astro';
+import Button from '../ui/Button.astro';
+import FilterEmpty from '../ui/FilterEmpty.astro';
+import { getProjects, isExternalProject, projectHref, projectTags } from '../../data/projects';
+import { filterSlug } from '../../data/taxonomy';
+import { socialUrl } from '../../data/socials';
+
+import fireLeft from '../../assets/images/fire-about-left.svg';
+import fireRight from '../../assets/images/fire-about-right.svg';
+import fireMobileTop from '../../assets/images/fire-1.svg';
+import fireMobile from '../../assets/images/fire-projects-grid-mobile.svg';
+
+const projects = await getProjects();
+const slugs = (values: readonly string[]) => values.map(filterSlug).join(' ');
+
+/** Mobile spots 396:14862 / 14857 / 14860 / 14858 / 14859 (in page order). */
+const MOBILE_GLOWS = [1, 2, 3, 4, 5];
+---
+
+<div class="projects-grid" data-projects-grid>
+  <div class="projects-grid__fx" aria-hidden="true">
+    <img class="projects-grid__glow projects-grid__glow--d1" src={fireLeft.src} width={fireLeft.width} height={fireLeft.height} alt="" />
+    <img class="projects-grid__glow projects-grid__glow--d2" src={fireRight.src} width={fireRight.width} height={fireRight.height} alt="" />
+    <img class="projects-grid__glow projects-grid__glow--m0" src={fireMobileTop.src} width={fireMobileTop.width} height={fireMobileTop.height} alt="" />
+    {
+      MOBILE_GLOWS.map((n) => (
+        <img
+          class={`projects-grid__glow projects-grid__glow--m${n}`}
+          src={fireMobile.src}
+          width={fireMobile.width}
+          height={fireMobile.height}
+          alt=""
+        />
+      ))
+    }
+  </div>
+
+  <div class="container projects-grid__wrap">
+    <ul class="projects-grid__list" role="list">
+      {
+        projects.map((p, i) => (
+          <ProjectCard
+            variant="grid"
+            name={p.data.title}
+            tags={projectTags(p)}
+            href={projectHref(p)}
+            external={isExternalProject(p)}
+            cover={p.data.cover}
+            alt={p.data.coverAlt}
+            titleId={`project-${p.id}`}
+            loading={i < 2 ? 'eager' : 'lazy'}
+            priority={i === 0}
+            data-project
+            data-industries={slugs(p.data.industries)}
+            data-services={slugs(p.data.services)}
+          />
+        ))
+      }
+    </ul>
+  </div>
+
+  <FilterEmpty />
+
+  <div class="container projects-grid__actions">
+    <Button variant="primary-border" class="projects-grid__more" data-projects-more hidden>Load more</Button>
+    <Button variant="primary-border" href={socialUrl('behance')} target="_blank" rel="noopener">View all</Button>
+  </div>
+
+  <p class="visually-hidden" role="status" data-projects-more-status></p>
+</div>
+
+<script>
+  const PAGE = 6; // live: 6 per load
+
+  const root = document.querySelector<HTMLElement>('[data-projects-grid]');
+
+  if (root) {
+    const items = [...root.querySelectorAll<HTMLElement>('[data-project]')];
+    const more = root.querySelector<HTMLButtonElement>('[data-projects-more]');
+    const status = root.querySelector<HTMLElement>('[data-projects-more-status]');
+
+    const savedLimit = () => {
+      const value = (history.state as { projectsLimit?: unknown } | null)?.projectsLimit;
+      return typeof value === 'number' && value > PAGE ? value : PAGE;
+    };
+
+    let limit = savedLimit();
+    let shown = items.filter((el) => !el.hidden); // matching the filters
+
+    // Written after the current task, so a history entry the filters push for this change gets it.
+    let saveTimer = 0;
+    const save = () => {
+      clearTimeout(saveTimer);
+      saveTimer = window.setTimeout(() => {
+        history.replaceState({ ...((history.state as object | null) ?? {}), projectsLimit: limit }, '');
+      });
+    };
+
+    const apply = () => {
+      items.forEach((el) => {
+        if (el.hidden) el.removeAttribute('data-paged-out');
+      });
+      shown.forEach((el, i) => el.toggleAttribute('data-paged-out', i >= limit));
+      if (more) more.hidden = shown.length <= limit;
+      save();
+    };
+
+    document.addEventListener('projects-filter:change', (e) => {
+      const { visible, reason } = (e as CustomEvent<{ visible: HTMLElement[]; reason?: string }>).detail;
+      shown = visible;
+      limit = reason === 'user' ? PAGE : savedLimit();
+      apply();
+    });
+
+    more?.addEventListener('click', () => {
+      const firstNew = shown[limit];
+      limit += PAGE;
+      apply();
+      firstNew?.querySelector<HTMLElement>('a')?.focus();
+      if (status) status.textContent = `${Math.min(limit, shown.length)} of ${shown.length} projects shown`;
+    });
+
+    // iOS applies `:active` (touch press state of the cards) only with a touch listener.
+    root.addEventListener('touchstart', () => {}, { passive: true });
+
+    apply();
+  }
+</script>
+
+<style>
+  /* ======================================================================
+     Base = mobile (Figma 375): one column 343, cards 16 + 9 apart (Figma boxes 413, step 429)
+     ====================================================================== */
+  .projects-grid {
+    position: relative;
+    overflow-x: clip; /* glows run past the viewport edges */
+    padding-bottom: 54px; /* button bottom 7241 → footer 7295 */
+  }
+
+  .projects-grid__fx {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .projects-grid__glow {
+    display: none;
+    position: absolute;
+    max-width: none;
+    height: auto;
+  }
+
+  .projects-grid__wrap {
+    position: relative; /* above the glows */
+  }
+
+  .projects-grid__list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 25px;
+  }
+
+  .projects-grid__list > :global([data-paged-out]),
+  .projects-grid__list > :global([hidden]) {
+    display: none;
+  }
+
+  /* Every card filtered out → only the empty state shows. */
+  .projects-grid__list:not(:has(> :global(li:not([hidden])))) {
+    display: none;
+  }
+
+  .projects-grid__actions {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px; /* our decision (Figma has "View all" only) */
+    margin-top: 49px;
+  }
+
+  .projects-grid:has(:global([data-projects-empty]:not([hidden]))) .projects-grid__actions {
+    margin-top: 0; /* the empty state brings its own spacing */
+  }
+
+  .projects-grid :global(.projects-grid__more[hidden]) {
+    display: none;
+  }
+
+  /* ---------- Mobile glows (< 661, px; centres from Figma, relative to the first card) ---------- */
+  @media (max-width: 660.98px) {
+    /* 396:14861 = fire-1: 215×177 rotated 166°, centre (-18.897, -86.122). Always. */
+    .projects-grid__glow--m0 {
+      display: block;
+      left: -180.506px; /* -18.897 - 161.609 */
+      top: -228.731px; /* -86.122 - 142.609 */
+      width: 323.217px;
+      rotate: -166deg;
+    }
+
+    /* 379×208 mirrored, SVG 505.783×334.783 (centre 252.891 / 167.391); right-anchored to 375. */
+    .projects-grid__glow--m1,
+    .projects-grid__glow--m2,
+    .projects-grid__glow--m3,
+    .projects-grid__glow--m4,
+    .projects-grid__glow--m5 {
+      width: 505.783px;
+      scale: -1 1;
+    }
+
+    .projects-grid__glow--m1 {
+      right: -270.391px; /* 375 - (392.5 + 252.891) */
+      top: 822.609px; /* 990 - 167.391 */
+    }
+
+    .projects-grid__glow--m2 {
+      right: -300.391px; /* 375 - (422.5 + 252.891) */
+      top: 1094.609px; /* 1262 - 167.391 */
+    }
+
+    .projects-grid__glow--m3 {
+      right: -309.391px; /* 375 - (431.5 + 252.891) */
+      top: 2149.609px; /* 2317 - 167.391 */
+    }
+
+    .projects-grid__glow--m4 {
+      left: -300.391px; /* -47.5 - 252.891 */
+      top: 3436.609px; /* 3604 - 167.391 */
+    }
+
+    .projects-grid__glow--m5 {
+      right: -342.391px; /* 375 - (464.5 + 252.891) */
+      top: 4715.609px; /* 4883 - 167.391 */
+    }
+
+    /* Each spot only once enough cards are shown to reach it (429 per card). */
+    .projects-grid:has(:global(li:nth-child(3 of :not([hidden], [data-paged-out])))) .projects-grid__glow--m1,
+    .projects-grid:has(:global(li:nth-child(4 of :not([hidden], [data-paged-out])))) .projects-grid__glow--m2,
+    .projects-grid:has(:global(li:nth-child(6 of :not([hidden], [data-paged-out])))) .projects-grid__glow--m3,
+    .projects-grid:has(:global(li:nth-child(9 of :not([hidden], [data-paged-out])))) .projects-grid__glow--m4,
+    .projects-grid:has(:global(li:nth-child(12 of :not([hidden], [data-paged-out])))) .projects-grid__glow--m5 {
+      display: block;
+    }
+  }
+
+  /* Large phones 481–660: one column, max 458 (our decision). */
+  @media (min-width: 481px) and (max-width: 660.98px) {
+    .projects-grid__list {
+      grid-template-columns: minmax(0, 458px);
+      justify-content: center;
+    }
+  }
+
+  /* ======================================================================
+     Tablet + desktop (>= 661, design px): 2 × 458, gaps 40 / 30, right column 80 lower
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .projects-grid {
+      padding-bottom: calc(80 * var(--px)); /* button bottom 5295 → footer 5375 */
+    }
+
+    .projects-grid__list {
+      grid-template-columns: repeat(2, minmax(0, calc(458 * var(--px))));
+      justify-content: center;
+      gap: calc(40 * var(--px)) calc(30 * var(--px));
+    }
+
+    .projects-grid__list > :global(li:nth-child(even of :not([hidden], [data-paged-out]))) {
+      translate: 0 calc(80 * var(--px));
+    }
+
+    /* The last shown card is a right one → its 80 offset must not overlap the buttons. */
+    .projects-grid__list:has(
+        > :global(li:nth-last-child(1 of :not([hidden], [data-paged-out])):nth-child(even of :not([hidden], [data-paged-out])))
+      ) {
+      padding-bottom: calc(80 * var(--px));
+    }
+
+    .projects-grid__actions {
+      gap: calc(32 * var(--px)); /* our decision */
+      margin-top: calc(80 * var(--px));
+    }
+
+    /* 396:14561 = fire-about-left: 541×446 rotated 166°, centre (6.484, 252.817). Left-anchored. */
+    .projects-grid__glow--d1 {
+      display: block;
+      left: calc(-399.93 * var(--px)); /* 6.484 - 406.414 */
+      top: calc(-106.097 * var(--px)); /* 252.817 - 358.914 */
+      width: calc(812.828 * var(--px));
+      rotate: -166deg;
+    }
+
+    /* 396:14562 = fire-about-right (812×447 here → 1083.83×718.828), mirrored, centre (1378, 1145.133).
+       Right-anchored; shown from 5 cards (3 rows). */
+    .projects-grid__glow--d2 {
+      right: calc(-479.914 * var(--px)); /* 1440 - (1378 + 541.914) */
+      top: calc(785.719 * var(--px)); /* 1145.133 - 359.414 */
+      width: calc(1083.83 * var(--px));
+      scale: -1 1;
+    }
+
+    .projects-grid:has(:global(li:nth-child(5 of :not([hidden], [data-paged-out])))) .projects-grid__glow--d2 {
+      display: block;
+    }
+  }
+</style>

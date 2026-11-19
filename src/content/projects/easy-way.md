@@ -3,7 +3,7 @@ title: "Easy Way"
 slug: "easy-way"
 order: 14
 cover: ../../assets/images/projects/list/easy-way.png
-coverAlt: "Easy Way - travel mobile app design"
+coverAlt: "Easy Way — mobile app and product design"
 services: ["Mobile App", "Product Design"]
 industries: ["Travel"]
 hasCaseStudy: false

@@ -3,7 +3,7 @@ title: "Slimmy’s fitness"
 slug: "slimmys-fitness"
 order: 11
 cover: ../../assets/images/projects/list/slimmys-fitness.jpg
-coverAlt: "Slimmy’s fitness - fitness mobile app design"
+coverAlt: "Slimmy’s fitness — mobile app and product design"
 services: ["Mobile App", "Product Design"]
 industries: ["Healthcare"]
 hasCaseStudy: false

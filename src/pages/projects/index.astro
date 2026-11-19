@@ -2,10 +2,9 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import WebPageSchema from '../../components/seo/WebPageSchema.astro';
 import ProjectsFilters from '../../components/sections/ProjectsFilters.astro';
-import FilterEmpty from '../../components/ui/FilterEmpty.astro';
+import ProjectsGrid from '../../components/sections/ProjectsGrid.astro';
 import { SITE } from '../../config/site';
-import { getProjects, isExternalProject, projectHref } from '../../data/projects';
-import { filterSlug } from '../../data/taxonomy';
+import { getProjects, projectHref } from '../../data/projects';
 
 // Meta = owner's copy (block P0). Canonical is built from the path → always without filter params.
 const TITLE = 'UI/UX Design Portfolio — Projects | Varti Studio';
@@ -15,7 +14,6 @@ const DESCRIPTION =
 const projects = await getProjects();
 
 const absolute = (href: string) => (href.startsWith('/') ? `${SITE.url}${href}` : href);
-const slugs = (values: readonly string[]) => values.map(filterSlug).join(' ');
 
 // CollectionPage main entity: every project in display order → case page or Behance gallery.
 const itemList = {
@@ -47,39 +45,7 @@ const itemList = {
   <main class="projects">
     <ProjectsFilters />
 
-    {/* TEMPORARY list until the cards block (P2): same `data-*` contract for the filters. */}
-    <ul class="container projects__list">
-      {
-        projects.map((p) => (
-          <li
-            data-project
-            data-industries={slugs(p.data.industries)}
-            data-services={slugs(p.data.services)}
-          >
-            <a
-              href={projectHref(p)}
-              {...(isExternalProject(p) ? { target: '_blank', rel: 'noopener' } : {})}
-            >
-              {p.data.title}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-    <FilterEmpty />
+    <ProjectsGrid />
   </main>
 </BaseLayout>
 
-<style>
-  /* Neutral temporary list styling; replaced by the cards block (P2). */
-  .projects__list {
-    display: grid;
-    gap: 8px;
-    padding-bottom: 4rem;
-  }
-
-  /* Every item filtered out → only the empty state shows. */
-  .projects__list:not(:has(> li:not([hidden]))) {
-    display: none;
-  }
-</style>

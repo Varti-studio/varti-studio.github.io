@@ -3,7 +3,7 @@ title: "Pitch decks"
 slug: "pitch-decks"
 order: 5
 cover: ../../assets/images/projects/list/pitch-decks.jpg
-coverAlt: "Pitch decks - pitch deck design portfolio"
+coverAlt: "Pitch decks — pitch deck"
 services: ["Pitch Deck"]
 industries: []
 hasCaseStudy: true

@@ -3,7 +3,7 @@ title: "Coinex"
 slug: "coinex"
 order: 3
 cover: ../../assets/images/projects/list/coinex.jpg
-coverAlt: "Coinex - accounting software web app design"
+coverAlt: "Coinex — web app"
 services: ["Web App"]
 industries: ["Finance", "SaaS"]
 hasCaseStudy: true

@@ -82,3 +82,12 @@ export const projectHref = (p: Project): string =>
 
 /** true = the card opens Behance (new tab). */
 export const isExternalProject = (p: Project) => !p.data.hasCaseStudy;
+
+/**
+ * Card tag line (block P2, owner): first service → industries → the other services, comma-separated
+ * ("Web App, Finance, Product Design") — the order most Figma cards use.
+ */
+export const projectTags = (p: Project): string => {
+  const [first, ...more] = p.data.services;
+  return [first, ...p.data.industries, ...more].join(', ');
+};

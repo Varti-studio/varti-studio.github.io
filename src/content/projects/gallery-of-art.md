@@ -3,7 +3,7 @@ title: "Gallery of art"
 slug: "gallery-of-art"
 order: 12
 cover: ../../assets/images/projects/list/gallery-of-art.jpg
-coverAlt: "Gallery of art - art museum website design"
+coverAlt: "Gallery of art — website & landings and Webflow"
 services: ["Website & Landings", "Webflow"]
 industries: ["Entertainment"]
 hasCaseStudy: false
