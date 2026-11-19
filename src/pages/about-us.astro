@@ -1,8 +1,10 @@
 ---
-import PlaceholderLayout from '../layouts/PlaceholderLayout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AboutHero from '../components/sections/AboutHero.astro';
 ---
 
-<PlaceholderLayout
-  title="About Us - Varti Studio"
-  h1="Let’s turn your ideas into art"
-/>
+<BaseLayout title="About Us - Varti Studio">
+  <main>
+    <AboutHero />
+  </main>
+</BaseLayout>

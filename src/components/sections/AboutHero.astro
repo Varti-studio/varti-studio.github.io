@@ -1,0 +1,182 @@
+---
+/**
+ * About hero (Figma `Main_banner` 372:1877 desktop, 372:3438 mobile; Pro file qwFb1FZdeyem4FdRrPxkGT).
+ *
+ * - The fixed site header overlays the top of this section (the Figma frames include it).
+ * - Centred H1 (the page's only H1) + paragraph. Figma mobile typo "iseas" → "ideas".
+ * - Desktop / tablet (>= 661px): planet + orbit (`ui/Planet.astro`, variant `about`) and a bottom
+ *   shadow (Figma 372:1897, CSS gradient). Mobile (< 661px): no planet (mobile frame; live hides
+ *   its video too).
+ * - Text: `--px` (fluid from 1024, frozen at the 1024 size on tablet, tablet type floors).
+ *   Planet / orbit / shadow: `--vw-px`, scale with the viewport like Home (owner), pinned to the
+ *   hero bottom so the shrinking planet never reaches the frozen text on tablet (our decision).
+ *   From 1024 both units are equal → exactly the 1440 frame.
+ * - Glows (page-level in Figma): desktop `fire` 372:1876 (>= 661, `--vw-px`, right-anchored);
+ *   mobile 372:3423 (= `fire-1`) + 372:3424 (= `fire-2`), < 661 only. Not clipped vertically:
+ *   the mobile ones run on into the next block, as in the page frame. 372:1842 belongs to A2.
+ */
+import Planet from '../ui/Planet.astro';
+
+import fireAbout from '../../assets/images/fire-about.svg';
+import fire1 from '../../assets/images/fire-1.svg';
+import fire2 from '../../assets/images/fire-2.svg';
+
+interface Props {
+  id?: string;
+}
+
+const { id } = Astro.props;
+---
+
+<section class="about-hero" id={id}>
+  <img class="about-hero__glow about-hero__glow--desktop" src={fireAbout.src} width={fireAbout.width} height={fireAbout.height} alt="" aria-hidden="true" />
+  <img class="about-hero__glow about-hero__glow--m1" src={fire1.src} width={fire1.width} height={fire1.height} alt="" aria-hidden="true" />
+  <img class="about-hero__glow about-hero__glow--m2" src={fire2.src} width={fire2.width} height={fire2.height} alt="" aria-hidden="true" />
+
+  <div class="about-hero__fx" aria-hidden="true">
+    <Planet variant="about" class="about-hero__planet" />
+    <div class="about-hero__shadow"></div>
+  </div>
+
+  <div class="container about-hero__content">
+    <h1 class="about-hero__title">Let’s turn your ideas into art</h1>
+    <p class="about-hero__text">
+      You’ve got to the space of a creative Ukrainian design studio with the weird title. «Varti» in
+      Ukrainian means «Worthy». We can create the best design solution for your business.
+    </p>
+  </div>
+</section>
+
+<style>
+  /* ======================================================================
+     Base = mobile (Figma Main_banner 375×330, header included)
+     ====================================================================== */
+  .about-hero {
+    position: relative;
+    /* Horizontal clip only: the glows may run on below the hero (as in the page frame). */
+    overflow-x: clip;
+  }
+
+  /* Planet + shadow stay clipped to the hero box (Figma cuts the planet at the banner bottom). */
+  .about-hero__fx {
+    display: none;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  /* ---------- Glows ---------- */
+  .about-hero__glow {
+    position: absolute;
+    max-width: none;
+    pointer-events: none;
+  }
+
+  .about-hero__glow--desktop {
+    display: none;
+  }
+
+  /* Figma x / y of a rotated layer = its rotated origin corner; centres below are derived from
+     origin + rotation. 372:3423: ellipse 215×177, origin (44, 274.756), rotated 166° →
+     centre (-38.897, 162.878) of the mobile frame. */
+  .about-hero__glow--m1 {
+    left: -200.506px; /* -38.897 - 161.609 */
+    top: 20.269px; /* 162.878 - 142.609 */
+    rotate: -166deg;
+  }
+
+  /* 372:3424: ellipse 371.67×441.93, origin (210.817, 191.004), rotated 19° →
+     centre (458.467, 339.427); right-anchored. */
+  .about-hero__glow--m2 {
+    right: -328.246px; /* 375 - (458.467 + 244.779) */
+    top: 59.52px; /* 339.427 - 279.907 */
+    rotate: -19deg;
+  }
+
+  /* ---------- Content ---------- */
+  .about-hero__content {
+    position: relative;
+    padding-top: 112px;
+    padding-bottom: 56px;
+    text-align: center;
+  }
+
+  .about-hero__title {
+    margin: 0 auto;
+    font-family: var(--font-display);
+    font-weight: var(--fw-black);
+    font-size: var(--text-display-s);
+    line-height: var(--lh-display-s);
+    text-transform: uppercase;
+  }
+
+  .about-hero__text {
+    margin: 24px auto 0;
+    font-weight: var(--fw-light);
+    font-size: var(--text-body-m);
+    line-height: var(--lh-body-m);
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661px (Figma Main_banner 1440×860)
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .about-hero {
+      height: calc(860 * var(--px));
+    }
+
+    .about-hero__glow--m1,
+    .about-hero__glow--m2 {
+      display: none;
+    }
+
+    /* Figma 372:1876: ellipse 186×188 (no rotation), centre (1392, 311) of the 1440 frame. */
+    .about-hero__glow--desktop {
+      display: block;
+      right: calc(-180.914 * var(--vw-px)); /* 1440 - (1392 + 228.914) */
+      top: calc(81.086 * var(--vw-px)); /* 311 - 229.914 */
+      width: calc(457.828 * var(--vw-px));
+      height: calc(459.828 * var(--vw-px));
+    }
+
+    .about-hero__fx {
+      display: block;
+    }
+
+    /* Circle centre at (721, 709) of the 1440 frame = 50% + 1, 151 above the hero bottom.
+       Root = orbit SVG box 673×655 with the circle centre at (336.5, 334.5). */
+    .about-hero__planet {
+      left: calc(50% - 335.5 * var(--vw-px));
+      bottom: calc(-169.5 * var(--vw-px)); /* 151 - 320.5 */
+    }
+
+    /* Figma 372:1897 `shadow`: 1440×215 at the banner bottom. */
+    .about-hero__shadow {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: calc(215 * var(--vw-px));
+      background: linear-gradient(to bottom, rgb(24 24 24 / 0), var(--color-black) 50.286%);
+    }
+
+    .about-hero__content {
+      padding-top: calc(144 * var(--px));
+      padding-bottom: 0;
+    }
+
+    .about-hero__title {
+      max-width: calc(750 * var(--px));
+      font-size: var(--text-display-l);
+      line-height: var(--lh-display-l);
+    }
+
+    .about-hero__text {
+      max-width: calc(713 * var(--px));
+      margin-top: calc(16 * var(--px));
+      font-size: var(--text-body-l);
+      line-height: var(--lh-body-l);
+    }
+  }
+</style>

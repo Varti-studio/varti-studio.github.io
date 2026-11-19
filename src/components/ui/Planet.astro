@@ -1,0 +1,142 @@
+---
+/**
+ * Hero planet + orbit, shared by Home and About (decorative, `aria-hidden`).
+ *
+ * Geometry is the same in both Figma frames: orbit circle r320 (`orbit.svg`, 673×655 incl. the
+ * arc's glow) and the planet photo in a concentric 530 circle. Root box = the orbit SVG box; the
+ * parent positions it (`class` → position / left / top / bottom). Every size is in `--vw-px`
+ * (scales with the viewport on every width, like the live banner videos; = `--px` from 1024).
+ *
+ * Variants (Figma):
+ * - `home` (336:203): straight vertical cut 302 into the circle; photo mirrored; hidden < 481px.
+ * - `about` (372:1878): orbit turned 90° clockwise (arc bright at 12 o'clock), no cut; photo
+ *   rotated 90° + mirrored; hidden < 661px (mobile frame has no planet, live hides it too).
+ *
+ * The photo is above the fold: `loading="eager"` + `fetchpriority="high"`. A first `<source>`
+ * with a 1×1 data URI covers the widths where the planet is hidden, so phones do not download
+ * the photo despite `eager` (our decision).
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { getImage } from 'astro:assets';
+import planet from '../../assets/images/planet.jpg';
+import orbit from '../../assets/images/orbit.svg';
+
+type Variant = 'home' | 'about';
+type Props = { variant: Variant; class?: string } & Omit<HTMLAttributes<'div'>, 'class'>;
+
+const { variant, class: className, ...rest } = Astro.props;
+
+/** Photo size in design px (Figma), `sizes` = width / 1440, widths 1x–4x capped at the file. */
+const PHOTO: Record<Variant, { width: number; height: number; sizes: string; hiddenBelow: number }> = {
+  home: { width: 620, height: 621, sizes: '43.0556vw', hiddenBelow: 481 },
+  about: { width: 634, height: 635, sizes: '44.0278vw', hiddenBelow: 661 },
+};
+const cfg = PHOTO[variant];
+const widths = [1, 2, 3, 4].map((k) => Math.min(cfg.width * k, planet.width));
+
+const photo = await getImage({ src: planet, width: cfg.width, widths, sizes: cfg.sizes });
+
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+---
+
+<div class:list={['planet', `planet--${variant}`, className]} aria-hidden="true" {...rest}>
+  <img class="planet__orbit" src={orbit.src} width={orbit.width} height={orbit.height} alt="" />
+  <div class="planet__clip">
+    <picture>
+      <source media={`(max-width: ${cfg.hiddenBelow - 0.02}px)`} srcset={BLANK} />
+      <img
+        class="planet__img"
+        src={photo.src}
+        srcset={photo.srcSet.attribute}
+        sizes={cfg.sizes}
+        width={cfg.width}
+        height={cfg.height}
+        alt=""
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
+  </div>
+</div>
+
+<style>
+  .planet {
+    --u: var(--vw-px);
+    display: none;
+    position: absolute;
+    width: calc(673 * var(--u));
+    height: calc(655 * var(--u));
+    pointer-events: none;
+  }
+
+  .planet__orbit {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+  }
+
+  /* 530 circle, concentric with the SVG circle (336.5, 334.5). */
+  .planet__clip {
+    position: absolute;
+    left: calc(71.5 * var(--u));
+    top: calc(69.5 * var(--u));
+    width: calc(530 * var(--u));
+    height: calc(530 * var(--u));
+    border-radius: 50%;
+    overflow: hidden;
+    /* Same colour as the page: the photo's black background disappears via `lighten`. */
+    background-color: var(--color-black);
+    isolation: isolate;
+  }
+
+  .planet__img {
+    position: absolute;
+    max-width: none;
+    mix-blend-mode: lighten;
+  }
+
+  /* ---------- Home (Figma 336:203) ---------- */
+  .planet--home .planet__clip {
+    /* Straight vertical edge 302 into the circle, identical in the 1440 and 1920 frames. */
+    clip-path: inset(0 calc(228 * var(--u)) 0 0);
+  }
+
+  .planet--home .planet__img {
+    left: calc(-163 * var(--u));
+    top: calc(-53 * var(--u));
+    width: calc(620 * var(--u));
+    height: calc(621 * var(--u));
+    scale: -1 1;
+  }
+
+  @media (min-width: 481px) {
+    .planet--home {
+      display: block;
+    }
+  }
+
+  /* ---------- About (Figma 372:1878) ---------- */
+  .planet--about .planet__orbit {
+    rotate: 90deg;
+    transform-origin: calc(336.5 * var(--u)) calc(334.5 * var(--u)); /* circle centre */
+  }
+
+  /* Photo 634×635 (before rotation), centre at (275.5, 153) from the circle's top-left. */
+  .planet--about .planet__img {
+    left: calc(-41.5 * var(--u));
+    top: calc(-164.5 * var(--u));
+    width: calc(634 * var(--u));
+    height: calc(635 * var(--u));
+    rotate: 90deg;
+    scale: -1 1;
+  }
+
+  @media (min-width: 661px) {
+    .planet--about {
+      display: block;
+    }
+  }
+</style>
