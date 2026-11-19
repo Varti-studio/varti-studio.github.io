@@ -44,10 +44,17 @@ export const LEGAL_LINKS: ReadonlyArray<NavLink> = [
   { label: 'Terms and Conditions', href: '/terms-and-conditions' },
 ];
 
-/** Normalise `/projects/`, `/projects.html` → `/projects`. */
+/** Normalise `/projects/`, `/projects.html` → `/projects`; `/index.html` (build) → `/`. */
 export const normalizePath = (pathname: string) =>
-  pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+  pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/+$/, '') || '/';
 
 /** Current page = the link itself or one of its sub-pages. */
 export const isCurrentPath = (path: string, href: string) =>
   path === href || path.startsWith(`${href}/`);
+
+/**
+ * `aria-current` value for a nav link: 'page' on the page itself, 'true' on its sub-pages
+ * (e.g. Projects on /projects/healhub — the current section, not the current page).
+ */
+export const ariaCurrent = (path: string, href: string): 'page' | 'true' | undefined =>
+  path === href ? 'page' : isCurrentPath(path, href) ? 'true' : undefined;

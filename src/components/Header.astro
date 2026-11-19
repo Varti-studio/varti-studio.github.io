@@ -7,8 +7,8 @@
  *   Fluid from 1024px, frozen at the 1024 size on tablet; live tweaks at 661–768px.
  * - Mobile (< 661px): logo + menu button → full-screen overlay menu.
  *
- * No Figma frames exist for: dropdown, open mobile menu, hover/current states, scroll behaviour.
- * Those replicate the live site (owner's decision); tablet uses the mobile header (our decision).
+ * No Figma frames exist for: dropdown, open mobile menu, hover states, scroll behaviour.
+ * Those replicate the live site (owner's decision). Desktop current state: Figma About page tab.
  */
 import Logo from '../assets/images/logo.svg';
 import Chevron from '../assets/images/icon-chevron-down.svg';
@@ -16,18 +16,26 @@ import {
   NAV_LINKS,
   NAV_SERVICES as services,
   NAV_SERVICES_ITEM,
+  ariaCurrent,
   isCurrentPath,
   normalizePath,
 } from '../data/navigation';
 
+// Current item from the URL: links get `aria-current` (also the styling hook); the Services
+// toggle is a button, not a page link, so it only gets `data-current` for the same bar.
 const path = normalizePath(Astro.url.pathname);
-const isCurrent = (href: string) => isCurrentPath(path, href);
-const servicesCurrent = services.some((s) => isCurrent(s.href));
+const current = (href: string) => ariaCurrent(path, href);
+const servicesCurrent = services.some((s) => isCurrentPath(path, s.href));
 ---
 
 <header class="site-header" data-header>
   <div class="container site-header__inner">
-    <a href="/" class="site-header__logo" aria-label="Varti Studio — home">
+    <a
+      href="/"
+      class="site-header__logo"
+      aria-label="Varti Studio — home"
+      aria-current={current('/')}
+    >
       <Logo class="site-header__logo-img" aria-hidden="true" />
     </a>
 
@@ -67,7 +75,7 @@ const servicesCurrent = services.some((s) => isCurrent(s.href));
                   <a
                     class="site-nav__dropdown-link"
                     href={s.href}
-                    aria-current={isCurrent(s.href) ? 'page' : undefined}
+                    aria-current={current(s.href)}
                   >
                     {s.label}
                   </a>
@@ -82,8 +90,7 @@ const servicesCurrent = services.some((s) => isCurrent(s.href));
               <a
                 class="site-nav__link"
                 href={l.href}
-                aria-current={isCurrent(l.href) ? 'page' : undefined}
-                data-current={isCurrent(l.href) ? '' : undefined}
+                aria-current={current(l.href)}
               >
                 <span class="site-nav__label">{l.label}</span>
                 <span class="site-nav__sub">{l.sub}</span>
@@ -319,17 +326,18 @@ const servicesCurrent = services.some((s) => isCurrent(s.href));
     color: var(--color-white);
   }
 
-  /* Current page: sub-label replaced by an orange glowing bar (live). */
-  .site-nav__link[data-current] .site-nav__sub {
+  /* Current page / section: sub-label replaced by an orange glowing bar 2px under the label,
+     right-aligned (Figma About tab I372:1893;1418:4433: 52×2, Shadow/Orange). */
+  .site-nav__link:is([aria-current], [data-current]) .site-nav__sub {
     color: transparent;
   }
 
-  .site-nav__link[data-current] .site-nav__sub::before {
+  .site-nav__link:is([aria-current], [data-current]) .site-nav__sub::before {
     content: '';
     position: absolute;
     top: 0;
     right: 0;
-    width: calc(50 * var(--px));
+    width: calc(52 * var(--px));
     height: calc(2 * var(--px));
     background-color: var(--color-orange);
     box-shadow: var(--shadow-orange);
@@ -361,13 +369,13 @@ const servicesCurrent = services.some((s) => isCurrent(s.href));
   }
 
   .site-nav__dropdown-link:hover,
-  .site-nav__dropdown-link[aria-current='page'] {
+  .site-nav__dropdown-link[aria-current] {
     color: var(--color-orange);
     font-weight: var(--fw-extrabold);
   }
 
   .site-nav__dropdown-link:hover::before,
-  .site-nav__dropdown-link[aria-current='page']::before {
+  .site-nav__dropdown-link[aria-current]::before {
     content: '/ ';
   }
 
@@ -424,7 +432,7 @@ const servicesCurrent = services.some((s) => isCurrent(s.href));
       font-weight: var(--fw-bold);
     }
 
-    .site-nav__link[data-current] .site-nav__sub::before,
+    .site-nav__link:is([aria-current], [data-current]) .site-nav__sub::before,
     .site-nav__item.is-open .site-nav__sub::before {
       content: '';
       position: absolute;

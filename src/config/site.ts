@@ -14,4 +14,9 @@ export const SITE = {
   email: 'info@varti-studio.com',
   location: 'Ukraine',
   addressCountry: 'UA',
+  /** JSON-LD node ids, shared across pages so the entities link up. */
+  schemaIds: {
+    organization: 'https://varti-studio.com/#organization',
+    website: 'https://varti-studio.com/#website',
+  },
 } as const;

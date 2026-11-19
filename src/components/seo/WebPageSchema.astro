@@ -1,0 +1,67 @@
+---
+/**
+ * WebPage (or a subtype: AboutPage, ContactPage, CollectionPage, …) + BreadcrumbList JSON-LD.
+ * Put it in a page's `head` slot. `title` / `description` = the page's SEO meta.
+ * Breadcrumb paths are root-relative without a trailing slash; '/' = home (bare origin).
+ */
+import { SITE } from '../../config/site';
+
+export interface Crumb {
+  name: string;
+  path: string;
+}
+
+export interface Props {
+  type?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage';
+  title: string;
+  description: string;
+  /** Root-relative page path, no trailing slash (e.g. `/about-us`). */
+  path: string;
+  /** Home first, this page last. */
+  breadcrumbs: ReadonlyArray<Crumb>;
+}
+
+const { type = 'WebPage', title, description, path, breadcrumbs } = Astro.props;
+
+const toUrl = (p: string) => (p === '/' ? SITE.url : `${SITE.url}${p}`);
+const url = toUrl(path);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': type,
+      '@id': `${url}#webpage`,
+      url,
+      name: title,
+      description,
+      inLanguage: SITE.lang,
+      isPartOf: {
+        '@type': 'WebSite',
+        '@id': SITE.schemaIds.website,
+        url: SITE.url,
+        name: SITE.name,
+      },
+      about: {
+        '@type': 'Organization',
+        '@id': SITE.schemaIds.organization,
+        name: SITE.name,
+        url: SITE.url,
+      },
+      breadcrumb: { '@id': `${url}#breadcrumb` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: breadcrumbs.map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: c.name,
+        item: toUrl(c.path),
+      })),
+    },
+  ],
+};
+---
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
