@@ -8,7 +8,11 @@
  *   Never opens by itself.
  * - Closed by "Back to the site", Esc, or a click on the backdrop (press and release both outside
  *   the window, so a text-selection drag never closes it). Focus then returns to the trigger.
- * - On open: Name gets focus; the page behind doesn't scroll (`html.is-modal-open`).
+ * - On open: focus goes to the dialog itself, no field is active (owner); Tab reaches Name.
+ *   The page behind doesn't scroll (`html.is-modal-open`).
+ * - The window never scrolls (owner): from 661px the whole pop-up scales down to fit the viewport
+ *   height (its own `--px`). Mobile keeps fixed px; only phones shorter than ~676px fall back to
+ *   scrolling inside.
  * - Entry: fade + scale, 0.2s (no Figma motion; our decision), off under reduced motion.
  * - Form values are kept between openings (our decision).
  */
@@ -16,7 +20,13 @@ import ContactForm from './ui/ContactForm.astro';
 import Button from './ui/Button.astro';
 ---
 
-<dialog id="contact-modal" class="contact-modal" aria-labelledby="contact-modal-title">
+<dialog
+  id="contact-modal"
+  class="contact-modal"
+  aria-labelledby="contact-modal-title"
+  tabindex="-1"
+  autofocus
+>
   <div class="contact-modal__panel">
     <h2 id="contact-modal-title" class="contact-modal__title">Contact Us</h2>
     <p class="contact-modal__text">
@@ -45,7 +55,8 @@ import Button from './ui/Button.astro';
       root.classList.add('is-modal-open');
       dialog.showModal();
       dialog.scrollTop = 0;
-      dialog.querySelector<HTMLElement>('.field__control')?.focus();
+      // No field becomes active on open (owner): focus the dialog itself.
+      dialog.focus();
     };
 
     document.addEventListener('click', (event) => {
@@ -128,8 +139,40 @@ import Button from './ui/Button.astro';
     border: 0;
     background-color: var(--color-white);
     color: var(--color-black);
-    overflow-y: auto;
+    overflow-y: auto; /* fallback for very short phones only */
     overscroll-behavior: contain;
+  }
+
+  .contact-modal:focus {
+    outline: none; /* focused on open only to keep fields inactive */
+  }
+
+  /*
+   * Fit the viewport height (owner: the pop-up never scrolls): the dialog gets its own design
+   * pixel = min(page `--px`, available height / 702 design px of content + rounding slack).
+   * Component dimensions follow it automatically; root-level scale tokens used inside are
+   * re-declared, because custom properties are resolved where they are declared (:root).
+   */
+  @media (min-width: 661px) and (max-width: 1023.98px) {
+    .contact-modal {
+      --px: min(0.711111px, calc((100dvh - 32px) / 702)); /* tablet floors (14px text) stay */
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .contact-modal {
+      --px: min(
+        calc(0.711111px + 2.844444 * ((100vw - 1024px) / 4096)),
+        calc((100dvh - 32px) / 702)
+      );
+      --text-display-m: calc(40 * var(--px));
+      --text-body-l: calc(16 * var(--px));
+      --lh-body-l: calc(24 * var(--px));
+      --text-caption: calc(12 * var(--px));
+      --text-button: calc(14 * var(--px));
+      --btn-h: calc(40 * var(--px));
+      --btn-pad-x: calc(25 * var(--px));
+    }
   }
 
   .contact-modal::backdrop {

@@ -229,6 +229,12 @@ const fields = [
     appearance: none;
   }
 
+  /* Active field: no outline / frame (owner) — the floated label and the caret show focus. */
+  .field__control:focus,
+  .field__control:focus-visible {
+    outline: none;
+  }
+
   textarea.field__control {
     padding: var(--inset);
     resize: none;
