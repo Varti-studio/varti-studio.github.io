@@ -25,7 +25,7 @@ import {
 // toggle is a button, not a page link, so it only gets `data-current` for the same bar.
 const path = normalizePath(Astro.url.pathname);
 const current = (href: string) => ariaCurrent(path, href);
-const servicesCurrent = services.some((s) => isCurrentPath(path, s.href));
+const servicesCurrent = services.some((s) => s.hasPage && isCurrentPath(path, s.href));
 ---
 
 <header class="site-header" data-header>
@@ -75,7 +75,7 @@ const servicesCurrent = services.some((s) => isCurrentPath(path, s.href));
                   <a
                     class="site-nav__dropdown-link"
                     href={s.href}
-                    aria-current={current(s.href)}
+                    aria-current={s.hasPage ? current(s.href) : undefined}
                   >
                     {s.label}
                   </a>

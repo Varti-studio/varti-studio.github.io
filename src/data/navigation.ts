@@ -9,22 +9,32 @@ export interface NavLink {
   href: string;
 }
 
-/** "Services" dropdown (header + footer): labels and order as on the live site. */
+/** Service menu link; `hasPage: false` = no page yet (links to /contacts, never marked current). */
+export interface NavServiceLink extends NavLink {
+  hasPage: boolean;
+}
+
+/** "Services" dropdown (header + footer): order as on the live site + Webflow / AI items, labels
+ *  in Title Case (owner's screenshot, 2026-11-19). */
 const SERVICES: ReadonlyArray<{ label: string; slug: ServiceSlug }> = [
-  { label: 'Website design', slug: 'website-design-services' },
+  { label: 'Website Design', slug: 'website-design-services' },
   { label: 'Mobile App Design', slug: 'mobile-application-design' },
   { label: 'Web App Design', slug: 'web-application-design' },
   { label: 'Branding and Identity', slug: 'branding-and-identity' },
-  { label: 'Graphics and illustration', slug: 'graphics-and-illustration' },
+  { label: 'Graphics and Illustration', slug: 'graphics-and-illustration' },
   { label: 'UX Expertise', slug: 'user-experience-expertise' },
   { label: '2D & 3D Animation', slug: '2d-3d-animation' },
   { label: 'White Label', slug: 'white-label' },
 ];
 
-export const NAV_SERVICES: ReadonlyArray<NavLink> = SERVICES.map((s) => ({
-  label: s.label,
-  href: `/${s.slug}`,
-}));
+// TODO: Webflow / AI Visual Content / AI Engineering have no pages yet → /contacts (as Home
+// services); give them their slugs once the pages exist.
+const SERVICES_WITHOUT_PAGE: ReadonlyArray<string> = ['Webflow', 'AI Visual Content', 'AI Engineering'];
+
+export const NAV_SERVICES: ReadonlyArray<NavServiceLink> = [
+  ...SERVICES.map((s) => ({ label: s.label, href: `/${s.slug}`, hasPage: true })),
+  ...SERVICES_WITHOUT_PAGE.map((label) => ({ label, href: '/contacts', hasPage: false })),
+];
 
 /** Top-level "Services" item (a toggle — there is no services index page). */
 export const NAV_SERVICES_ITEM = { label: 'Services', sub: 'What we do' } as const;

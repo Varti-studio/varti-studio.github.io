@@ -55,7 +55,7 @@ const ICONS: Record<SocialId, typeof IconBehance> = {
 
 const path = normalizePath(Astro.url.pathname);
 const isCurrent = (href: string) => isCurrentPath(path, href);
-const servicesCurrent = NAV_SERVICES.some((s) => isCurrent(s.href));
+const servicesCurrent = NAV_SERVICES.some((s) => s.hasPage && isCurrent(s.href));
 
 // Build year (static site: updates with every deploy).
 const year = new Date().getFullYear();
@@ -148,7 +148,7 @@ const vaWidths = [82, 125, 164, 250, 376, 501].filter((w) => w <= vaLogo.width);
                       <a
                         class="site-footer__dropdown-link"
                         href={s.href}
-                        aria-current={isCurrent(s.href) ? 'page' : undefined}
+                        aria-current={s.hasPage && isCurrent(s.href) ? 'page' : undefined}
                       >
                         {s.label}
                       </a>
