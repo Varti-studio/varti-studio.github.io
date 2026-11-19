@@ -10,9 +10,9 @@
  *   mobile 0.5px = Figma). No hover (Figma's hidden layer in 372:1981 is another crop of the same
  *   photo, not a state; live has none).
  * - Photos are transparent cut-outs. Figma (and live) stretch the 2:3 files into the card; the
- *   owner chose undistorted: the whole figure fits the box height, bottom-centred (= Figma for
- *   Tetiana, whose file has the card's shape). The `<img>` box is the drawn raster itself, so
- *   `sizes` matches what is shown (≤ 2× of the displayed size at DPR 2).
+ *   owner chose undistorted, filling the width: full card width, natural height, anchored at the
+ *   top, the rest cropped at the bottom (= Figma for Tetiana, whose file has the card's shape).
+ *   `sizes` = the card column (≤ 2× of the displayed size at DPR 2).
  * - Width comes from the parent grid column; the box keeps Figma's ratio (261/280, mobile 164/173).
  */
 import { Image } from 'astro:assets';
@@ -27,20 +27,13 @@ interface Props {
 const { member, class: className } = Astro.props;
 const { photo } = member;
 
-/** Photo aspect (w / h): the raster's width = box height × `a`. */
-const a = photo.width / photo.height;
+/* The raster is as wide as the card column. Columns: desktop 261/1440 of the viewport; tablet
+   (container 90% − 32, 3 gaps of 32 × 0.711) / 4; mobile (100% − 32 − 15 gap) / 2. */
+const sizes =
+  '(min-width: 1024px) 18.125vw, (min-width: 661px) calc((90vw - 100.27px) / 4), calc((100vw - 47px) / 2)';
 
-/* Box height per layout: desktop 280 design px of a 261 column, mobile 173 of 164.
-   Columns: desktop 261/1440 of the viewport; tablet (container 90% − 32, 3 gaps of 32 × 0.711)
-   / 4; mobile (100% − 32 − 15 gap) / 2. */
-const sizes = [
-  `(min-width: 1024px) ${((280 / 1440) * 100 * a).toFixed(4)}vw`,
-  `(min-width: 661px) calc((90vw - 100.27px) * ${((280 / 261 / 4) * a).toFixed(4)})`,
-  `calc((100vw - 47px) * ${((173 / 164 / 2) * a).toFixed(4)})`,
-].join(', ');
-
-/* 1x / 2x of the mobile (173) and 1x–4x of the 1440 (280) raster width, capped at the file. */
-const wanted = [173, 280, 346, 420, 560, 840, 1120].map((h) => Math.ceil(h * a));
+/* 1x / 2x of the mobile column at 375 / 660 and 1x–4x of the 1440 column, capped at the file. */
+const wanted = [164, 307, 328, 614, 261, 522, 783, 1044];
 const widths = [...new Set([...wanted.filter((w) => w < photo.width), photo.width])].sort(
   (x, y) => x - y,
 );
@@ -88,17 +81,14 @@ const widths = [...new Set([...wanted.filter((w) => w < photo.width), photo.widt
     pointer-events: none;
   }
 
+  /* Full box width, natural height, from the top: the overflow below the box is clipped. */
   .team-card__img {
     position: absolute;
-    bottom: 0;
-    left: 50%;
+    top: 0;
+    left: 0;
     display: block;
-    width: auto;
-    height: 100%;
-    max-width: 100%;
-    object-fit: contain;
-    object-position: center bottom;
-    transform: translateX(-50%);
+    width: 100%;
+    height: auto;
   }
 
   .team-card__name {
