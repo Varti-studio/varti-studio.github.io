@@ -84,3 +84,38 @@ body.is-locked {
     transform: none !important;
   }
 }
+
+/*
+ * Count-up (`src/scripts/count-up.ts`; Home advantages, About statistics): while counting, the
+ * real value stays in the DOM but transparent (keeps its width, so nothing around it moves) and
+ * the counting number is a pseudo-element from `data-count`, anchored to the start edge
+ * (Home) or, with `data-counter="end"`, to the end edge (About: right-aligned numbers, wider
+ * intermediate values like "999K+" grow away from the label). The `/ ''` alt text keeps the
+ * pseudo out of the accessibility tree where supported.
+ */
+[data-counter] {
+  position: relative;
+}
+
+[data-counter].is-counting {
+  color: transparent;
+}
+
+[data-counter].is-counting::after {
+  content: attr(data-count);
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  white-space: nowrap;
+  color: var(--color-white);
+}
+
+[data-counter='end'].is-counting::after {
+  inset-inline: auto 0;
+}
+
+@supports (content: 'x' / '') {
+  [data-counter].is-counting::after {
+    content: attr(data-count) / '';
+  }
+}

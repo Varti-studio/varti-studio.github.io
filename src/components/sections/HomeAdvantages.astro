@@ -12,12 +12,9 @@
  * - Glows (decorative): desktop `fire-left` 336:316 (>= 661px) = the hero `fire-left`
  *   ellipse/asset, not clipped at the section bottom (owner) — the section clips only
  *   horizontally. Mobile `fire` 339:2040 (< 661px) = the reviews mobile glow asset.
- * - Counter (owner approved; timing our decision — the live site has none): numeric values
- *   (5+, 100+) count up from 0 over 1.5s (ease-out) once, when the value is fully in view.
- *   The real text stays in the DOM (SEO, screen readers, no-JS); the script only hides it
- *   (`is-counting`) and draws the counting number with `::after { content: attr(data-count) }`
- *   — no extra text node, so the H3 always reads "5+ years of experience". Off under
- *   reduced motion.
+ * - Counter: numeric values (5+, 100+) count up once in view — shared `scripts/count-up.ts`
+ *   + `[data-counter]` rules in `global.css` (also used by About statistics). The H3 always
+ *   reads "5+ years of experience".
  */
 import { HOME_ADVANTAGES } from '../../data/advantages';
 import fire from '../../assets/images/fire-left.svg';
@@ -137,32 +134,8 @@ const { id = 'advantages' } = Astro.props;
   }
 
   .advantages__value {
-    position: relative; /* counter overlay */
     font-size: 40px;
     line-height: normal;
-  }
-
-  /* Counter: the real value stays in the DOM (only made transparent) while a pseudo-element
-     shows the counting number from `data-count` — the heading text is always "5+ years of
-     experience" (SEO, screen readers). The `/ ""` alt text keeps the pseudo out of the
-     accessibility tree where supported. */
-  .advantages__value.is-counting {
-    color: transparent;
-  }
-
-  .advantages__value.is-counting::after {
-    content: attr(data-count);
-    position: absolute;
-    top: 0;
-    left: 0;
-    white-space: nowrap;
-    color: var(--color-white);
-  }
-
-  @supports (content: 'x' / '') {
-    .advantages__value.is-counting::after {
-      content: attr(data-count) / '';
-    }
   }
 
   .advantages__label {
@@ -273,54 +246,5 @@ const { id = 'advantages' } = Astro.props;
 </style>
 
 <script>
-  const DURATION = 1500; // ms (our decision)
-  const easeOut = (t: number) => 1 - (1 - t) ** 3;
-
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const values = document.querySelectorAll<HTMLElement>('[data-counter]');
-
-  if (!reduceMotion && 'IntersectionObserver' in window && values.length) {
-    const run = (el: HTMLElement, target: number, suffix: string) => {
-      let start: number | null = null;
-      const tick = (now: number) => {
-        start ??= now;
-        const t = Math.min((now - start) / DURATION, 1);
-        el.dataset.count = `${Math.round(target * easeOut(t))}${suffix}`;
-        if (t < 1) {
-          requestAnimationFrame(tick);
-        } else {
-          el.classList.remove('is-counting');
-          delete el.dataset.count;
-        }
-      };
-      requestAnimationFrame(tick);
-    };
-
-    const pending = new Map<Element, () => void>();
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          io.unobserve(entry.target);
-          pending.get(entry.target)?.();
-          pending.delete(entry.target);
-        }
-      },
-      { threshold: 1 },
-    );
-
-    values.forEach((el) => {
-      const match = /^(\d+)(.*)$/.exec(el.textContent?.trim() ?? '');
-      if (!match) return;
-      const target = Number(match[1]);
-      const suffix = match[2];
-
-      // Shown by CSS (`::after`), never added to the heading's text.
-      el.dataset.count = `0${suffix}`;
-      el.classList.add('is-counting');
-
-      pending.set(el, () => run(el, target, suffix));
-      io.observe(el);
-    });
-  }
+  import '../../scripts/count-up';
 </script>

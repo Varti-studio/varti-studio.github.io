@@ -1,10 +1,47 @@
 ---
+/**
+ * About page (Figma `About_us_desktop_new` 372:1828). Sections land block by block;
+ * until then each one is an empty anchor in the Figma order.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import WebPageSchema from '../components/seo/WebPageSchema.astro';
 import AboutHero from '../components/sections/AboutHero.astro';
+import AboutIntro from '../components/sections/AboutIntro.astro';
+import AboutStats from '../components/sections/AboutStats.astro';
+
+const PATH = '/about-us';
+const TITLE = 'About Varti Studio — Ukrainian UI/UX Design Team';
+const DESCRIPTION =
+  'Meet Varti Studio: a team of 10+ UI/UX designers from Ukraine. 100+ projects for clients in the USA, Canada, Europe and Asia. See how we work.';
+// TODO: og:image = 1200×630 crop of the team group photo once the team gallery block lands.
 ---
 
-<BaseLayout title="About Us - Varti Studio">
-  <main>
-    <AboutHero />
+<BaseLayout title={TITLE} description={DESCRIPTION}>
+  <WebPageSchema
+    slot="head"
+    type="AboutPage"
+    title={TITLE}
+    description={DESCRIPTION}
+    path={PATH}
+    breadcrumbs={[
+      { name: 'Home', path: '/' },
+      { name: 'About', path: PATH },
+    ]}
+  />
+  <main class="about">
+    <!-- A1 · Main banner (Figma 372:1877) -->
+    <AboutHero id="hero" />
+    <!-- A2 · Intro text, two columns (372:1874 / 372:1873) -->
+    <AboutIntro id="intro" />
+    <!-- A3 · "We have a small team…" + statistics (372:1862) -->
+    <AboutStats id="statistics" />
+    <!-- A4 · When Varti Studio is the best fit (372:1898) -->
+    <section id="best-fit"></section>
+    <!-- A5 · Meet our team (372:1918, cards) -->
+    <section id="team"></section>
+    <!-- A6 · Team photo gallery (372:2001 …) -->
+    <section id="gallery"></section>
+    <!-- A7 · Our customers love what we do (372:1844) -->
+    <section id="reviews"></section>
   </main>
 </BaseLayout>

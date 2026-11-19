@@ -1,0 +1,227 @@
+---
+/**
+ * About statistics — "We have a small team…" + 3 metrics (Figma qwFb1FZdeyem4FdRrPxkGT:
+ * desktop `Statistics` 372:1862, mobile `About` 372:3425 lower part).
+ *
+ * - The phrase is a `<p>` (not a heading), styled as Figma. Line breaks differ per breakpoint
+ *   (desktop / mobile `<br>` sets, each with a leading space → clean `textContent`).
+ * - Metrics: one `<ul>`, each `<li>` = value + label ("10+ Team specialists"). Labels are
+ *   sentence case in the HTML, uppercase by CSS; desktop puts them on 2 lines (`<br>`).
+ * - Count-up: shared `scripts/count-up.ts` (as Home advantages). The DOM holds only the final
+ *   values (10+ / 100+ / 1M+); 1M+ counts in thousands (owner). `data-counter="end"`: the
+ *   numbers are right-aligned (Figma), so the counting value grows away from its label.
+ * - Mobile (< 661px): 64 above the phrase (20/24 SemiBold), 40 to the list, items stacked
+ *   24 apart (number 48/64, 8, label Light 16/20), 56 at the bottom. Figma puts the items 10.5
+ *   right of centre — slip, centred (our decision). 481–660: metrics in one row (our decision).
+ * - From 661px (design px, `--px`): 945 wide centred; 140 above (from the intro text boxes),
+ *   phrase 40/48, 102 to the metrics row (3 × 224, space-between = Figma x 0 / 361 / 721),
+ *   items 64 tall (number 60/48 right-aligned, 16 gap, label Regular 16/20, centred
+ *   vertically), 10 frame rest + 120 to the next block (`best_fit`). Each number starts at its
+ *   item's left edge (Figma's −1 / 0 / −7 offsets = slip, our decision). Tablet label 14/18
+ *   (floor, our decision).
+ * - Mobile glow `fire` 372:3320 (< 661, decorative): ellipse 305×165 at (-217, 829) of the
+ *   mobile page, i.e. centre (-64.5, 581.5) of the About frame = 167.5 below this block's top
+ *   (the intro ends at 414). Desktop glow 372:1861 lives in AboutIntro.
+ */
+import fireMobile from '../../assets/images/fire-about-mobile.svg';
+
+interface Props {
+  id?: string;
+}
+
+const { id = 'statistics' } = Astro.props;
+
+const STATS = [
+  { value: '10+', label: ['Team', 'specialists'] },
+  { value: '100+', label: ['Created', 'projects'] },
+  { value: '1M+', label: ['Creative', 'ideas'] },
+];
+---
+
+<section class="about-stats" id={id} data-reveal>
+  <img
+    class="about-stats__glow"
+    src={fireMobile.src}
+    width={fireMobile.width}
+    height={fireMobile.height}
+    alt=""
+    aria-hidden="true"
+  />
+
+  <div class="container">
+    <div class="about-stats__inner">
+      <p class="about-stats__lead">
+        We have a small team and <br class="about-stats__br-m" />work <br
+          class="about-stats__br-d"
+        />exclusively with each client. <br class="about-stats__br-m" />Our approach <br
+          class="about-stats__br-d"
+        />is reliable and accurate.
+      </p>
+
+      <ul class="about-stats__list">
+        {
+          STATS.map((item) => (
+            <li class="about-stats__item">
+              <span class="about-stats__value" data-counter="end">
+                {item.value}
+              </span>{' '}
+              <span class="about-stats__label">
+                {item.label[0]} <br class="about-stats__br-d" />{item.label[1]}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ======================================================================
+     Base = mobile (Figma About 372:3425, lower part)
+     ====================================================================== */
+  .about-stats {
+    position: relative;
+    overflow-x: clip; /* the glow bleeds past the viewport */
+    padding-block: 64px 56px;
+  }
+
+  /* 372:3320: SVG 459.853×319.853 (blur bleed) centred on (-64.5, 167.5) of this block. */
+  .about-stats__glow {
+    position: absolute;
+    left: -294.427px; /* -64.5 - 229.927 */
+    top: 7.573px; /* 167.5 - 159.927 */
+    width: 459.853px;
+    height: 319.853px;
+    max-width: none;
+    pointer-events: none;
+  }
+
+  .about-stats__inner {
+    position: relative; /* above the glows */
+    color: var(--color-white);
+  }
+
+  .about-stats__lead {
+    margin: 0;
+    text-align: center;
+    font-weight: var(--fw-semibold);
+    font-size: var(--text-title-s); /* 20 / 24 on mobile */
+    line-height: var(--lh-title-s);
+  }
+
+  .about-stats__br-d {
+    display: none;
+  }
+
+  .about-stats__list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    margin: 40px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .about-stats__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .about-stats__value {
+    font-weight: var(--fw-semibold);
+    font-size: 48px;
+    line-height: 64px;
+  }
+
+  .about-stats__label {
+    font-weight: var(--fw-light);
+    font-size: 16px;
+    line-height: 20px;
+    text-transform: uppercase;
+  }
+
+  /* Large phones 481–660: the three metrics in one row (our decision). */
+  @media (min-width: 481px) and (max-width: 660.98px) {
+    .about-stats__list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+    }
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661px (Figma Statistics 945×320, design px)
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .about-stats {
+      /* 140 from the intro text boxes; 10 frame rest + 120 to `best_fit` below the row. */
+      padding-block: calc(140 * var(--px)) calc(130 * var(--px));
+    }
+
+    .about-stats__glow {
+      display: none;
+    }
+
+    .about-stats__inner {
+      max-width: calc(945 * var(--px));
+      margin-inline: auto;
+    }
+
+    .about-stats__lead {
+      font-size: var(--text-display-m);
+      line-height: calc(48 * var(--px));
+    }
+
+    .about-stats__br-m {
+      display: none;
+    }
+
+    .about-stats__br-d {
+      display: inline;
+    }
+
+    .about-stats__list {
+      display: grid;
+      grid-template-columns: repeat(3, calc(224 * var(--px)));
+      justify-content: space-between;
+      align-items: stretch;
+      gap: 0;
+      margin-top: calc(102 * var(--px)); /* phrase 0–144, row at 246 */
+    }
+
+    .about-stats__item {
+      flex-direction: row;
+      gap: calc(16 * var(--px));
+      min-height: calc(64 * var(--px));
+      text-align: left;
+    }
+
+    .about-stats__value {
+      font-size: calc(60 * var(--px));
+      line-height: calc(48 * var(--px));
+      text-align: right;
+    }
+
+    .about-stats__label {
+      font-weight: var(--fw-regular);
+      font-size: var(--text-body-l);
+      line-height: calc(20 * var(--px));
+    }
+  }
+
+  /* Tablet: label 14 / 18 (= the tablet `--text-body-l` floor; our decision). */
+  @media (min-width: 661px) and (max-width: 1023.98px) {
+    .about-stats__label {
+      line-height: 18px;
+    }
+  }
+</style>
+
+<script>
+  import '../../scripts/count-up';
+</script>

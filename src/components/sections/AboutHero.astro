@@ -4,6 +4,7 @@
  *
  * - The fixed site header overlays the top of this section (the Figma frames include it).
  * - Centred H1 (the page's only H1) + paragraph. Figma mobile typo "iseas" → "ideas".
+ *   The H1 follows the live site (owner): one line on desktop, live sizes / line-heights / gaps.
  * - Desktop / tablet (>= 661px): planet + orbit (`ui/Planet.astro`, variant `about`) and a bottom
  *   shadow (Figma 372:1897, CSS gradient). Mobile (< 661px): no planet (mobile frame; live hides
  *   its video too).
@@ -13,13 +14,16 @@
  *   From 1024 both units are equal → exactly the 1440 frame.
  * - Glows (page-level in Figma): desktop `fire` 372:1876 (>= 661, `--vw-px`, right-anchored);
  *   mobile 372:3423 (= `fire-1`) + 372:3424 (= `fire-2`), < 661 only. Not clipped vertically:
- *   the mobile ones run on into the next block, as in the page frame. 372:1842 belongs to A2.
+ *   the mobile ones run on into the next block, as in the page frame. Page-level 372:1842
+ *   (>= 661) sits in `__fx`: under the shadow, clipped at the hero bottom (= Figma
+ *   `Rectangle 11`, a #181818 mask below the banner).
  */
 import Planet from '../ui/Planet.astro';
 
 import fireAbout from '../../assets/images/fire-about.svg';
 import fire1 from '../../assets/images/fire-1.svg';
 import fire2 from '../../assets/images/fire-2.svg';
+import fireLeft from '../../assets/images/fire-about-left.svg';
 
 interface Props {
   id?: string;
@@ -34,6 +38,7 @@ const { id } = Astro.props;
   <img class="about-hero__glow about-hero__glow--m2" src={fire2.src} width={fire2.width} height={fire2.height} alt="" aria-hidden="true" />
 
   <div class="about-hero__fx" aria-hidden="true">
+    <img class="about-hero__glow--left" src={fireLeft.src} width={fireLeft.width} height={fireLeft.height} alt="" />
     <Planet variant="about" class="about-hero__planet" />
     <div class="about-hero__shadow"></div>
   </div>
@@ -102,17 +107,20 @@ const { id } = Astro.props;
     text-align: center;
   }
 
+  /* H1 like the live site (owner), not Figma: one line on desktop in a 1004-wide box (live
+     `.title-wrap`, = Figma's hidden 372:1891), live line-heights (`--lh-display`: 1.192 mobile,
+     1.2 from 661) and the live heading → paragraph gap (16 mobile / 32 desktop units). */
   .about-hero__title {
     margin: 0 auto;
     font-family: var(--font-display);
     font-weight: var(--fw-black);
     font-size: var(--text-display-s);
-    line-height: var(--lh-display-s);
+    line-height: var(--lh-display);
     text-transform: uppercase;
   }
 
   .about-hero__text {
-    margin: 24px auto 0;
+    margin: 16px auto 0; /* (live) */
     font-weight: var(--fw-light);
     font-size: var(--text-body-m);
     line-height: var(--lh-body-m);
@@ -144,6 +152,21 @@ const { id } = Astro.props;
       display: block;
     }
 
+    /* Figma 372:1842 (page-level): ellipse 541×446, origin (215, 836), rotated 166° →
+       centre (6.484, 554.184); SVG 812.828×717.828 with opacity / blur inside. Inside `__fx`
+       it sits under the planet + shadow and is clipped at the hero bottom — what Figma's
+       `Rectangle 11` (#181818 box below the banner, 372:1875) does. Pinned to the bottom with
+       `--vw-px` like the planet. */
+    .about-hero__glow--left {
+      position: absolute;
+      left: calc(-399.93 * var(--vw-px)); /* 6.484 - 406.414 */
+      bottom: calc(-53.098 * var(--vw-px)); /* 860 - (554.184 + 358.914) */
+      width: calc(812.828 * var(--vw-px));
+      height: calc(717.828 * var(--vw-px));
+      max-width: none;
+      rotate: -166deg;
+    }
+
     /* Circle centre at (721, 709) of the 1440 frame = 50% + 1, 151 above the hero bottom.
        Root = orbit SVG box 673×655 with the circle centre at (336.5, 334.5). */
     .about-hero__planet {
@@ -167,16 +190,44 @@ const { id } = Astro.props;
     }
 
     .about-hero__title {
-      max-width: calc(750 * var(--px));
+      max-width: calc(1004 * var(--px)); /* (live) */
       font-size: var(--text-display-l);
-      line-height: var(--lh-display-l);
     }
 
     .about-hero__text {
       max-width: calc(713 * var(--px));
-      margin-top: calc(16 * var(--px));
+      margin-top: calc(32 * var(--px)); /* (live) */
       font-size: var(--text-body-l);
       line-height: var(--lh-body-l);
+    }
+  }
+
+  /* One line like live (owner). Live sets it in ExtraBold 800; we keep Figma's Black 900, ~2%
+     wider (owner), so the 1004 box is too narrow: the line is kept whole instead (nowrap, box =
+     container). Frozen tablet line = 720.6px → fits the container from ~837px of page width,
+     i.e. ~855px of viewport with a desktop scrollbar; below that it wraps, as live does below
+     ~818px. */
+  @media (min-width: 860px) {
+    .about-hero__title {
+      max-width: none;
+      white-space: nowrap;
+    }
+  }
+
+  /* Live tweaks: 32px heading, 16 gap at 661–768; 22px heading at <= 359. */
+  @media (min-width: 661px) and (max-width: 768px) {
+    .about-hero__title {
+      font-size: 32px; /* (live) */
+    }
+
+    .about-hero__text {
+      margin-top: 16px; /* (live) */
+    }
+  }
+
+  @media (max-width: 359px) {
+    .about-hero__title {
+      font-size: 22px; /* (live) */
     }
   }
 </style>

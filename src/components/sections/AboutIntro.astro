@@ -1,0 +1,142 @@
+---
+/**
+ * About intro — two columns of text about the studio (Figma qwFb1FZdeyem4FdRrPxkGT: desktop
+ * 372:1874 + 372:1873 in `About_us_desktop_new`, mobile `About` 372:3425 top part).
+ *
+ * - No heading: plain `<p>`s, Figma copy verbatim; "companies»" → "companies’" (owner).
+ *   Desktop breaks the first paragraph after "problem." (`<br>` from 661 only; mobile runs on).
+ * - Mobile (< 661px): one column, 32 below the hero, paragraphs 18 apart (one empty line),
+ *   columns 40 apart, body-m 14/18. Ends at the stats block (it sets its own top padding).
+ * - From 661px (design px, `--px`): 2 columns 457 / 458 + 30 gap = 945, centred in the
+ *   container (Figma x 248–1193); 80 below the hero; Figma text box 204 tall (= min-height,
+ *   so the 140 to the stats phrase is measured from the box like in Figma). body-l 16/24
+ *   (tablet floor 14/21), paragraph gap = one line.
+ * - Glow `fire` 372:1861 (>= 661, decorative): 812.6×447.5 ellipse mirrored horizontally
+ *   (Figma transform [-1 0; 0 1]), centre (1377.82, 1278.77) of the page frame. It sits
+ *   behind the end of this block and the stats phrase, so it lives here (earlier in the DOM:
+ *   the stats content paints above it) and spills down; the section clips only horizontally.
+ * - "Rectangle 11" (372:1875) is not a glow: a #181818 box that masks the spill of glow
+ *   372:1842 below the hero — reproduced by clipping that glow at the hero bottom (AboutHero).
+ */
+import fire from '../../assets/images/fire-about-right.svg';
+
+interface Props {
+  id?: string;
+}
+
+const { id = 'intro' } = Astro.props;
+---
+
+<section class="about-intro" id={id} data-reveal>
+  <img class="about-intro__glow" src={fire.src} width={fire.width} height={fire.height} alt="" aria-hidden="true" />
+
+  <div class="container about-intro__inner">
+    <div class="about-intro__cols">
+      <div class="about-intro__col">
+        <p>
+          Varti design studio has comprehensive experience and creative talents to make appropriate
+          solutions for your problem. <br class="about-intro__br" />We are working to make companies’
+          digital representation attractive and comfortable for their clients.
+        </p>
+        <p>
+          Our design studio exists only for four years, but we have already worked for different
+          industries and companies from all over the world.
+        </p>
+      </div>
+      <div class="about-intro__col">
+        <p>
+          Our team stands for international collaboration. Among our clients, there are companies
+          from the USA, Canada, Europe and Asia. We are open to offers from all over the world.
+        </p>
+        <p>
+          Our goal is to help our clients deliver their business ideas in the best way possible.
+          That is why we expand our client base beyond one industry. Our expertise ranges from
+          entertainment and beauty to healthcare, real estate and banking.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ======================================================================
+     Base = mobile (Figma About 372:3425, top part)
+     ====================================================================== */
+  .about-intro {
+    position: relative;
+    overflow-x: clip; /* the glow bleeds past the viewport; vertical spill allowed */
+    padding-top: 32px;
+  }
+
+  .about-intro__glow {
+    display: none;
+    position: absolute;
+    max-width: none;
+    pointer-events: none;
+  }
+
+  .about-intro__inner {
+    position: relative; /* above the glow */
+  }
+
+  .about-intro__cols {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    font-weight: var(--fw-light);
+    font-size: var(--text-body-m);
+    line-height: var(--lh-body-m);
+    color: var(--color-white);
+  }
+
+  .about-intro__col p {
+    margin: 0;
+  }
+
+  .about-intro__col p + p {
+    margin-top: var(--lh-body-m); /* one empty line (Figma) */
+  }
+
+  .about-intro__br {
+    display: none;
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661px (Figma 1440 frame, design px)
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .about-intro {
+      padding-top: calc(80 * var(--px)); /* hero ends 860, text at 940 */
+    }
+
+    /* 372:1861: SVG 1084.42×719.369 (blur bleed) centred on (1377.82, 1278.77) →
+       left 835.61, top 919.09 = 59.09 below the block top (860). Right-anchored. */
+    .about-intro__glow {
+      display: block;
+      right: calc(-480.03 * var(--px)); /* 1440 - (835.61 + 1084.42) */
+      top: calc(59.09 * var(--px));
+      width: calc(1084.42 * var(--px));
+      height: calc(719.369 * var(--px));
+      scale: -1 1; /* Figma: mirrored horizontally */
+    }
+
+    .about-intro__cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 calc(30 * var(--px));
+      max-width: calc(945 * var(--px));
+      min-height: calc(204 * var(--px)); /* Figma text boxes */
+      margin-inline: auto;
+      font-size: var(--text-body-l);
+      line-height: var(--lh-body-l);
+    }
+
+    .about-intro__col p + p {
+      margin-top: var(--lh-body-l);
+    }
+
+    .about-intro__br {
+      display: inline;
+    }
+  }
+</style>

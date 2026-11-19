@@ -43,7 +43,6 @@
 
   /* ---------- Typography: mobile-only (fixed, never scaled) ---------- */
   --text-display-s: 26px; /* mobile H1 */
-  --lh-display-s: 33px; /* Figma "normal" rows of the inner-page mobile H1 (About) */
   --text-body-m: 14px;
   --lh-body-m: 18px;
   --text-menu-label-mobile: 26px; /* (live) mobile menu top-level items, Bold */
@@ -94,7 +93,6 @@
 
   /* Typography */
   --text-display-l: calc(50 * var(--px)); /* desktop H1 */
-  --lh-display-l: calc(63 * var(--px)); /* Figma "normal" rows of the inner-page desktop H1 (About) */
   --text-display-m: calc(40 * var(--px)); /* desktop H2 (industries) */
   --lh-display-m: calc(44 * var(--px));
   --text-title-s: calc(20 * var(--px)); /* card number / name, SemiBold (industries) */
