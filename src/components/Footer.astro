@@ -4,7 +4,7 @@
  * Home_page_desktop_1440_new, mobile `Get_in_touch` 339:2325 + `Master/Nav/Footer/Mobile` 339:3567).
  *
  * - "Get in touch with us by" (H2), Email (mailto) / Location, socials (data/socials.ts),
- *   "Contact us" → /contacts, footer menu (data/navigation.ts, >= 661px only — the mobile frame
+ *   "Contact us" → Contact pop-up (`data-contact-modal`, href /contacts without JS), footer menu (data/navigation.ts, >= 661px only — the mobile frame
  *   has none, owner), static VA circle (animation later), copyright + legal links.
  * - Desktop (>= 1024) = Figma 1440 in design px (fluid); tablet frozen at the 1024 size, the menu
  *   wraps right-aligned when it doesn't fit (owner); bottom bar 14px below 1024 (live).
@@ -123,7 +123,7 @@ const vaWidths = [82, 125, 164, 250, 376, 501].filter((w) => w <= vaLogo.width);
           }
         </ul>
 
-        <Button class="site-footer__cta" variant="primary-border" href="/contacts">Contact us</Button>
+        <Button class="site-footer__cta" variant="primary-border" href="/contacts" data-contact-modal>Contact us</Button>
       </div>
 
       <div class="site-footer__aside">

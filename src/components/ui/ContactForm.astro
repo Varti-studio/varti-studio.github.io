@@ -1,0 +1,340 @@
+---
+/**
+ * Inquiry form (Figma `Pop_up` 370:1708 / `Pop_up_mobile` 370:1717, field states `Master/Text_field`
+ * 353:4068). Independent of the pop-up: `ContactModal` wraps it, `/contacts` can render it on its
+ * own. Styled for a white background (the pop-up).
+ *
+ * - Fields: Name / Email / "Write about your project", all required. Floating labels are real
+ *   `<label for>` elements (no `placeholder`): inside the field when empty, above it (12px, grey)
+ *   on focus or when filled. Without JS the labels simply stay above.
+ * - Validation (own, `novalidate`): errors appear after a submit attempt or on blur of a field the
+ *   user typed into (our decision: autofocus / tabbing through is not "interaction"), and update
+ *   live while typing. Error = red centred text under the field (owner screenshot), `aria-invalid`
+ *   + `aria-describedby`. A failed submit focuses the first invalid field.
+ * - Submit: TODO — service (`PUBLIC_FORM_ENDPOINT`) and the "Thanks" state are not decided yet.
+ *   A valid submit only dispatches `contact-form:valid` (bubbles, `detail` = FormData).
+ * - `id` prefixes every field id, so two forms can live on one page.
+ * - Slot `after`: extra controls under SEND (the pop-up's "Back to the site").
+ */
+import Button from './Button.astro';
+
+type Props = {
+  id?: string;
+  class?: string;
+  [attr: `data-${string}`]: unknown; // incl. the parent's scope attribute, so `class` styles apply
+};
+
+const { id = 'contact-form', class: className, ...rest } = Astro.props;
+
+const fields = [
+  {
+    name: 'name',
+    label: 'Name',
+    type: 'text',
+    autocomplete: 'name',
+    empty: 'Please enter your name.',
+  },
+  {
+    name: 'email',
+    label: 'Email',
+    type: 'email',
+    autocomplete: 'email',
+    empty: 'Please enter an email address.',
+    invalid: 'Please enter a valid email address.',
+  },
+  {
+    name: 'message',
+    label: 'Write about your project',
+    multiline: true,
+    empty: 'Please tell us about your project.',
+  },
+] as const;
+---
+
+<form id={id} class:list={['contact-form', className]} novalidate data-contact-form {...rest}>
+  <div class="contact-form__fields">
+    {
+      fields.map((f) => {
+        const controlId = `${id}-${f.name}`;
+        const errorId = `${controlId}-error`;
+        const common = {
+          id: controlId,
+          name: f.name,
+          class: 'field__control',
+          required: true,
+          'data-error-id': errorId,
+          'data-error-empty': f.empty,
+          'data-error-invalid': 'invalid' in f ? f.invalid : undefined,
+        };
+        return (
+          <div class:list={['field', `field--${f.name}`, { 'field--multiline': 'multiline' in f }]}>
+            <label class="field__label" for={controlId}>
+              {f.label}
+            </label>
+            {'multiline' in f ? (
+              <textarea {...common} />
+            ) : (
+              <input {...common} type={f.type} autocomplete={f.autocomplete} />
+            )}
+            <p class="field__error" id={errorId} hidden />
+          </div>
+        );
+      })
+    }
+  </div>
+
+  <Button class="contact-form__submit" variant="accent-border" type="submit">Send</Button>
+  <slot name="after" />
+</form>
+
+<script>
+  // Simple, strict enough address check on top of the browser's own `type="email"` rule
+  // (which accepts "a@b"): something@something.tld (our decision).
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  type Control = HTMLInputElement | HTMLTextAreaElement;
+
+  const initForm = (form: HTMLFormElement) => {
+    const controls = [...form.querySelectorAll<Control>('.field__control')];
+    const dirty = new WeakSet<Control>(); // typed into at least once
+    const touched = new WeakSet<Control>(); // errors may be shown
+
+    const fieldOf = (c: Control) => c.closest<HTMLElement>('.field')!;
+
+    const syncFilled = (c: Control) => fieldOf(c).classList.toggle('is-filled', c.value !== '');
+
+    const errorText = (c: Control) => {
+      const value = c.value.trim();
+      if (!value) return c.dataset.errorEmpty ?? '';
+      if (c.type === 'email' && (c.validity.typeMismatch || !EMAIL.test(value))) {
+        return c.dataset.errorInvalid ?? '';
+      }
+      return '';
+    };
+
+    const render = (c: Control) => {
+      const error = document.getElementById(c.dataset.errorId ?? '');
+      if (!error) return true;
+      const message = touched.has(c) ? errorText(c) : '';
+      error.textContent = message;
+      error.hidden = !message;
+      fieldOf(c).classList.toggle('has-error', !!message);
+      if (message) {
+        c.setAttribute('aria-invalid', 'true');
+        c.setAttribute('aria-describedby', error.id);
+      } else {
+        c.removeAttribute('aria-invalid');
+        c.removeAttribute('aria-describedby');
+      }
+      return !message;
+    };
+
+    for (const c of controls) {
+      syncFilled(c);
+      c.addEventListener('input', () => {
+        dirty.add(c);
+        syncFilled(c);
+        if (touched.has(c)) render(c);
+      });
+      c.addEventListener('change', () => syncFilled(c));
+      c.addEventListener('blur', () => {
+        if (!dirty.has(c)) return;
+        touched.add(c);
+        render(c);
+      });
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      controls.forEach((c) => touched.add(c));
+      const invalid = controls.filter((c) => !render(c));
+      if (invalid.length) {
+        invalid[0].focus();
+        return;
+      }
+      // TODO: send to PUBLIC_FORM_ENDPOINT and show the "Thanks for your application" state
+      // (service and design pending).
+      form.dispatchEvent(
+        new CustomEvent('contact-form:valid', { bubbles: true, detail: new FormData(form) }),
+      );
+    });
+
+    // Native reset (e.g. after a future successful send): clear states once values are reset.
+    form.addEventListener('reset', () => {
+      setTimeout(() => {
+        for (const c of controls) {
+          dirty.delete(c);
+          touched.delete(c);
+          render(c);
+          syncFilled(c);
+        }
+      });
+    });
+  };
+
+  document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach(initForm);
+</script>
+
+<style>
+  /*
+   * Geometry in design px (Figma 1440 pop-up / 375 mobile frame).
+   * Single-line wrapper = 16 label zone + 48 field + error zone; wrappers 4 apart.
+   */
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(calc(480 * var(--px)), 100%);
+    margin-inline: auto;
+    text-align: start; /* labels / typed text stay left even inside a centred parent */
+  }
+
+  .contact-form__fields {
+    display: flex;
+    flex-direction: column;
+    gap: calc(4 * var(--px));
+    width: 100%;
+  }
+
+  .field {
+    --zone: calc(16 * var(--px)); /* label zone above the field */
+    --box-h: calc(48 * var(--px));
+    --err-zone: calc(16 * var(--px)); /* space under the field, holds the error */
+    --inset: calc(16 * var(--px));
+    --label-y: calc(var(--zone) + var(--box-h) / 2); /* centre of the in-field label */
+    position: relative;
+    padding-top: var(--zone);
+    padding-bottom: var(--err-zone);
+  }
+
+  .field--multiline {
+    --box-h: calc(128 * var(--px));
+    --err-zone: 0px; /* the error sits in the gap above SEND */
+    --label-y: calc(var(--zone) + var(--inset) + 0.6 * var(--text-body-l)); /* first text line */
+  }
+
+  .field__control {
+    display: block;
+    width: 100%;
+    height: var(--box-h);
+    padding: 0 calc(40 * var(--px)) 0 var(--inset);
+    border: 0;
+    border-radius: 0;
+    background-color: var(--color-white);
+    /* 0.6px Grey stroke; inset shadow because fractional borders get floored (static hairline). */
+    box-shadow: inset 0 0 0 0.6px var(--color-grey);
+    color: var(--color-grey);
+    font-size: var(--text-body-l);
+    line-height: normal;
+    appearance: none;
+  }
+
+  textarea.field__control {
+    padding: var(--inset);
+    resize: none;
+  }
+
+  /* Browser autofill: keep the white field and the hairline on top. */
+  .field__control:-webkit-autofill {
+    -webkit-text-fill-color: var(--color-grey);
+    box-shadow:
+      inset 0 0 0 0.6px var(--color-grey),
+      inset 0 0 0 100vmax var(--color-white);
+  }
+
+  /* Floated label (focus / filled / no JS): 12px grey, centred 6 design px from the wrapper top. */
+  .field__label {
+    position: absolute;
+    top: calc(6 * var(--px));
+    left: var(--inset);
+    right: var(--inset);
+    translate: 0 -50%;
+    color: var(--color-grey-60);
+    font-size: var(--text-caption);
+    line-height: normal;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+    transition:
+      top var(--duration-fast) var(--ease),
+      font-size var(--duration-fast) var(--ease),
+      color var(--duration-fast) var(--ease);
+  }
+
+  /* Resting label inside the empty field (Figma `Pop_up`). */
+  :global(.js) .field:not(.is-filled):not(:focus-within) .field__label {
+    top: var(--label-y);
+    color: var(--color-grey);
+    font-size: var(--text-body-l);
+  }
+
+  /* Autofilled before any input event: float the label (separate rules — an unsupported
+     selector only drops its own rule). */
+  :global(.js) .field:has(.field__control:autofill) .field__label {
+    top: calc(6 * var(--px));
+    color: var(--color-grey-60);
+    font-size: var(--text-caption);
+  }
+
+  :global(.js) .field:has(.field__control:-webkit-autofill) .field__label {
+    top: calc(6 * var(--px));
+    color: var(--color-grey-60);
+    font-size: var(--text-caption);
+  }
+
+  /* Error: red, centred under the field (owner screenshot), 4 below it (Figma master). */
+  .field__error {
+    position: absolute;
+    top: calc(var(--zone) + var(--box-h) + 4 * var(--px));
+    left: 0;
+    right: 0;
+    color: var(--color-red);
+    font-size: var(--text-caption);
+    line-height: var(--text-caption);
+    text-align: center;
+  }
+
+  .contact-form__submit {
+    width: calc(170 * var(--px));
+    margin-top: calc(32 * var(--px));
+  }
+
+  /* ---------- Mobile (Figma 375 frame, fixed px) ---------- */
+  @media (max-width: 660.98px) {
+    /* Figma wrappers: Name 72, Email 76 → error zones 8 / 12. */
+    .field--name {
+      --err-zone: 8px;
+    }
+
+    .field--email {
+      --err-zone: 12px;
+    }
+
+    /* A shown error needs 16px (4 + 12) — grow the gap so it never touches the next label
+       (our decision; the mobile frame has no error state). */
+    .field:not(.field--multiline).has-error {
+      --err-zone: 14px;
+    }
+
+    .field--multiline {
+      --box-h: 108px; /* Figma 110 in a scaled instance; 16 + 108 = the 124 wrapper */
+      --err-zone: 0px;
+      --label-y: calc(var(--zone) + var(--inset) + var(--lh-body-m) / 2);
+    }
+
+    .field__control {
+      font-size: var(--text-body-m);
+      line-height: var(--lh-body-m);
+    }
+
+    :global(.js) .field:not(.is-filled):not(:focus-within) .field__label {
+      font-size: var(--text-body-m);
+    }
+
+    .contact-form__submit {
+      width: 100%;
+      margin-top: 24px;
+    }
+  }
+</style>

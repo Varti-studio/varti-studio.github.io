@@ -11,10 +11,15 @@
  * - primary-border: Figma `Button/Primary/Border` (transparent, white label; Regular per owner, Figma SemiBold). Its Figma
  *   frame (top + right full, bottom from 50%, no left) is exactly the shared `.btn` lines at rest;
  *   hover completes the frame with the same animation (live behaviour reused, no fill).
+ * - accent-border: `Button/Primary/Border` as used in the Contact us pop-up (SEND): orange Bold
+ *   label and orange frame (Figma 1.5px desktop; 1px below 661, Figma 0.6 can't render crisply —
+ *   our decision). Same frame shape and hover animation as primary-border. Width set by the caller.
+ * - text: `Button/Primary/Text` (BACK TO THE SITE): black SemiBold label, no frame;
+ *   hover orange (our decision, as footer links).
  */
 import type { HTMLAttributes } from 'astro/types';
 
-type Variant = 'secondary' | 'primary-border';
+type Variant = 'secondary' | 'primary-border' | 'accent-border' | 'text';
 
 type Props = {
   variant?: Variant;
@@ -41,6 +46,8 @@ const classes = ['btn', `btn--${variant}`, className];
 
 <style>
   .btn {
+    --btn-line: var(--color-white);
+    --btn-line-w: 1px;
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -66,7 +73,7 @@ const classes = ['btn', `btn--${variant}`, className];
   .btn__label::after {
     content: '';
     position: absolute;
-    background-color: var(--color-white);
+    background-color: var(--btn-line);
     transition:
       width var(--duration-fast) linear,
       height var(--duration-fast) linear;
@@ -77,7 +84,7 @@ const classes = ['btn', `btn--${variant}`, className];
     top: 0;
     left: 0;
     width: 100%;
-    height: 1px;
+    height: var(--btn-line-w);
   }
 
   /* Bottom: half width from the right; on leave it shrinks after the left line. */
@@ -85,7 +92,7 @@ const classes = ['btn', `btn--${variant}`, className];
     right: 0;
     bottom: 0;
     width: 50%;
-    height: 1px;
+    height: var(--btn-line-w);
     transition-delay: var(--duration-fast);
   }
 
@@ -93,7 +100,7 @@ const classes = ['btn', `btn--${variant}`, className];
   .btn__label::after {
     top: 0;
     right: 0;
-    width: 1px;
+    width: var(--btn-line-w);
     height: 100%;
   }
 
@@ -101,7 +108,7 @@ const classes = ['btn', `btn--${variant}`, className];
   .btn__label::before {
     left: 0;
     bottom: 0;
-    width: 1px;
+    width: var(--btn-line-w);
     height: 0;
   }
 
@@ -144,5 +151,40 @@ const classes = ['btn', `btn--${variant}`, className];
 
   .btn--primary-border:active {
     background-color: var(--color-white-20);
+  }
+
+  /* ---------- Variant: accent-border (pop-up SEND, Button/Primary/Border on white) ---------- */
+  .btn--accent-border {
+    --btn-line: var(--color-orange);
+    height: var(--btn-h);
+    padding-inline: var(--btn-pad-x);
+    background-color: transparent;
+    color: var(--color-orange);
+    font-weight: var(--fw-bold);
+  }
+
+  @media (min-width: 661px) {
+    .btn--accent-border {
+      --btn-line-w: calc(1.5 * var(--px));
+    }
+  }
+
+  /* ---------- Variant: text (Button/Primary/Text) ---------- */
+  .btn--text {
+    height: var(--btn-h);
+    padding-inline: var(--btn-pad-x);
+    color: var(--color-black);
+    font-weight: var(--fw-semibold);
+  }
+
+  .btn--text::before,
+  .btn--text::after,
+  .btn--text .btn__label::before,
+  .btn--text .btn__label::after {
+    content: none;
+  }
+
+  .btn--text:hover {
+    color: var(--color-orange);
   }
 </style>

@@ -1,0 +1,221 @@
+---
+/**
+ * "Contact us" pop-up (Figma `Pop_up` 370:446 → window 370:1708; mobile `Pop_up_mobile` 370:1717).
+ * Rendered once in BaseLayout. Native `<dialog>` + `showModal()`: focus trap, Esc, top layer.
+ *
+ * - Opened only by a user click on an element with `data-contact-modal` (links keep
+ *   `href="/contacts"`, so without JS — or with a modified / middle click — they still navigate).
+ *   Never opens by itself.
+ * - Closed by "Back to the site", Esc, or a click on the backdrop (press and release both outside
+ *   the window, so a text-selection drag never closes it). Focus then returns to the trigger.
+ * - On open: Name gets focus; the page behind doesn't scroll (`html.is-modal-open`).
+ * - Entry: fade + scale, 0.2s (no Figma motion; our decision), off under reduced motion.
+ * - Form values are kept between openings (our decision).
+ */
+import ContactForm from './ui/ContactForm.astro';
+import Button from './ui/Button.astro';
+---
+
+<dialog id="contact-modal" class="contact-modal" aria-labelledby="contact-modal-title">
+  <div class="contact-modal__panel">
+    <h2 id="contact-modal-title" class="contact-modal__title">Contact Us</h2>
+    <p class="contact-modal__text">
+      Our services are built around our mission: to make your business better through visual
+      solutions.
+    </p>
+    <ContactForm id="contact-modal-form" class="contact-modal__form">
+      <Button slot="after" variant="text" class="contact-modal__back" data-contact-modal-close>
+        Back to the site
+      </Button>
+    </ContactForm>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('contact-modal') as HTMLDialogElement | null;
+
+  if (dialog && typeof dialog.showModal === 'function') {
+    const root = document.documentElement;
+    let trigger: HTMLElement | null = null;
+
+    const open = (from: HTMLElement) => {
+      trigger = from;
+      // Hiding the page scrollbar would widen the layout; pad by its width instead.
+      root.style.setProperty('--scrollbar-w', `${window.innerWidth - root.clientWidth}px`);
+      root.classList.add('is-modal-open');
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      dialog.querySelector<HTMLElement>('.field__control')?.focus();
+    };
+
+    document.addEventListener('click', (event) => {
+      const target = event.target as Element | null;
+      const link = target?.closest?.<HTMLElement>('[data-contact-modal]');
+      if (!link || dialog.open) return;
+      // Let the browser handle "open in new tab / window" etc.
+      if (event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      open(link);
+    });
+
+    // Every close path goes through here (the `close` event alone is not relied on: it is queued
+    // as a task and may arrive late), so unlock + focus return happen right away. Idempotent.
+    const close = () => {
+      if (dialog.open) dialog.close();
+      if (!root.classList.contains('is-modal-open')) return;
+      root.classList.remove('is-modal-open');
+      trigger?.focus();
+      trigger = null;
+    };
+
+    dialog.addEventListener('click', (event) => {
+      if ((event.target as Element).closest('[data-contact-modal-close]')) close();
+    });
+
+    // Esc: take over the native close so the same cleanup runs synchronously.
+    dialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      close();
+    });
+
+    // Backdrop: the panel fills the dialog box, so a pointer on the dialog element itself and
+    // outside its rectangle is on the backdrop (the dialog's own scrollbar stays inside).
+    const isOnBackdrop = (event: PointerEvent | MouseEvent) => {
+      if (event.target !== dialog) return false;
+      const r = dialog.getBoundingClientRect();
+      return (
+        event.clientX < r.left ||
+        event.clientX > r.right ||
+        event.clientY < r.top ||
+        event.clientY > r.bottom
+      );
+    };
+    let pressedOnBackdrop = false;
+    dialog.addEventListener('pointerdown', (event) => {
+      pressedOnBackdrop = isOnBackdrop(event);
+    });
+    dialog.addEventListener('click', (event) => {
+      if (pressedOnBackdrop && isOnBackdrop(event)) close();
+      pressedOnBackdrop = false;
+    });
+
+    // Any other way the dialog gets closed (e.g. a future `form method="dialog"`).
+    dialog.addEventListener('close', close);
+  }
+</script>
+
+<style>
+  /* Page behind the open pop-up doesn't scroll. The removed scrollbar's width is padded back so
+     the layout doesn't shift (not `scrollbar-gutter`: it changes `100vw`, i.e. the fluid scale). */
+  :global(html.is-modal-open) {
+    overflow: hidden;
+    padding-right: var(--scrollbar-w, 0px);
+  }
+
+  /* The fixed header is laid out against the viewport — keep it clear of the old scrollbar too. */
+  :global(html.is-modal-open .site-header) {
+    right: var(--scrollbar-w, 0px);
+  }
+
+  /* Window: white, Figma 937 × 700 at 1440 (height from content); centred by the UA styles. */
+  .contact-modal {
+    width: calc(937 * var(--px));
+    max-width: calc(100% - 2 * var(--gutter));
+    max-height: calc(100dvh - 2 * var(--gutter));
+    margin: auto; /* UA centring, removed by the reset's `* { margin: 0 }` */
+    padding: 0;
+    border: 0;
+    background-color: var(--color-white);
+    color: var(--color-black);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .contact-modal::backdrop {
+    /* Literal fallback: older engines don't pass custom properties to ::backdrop. */
+    background-color: var(--color-backdrop, rgb(24 24 24 / 0.86));
+  }
+
+  .contact-modal__panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: calc(56 * var(--px)) calc(24 * var(--px));
+    text-align: center;
+  }
+
+  .contact-modal__title {
+    color: var(--color-orange);
+    font-family: var(--font-display);
+    font-weight: var(--fw-black);
+    font-size: var(--text-display-m);
+    line-height: normal;
+    text-transform: uppercase;
+  }
+
+  .contact-modal__text {
+    margin-top: calc(16 * var(--px));
+    font-size: var(--text-body-l);
+    line-height: var(--lh-body-l);
+  }
+
+  .contact-modal__form {
+    margin-top: calc(32 * var(--px));
+  }
+
+  .contact-modal__back {
+    height: calc(41 * var(--px));
+    margin-top: calc(41 * var(--px));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .contact-modal[open] {
+      animation: contact-modal-in var(--duration-fast) var(--ease-out);
+    }
+
+    .contact-modal[open]::backdrop {
+      animation: contact-modal-fade 0.2s ease-out;
+    }
+  }
+
+  @keyframes contact-modal-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+
+  @keyframes contact-modal-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* ---------- Mobile (Figma 375 frame, fixed px): 343 wide, 24 side padding ---------- */
+  @media (max-width: 660.98px) {
+    .contact-modal__panel {
+      padding: 32px 24px;
+    }
+
+    .contact-modal__title {
+      font-size: var(--text-display-s);
+    }
+
+    .contact-modal__text {
+      margin-top: 24px;
+      font-size: var(--text-body-m);
+      line-height: 20px;
+      font-weight: var(--fw-light);
+    }
+
+    .contact-modal__form {
+      margin-top: 40px;
+    }
+
+    .contact-modal__back {
+      height: 47px;
+      margin-top: 32px;
+    }
+  }
+</style>

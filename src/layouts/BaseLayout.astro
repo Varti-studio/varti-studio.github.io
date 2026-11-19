@@ -8,6 +8,7 @@ import SEO, { type Props as SEOProps } from '../components/seo/SEO.astro';
 import GTM from '../components/seo/GTM.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ContactModal from '../components/ContactModal.astro';
 import { SITE } from '../config/site';
 
 import urbanistWoff2 from '../assets/fonts/urbanist-latin-wght-normal.woff2?url';
@@ -45,6 +46,7 @@ const seo = Astro.props;
     <Header />
     <slot />
     <Footer />
+    <ContactModal />
     <script>
       // Scroll reveal (see global.css): reveal each block once when its top enters the lower
       // 90% of the viewport. Reduced motion / no IntersectionObserver → reveal everything.

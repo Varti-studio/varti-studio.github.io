@@ -36,10 +36,13 @@ video {
   height: auto;
 }
 
+/* Form controls always use the site font (inherited from body), never the UA default
+   (often a serif / system font). Components may change size/weight, but not drop `inherit`. */
 input,
 button,
 textarea,
-select {
+select,
+optgroup {
   font: inherit;
   color: inherit;
 }
