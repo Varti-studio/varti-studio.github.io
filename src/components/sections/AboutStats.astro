@@ -214,8 +214,14 @@ const STATS = [
     }
   }
 
-  /* Tablet: label 14 / 18 (= the tablet `--text-body-l` floor; our decision). */
+  /* Tablet: label 14 / 18 (= the tablet `--text-body-l` floor; our decision). The larger label
+     no longer fits the frozen 224 item → items take their content width, still
+     space-between (our decision). */
   @media (min-width: 661px) and (max-width: 1023.98px) {
+    .about-stats__list {
+      grid-template-columns: repeat(3, max-content);
+    }
+
     .about-stats__label {
       line-height: 18px;
     }
