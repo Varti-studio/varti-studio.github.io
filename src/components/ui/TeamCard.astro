@@ -5,11 +5,11 @@
  *
  * - Photo → `<h3>` name → `<p>` job title; name and title are HTML text, never in the image.
  *   Alt = "[Name], [Job Title] at Varti Studio" (owner).
- * - Photo files = 2× renders of the Figma card (owner: look like Figma / the site; the live files
- *   are outdated photos): 522×560 = 2× the 261×280 card, built from the Figma fills with the
- *   card geometry. Grey 50% fill, the 1px #373738 frame and the photo are baked in, so no CSS
- *   fill / stroke here. Shown edge to edge (`object-fit: fill`; the mobile 164/173 box differs
- *   from the file by 1.7%, not visible). Above 1440 the 522 file is upscaled, as on live.
+ * - Photo files = 3× renders of the Figma card (owner: look like Figma / the site; the live files
+ *   are outdated photos): 783×840 = 3× the 261×280 card, built from the Figma fills with the
+ *   card geometry (lanczos + light sharpen; WebP quality 90, owner: sharper). Grey 50% fill, the
+ *   1px #373738 frame and the photo are baked in, so no CSS fill / stroke here. Shown edge to edge (`object-fit: fill`; the mobile 164/173 box differs
+ *   from the file by 1.7%, not visible). Sources are ~683×1024, so 3× is the useful maximum.
  * - No hover (Figma's hidden layer in 372:1981 is another crop of the same photo, not a state;
  *   live has none).
  * - Width comes from the parent grid column; the box keeps Figma's ratio (261/280, mobile 164/173).
@@ -31,8 +31,9 @@ const { photo } = member;
 const sizes =
   '(min-width: 1024px) 18.125vw, (min-width: 661px) calc((90vw - 100.27px) / 4), calc((100vw - 47px) / 2)';
 
-/* 1x / 2x of the mobile column at 375 / 660 and 1x / 2x of the 1440 column, capped at the file. */
-const wanted = [164, 261, 307, 328, 522];
+/* 1x–3x of the mobile column at 375 (164) / 660 (307) and 1x–3x of the 1440 column (261),
+   capped at the file. */
+const wanted = [164, 261, 307, 328, 492, 522, 614, 783];
 const widths = [...new Set([...wanted.filter((w) => w < photo.width), photo.width])].sort(
   (x, y) => x - y,
 );
@@ -45,6 +46,7 @@ const widths = [...new Set([...wanted.filter((w) => w < photo.width), photo.widt
     alt={teamAlt(member)}
     widths={widths}
     sizes={sizes}
+    quality={90}
     loading="lazy"
     decoding="async"
   />
