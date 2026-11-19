@@ -16,7 +16,8 @@
  * - Crops = Figma image-fill geometry per breakpoint (rendered width / left / top in % of the
  *   box, height from the file's aspect), so one file serves both layouts exactly as in Figma.
  *   `sizes` = box width × crop width; widths = 1x/2x mobile and 1x–4x of the 1440 size, capped
- *   at the file. Files: Figma fills downscaled to 4× their 1440 render width.
+ *   at the file, WebP quality 90 (owner: sharper). Files: Figma fills downscaled to 4× their 1440
+ *   render width, JPEG q95 4:4:4 (no visible loss before the WebP step).
  * - Logo on the first photo: separate SVG (Figma `logo` 372:2003, 88×31 / mobile 45×16),
  *   decorative (`aria-hidden`), centred; width / top in % of the box so it follows the photo
  *   (our decision).
@@ -55,7 +56,7 @@ const photos = await Promise.all(
       `(min-width: 661px) calc((90vw - 32px) * ${((b.t * d.w) / 100).toFixed(4)})`,
       `calc(${b.mSizes} * ${(m.w / 100).toFixed(4)})`,
     ].join(', ');
-    const img = await getImage({ src: p.image, widths, sizes });
+    const img = await getImage({ src: p.image, widths, sizes, quality: 90 }); // owner: sharper
     const style = [
       `--d-w: ${d.w}%`,
       `--d-l: ${d.left}%`,
