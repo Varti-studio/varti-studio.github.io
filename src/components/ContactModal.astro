@@ -42,17 +42,18 @@ import Button from './ui/Button.astro';
 </dialog>
 
 <script>
+  import { lockScroll, unlockScroll } from '../scripts/scroll-lock';
+
   const dialog = document.getElementById('contact-modal') as HTMLDialogElement | null;
 
   if (dialog && typeof dialog.showModal === 'function') {
-    const root = document.documentElement;
     let trigger: HTMLElement | null = null;
+    let locked = false;
 
     const open = (from: HTMLElement) => {
       trigger = from;
-      // Hiding the page scrollbar would widen the layout; pad by its width instead.
-      root.style.setProperty('--scrollbar-w', `${window.innerWidth - root.clientWidth}px`);
-      root.classList.add('is-modal-open');
+      lockScroll();
+      locked = true;
       dialog.showModal();
       dialog.scrollTop = 0;
       // No field becomes active on open (owner): focus the dialog itself.
@@ -74,8 +75,9 @@ import Button from './ui/Button.astro';
     // as a task and may arrive late), so unlock + focus return happen right away. Idempotent.
     const close = () => {
       if (dialog.open) dialog.close();
-      if (!root.classList.contains('is-modal-open')) return;
-      root.classList.remove('is-modal-open');
+      if (!locked) return;
+      locked = false;
+      unlockScroll();
       trigger?.focus();
       trigger = null;
     };
@@ -117,17 +119,7 @@ import Button from './ui/Button.astro';
 </script>
 
 <style>
-  /* Page behind the open pop-up doesn't scroll. The removed scrollbar's width is padded back so
-     the layout doesn't shift (not `scrollbar-gutter`: it changes `100vw`, i.e. the fluid scale). */
-  :global(html.is-modal-open) {
-    overflow: hidden;
-    padding-right: var(--scrollbar-w, 0px);
-  }
-
-  /* The fixed header is laid out against the viewport — keep it clear of the old scrollbar too. */
-  :global(html.is-modal-open .site-header) {
-    right: var(--scrollbar-w, 0px);
-  }
+  /* Page scroll lock: `html.is-modal-open` (global.css, `scripts/scroll-lock.ts`). */
 
   /* Window: white, Figma 937 × 700 at 1440 (height from content); centred by the UA styles. */
   .contact-modal {

@@ -1,0 +1,102 @@
+---
+/**
+ * Projects filter chip (Figma `chips` 396:14787 / 396:14794, mobile 396:11495 / 396:11493;
+ * chip sheet 396:14100).
+ *
+ * - Default: a selected filter value. The whole chip is one `<button>` that removes it
+ *   (orange × icon; hover / focus → label white, 0.3s — our decision).
+ * - `static`: the "Show All" chip shown while a group has no selection — a plain label, no icon.
+ * Rendered at build time; the filter script only toggles `hidden` (no client templating).
+ * Sizes: desktop 56 high, 32 side padding, 20px label, × 24 (design px); mobile 32 / 16 / 14px / 16.
+ */
+import CloseIcon from '../../assets/images/icon-close-chip.svg';
+
+interface Props {
+  label: string;
+  /** filter group ('industry' | 'service'); required for removable chips */
+  group?: string;
+  /** value slug; required for removable chips */
+  value?: string;
+  variant?: 'remove' | 'static';
+  hidden?: boolean;
+  class?: string;
+}
+
+const { label, group, value, variant = 'remove', hidden = false, class: className } = Astro.props;
+---
+
+{
+  variant === 'static' ? (
+    <span class:list={['chip', 'chip--static', className]} hidden={hidden} data-filter-show-all={group}>
+      {label}
+    </span>
+  ) : (
+    <button
+      type="button"
+      class:list={['chip', className]}
+      hidden={hidden}
+      data-filter-chip
+      data-group={group}
+      data-value={value}
+      aria-label={`Remove filter: ${label}`}
+    >
+      <span class="chip__label">{label}</span>
+      <CloseIcon class="chip__icon" aria-hidden="true" focusable="false" />
+    </button>
+  )
+}
+
+<style>
+  .chip {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: calc(12 * var(--px));
+    height: calc(56 * var(--px));
+    padding: 0 calc(32 * var(--px));
+    border: 1px solid var(--color-grey);
+    background-color: var(--color-chip);
+    color: var(--color-white-80);
+    font-size: var(--text-filter);
+    line-height: normal;
+    font-weight: var(--fw-regular);
+    white-space: nowrap;
+    transition: color var(--duration);
+  }
+
+  .chip[hidden] {
+    display: none;
+  }
+
+  button.chip {
+    cursor: pointer;
+  }
+
+  button.chip:hover,
+  button.chip:focus-visible {
+    color: var(--color-white);
+  }
+
+  .chip__icon {
+    flex: none;
+    width: calc(24 * var(--px));
+    height: calc(24 * var(--px));
+  }
+
+  /* Mobile (Figma 375 frame, fixed px) */
+  @media (max-width: 660.98px) {
+    .chip {
+      gap: 8px;
+      height: 32px;
+      padding: 0 16px;
+      font-size: var(--text-body-m);
+      line-height: 20px;
+    }
+
+    .chip__icon {
+      width: 16px;
+      height: 16px;
+    }
+  }
+</style>

@@ -27,6 +27,10 @@
   --color-silver-02: rgb(217 217 217 / 0.02); /* #D9D9D9 at 2% (footer Place_for_animation circle) */
   --color-backdrop: rgb(24 24 24 / 0.86); /* `Dark_bg` behind the Contact us pop-up */
   --color-grey-60: rgb(43 44 45 / 0.6); /* floated field label on white (our decision: Grey at 60%, as Opasity/White_60 on dark) */
+  --color-chip: #1f1f1f; /* filter chip fill (Projects `chips`) */
+  --color-handle: #595959; /* bottom sheet handle (Projects mobile `indicator`) */
+  --color-backdrop-sheet: rgb(0 0 0 / 0.7); /* page shade under the filter sheet (Projects mobile `shadow`) */
+  --shadow-sheet: 0 20px 70px -12px rgb(0 0 0 / 0.6); /* filter bottom sheet (Projects mobile `drop-down`) */
 
   /* ---------- Typography: families ---------- */
   --font-body: 'Urbanist', system-ui, sans-serif;
@@ -113,6 +117,9 @@
   --text-contact: calc(20 * var(--px)); /* footer email / location value, Regular */
   --lh-contact: calc(22 * var(--px)); /* footer email / location label + value */
   --text-body-s: calc(14 * var(--px)); /* footer copyright (Light) / legal links (Regular) */
+  --text-filter-toggle: calc(24 * var(--px)); /* Projects filter toggle, SemiBold, uppercase */
+  --ls-filter-toggle: calc(1 * var(--px));
+  --text-filter: calc(20 * var(--px)); /* Projects filter chips + dropdown items, Regular */
 
   /* Spacing */
   --space-2: calc(2 * var(--px));
@@ -127,6 +134,8 @@
   --shadow-dropdown: 0 calc(24 * var(--px)) calc(100 * var(--px)) calc(-15 * var(--px)) #000; /* (live) */
   --shadow-orange: 0 0 calc(5 * var(--px)) var(--color-orange); /* Shadow/Orange */
   --shadow-project: 0 calc(12 * var(--px)) calc(60 * var(--px)) rgb(0 0 0 / 0.3); /* Shadow/Project */
+  --shadow-filter: 0 calc(24 * var(--px)) calc(80 * var(--px)) calc(-15 * var(--px)) rgb(0 0 0 / 0.8); /* Projects filter drop-down */
+  --text-shadow-glow: 0 calc(2 * var(--px)) calc(12 * var(--px)) rgb(255 255 255 / 0.4); /* Shadow/Button (as text shadow) */
 
   /* Layout */
   --header-h-desktop: calc(96 * var(--px));
@@ -172,6 +181,7 @@
     --text-contact: 16px;
     --lh-contact: 20px;
     --text-menu-item: 16px;
+    --text-filter: 16px;
   }
 }
 

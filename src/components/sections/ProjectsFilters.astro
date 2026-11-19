@@ -1,0 +1,340 @@
+---
+/**
+ * /projects heading + filters (block P1; Figma `Projects_desktop_new_1` 396:14547, mobile
+ * `Projects_mobile_*_open` 396:12765 / 396:11428, chips 396:14100 / 396:11260).
+ *
+ * - H1 "Our projects" (the page's only H1; uppercase by CSS), Encode Black 50 / 26, centred.
+ * - Two groups (Industries, Services): `ui/FilterDropdown` + chips area (`ui/FilterChip`). Chips are
+ *   all rendered at build time and toggled with `hidden`; "Show All" chip while a group is empty.
+ *   >= 1024: two equal halves (owner; Figma puts Services at x 818, we use the container centre),
+ *   chips wrap to the right of the toggle. 661–1023: the groups stack (the frozen 1024 sizes leave
+ *   the halves too narrow — our decision). < 661: stacked rows (Figma).
+ * - Filtering (client side, no reload): OR inside a group, AND between groups. Targets are
+ *   `[data-project]` elements with `data-industries` / `data-services` = space-separated slugs
+ *   (`data/taxonomy.ts`); non-matching ones get `hidden`. `[data-projects-empty]` shows when none
+ *   match. After every change: `projects-filter:change` on `document` { visible: HTMLElement[] }
+ *   (for Load more in P2).
+ * - URL: `?industry=finance,crypto&service=web-app` (taxonomy order, empty group = no param);
+ *   unknown values are dropped and the URL normalised on load. History: one entry per menu opening
+ *   (first change pushes, later ones replace), one per chip removal / reset; Back / Forward
+ *   re-apply. The canonical stays the bare path (SEO.astro).
+ * - Without JS the filter bar is hidden and every project shows.
+ * - Glow: desktop `fire` 396:14640 (>= 661, design px, right-anchored).
+ */
+import FilterDropdown from '../ui/FilterDropdown.astro';
+import FilterChip from '../ui/FilterChip.astro';
+import { INDUSTRY_OPTIONS, SERVICE_OPTIONS } from '../../data/taxonomy';
+
+import fire from '../../assets/images/fire-projects-head.svg';
+
+const GROUPS = [
+  { group: 'industry', label: 'Industries', options: INDUSTRY_OPTIONS },
+  { group: 'service', label: 'Services', options: SERVICE_OPTIONS },
+];
+---
+
+<section class="projects-head">
+  <img class="projects-head__glow" src={fire.src} width={fire.width} height={fire.height} alt="" aria-hidden="true" />
+
+  <div class="container projects-head__inner">
+    <h1 class="projects-head__title">Our projects</h1>
+
+    <div class="projects-filters" data-projects-filters>
+      {
+        GROUPS.map(({ group, label, options }) => (
+          <div class="projects-filters__group">
+            <FilterDropdown group={group} label={label} options={options} />
+            <div class="projects-filters__chips" role="group" aria-label={`Selected ${label.toLowerCase()}`}>
+              <FilterChip variant="static" label="Show All" group={group} />
+              {options.map((o) => (
+                <FilterChip label={o.label} group={group} value={o.slug} hidden />
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="visually-hidden" role="status" data-filter-status></p>
+  </div>
+</section>
+
+<script>
+  type Group = 'industry' | 'service';
+  const GROUPS: Group[] = ['industry', 'service'];
+  /** `data-*` attribute on the project items per group */
+  const ITEM_ATTR: Record<Group, 'industries' | 'services'> = {
+    industry: 'industries',
+    service: 'services',
+  };
+
+  const bar = document.querySelector<HTMLElement>('[data-projects-filters]');
+
+  if (bar) {
+    const items = [...document.querySelectorAll<HTMLElement>('[data-project]')];
+    const empty = document.querySelector<HTMLElement>('[data-projects-empty]');
+    const status = document.querySelector<HTMLElement>('[data-filter-status]');
+
+    const inputs = (g: Group) =>
+      [...bar.querySelectorAll<HTMLInputElement>(`[data-filter-input][name="${g}"]`)];
+    /** valid slugs per group, taxonomy order */
+    const valid: Record<Group, string[]> = {
+      industry: inputs('industry').map((i) => i.value),
+      service: inputs('service').map((i) => i.value),
+    };
+    const itemValues = new Map(
+      items.map((el) => [
+        el,
+        {
+          industry: new Set((el.dataset.industries ?? '').split(' ').filter(Boolean)),
+          service: new Set((el.dataset.services ?? '').split(' ').filter(Boolean)),
+        },
+      ]),
+    );
+
+    const state: Record<Group, Set<string>> = { industry: new Set(), service: new Set() };
+
+    /* ---------- URL ---------- */
+    const readUrl = () => {
+      const params = new URLSearchParams(location.search);
+      for (const g of GROUPS) {
+        const wanted = new Set((params.get(g) ?? '').split(','));
+        state[g] = new Set(valid[g].filter((slug) => wanted.has(slug)));
+      }
+    };
+
+    const buildUrl = () => {
+      const params = new URLSearchParams(location.search);
+      const parts: string[] = [];
+      for (const g of GROUPS) {
+        params.delete(g);
+        // taxonomy order → one URL per filter combination; slugs need no encoding ([a-z0-9-])
+        const values = valid[g].filter((slug) => state[g].has(slug));
+        if (values.length) parts.push(`${g}=${values.join(',')}`);
+      }
+      const rest = params.toString(); // other params (e.g. utm_*) are kept
+      const query = [...parts, ...(rest ? [rest] : [])].join('&');
+      return `${location.pathname}${query ? `?${query}` : ''}${location.hash}`;
+    };
+
+    const commit = (mode: 'push' | 'replace') => {
+      const url = buildUrl();
+      if (url === `${location.pathname}${location.search}${location.hash}`) return;
+      if (mode === 'push') history.pushState(null, '', url);
+      else history.replaceState(null, '', url);
+    };
+
+    /* ---------- Render ---------- */
+    const matches = (el: HTMLElement) => {
+      const values = itemValues.get(el)!;
+      return GROUPS.every((g) => {
+        if (!state[g].size) return true;
+        for (const v of state[g]) if (values[g].has(v)) return true;
+        return false;
+      });
+    };
+
+    const render = (announce: boolean) => {
+      for (const g of GROUPS) {
+        inputs(g).forEach((i) => (i.checked = state[g].has(i.value)));
+        bar
+          .querySelectorAll<HTMLElement>(`[data-filter-chip][data-group="${g}"]`)
+          .forEach((chip) => (chip.hidden = !state[g].has(chip.dataset.value ?? '')));
+        const showAll = bar.querySelector<HTMLElement>(`[data-filter-show-all="${g}"]`);
+        if (showAll) showAll.hidden = state[g].size > 0;
+        bar
+          .querySelector<HTMLElement>(`[data-filter-reset="${g}"]`)
+          ?.toggleAttribute('data-current', state[g].size === 0);
+      }
+
+      const visible = items.filter((el) => {
+        const show = matches(el);
+        el.hidden = !show;
+        return show;
+      });
+      if (empty) empty.hidden = visible.length > 0;
+      if (status && announce) {
+        status.textContent = visible.length
+          ? `${visible.length} ${visible.length === 1 ? 'project' : 'projects'} shown`
+          : 'No projects match these filters';
+      }
+      document.dispatchEvent(new CustomEvent('projects-filter:change', { detail: { visible } }));
+    };
+
+    /* ---------- Interaction ---------- */
+    // One history entry per menu opening: the first change pushes, later ones replace.
+    let pushedThisOpening = false;
+    bar.addEventListener('filter-dropdown:toggle', () => {
+      pushedThisOpening = false;
+    });
+    const commitMenuChange = () => {
+      commit(pushedThisOpening ? 'replace' : 'push');
+      pushedThisOpening = true;
+    };
+
+    bar.addEventListener('change', (e) => {
+      const input = (e.target as Element).closest<HTMLInputElement>('[data-filter-input]');
+      if (!input) return;
+      const g = input.name as Group;
+      if (input.checked) state[g].add(input.value);
+      else state[g].delete(input.value);
+      render(true);
+      commitMenuChange();
+    });
+
+    const toggleOf = (g: Group) =>
+      bar.querySelector<HTMLElement>(`[data-filter-dropdown][data-group="${g}"] [data-filter-toggle]`);
+
+    document.addEventListener('click', (e) => {
+      const target = e.target as Element;
+
+      // "Show All …" in a menu (group) or "Reset filters" in the empty state (all).
+      const reset = target.closest<HTMLElement>('[data-filter-reset]');
+      if (reset) {
+        const which = reset.dataset.filterReset;
+        if (which === 'all') {
+          GROUPS.forEach((g) => state[g].clear());
+          render(true);
+          commit('push');
+          toggleOf('industry')?.focus();
+        } else if (which === 'industry' || which === 'service') {
+          if (!state[which].size) return;
+          state[which].clear();
+          render(true);
+          commitMenuChange();
+        }
+        return;
+      }
+
+      // Chip ×: remove one value; focus the next chip of the group, else the previous, else the toggle.
+      const chip = target.closest<HTMLElement>('[data-filter-chip]');
+      if (chip && bar.contains(chip)) {
+        const g = chip.dataset.group as Group;
+        const siblings = [
+          ...bar.querySelectorAll<HTMLElement>(`[data-filter-chip][data-group="${g}"]:not([hidden])`),
+        ];
+        const i = siblings.indexOf(chip);
+        const next = siblings[i + 1] ?? siblings[i - 1] ?? toggleOf(g);
+        state[g].delete(chip.dataset.value ?? '');
+        render(true);
+        commit('push');
+        next?.focus();
+      }
+    });
+
+    window.addEventListener('popstate', () => {
+      document.dispatchEvent(new CustomEvent('filter-dropdown:close-all'));
+      readUrl();
+      render(true);
+    });
+
+    /* ---------- Initial state from the URL ---------- */
+    readUrl();
+    commit('replace'); // drop unknown / duplicate values, canonical order
+    render(false);
+  }
+</script>
+
+<style>
+  /* ======================================================================
+     Base = mobile (Figma 375 frame, header included): H1 at 112, bar 40 below, cards 40 below
+     ====================================================================== */
+  .projects-head {
+    position: relative;
+    overflow-x: clip; /* the glow runs past the right edge */
+    padding-top: 112px;
+    padding-bottom: 40px;
+  }
+
+  .projects-head__glow {
+    display: none;
+    position: absolute;
+    max-width: none;
+    pointer-events: none;
+  }
+
+  /* Above the project list, so an open drop-down panel lies over the cards. */
+  .projects-head__inner {
+    position: relative;
+    z-index: 2;
+  }
+
+  .projects-head__title {
+    font-family: var(--font-display);
+    font-weight: var(--fw-black);
+    font-size: var(--text-display-s);
+    line-height: normal; /* Figma box 33 / 63 */
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .projects-filters {
+    display: grid;
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  :global(html:not(.js)) .projects-filters {
+    display: none;
+  }
+
+  .projects-filters__group {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .projects-filters__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  /* ======================================================================
+     Tablet + desktop (>= 661px, design px): H1 at 200, bar 64 below, cards 80 below
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .projects-head {
+      padding-top: calc(200 * var(--px));
+      padding-bottom: calc(80 * var(--px));
+    }
+
+    /* Figma 396:14640: ellipse 186×188 at (1299, 217), blur bleed 135.914 each side →
+       SVG 457.828×459.828 at (1163.086, 81.086); right-anchored. */
+    .projects-head__glow {
+      display: block;
+      top: calc(81.086 * var(--px));
+      right: calc(-180.914 * var(--px));
+      width: calc(457.828 * var(--px));
+      height: auto;
+    }
+
+    .projects-head__title {
+      font-size: var(--text-display-l);
+    }
+
+    .projects-filters {
+      gap: calc(24 * var(--px)); /* stacked groups on tablet (our decision) */
+      margin-top: calc(64 * var(--px));
+    }
+
+    .projects-filters__group {
+      gap: calc(32 * var(--px));
+    }
+
+    /* Figma chip sheet 396:14100: 16 between chips, 32 between rows. */
+    .projects-filters__chips {
+      gap: calc(32 * var(--px)) calc(16 * var(--px));
+    }
+  }
+
+  /* Desktop: two equal halves (owner). */
+  @media (min-width: 1024px) {
+    .projects-filters {
+      grid-template-columns: 1fr 1fr;
+      column-gap: calc(30 * var(--px));
+    }
+  }
+</style>

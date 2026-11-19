@@ -1,0 +1,504 @@
+---
+/**
+ * Projects filter menu (Figma: toggle 396:14796 / 396:14801, desktop drop-downs 396:11242 /
+ * 396:11222, mobile sheets 396:12742 / 396:14079 in `Projects_mobile_*_open`).
+ *
+ * - Toggle `<button aria-expanded aria-controls>`: SemiBold uppercase label + chevron (rotates 180°
+ *   and turns orange while open, as in the header).
+ * - Menu = ONE `<dialog>` for every breakpoint, with a `<fieldset>` of native checkboxes
+ *   (multi-select; native keyboard + screen-reader support). The `<legend>` is the sheet title on
+ *   mobile and visually hidden from 661px. "Show All …" is a `<button data-filter-reset>` that
+ *   clears the group (handled by `ProjectsFilters`).
+ *   - >= 661px: `show()` — non-modal panel under the toggle (left edge = toggle, 24 below; our
+ *     decision, Figma has no placement), click only. Closes on Esc, outside click, focus leaving.
+ *   - < 661px: `showModal()` — bottom sheet with a page shade; stays open after a tap (owner).
+ *     Closes on Esc, a tap on the shade, a swipe down >= 80px (our decision).
+ *   - Any breakpoint change closes it. ArrowUp / ArrowDown move between options (our decision).
+ * - Selected value: ExtraBold orange + 6px dot (desktop) / check icon on the right (mobile).
+ *   Desktop hover: Bold white (Figma). The "Show All …" row looks selected while the group is
+ *   empty (`data-current`, our decision).
+ * - Events: emits `filter-dropdown:toggle` { group, open } (bubbles from the root); listens for
+ *   `filter-dropdown:close-all` on `document`.
+ * The Figma cursor layer is not implemented.
+ */
+import Chevron from '../../assets/images/icon-chevron-filter.svg';
+import Check from '../../assets/images/icon-check.svg';
+import type { FilterOption } from '../../data/taxonomy';
+
+interface Props {
+  /** URL key / group id: 'industry' | 'service' */
+  group: string;
+  /** Visible label, e.g. "Industries" (uppercase by CSS) */
+  label: string;
+  options: FilterOption[];
+  class?: string;
+}
+
+const { group, label, options, class: className } = Astro.props;
+const id = `filter-${group}`;
+---
+
+<div class:list={['filter', className]} data-filter-dropdown data-group={group}>
+  <button
+    type="button"
+    class="filter__toggle"
+    id={`${id}-toggle`}
+    aria-expanded="false"
+    aria-controls={`${id}-menu`}
+    data-filter-toggle
+  >
+    <span class="filter__toggle-label">{label}</span>
+    <Chevron class="filter__chevron" aria-hidden="true" focusable="false" />
+  </button>
+
+  <dialog class="filter__menu" id={`${id}-menu`} aria-labelledby={`${id}-legend`} data-filter-menu>
+    <span class="filter__handle" aria-hidden="true"></span>
+    <fieldset class="filter__fieldset">
+      <legend class="filter__legend" id={`${id}-legend`}>{label}</legend>
+      <ul class="filter__list" role="list">
+        <li>
+          <button type="button" class="filter__option" data-filter-reset={group} data-current>
+            <span class="filter__text">Show All {label}</span>
+            <Check class="filter__check" aria-hidden="true" focusable="false" />
+          </button>
+        </li>
+        {
+          options.map((o) => (
+            <li>
+              <label class="filter__option">
+                <input
+                  type="checkbox"
+                  class="filter__input"
+                  name={group}
+                  value={o.slug}
+                  data-filter-input
+                />
+                <span class="filter__text">{o.label}</span>
+                <Check class="filter__check" aria-hidden="true" focusable="false" />
+              </label>
+            </li>
+          ))
+        }
+      </ul>
+    </fieldset>
+  </dialog>
+</div>
+
+<script>
+  import { lockScroll, unlockScroll } from '../../scripts/scroll-lock';
+
+  const desktop = window.matchMedia('(min-width: 661px)');
+  const roots = document.querySelectorAll<HTMLElement>('[data-filter-dropdown]');
+  const closers: Array<(restoreFocus?: boolean) => void> = [];
+
+  roots.forEach((root) => {
+    const toggle = root.querySelector<HTMLButtonElement>('[data-filter-toggle]');
+    const menu = root.querySelector<HTMLDialogElement>('[data-filter-menu]');
+    if (!toggle || !menu || typeof menu.show !== 'function') return;
+    const group = root.dataset.group;
+    let modal = false;
+
+    const emit = (open: boolean) =>
+      root.dispatchEvent(
+        new CustomEvent('filter-dropdown:toggle', { bubbles: true, detail: { group, open } }),
+      );
+
+    const open = () => {
+      closers.forEach((close) => close());
+      modal = !desktop.matches;
+      if (modal) {
+        lockScroll();
+        menu.showModal();
+      } else {
+        menu.show();
+      }
+      toggle.setAttribute('aria-expanded', 'true');
+      emit(true);
+    };
+
+    // Every close path runs here (synchronously; the `close` event is a late task). Idempotent.
+    const close = (restoreFocus = false) => {
+      if (toggle.getAttribute('aria-expanded') !== 'true') return;
+      menu.style.translate = '';
+      if (menu.open) menu.close();
+      if (modal) unlockScroll();
+      modal = false;
+      toggle.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) toggle.focus();
+      emit(false);
+    };
+    closers.push(close);
+
+    toggle.addEventListener('click', () => {
+      if (toggle.getAttribute('aria-expanded') === 'true') close();
+      else open();
+    });
+
+    // Esc: modal → `cancel`; non-modal panel → keydown inside the component.
+    menu.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      close(true);
+    });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.open) {
+        e.preventDefault();
+        close(true);
+        return;
+      }
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      if (!menu.contains(document.activeElement)) return;
+      const items = [...menu.querySelectorAll<HTMLElement>('[data-filter-reset], [data-filter-input]')];
+      const i = items.indexOf(document.activeElement as HTMLElement);
+      if (i < 0) return;
+      e.preventDefault();
+      const next = e.key === 'ArrowDown' ? Math.min(i + 1, items.length - 1) : Math.max(i - 1, 0);
+      items[next].focus();
+    });
+    menu.addEventListener('close', () => close());
+
+    // Desktop panel: outside click / focus leaving the component closes it.
+    document.addEventListener('click', (e) => {
+      if (!modal && menu.open && !root.contains(e.target as Node)) close();
+    });
+    root.addEventListener('focusout', (e) => {
+      const next = e.relatedTarget as Node | null;
+      if (!modal && menu.open && next && !root.contains(next)) close();
+    });
+
+    // Mobile sheet: tap on the shade (press + release outside the sheet).
+    const onShade = (e: MouseEvent) => {
+      if (e.target !== menu) return false;
+      const r = menu.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOnShade = false;
+    menu.addEventListener('pointerdown', (e) => {
+      pressedOnShade = modal && onShade(e);
+    });
+    menu.addEventListener('click', (e) => {
+      if (pressedOnShade && onShade(e)) close(true);
+      pressedOnShade = false;
+    });
+
+    // Mobile sheet: swipe down (from the top of its scroll) >= 80px closes it (our decision).
+    let startY: number | null = null;
+    let dy = 0;
+    menu.addEventListener(
+      'touchstart',
+      (e) => {
+        startY = modal && menu.scrollTop <= 0 ? e.touches[0].clientY : null;
+        dy = 0;
+      },
+      { passive: true },
+    );
+    menu.addEventListener(
+      'touchmove',
+      (e) => {
+        if (startY === null) return;
+        dy = Math.max(0, e.touches[0].clientY - startY);
+        menu.style.translate = `0 ${dy}px`;
+      },
+      { passive: true },
+    );
+    const endSwipe = () => {
+      if (startY === null) return;
+      startY = null;
+      if (dy >= 80) close(true);
+      else menu.style.translate = '';
+    };
+    menu.addEventListener('touchend', endSwipe);
+    menu.addEventListener('touchcancel', endSwipe);
+  });
+
+  desktop.addEventListener('change', () => closers.forEach((close) => close()));
+  document.addEventListener('filter-dropdown:close-all', () => closers.forEach((close) => close()));
+</script>
+
+<style>
+  .filter {
+    position: relative;
+    flex: none;
+  }
+
+  /* ---------- Toggle (desktop: Figma 396:14796) ---------- */
+  .filter__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(16 * var(--px));
+    height: calc(56 * var(--px)); /* = chip height: the toggle sits centred on the first chip row */
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-white);
+    font-size: var(--text-filter-toggle);
+    line-height: normal;
+    font-weight: var(--fw-semibold);
+    letter-spacing: var(--ls-filter-toggle);
+    text-transform: uppercase;
+    text-shadow: var(--text-shadow-glow);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .filter__chevron {
+    flex: none;
+    width: calc(16 * var(--px));
+    height: calc(16 * var(--px));
+    transition: rotate var(--duration);
+  }
+
+  .filter__chevron :global(path) {
+    transition: fill var(--duration);
+  }
+
+  .filter__toggle[aria-expanded='true'] .filter__chevron {
+    rotate: 180deg;
+  }
+
+  .filter__toggle[aria-expanded='true'] .filter__chevron :global(path) {
+    fill: var(--color-orange);
+  }
+
+  /* ---------- Menu: desktop / tablet panel (Figma 396:11242, 300 wide) ---------- */
+  .filter__menu {
+    position: absolute;
+    inset: calc(100% + 24 * var(--px)) auto auto 0;
+    z-index: 10;
+    width: calc(300 * var(--px));
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: calc(26 * var(--px)) calc(48 * var(--px));
+    border: 0;
+    border-top: calc(2 * var(--px)) solid var(--color-white-80);
+    background-color: var(--color-grey);
+    color: var(--color-white-60);
+    box-shadow: var(--shadow-filter);
+  }
+
+  .filter__handle {
+    display: none;
+  }
+
+  .filter__fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .filter__legend {
+    /* visually hidden from 661px (the toggle names the panel) */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .filter__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Rows: 24 high text, 52 step → 14 padding each side (the hit area covers the gap). */
+  .filter__option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: calc(14 * var(--px)) 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: var(--text-filter);
+    line-height: normal;
+    font-weight: var(--fw-regular);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .filter__input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .filter__text {
+    position: relative;
+    transition: color var(--duration);
+  }
+
+  /* The real control is the hidden checkbox → draw its focus ring on the text. */
+  .filter__input:focus-visible + .filter__text {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) {
+    .filter__option:hover .filter__text {
+      color: var(--color-white);
+      font-weight: var(--fw-bold);
+    }
+  }
+
+  .filter__input:checked + .filter__text,
+  .filter__option[data-current] .filter__text {
+    color: var(--color-orange);
+    font-weight: var(--fw-extrabold);
+  }
+
+  /* Selected dot: 6×6, 18 left of the text, centred (Figma Ellipse 349). */
+  .filter__input:checked + .filter__text::before,
+  .filter__option[data-current] .filter__text::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: calc(-18 * var(--px));
+    width: calc(6 * var(--px));
+    height: calc(6 * var(--px));
+    border-radius: 50%;
+    background-color: var(--color-orange);
+    translate: 0 -50%;
+  }
+
+  .filter__check {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .filter__menu[open] {
+      animation: filter-panel-in var(--duration) var(--ease-out);
+    }
+  }
+
+  @keyframes filter-panel-in {
+    from {
+      opacity: 0;
+      translate: 0 calc(10 * var(--px));
+    }
+  }
+
+  /* ======================================================================
+     Mobile (< 661px, Figma 375 frame, fixed px): toggle + bottom sheet
+     ====================================================================== */
+  @media (max-width: 660.98px) {
+    .filter__toggle {
+      gap: 8px;
+      height: 32px; /* = mobile chip height */
+      font-size: 18px;
+      line-height: 24px;
+      letter-spacing: 0;
+    }
+
+    .filter__toggle-label {
+      width: 100px; /* Figma text box → both toggles 124 wide, chips aligned */
+    }
+
+    .filter__chevron {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Sheet (Figma 396:14079): full width at the bottom, height from content. */
+    .filter__menu {
+      position: fixed;
+      inset: auto 0 0;
+      width: 100%;
+      max-height: calc(100dvh - var(--header-h-mobile));
+      padding: 42px 32px 20px;
+      border-top: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      box-shadow: var(--shadow-sheet);
+    }
+
+    .filter__menu::backdrop {
+      background-color: var(--color-backdrop-sheet, rgb(0 0 0 / 0.7));
+    }
+
+    /* Handle 66×4, 8 from the top (Figma `indicator`). */
+    .filter__handle {
+      display: block;
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      width: 66px;
+      height: 4px;
+      border-radius: 100px;
+      background-color: var(--color-handle);
+      translate: -50% 0;
+    }
+
+    /* Title: SemiBold 18/24 uppercase white at 42; first item text at 90. */
+    .filter__legend {
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0 0 12px;
+      overflow: visible;
+      clip: auto;
+      color: var(--color-white);
+      font-size: 18px;
+      line-height: 24px;
+      font-weight: var(--fw-semibold);
+      text-transform: uppercase;
+    }
+
+    /* Rows: 20 high text, 44 step → 12 padding each side. */
+    .filter__option {
+      padding: 12px 0;
+      font-size: 16px;
+      line-height: 20px;
+    }
+
+    .filter__input:checked + .filter__text::before,
+    .filter__option[data-current] .filter__text::before {
+      content: none;
+    }
+
+    /* Check 16×12 in a 16 box, right edge 32 from the screen edge. */
+    .filter__check {
+      display: block;
+      flex: none;
+      width: 16px;
+      height: 12px;
+      visibility: hidden;
+    }
+
+    .filter__input:checked ~ .filter__check,
+    .filter__option[data-current] .filter__check {
+      visibility: visible;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .filter__menu[open] {
+        animation: filter-sheet-in var(--duration) var(--ease-out);
+      }
+
+      .filter__menu[open]::backdrop {
+        animation: filter-shade-in var(--duration) var(--ease-out);
+      }
+    }
+  }
+
+  @keyframes filter-sheet-in {
+    from {
+      translate: 0 100%;
+    }
+  }
+
+  @keyframes filter-shade-in {
+    from {
+      opacity: 0;
+    }
+  }
+</style>

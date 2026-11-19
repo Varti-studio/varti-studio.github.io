@@ -1,0 +1,55 @@
+---
+/**
+ * Projects filter empty state — NOT in Figma, our proposal (owner to review).
+ * Centred message + "Reset filters" (shared `Button` primary-border, width from the label's
+ * padding). Hidden until the filters match no project (the screen-reader announcement comes from
+ * the `ProjectsFilters` status line).
+ * The reset button carries `data-filter-reset="all"` (handled by `ProjectsFilters`).
+ * Desktop units: 80 above / 120 below, message → button 32; mobile 40 / 56 / 24.
+ */
+import Button from './Button.astro';
+---
+
+<div class="filter-empty" data-projects-empty hidden>
+  <p class="filter-empty__text">No projects match these filters</p>
+  <Button variant="primary-border" class="filter-empty__reset" data-filter-reset="all">
+    Reset filters
+  </Button>
+</div>
+
+<style>
+  .filter-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(32 * var(--px));
+    padding: calc(80 * var(--px)) 0 calc(120 * var(--px));
+    text-align: center;
+  }
+
+  .filter-empty[hidden] {
+    display: none;
+  }
+
+  .filter-empty__text {
+    color: var(--color-white-80);
+    font-size: var(--text-filter);
+    line-height: normal;
+  }
+
+  .filter-empty .filter-empty__reset {
+    padding-inline: var(--btn-pad-x);
+  }
+
+  @media (max-width: 660.98px) {
+    .filter-empty {
+      gap: 24px;
+      padding: 40px 0 56px;
+    }
+
+    .filter-empty__text {
+      font-size: 16px;
+      line-height: 20px;
+    }
+  }
+</style>

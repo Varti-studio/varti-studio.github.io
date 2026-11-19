@@ -47,6 +47,20 @@ body.is-locked {
   outline-offset: 2px;
 }
 
+/*
+ * Page scroll lock under modal layers (`scripts/scroll-lock.ts`): the removed scrollbar's width
+ * is padded back so the layout doesn't shift (not `scrollbar-gutter`: it changes `100vw`, i.e.
+ * the fluid scale). The fixed header is laid out against the viewport — keep it clear too.
+ */
+html.is-modal-open {
+  overflow: hidden;
+  padding-right: var(--scrollbar-w, 0px);
+}
+
+html.is-modal-open .site-header {
+  right: var(--scrollbar-w, 0px);
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
