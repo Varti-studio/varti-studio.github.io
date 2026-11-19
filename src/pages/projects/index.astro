@@ -1,15 +1,57 @@
 ---
-import { getCollection } from 'astro:content';
 import PlaceholderLayout from '../../layouts/PlaceholderLayout.astro';
+import WebPageSchema from '../../components/seo/WebPageSchema.astro';
+import { SITE } from '../../config/site';
+import { getProjects, isExternalProject, projectHref } from '../../data/projects';
 
-const projects = (await getCollection('projects', ({ data }) => data.listed)).sort(
-  (a, b) => (a.data.order ?? Infinity) - (b.data.order ?? Infinity),
-);
+// Meta = owner's copy (block P0). Canonical is built from the path → always without filter params.
+const TITLE = 'UI/UX Design Portfolio — Projects | Varti Studio';
+const DESCRIPTION =
+  "Explore Varti Studio's portfolio: mobile apps, web apps, websites, branding and design systems for fintech, healthcare, e-commerce and SaaS brands.";
+
+const projects = await getProjects();
+
+const absolute = (href: string) => (href.startsWith('/') ? `${SITE.url}${href}` : href);
+
+// CollectionPage main entity: every project in display order → case page or Behance gallery.
+const itemList = {
+  '@type': 'ItemList',
+  numberOfItems: projects.length,
+  itemListOrder: 'https://schema.org/ItemListOrderAscending',
+  itemListElement: projects.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: p.data.title,
+    url: absolute(projectHref(p)),
+  })),
+};
 ---
 
-<!-- Live page has no meta description: needs one before launch. -->
-<PlaceholderLayout title="Projects - Varti Studio" h1="Our Projects">
+<PlaceholderLayout title={TITLE} description={DESCRIPTION} h1="Our Projects">
+  <WebPageSchema
+    slot="head"
+    type="CollectionPage"
+    title={TITLE}
+    description={DESCRIPTION}
+    path="/projects"
+    breadcrumbs={[
+      { name: 'Home', path: '/' },
+      { name: 'Projects', path: '/projects' },
+    ]}
+    mainEntity={itemList}
+  />
   <ul>
-    {projects.map((p) => <li><a href={`/projects/${p.id}`}>{p.data.title}</a></li>)}
+    {
+      projects.map((p) => (
+        <li>
+          <a
+            href={projectHref(p)}
+            {...(isExternalProject(p) ? { target: '_blank', rel: 'noopener' } : {})}
+          >
+            {p.data.title}
+          </a>
+        </li>
+      ))
+    }
   </ul>
 </PlaceholderLayout>

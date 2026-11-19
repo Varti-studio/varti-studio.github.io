@@ -1,12 +1,17 @@
 ---
 title: "Watch store"
+slug: "watch-store-2"
+order: 9
+cover: ../../assets/images/projects/list/watch-store-2.jpg
+coverAlt: "Watch store - e-commerce website design"
+services: ["Website & Landings", "Webflow"]
+industries: ["E-commerce"]
+hasCaseStudy: true
+featured: true
 seoTitle: "Watch store - Varti Studio"
-description: "English classic watches for extraordinary people"
+seoDescription: "English classic watches for extraordinary people"
 pubDate: 2025-01-28T09:00:31+00:00
 updatedDate: 2025-03-24T11:26:59+00:00
-industries: ["e-commerce"]
-services: ["website-landing","webflow"]
-order: 9
 ---
 
 <!-- Content pending: import text and images from Figma. -->

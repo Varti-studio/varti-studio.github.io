@@ -63,9 +63,9 @@ src/
   data/navigation.ts    header + footer menu (Services list, top links), legal links, current-page helpers
   data/socials.ts       studio profiles (footer icons + Organization `sameAs`; review platform URLs)
   data/services.ts      service pages data (slug, H1, SEO)
-  data/taxonomies.ts    project filters: Industries, Services
+  data/taxonomy.ts      project filters: Industries, Services (enum values of the projects schema)
   data/industries.ts    Home industries carousel cards
-  data/projects.ts      Home projects carousel (live projects, covers in assets/images/projects)
+  data/projects.ts      Home projects carousel (`HOME_PROJECTS`, covers in assets/images/projects) + project list helpers (`getProjects`, `getCaseStudies`, `projectHref`)
   data/reviews.ts       reviews (`REVIEWS`, live texts; Home + About), review platforms (Clutch / Trustpilot profiles)
   data/advantages.ts    Home advantages ("Partner with Varti Studio today")
   data/team.ts          About team cards (`TEAM`) + team gallery photos with Figma crops (`TEAM_PHOTOS`)
@@ -117,7 +117,7 @@ All paths have **no trailing slash**.
 
 Static routes win over `[slug].astro`; a blog slug must never equal a page slug.
 
-**Redirects** (`public/_redirects`, 301): `/homepage` → `/`, `/homepage-dev` → `/`, `/our-projects` → `/projects`, `/category/*` → `/blog`, `/tag/*` → `/projects`, `/projects/tag-*` & `/projects/cat-*` & `/projects/page/*` (live filter/paging URLs) → `/projects`, `/sitemap.xml` & `/sitemap_index.xml` → `/sitemap-index.xml`.
+**Redirects** (`public/_redirects`, 301): `/homepage` → `/`, `/homepage-dev` → `/`, `/our-projects` → `/projects`, `/category/*` → `/blog`, `/tag/*` → `/projects`, `/projects/tag-*` & `/projects/cat-*` & `/projects/page/*` (live filter/paging URLs) → `/projects`, the 6 old projects without a case study (`/projects/slimmys-fitness` … `/projects/nft-digital-gallery`) → their Behance galleries (owner), `/sitemap.xml` & `/sitemap_index.xml` → `/sitemap-index.xml`.
 
 **Sitemap**: `@astrojs/sitemap` → `/sitemap-index.xml` (referenced in `public/robots.txt`).
 
@@ -134,8 +134,7 @@ Static routes win over `[slug].astro`; a blog slug must never equal a page slug.
 - OG/Twitter: `summary_large_image`, `og:locale en_US`, `og:site_name` from `config/site.ts`. Page image: `image` (+ `imageWidth` / `imageHeight` → `og:image:width/height`, `imageAlt` → `og:image:alt` + `twitter:image:alt`) on `BaseLayout`; generate it with `getImage({ width: 1200, height: 630, fit: 'cover', format: 'jpg' })` (see `pages/about-us.astro`).
 
 ### Known SEO gaps (from live site)
-- No meta description on live: `/about-us`, `/contacts`, `/blog`, `/blog/page/2`, `/projects`, and projects `slimmys-fitness`, `gallery-of-art`, `10-food-app`, `easy-way`, `logofolio`, `nft-digital-gallery`.
-- 6 older projects (listed above) are not shown in the live `/projects` list → `listed: false`; their Industries/Services are unknown.
+- No meta description on live: `/contacts`, `/blog`, `/blog/page/2` (`/about-us` and `/projects` use the owner's copy).
 
 ## Block decisions (not in Figma)
 - **Header** (block 1): fixed; hides on scroll down, shows on scroll up; `rgb(24 24 24 / .9)` background after scroll (live). Full nav from 661px, menu button + overlay below (live breakpoints); the overlay only animates after a user toggle, not when crossing 661.
@@ -178,6 +177,7 @@ Static routes win over `[slug].astro`; a blog slug must never equal a page slug.
   - **Buttons**: SEND = `Button` `accent-border` (orange Bold label, orange frame of the shared `.btn` shape; Figma 1.5 design px, 1px on mobile where Figma's 0.6 can't render crisply); Back = `Button` `text` (black SemiBold, no frame, hover orange — our decision). `.btn` frame colour / width are custom props (`--btn-line`, `--btn-line-w`).
   - **Submit**: not wired (owner: decide later). A valid submit only dispatches `contact-form:valid` (bubbles, `detail` = FormData).
   - **Form on another page** (e.g. `/contacts`): `<ContactForm id="contacts-form" />` — the `id` must be unique per page (prefixes field / error ids); the script initialises every `[data-contact-form]`. Styles are for a white background; the dark page variant (Figma master `Master/Text_field`: #181818 field, white text, White_20 / White_60 labels) is to be added with the Contacts design. Slot `after` takes extra controls under SEND.
+- **Projects data** (block P0, Figma `Projects_desktop_new_1` 396:14547): collection `content/projects` (16 files, file name = `slug` = live slug, checked in the loader's `generateId`), schema in `content.config.ts`: `title` (live names, owner — Figma card names differ: "Neo Bank", "HealHub", "Pitch Deck & Design Portfolio", …), `slug`, `order` (Figma = live order, unique — `getProjects()`), `cover` + `coverAlt`, `services` / `industries` = enums from `data/taxonomy.ts` (typo → build error), `hasCaseStudy`, `behanceUrl` (required when `hasCaseStudy: false`), `featured` (Home carousel), `seoTitle` / `seoDescription` (required for case studies; live AIOSEO), `pubDate` / `updatedDate` (live). Card tags removed by the designer → list values: Website & Landing / Web design → Website & Landings, Logo → Branding & Identity, Wellness → Healthcare (owner), Mobile app → Mobile App, Product design → Product Design. The 6 old projects (slimmys-fitness … nft-digital-gallery) have no case page: `/projects/[slug]` is generated only for `hasCaseStudy`, their cards link to Behance (URLs from the live list), old URLs 301 to Behance (`_redirects`). `featured`: healhub, neobank-2, bookish, watch-store-2 (the live carousel's cases) — the Home carousel still reads `HOME_PROJECTS` (2 of its 6 are Behance-only and its covers are different art); switching it to the collection is a later step. **Covers** (`assets/images/projects/list/<slug>`): the live `/projects` originals, not the Figma fills — Figma stretches the 4:3 Behance covers (1616×1264 etc.) into the square frames (distorted); the live files are the same art as squares (our decision, owner to confirm). Cases ~920² (2x of 458; NeoBank only 458²), old six 1920² (= the Figma fills). Colour files: the Figma cards show covers in greyscale and in colour on hover (NeoBank / Slimmy's frames carry the cursor + the Behance hover button) → greyscale is a CSS job for the list block. `coverAlt` "<Title> - <type>" (ours). `/projects` meta = owner's copy (title "UI/UX Design Portfolio — Projects | Varti Studio"), canonical from the path (never with filter params); JSON-LD `WebPageSchema` `CollectionPage` + BreadcrumbList Home → Projects + `mainEntity` ItemList of all 16 (case URL or Behance). Header marks Projects via `ariaCurrent` (`page` / `true` on cases). The page body is still `PlaceholderLayout` (which now forwards the `head` slot).
 - **Scroll reveal** (owner; timing ours): `[data-reveal]` on every Home section except the hero (LCP) and on the global footer; fades up once (`opacity` + `translateY(--reveal-shift: 40px)`, `--duration-slow` 0.6s, ease-out) when its top enters the lower 90% of the viewport (`IntersectionObserver`, script in `BaseLayout`). Hidden only under `.js` (inline script in `<head>`, before paint) and `prefers-reduced-motion: no-preference`; no JS / reduced motion / print → always visible.
 
 ## TODO
@@ -188,6 +188,7 @@ Static routes win over `[slug].astro`; a blog slug must never equal a page slug.
 - Home AI banner: **Let's talk** opens the Contact pop-up (`href="/contacts"` without JS) — decide whether it should point to the AI Visual Content page once that exists (`HomeAiBanner.astro`). Collage files are the owner's 4x Figma exports (desktop 3236×1520, mobile 1372×1349); a re-export of the same area drops in without code changes.
 - Home recent posts: replace the temporary `POSTS` array (`HomeBlog.astro`) with the 3 latest posts from the blog collection (covers/alts from the entries); real categories with the blog page.
 - Contact pop-up / form: wire submit (`PUBLIC_FORM_ENDPOINT`, service TBD) + "Thanks for your application" state (design pending); put `ContactForm` on `/contacts` with its design (dark field variant from the Figma master); no honeypot / spam protection yet (depends on the service).
+- Projects: owner to confirm the live square covers instead of the stretched Figma fills, and to send 4x square exports (cases are ~920², NeoBank 458² → soft on large screens; files drop in without code changes); review `coverAlt` texts. Filter values with no project yet: Corporate Website, Education; UX Expertise, Graphics & Illustration, Social Media, AI Visual Content — decide whether the filters show empty options. Home carousel → collection (`featured`) once Happy New Year / Interior design studio are decided.
 - About: owner to review the gallery alts 2–4 (`TEAM_PHOTOS` in `data/team.ts`). Site has no default og:image — decide whether to add one.
 - Footer: VA circle animation (to be discussed); Organization JSON-LD has no `logo` yet (needs a raster >= 112×112); copyright year is the build year (rebuild each year).
 
@@ -205,7 +206,7 @@ Statuses: `done` / `in progress` / `waiting for design`.
 | Inquiry form (+ "Thanks for your application" state) | in progress | Contact pop-up done (`ContactModal.astro`, `ui/ContactForm.astro`, Button `accent-border` / `text`; triggers: hero, footer, AI banner). Pending: submit (`PUBLIC_FORM_ENDPOINT`), thanks state, form on `/contacts` |
 | Home `/` | in progress | Block 1 hero done (`HomeHero.astro`, `ui/Button.astro`); block 2 services done (`HomeServices.astro`, hero "Scroll down" → `#services`); block 3 industries done (`HomeIndustries.astro`, `ui/IndustryCard.astro`); block 4 projects done (`HomeProjects.astro`, `ui/ProjectCard.astro`, `ui/CarouselArrows.astro`, Button `primary-border`); block 5 reviews done (`Reviews.astro` — shared with About, `ui/ReviewCard.astro`, `data/reviews.ts`); block 6 advantages done (`HomeAdvantages.astro`, `data/advantages.ts`, count-up for 5+ / 100+); block 7 AI banner done (`HomeAiBanner.astro`, collage images 4x); block 8 recent posts done (`HomeBlog.astro`, `ui/PostCard.astro`, temporary posts array); owner feedback round: Regular `primary-border` label, glow dither, in-between adaptive, scroll reveal; next sections pending |
 | Services template (8 pages) | waiting for design | |
-| Projects list `/projects` (filters, load more) | waiting for design | |
+| Projects list `/projects` (filters, load more) | in progress | P0 done: data model (`content.config.ts`, `data/taxonomy.ts`), 16 projects + covers, meta, CollectionPage + ItemList JSON-LD, Behance redirects; page body still placeholder |
 | Case study `/projects/[slug]` (16) | waiting for design | Stubs with live metadata |
 | Blog list `/blog`, `/blog/page/2` | waiting for design | |
 | Article `/[slug]` (9) | waiting for design | Stubs with live metadata |

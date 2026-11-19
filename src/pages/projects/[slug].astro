@@ -1,16 +1,18 @@
 ---
-/** Case study pages: /projects/{slug}. */
+/** Case study pages: /projects/{slug} — only projects with `hasCaseStudy: true`
+ *  (the others link to Behance; their old URLs 301 there, see public/_redirects). */
 import type { GetStaticPaths } from 'astro';
-import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
 import PlaceholderLayout from '../../layouts/PlaceholderLayout.astro';
+import { getCaseStudies, type Project } from '../../data/projects';
 
 export const getStaticPaths = (async () => {
-  const projects = await getCollection('projects');
+  const projects = await getCaseStudies();
   return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
 }) satisfies GetStaticPaths;
 
 interface Props {
-  project: CollectionEntry<'projects'>;
+  project: Project;
 }
 
 const { project } = Astro.props;
@@ -18,10 +20,10 @@ const { Content } = await render(project);
 ---
 
 <PlaceholderLayout
-  title={project.data.seoTitle}
-  description={project.data.description}
+  title={project.data.seoTitle ?? project.data.title}
+  description={project.data.seoDescription}
   h1={project.data.title}
-  image={project.data.cover?.src}
+  image={project.data.cover.src}
   imageAlt={project.data.coverAlt}
 >
   <Content />

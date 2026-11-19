@@ -19,9 +19,11 @@ export interface Props {
   path: string;
   /** Home first, this page last. */
   breadcrumbs: ReadonlyArray<Crumb>;
+  /** Optional `mainEntity` of the page node (e.g. an ItemList on a CollectionPage). */
+  mainEntity?: Record<string, unknown>;
 }
 
-const { type = 'WebPage', title, description, path, breadcrumbs } = Astro.props;
+const { type = 'WebPage', title, description, path, breadcrumbs, mainEntity } = Astro.props;
 
 const toUrl = (p: string) => (p === '/' ? SITE.url : `${SITE.url}${p}`);
 const url = toUrl(path);
@@ -49,6 +51,7 @@ const schema = {
         url: SITE.url,
       },
       breadcrumb: { '@id': `${url}#breadcrumb` },
+      ...(mainEntity ? { mainEntity } : {}),
     },
     {
       '@type': 'BreadcrumbList',

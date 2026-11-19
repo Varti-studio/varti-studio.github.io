@@ -1,7 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { industryKeys, serviceKeys } from './data/taxonomies';
+import { INDUSTRIES, SERVICES } from './data/taxonomy';
 
 /**
  * Entry id = file name = URL slug from the live site.
@@ -22,25 +22,59 @@ const blog = defineCollection({
     }),
 });
 
+/**
+ * Projects (/projects list + /projects/<slug> case studies). Block P0.
+ * - `slug` must equal the file name (checked in `generateId`, the build fails otherwise).
+ * - `services` / `industries` accept only the values from `data/taxonomy.ts`.
+ * - `hasCaseStudy: false` → no page of its own, the card links to `behanceUrl` (required then).
+ * - Case studies need `seoTitle` + `seoDescription` (live AIOSEO values).
+ */
 const projects = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+  loader: glob({
+    pattern: '**/*.md',
+    base: './src/content/projects',
+    generateId: ({ entry, data }) => {
+      const id = entry.replace(/\.md$/, '');
+      if (data.slug !== id) {
+        throw new Error(`content/projects/${entry}: slug "${String(data.slug)}" must equal the file name "${id}"`);
+      }
+      return id;
+    },
+  }),
   schema: ({ image }) =>
-    z.object({
-      title: z.string(),
-      seoTitle: z.string(),
-      // Some live case studies have no meta description yet — fill before launch.
-      description: z.string().optional(),
-      pubDate: z.coerce.date(),
-      updatedDate: z.coerce.date().optional(),
-      industries: z.array(z.enum(industryKeys)).default([]),
-      services: z.array(z.enum(serviceKeys)).default([]),
-      /** Position in the /projects list (ascending). */
-      order: z.number().optional(),
-      /** false = page exists but is not shown in the /projects list (mirrors live site). */
-      listed: z.boolean().default(true),
-      cover: image().optional(),
-      coverAlt: z.string().optional(),
-    }),
+    z
+      .object({
+        /** Card name + case H1 (live site names, owner). */
+        title: z.string().min(1),
+        /** Live slug (= file name, = URL). */
+        slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+        /** Position in the /projects list (ascending, unique — checked in `getProjects`). */
+        order: z.number().int().positive(),
+        cover: image(),
+        coverAlt: z.string().min(1),
+        services: z.array(z.enum(SERVICES)).min(1),
+        industries: z.array(z.enum(INDUSTRIES)).default([]),
+        hasCaseStudy: z.boolean(),
+        behanceUrl: z
+          .string()
+          .regex(/^https:\/\/www\.behance\.net\/\S+$/, 'behanceUrl must be a https://www.behance.net/… URL')
+          .optional(),
+        /** Shown in the Home projects carousel. */
+        featured: z.boolean().default(false),
+        seoTitle: z.string().min(1).optional(),
+        seoDescription: z.string().min(1).optional(),
+        /** Live WP publish / modified dates. */
+        pubDate: z.coerce.date(),
+        updatedDate: z.coerce.date().optional(),
+      })
+      .superRefine((p, ctx) => {
+        if (!p.hasCaseStudy && !p.behanceUrl) {
+          ctx.addIssue({ code: 'custom', path: ['behanceUrl'], message: 'behanceUrl is required when hasCaseStudy is false' });
+        }
+        if (p.hasCaseStudy && (!p.seoTitle || !p.seoDescription)) {
+          ctx.addIssue({ code: 'custom', path: ['seoTitle'], message: 'case studies need seoTitle and seoDescription' });
+        }
+      }),
 });
 
 export const collections = { blog, projects };

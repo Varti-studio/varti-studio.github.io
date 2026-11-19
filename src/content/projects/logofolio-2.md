@@ -1,12 +1,17 @@
 ---
 title: "Logofolio 2"
+slug: "logofolio-2"
+order: 7
+cover: ../../assets/images/projects/list/logofolio-2.jpg
+coverAlt: "Logofolio 2 - logo animation set"
+services: ["Branding & Identity", "2D & 3D Motion"]
+industries: []
+hasCaseStudy: true
+featured: false
 seoTitle: "Logofolio 2 - Varti Studio"
-description: "Logo animation set"
+seoDescription: "Logo animation set"
 pubDate: 2025-01-28T11:00:18+00:00
 updatedDate: 2025-03-24T11:51:27+00:00
-industries: []
-services: ["2d-3d-motion","branding-identity","logo"]
-order: 7
 ---
 
 <!-- Content pending: import text and images from Figma. -->

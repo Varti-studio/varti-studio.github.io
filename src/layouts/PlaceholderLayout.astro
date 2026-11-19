@@ -11,6 +11,7 @@ const { h1, ...seo } = Astro.props;
 ---
 
 <BaseLayout {...seo}>
+  <slot name="head" slot="head" />
   <main class="placeholder">
     <h1>{h1}</h1>
     <p>Design pending.</p>

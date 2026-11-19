@@ -11,6 +11,7 @@
  * `type` completes the alt: "<name> - <type>".
  */
 import type { ImageMetadata } from 'astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import healhub from '../assets/images/projects/healhub.jpg';
 import happyNewYear from '../assets/images/projects/happy-new-year.jpg';
 import neobank from '../assets/images/projects/neobank.jpg';
@@ -53,3 +54,31 @@ export const HOME_PROJECTS: HomeProject[] = [
 
 /** Index of the project selected on load (live `initialSlide: 3`). */
 export const HOME_PROJECTS_INITIAL = 3;
+
+/* ------------------------------------------------------------------------------------------------
+ * /projects list (block P0): data from `content/projects` (schema in `content.config.ts`).
+ * ---------------------------------------------------------------------------------------------- */
+
+export type Project = CollectionEntry<'projects'>;
+
+/** All projects in display order (`order` ascending). Fails the build on a duplicate `order`. */
+export async function getProjects(): Promise<Project[]> {
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  projects.forEach((p, i) => {
+    const prev = projects[i - 1];
+    if (prev && prev.data.order === p.data.order) {
+      throw new Error(`content/projects: "${prev.id}" and "${p.id}" share order ${p.data.order}`);
+    }
+  });
+  return projects;
+}
+
+/** Projects with a case-study page of their own (`/projects/<slug>`). */
+export const getCaseStudies = async () => (await getProjects()).filter((p) => p.data.hasCaseStudy);
+
+/** Card link: the case study, or the Behance gallery (external) when there is none. */
+export const projectHref = (p: Project): string =>
+  p.data.hasCaseStudy ? `/projects/${p.id}` : (p.data.behanceUrl as string);
+
+/** true = the card opens Behance (new tab). */
+export const isExternalProject = (p: Project) => !p.data.hasCaseStudy;

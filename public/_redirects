@@ -12,6 +12,15 @@
 /projects/cat-*      /projects            301
 /projects/page/*     /projects            301
 
+# Old projects without a case study (owner): their WP case URLs -> the Behance galleries
+# (same URLs as `behanceUrl` in src/content/projects/*.md)
+/projects/slimmys-fitness      https://www.behance.net/gallery/127804787/Slimmys-fitness-app       301
+/projects/gallery-of-art       https://www.behance.net/gallery/130896977/Museum-Gallery-of-Art     301
+/projects/10-food-app          https://www.behance.net/gallery/152564443/Food-Order-App            301
+/projects/easy-way             https://www.behance.net/gallery/145566321/Easy-Way-App              301
+/projects/logofolio            https://www.behance.net/gallery/143340157/LOGOFOLIO-ANIMATION-SET   301
+/projects/nft-digital-gallery  https://www.behance.net/gallery/144007445/NFT-Digital-Gallery       301
+
 # Old sitemap locations (AIOSEO) -> Astro sitemap
 /sitemap.xml         /sitemap-index.xml   301
 /sitemap_index.xml   /sitemap-index.xml   301
