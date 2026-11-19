@@ -1,13 +1,21 @@
 ---
 /**
- * Home reviews — "Our customers love what we do"
- * (Figma qwFb1FZdeyem4FdRrPxkGT: desktop `reviews` 336:251 in Home_page_desktop_1440_new,
- * mobile `Reviews` 339:2003; the Starter-team original 5126:32365 is MCP rate-limited).
+ * Reviews — "Our customers love what we do", shared by Home and About
+ * (Figma qwFb1FZdeyem4FdRrPxkGT: Home desktop `reviews` 336:251 in Home_page_desktop_1440_new,
+ * mobile `Reviews` 339:2003, the Starter-team original 5126:32365 is MCP rate-limited;
+ * About desktop `reviews` 372:1844, mobile 372:3284).
+ *
+ * - `variant` (Figma differences, everything else is identical):
+ *   `home` — 140 top / 100 bottom, H2 → lead 24, lead 457 wide, lead → badge 40,
+ *            glows `fire` 336:250 (right, >= 661) + 339:2040 (mobile);
+ *   `about` — 0 top (the gallery above ends with 140) / 110 bottom (→ footer), H2 → lead 32,
+ *            lead 494 wide, lead → badge 34 (Figma: from the 2nd line; its text box is a fixed
+ *            72 high), glow `fire` 372:1843 (left, >= 661), no mobile glow; mobile = Home.
  *
  * - H2 + paragraph + Clutch badge on the left, slider on the right (stacked on mobile).
  * - Reviews: the 8 live reviews (`data/reviews.ts`), one per slide, in `ui/ReviewCard.astro`.
- * - Clutch badge: (owner) the live "Review us on Clutch" widget as a static SVG linking to the
- *   Clutch profile — no external script.
+ * - Clutch badge: shared `ui/ClutchBadge.astro` (owner: the live "Review us on Clutch" widget,
+ *   on About too).
  * - Slider (owner: with ends, as Figma): arrows (>= 661px, shared `CarouselArrows`) disabled at
  *   the first / last review; swipe / drag >= 40px = one step (our decision, same as projects).
  *   Autoplay 6s (live, owner), paused on hover / focus / off screen. Track moves by 100% per review, 0.5s ease (live slick `speed: 500`); every
@@ -18,65 +26,75 @@
  *   indicator each. The orange part grows over the 6s autoplay interval (live) and doubles
  *   as the autoplay timer. Fixed px like live. Visual only: slides carry "N of M".
  * - From 661px the slider column scales with `--vw-px` (live: 38.54vw), = `--px` from 1024.
- * - `fire` glows: desktop 336:250 (>= 661px), mobile 339:2040 (< 661px); decorative.
+ * - Glows: see `variant`; decorative.
  */
 import CarouselArrows from '../ui/CarouselArrows.astro';
+import ClutchBadge from '../ui/ClutchBadge.astro';
 import ReviewCard from '../ui/ReviewCard.astro';
-import { CLUTCH_PROFILE, HOME_REVIEWS } from '../../data/reviews';
-import clutchBadge from '../../assets/images/clutch-review-us.svg';
+import { REVIEWS } from '../../data/reviews';
 import fire from '../../assets/images/fire-reviews.svg';
 import fireMobile from '../../assets/images/fire-reviews-mobile.svg';
+import fireAbout from '../../assets/images/fire-about-reviews.svg';
 
 interface Props {
   id?: string;
+  variant?: 'home' | 'about';
 }
 
-const { id = 'reviews' } = Astro.props;
+const { id = 'reviews', variant = 'home' } = Astro.props;
+const titleId = `${id}-title`;
 
-const count = HOME_REVIEWS.length;
+const count = REVIEWS.length;
 const dots = Math.min(count, 5);
 ---
 
-<section class="reviews" id={id} data-reveal aria-labelledby="home-reviews-title" data-reviews>
-  <img
-    class="reviews__fire reviews__fire--desktop"
-    src={fire.src}
-    width={fire.width}
-    height={fire.height}
-    alt=""
-    aria-hidden="true"
-  />
-  <img
-    class="reviews__fire reviews__fire--mobile"
-    src={fireMobile.src}
-    width={fireMobile.width}
-    height={fireMobile.height}
-    alt=""
-    aria-hidden="true"
-  />
+<section
+  class:list={['reviews', `reviews--${variant}`]}
+  id={id}
+  data-reveal
+  aria-labelledby={titleId}
+  data-reviews
+>
+  {
+    variant === 'home' ? (
+      <>
+        <img
+          class="reviews__fire reviews__fire--desktop"
+          src={fire.src}
+          width={fire.width}
+          height={fire.height}
+          alt=""
+          aria-hidden="true"
+        />
+        <img
+          class="reviews__fire reviews__fire--mobile"
+          src={fireMobile.src}
+          width={fireMobile.width}
+          height={fireMobile.height}
+          alt=""
+          aria-hidden="true"
+        />
+      </>
+    ) : (
+      <img
+        class="reviews__fire reviews__fire--about"
+        src={fireAbout.src}
+        width={fireAbout.width}
+        height={fireAbout.height}
+        alt=""
+        aria-hidden="true"
+      />
+    )
+  }
 
   <div class="container reviews__inner">
     <div class="reviews__intro">
-      <h2 class="reviews__title" id="home-reviews-title">Our customers <br />love what we do</h2>
+      <h2 class="reviews__title" id={titleId}>Our customers <br />love what we do</h2>
       <p class="reviews__lead">
         We always appreciate any feedback from our clients. But what could be better than a
         positive review from a happy customer?
       </p>
-      <a
-        class="reviews__badge"
-        href={CLUTCH_PROFILE}
-        target="_blank"
-        rel="noopener"
-        aria-label="Varti Studio on Clutch"
-      >
-        <img
-          src={clutchBadge.src}
-          width={clutchBadge.width}
-          height={clutchBadge.height}
-          alt="Review us on Clutch"
-          loading="lazy"
-        />
-      </a>
+      <ClutchBadge class="reviews__badge" />
     </div>
 
     <div class="reviews__slider">
@@ -104,7 +122,7 @@ const dots = Math.min(count, 5);
           data-track
         >
           {
-            HOME_REVIEWS.map((review, i) => (
+            REVIEWS.map((review, i) => (
               <li
                 class="reviews__slide"
                 role="group"
@@ -157,7 +175,8 @@ const dots = Math.min(count, 5);
     height: 470.853px;
   }
 
-  .reviews__fire--desktop {
+  .reviews__fire--desktop,
+  .reviews__fire--about {
     display: none;
   }
 
@@ -185,16 +204,8 @@ const dots = Math.min(count, 5);
     color: var(--color-white-80);
   }
 
-  /* (live) fixed size at every width: widget 270×45 + white backing offset 6px = 280×55. */
   .reviews__badge {
-    display: block;
-    width: fit-content;
     margin-top: 16px;
-  }
-
-  .reviews__badge img {
-    width: 280px;
-    height: 55px;
   }
 
   .reviews__slider {
@@ -340,6 +351,32 @@ const dots = Math.min(count, 5);
 
     .reviews__progress {
       margin-top: calc(24 * var(--px)); /* Figma: bar frame 24 below the card */
+    }
+
+    /* ---------- About (Figma 372:1844) ---------- */
+    .reviews--about {
+      /* the gallery ends with 140; frame bottom 4748 → footer 4858 */
+      padding-block: 0 calc(110 * var(--px));
+    }
+
+    .reviews--about .reviews__lead {
+      max-width: calc(494 * var(--px));
+      margin-top: calc(32 * var(--px));
+    }
+
+    .reviews--about .reviews__badge {
+      margin-top: calc(34 * var(--px));
+    }
+
+    /* Figma fire 372:1843: 535.63×290.69 ellipse at (-250, 4239) of the page, the section starts
+       at 4340; blur bleed → the 807.458×562.518 SVG at (-385.914, -236.914). Anchored to the left
+       edge; rises into the gallery, which is layered above it (Figma layer order). */
+    .reviews__fire--about {
+      display: block;
+      top: calc(-236.914 * var(--px));
+      left: calc(-385.914 * var(--px));
+      width: calc(807.458 * var(--px));
+      height: calc(562.518 * var(--px));
     }
   }
 

@@ -101,6 +101,8 @@ const photos = await Promise.all(
      Base = mobile (Figma 372:3409 …, 343-wide column)
      ====================================================================== */
   .gallery {
+    position: relative;
+    z-index: 1; /* above the reviews glow (Figma 372:1843 lies under the photos) */
     padding-bottom: 56px;
   }
 

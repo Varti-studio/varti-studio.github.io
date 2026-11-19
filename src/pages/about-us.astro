@@ -1,7 +1,6 @@
 ---
 /**
- * About page (Figma `About_us_desktop_new` 372:1828), sections in the Figma order; A6 reviews
- * is still an empty anchor until its block lands.
+ * About page (Figma `About_us_desktop_new` 372:1828), sections in the Figma order.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WebPageSchema from '../components/seo/WebPageSchema.astro';
@@ -11,6 +10,7 @@ import AboutStats from '../components/sections/AboutStats.astro';
 import AboutBestFit from '../components/sections/AboutBestFit.astro';
 import AboutTeam from '../components/sections/AboutTeam.astro';
 import AboutGallery from '../components/sections/AboutGallery.astro';
+import Reviews from '../components/sections/Reviews.astro';
 import { getImage } from 'astro:assets';
 import { TEAM_PHOTOS } from '../data/team';
 
@@ -62,7 +62,7 @@ const og = await getImage({
     <AboutTeam id="team" />
     <!-- A5 · Team photo gallery (372:2001 / 2019 / 2021 / 2011) -->
     <AboutGallery id="gallery" />
-    <!-- A6 · Our customers love what we do (372:1844) -->
-    <section id="reviews"></section>
+    <!-- A6 · Our customers love what we do (372:1844), shared with Home -->
+    <Reviews id="reviews" variant="about" />
   </main>
 </BaseLayout>

@@ -1,0 +1,50 @@
+---
+/**
+ * Clutch badge — the live "Review us on Clutch" widget as a static SVG (owner), linking to the
+ * studio's Clutch profile in a new tab. No widget script.
+ * Used under the reviews lead on Home and About (owner: About = Home; the Figma
+ * "Reviewed on Clutch · 12 reviews" badge 372:1919 / 336:267 is not used).
+ *
+ * - (live) fixed size at every width: widget 270×45 + white backing offset 6px = 280×55.
+ * - Spacing comes from the parent via `class`.
+ */
+import { CLUTCH_PROFILE } from '../../data/reviews';
+import badge from '../../assets/images/clutch-review-us.svg';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = {
+  class?: string;
+} & Omit<HTMLAttributes<'a'>, 'class' | 'href' | 'target' | 'rel'>;
+
+// `rest` carries the parent's scope attribute, so its `class` styles reach this root.
+const { class: className, ...rest } = Astro.props;
+---
+
+<a
+  class:list={['clutch-badge', className]}
+  href={CLUTCH_PROFILE}
+  target="_blank"
+  rel="noopener"
+  aria-label="Varti Studio on Clutch"
+  {...rest}
+>
+  <img
+    src={badge.src}
+    width={badge.width}
+    height={badge.height}
+    alt="Review us on Clutch"
+    loading="lazy"
+  />
+</a>
+
+<style>
+  .clutch-badge {
+    display: block;
+    width: fit-content;
+  }
+
+  .clutch-badge img {
+    width: 280px;
+    height: 55px;
+  }
+</style>

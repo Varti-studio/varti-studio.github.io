@@ -45,7 +45,7 @@ export type Review = {
 const clutch = REVIEW_PLATFORMS.clutch.profile;
 const trustpilot = REVIEW_PLATFORMS.trustpilot.profile;
 
-export const HOME_REVIEWS: Review[] = [
+export const REVIEWS: Review[] = [
   {
     text: 'Amazing team\nI was recommended to Varti from another startup, and I can’t imagine where we’d be without them. The team is incredible. We’ve been working with them for ~4mo now, and their quality and speed is unparalleled. They iterate quickly, which gives us the opportunity to make adjustments in real time to deliver a great experience for our users. They’re also super responsive, even across timezones. I am so thankful for them!',
     author: 'Lizzie Matusov',
