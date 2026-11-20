@@ -1,0 +1,181 @@
+---
+/**
+ * One Work-process step card = one tab of `sections/ServiceProcess.astro` (block S2).
+ * Figma `Services_desktop_1` cards 407:1759 (active), 407:1729 (hover), 407:1735 … (default);
+ * mobile 407:1925 / 407:1895 … in `work_process` 407:1889.
+ *
+ * - `div role="tab"` (not `<button>`): the step title is an H3 (SEO) and a heading is not allowed
+ *   inside a button. Number → H3 (lines of the source joined with ' <br />', clean `textContent`)
+ *   → decorative arrow.
+ * - States (styles live in ServiceProcess): default = 1px `--color-grey` frame, number White 60%,
+ *   arrow ↘ White 20%; hover = white frame, arrow White 60% (Figma 02); selected = grey fill, no
+ *   frame, orange number, orange ↗ (Figma 01). Every card has a 1px white line on its left edge.
+ * - Arrows: ↘ = Figma `carbon:arrow-up` (frame 180° + vector −40° = path turned 140°, as About
+ *   best fit); ↗ = the flattened vector of the active card (Figma asset, 32 box, ↙) under the
+ *   frame's 180°.
+ */
+interface Props {
+  number: string;
+  title: string;
+  id: string;
+  panelId: string;
+  selected?: boolean;
+}
+
+const { number, title, id, panelId, selected = false } = Astro.props;
+const lines = title.split('\n');
+---
+
+<div
+  class="process-step"
+  role="tab"
+  id={id}
+  aria-controls={panelId}
+  aria-selected={selected ? 'true' : 'false'}
+  tabindex={selected ? 0 : -1}
+  data-process-tab
+>
+  <span class="process-step__number">{number}</span>
+  <h3 class="process-step__title">
+    {lines.map((line, i) => (i === 0 ? line : <Fragment> <br />{line}</Fragment>))}
+  </h3>
+  <svg class="process-step__arrow" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
+    <path
+      class="process-step__arrow-down"
+      transform="rotate(140 16 16)"
+      d="M16 4 6 14l1.41 1.41L15 7.83V28h2V7.83l7.59 7.58L26 14 16 4Z"
+      fill="currentColor"></path>
+    <path
+      class="process-step__arrow-up"
+      transform="rotate(180 16 16)"
+      d="M8.28642 25.1935L7.05385 11.1052L9.04031 10.9314L9.98225 21.6167L22.9473 6.16563L24.4794 7.45121L11.5143 22.9023L22.2009 21.9745L22.3747 23.9609L8.28642 25.1935Z"
+      fill="currentColor"></path>
+  </svg>
+</div>
+
+<style>
+  /* ======================================================================
+     Base = mobile + tablet (< 1024): Figma mobile card 156×166, fixed px. Tablet keeps it in
+     the scroller (our decision: the frozen 1024 card, 117 wide, is too narrow for the 16px
+     title floor).
+     ====================================================================== */
+  .process-step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    width: 156px;
+    min-height: 166px;
+    padding: 16px 12px 12px;
+    box-shadow: inset 0 0 0 1px var(--color-grey); /* Figma 1px inside stroke */
+    color: var(--color-white);
+    cursor: pointer;
+    scroll-snap-align: start;
+    transition:
+      background-color var(--duration) var(--ease),
+      box-shadow var(--duration) var(--ease);
+  }
+
+  /* 1px white line on the left edge (Figma `Rectangle 44` / 407:1764), every card. */
+  .process-step::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 1px;
+    background: var(--color-white);
+  }
+
+  .process-step__number {
+    font-weight: var(--fw-semibold);
+    font-size: 18px;
+    line-height: 22px; /* Figma box (line-height normal) */
+    color: var(--color-white-60);
+    transition: color var(--duration) var(--ease);
+  }
+
+  .process-step__title {
+    margin: 32px 0 12px; /* number 16–38, title at 70; ≥ 12 to the arrow (110 → 122) */
+    font-weight: var(--fw-semibold);
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  .process-step__arrow {
+    display: block;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    margin-top: auto; /* bottom slot 122–154 */
+    color: var(--color-white-20);
+    transition: color var(--duration) var(--ease);
+  }
+
+  .process-step__arrow-up {
+    display: none;
+  }
+
+  /* Hover (Figma 02): white frame, lighter arrow. */
+  @media (hover: hover) {
+    .process-step:not([aria-selected='true']):hover {
+      box-shadow: inset 0 0 0 1px var(--color-white);
+    }
+
+    .process-step:not([aria-selected='true']):hover .process-step__arrow {
+      color: var(--color-white-60);
+    }
+  }
+
+  /* Selected (Figma 01). */
+  .process-step[aria-selected='true'] {
+    background-color: var(--color-grey);
+    box-shadow: none;
+  }
+
+  .process-step[aria-selected='true'] .process-step__number,
+  .process-step[aria-selected='true'] .process-step__arrow {
+    color: var(--color-orange);
+  }
+
+  .process-step[aria-selected='true'] .process-step__arrow-down {
+    display: none;
+  }
+
+  .process-step[aria-selected='true'] .process-step__arrow-up {
+    display: inline;
+  }
+
+  /* ======================================================================
+     Desktop >= 1024 (Figma 165×198, design px): width from the 6-column grid.
+     ====================================================================== */
+  @media (min-width: 1024px) {
+    .process-step {
+      width: auto;
+      min-height: calc(198 * var(--px));
+      padding: calc(24 * var(--px)) calc(16 * var(--px)) calc(16 * var(--px));
+    }
+
+    .process-step__number {
+      font-size: calc(18 * var(--px));
+      line-height: calc(22 * var(--px));
+    }
+
+    .process-step__title {
+      margin: calc(40 * var(--px)) 0 calc(16 * var(--px)); /* number 24–46, title at 86; arrow at 150 */
+      font-size: var(--text-title-s); /* 20 / 24 */
+      line-height: var(--lh-title-s);
+    }
+
+    .process-step__arrow {
+      width: calc(32 * var(--px));
+      height: calc(32 * var(--px));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .process-step,
+    .process-step__number,
+    .process-step__arrow {
+      transition: none;
+    }
+  }
+</style>

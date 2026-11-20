@@ -1,0 +1,354 @@
+---
+/**
+ * Service page "Work process" (block S2) — H2 + intro + 6 steps as tabs + the selected step's
+ * description. Data: `workProcess` of the `services` entry (Website Design = Figma + designer
+ * notes 407:3440 / 407:3439, the other pages = live copy). Figma `Services_desktop_1` 407:1370
+ * (H2 407:1602, intro 407:1654, cards 407:1759 / 1729 / 1735 / 1747 / 1741 / 1753, line 407:1764,
+ * glow 407:1407) and mobile `work_process` 407:1889 (Pro file qwFb1FZdeyem4FdRrPxkGT).
+ *
+ * - Tabs (APG pattern): `role="tablist"` of `ui/ProcessStep.astro` (`role="tab"`, `aria-selected`,
+ *   roving tabindex) + one `role="tabpanel"` per step. Step 01 selected by default. Click selects;
+ *   ArrowLeft / ArrowRight (wrapping), Home / End move focus and select (automatic activation).
+ * - SEO: H2 "Work process" (uppercase by CSS), step titles = H3; all 6 descriptions are in the
+ *   HTML, inactive panels carry `hidden`.
+ * - Description slot: the Figma placeholders 407:1399…1403 are stale (they sit on the cards).
+ *   Owner: under the card row and centred on every breakpoint, like the mobile frame (Regular
+ *   16/20 white; desktop max 555 design px = 343 mobile scaled, our decision). Owner: the slot
+ *   keeps the height of the longest description — all panels share one grid cell, hidden ones
+ *   are `visibility: hidden` (out of the a11y tree, still in the HTML), so nothing below jumps.
+ *   No JS: every description is shown, stacked.
+ * - Card row: < 1024 a native horizontal scroller with mandatory snap, bleeding to the viewport's
+ *   right edge (mobile frame; tablet = owner, as Home industries), mobile card geometry; the
+ *   selected card scrolls into view. >= 1024: 6 columns, gap 30 (165 at 1440).
+ * - Spacing desktop (`--px`): 194 top (hero ends 696, H2 at 890), H2 40/44 → 32 → intro Light
+ *   16/24 white max 748 → 80 → cards → 32 → description; bottom 0 (the next block sets its own
+ *   top). Mobile (fixed px, 375×551): 56 / H2 26 normal → 16 → intro Light 14/18 White 80% → 40
+ *   → cards → 32 → description → 56. The Figma mobile text shows step 06 while 01 is selected
+ *   (mock-up slip).
+ * - Glows (positions from each node's `relativeTransform`, matrix applied about the SVG centre =
+ *   ellipse centre): desktop 407:1407 (`fire-service-process.svg`, ellipse 484.85×447, matrix =
+ *   rotation −138.12° with a flip, centre (1581.70, 1502.24) → 806.24 below the section top),
+ *   >= 661, `--px`, right-anchored; mobile 407:1893 (`fire-service-process-mobile.svg`, 228×196
+ *   flipped horizontally, centre (427, 628) of the 375×551 frame), < 661, runs on below the
+ *   section. Section `overflow-x: clip`; content `position: relative` so it paints above the
+ *   hero's left glow, which runs into this block.
+ */
+import ProcessStep from '../ui/ProcessStep.astro';
+import fireDesktop from '../../assets/images/fire-service-process.svg';
+import fireMobile from '../../assets/images/fire-service-process-mobile.svg';
+
+interface Step {
+  number: string;
+  title: string;
+  description: string;
+}
+
+interface Props {
+  id?: string;
+  intro: string;
+  steps: Step[];
+}
+
+const { id = 'work-process', intro, steps } = Astro.props;
+const tabId = (i: number) => `${id}-tab-${i + 1}`;
+const panelId = (i: number) => `${id}-panel-${i + 1}`;
+---
+
+<section class="process" id={id} aria-labelledby={`${id}-title`} data-reveal data-process>
+  <img class="process__glow process__glow--desktop" src={fireDesktop.src} width={fireDesktop.width} height={fireDesktop.height} alt="" aria-hidden="true" />
+  <img class="process__glow process__glow--mobile" src={fireMobile.src} width={fireMobile.width} height={fireMobile.height} alt="" aria-hidden="true" />
+
+  <div class="container process__inner">
+    <h2 class="process__title" id={`${id}-title`}>Work process</h2>
+    <p class="process__intro">{intro}</p>
+
+    <div class="process__track">
+      <div class="process__list" role="tablist" aria-label="Work process steps">
+        {
+          steps.map((step, i) => (
+            <ProcessStep
+              number={step.number}
+              title={step.title}
+              id={tabId(i)}
+              panelId={panelId(i)}
+              selected={i === 0}
+            />
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="process__panels">
+      {
+        steps.map((step, i) => (
+          <div
+            class="process__panel"
+            role="tabpanel"
+            id={panelId(i)}
+            aria-labelledby={tabId(i)}
+            tabindex="0"
+            hidden={i !== 0}
+            data-process-panel
+          >
+            <p>{step.description}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ======================================================================
+     Base = mobile (Figma work_process 407:1889, 375×551)
+     ====================================================================== */
+  .process {
+    position: relative;
+    overflow-x: clip; /* glows bleed past the viewport; not clipped vertically */
+    padding-block: 56px;
+  }
+
+  .process__glow {
+    position: absolute;
+    max-width: none;
+    pointer-events: none;
+  }
+
+  .process__glow--desktop {
+    display: none;
+  }
+
+  /* 407:1893: ellipse 228×196 flipped (matrix [-1 0; 0 1]) at (541, 530) → centre (427, 628);
+     SVG 354.783×322.783. */
+  .process__glow--mobile {
+    left: 249.609px; /* 427 - 177.391 */
+    top: 466.609px; /* 628 - 161.391 */
+    transform: scaleX(-1);
+  }
+
+  .process__inner {
+    position: relative; /* above the glows (incl. the hero's left glow) */
+    color: var(--color-white);
+  }
+
+  .process__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: var(--fw-black);
+    font-size: var(--text-display-s);
+    line-height: normal; /* Figma box 33 */
+    text-transform: uppercase;
+  }
+
+  .process__intro {
+    margin: 16px 0 0;
+    font-weight: var(--fw-light);
+    font-size: var(--text-body-m);
+    line-height: var(--lh-body-m);
+    color: var(--color-white-80);
+  }
+
+  /* Scroller: from the container's left edge to the viewport's right edge (as Home industries).
+     Margin/padding % = container content width; scroll-padding % = scrollport width. */
+  .process__track {
+    margin-top: 40px;
+    margin-inline-end: calc((100% - 100vw) / 2);
+    padding-inline-end: calc((100vw - 100%) / 2);
+    scroll-padding-inline-end: calc(100vw - 100%);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .process__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .process__list {
+    display: flex;
+    gap: 12px;
+    width: max-content;
+  }
+
+  .process__panels {
+    margin-top: 32px;
+    text-align: center;
+  }
+
+  .process__panel p {
+    margin: 0;
+    font-weight: var(--fw-regular);
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  /* One cell for every panel: the slot is as tall as the longest description (owner). */
+  :global(.js) .process__panels {
+    display: grid;
+  }
+
+  :global(.js) .process__panel {
+    grid-area: 1 / 1;
+  }
+
+  :global(.js) .process__panel[hidden] {
+    display: block;
+    visibility: hidden;
+  }
+
+  /* No JS: every description, stacked. */
+  :global(html:not(.js)) .process__panel[hidden] {
+    display: block;
+  }
+
+  :global(html:not(.js)) .process__panel + .process__panel {
+    margin-top: 20px;
+  }
+
+  @media (max-width: 359.98px) {
+    .process__title {
+      font-size: 22px; /* (live, as every section title) */
+    }
+  }
+
+  /* Large phones: keep the lines readable (our decision, as other blocks). */
+  @media (min-width: 481px) and (max-width: 660.98px) {
+    .process__intro {
+      max-width: 520px;
+    }
+
+    .process__panels {
+      max-width: 520px;
+      margin-inline: auto;
+    }
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661px (Figma Services_desktop_1, design px)
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .process {
+      padding-block: calc(194 * var(--px)) 0;
+    }
+
+    .process__glow--mobile {
+      display: none;
+    }
+
+    /* 407:1407: ellipse 484.85×447, relativeTransform [-0.7445 0.6676; 0.6676 0.7445] at
+       (1612.98, 1174) → centre (1581.70, 1502.24) = 806.24 below the section top (696);
+       SVG 756.677×718.828. */
+    .process__glow--desktop {
+      display: block;
+      right: calc(-520.039 * var(--px)); /* 1440 - (1581.70 + 378.339) */
+      top: calc(446.826 * var(--px)); /* 806.24 - 359.414 */
+      width: calc(756.677 * var(--px));
+      height: calc(718.828 * var(--px));
+      transform: matrix(-0.744524, 0.667596, 0.667596, 0.744524, 0, 0);
+    }
+
+    .process__title {
+      font-size: var(--text-display-m);
+      line-height: var(--lh-display-m); /* 40 / 44 */
+    }
+
+    .process__intro {
+      max-width: calc(748 * var(--px));
+      margin-top: var(--space-32); /* H2 890–934, intro at 966 */
+      font-size: var(--text-body-l);
+      line-height: var(--lh-body-l);
+      color: var(--color-white);
+    }
+
+    .process__track {
+      margin-top: calc(80 * var(--px)); /* intro ends 1014, cards at 1094 */
+    }
+
+    .process__panels {
+      max-width: calc(555 * var(--px));
+      margin: var(--space-32) auto 0;
+    }
+
+    .process__panel p {
+      font-size: var(--text-body-l);
+      line-height: calc(20 * var(--px));
+    }
+  }
+
+  /* Tablet: the 14px body floor needs its own line height. */
+  @media (min-width: 661px) and (max-width: 1023.98px) {
+    .process__panels {
+      max-width: 400px; /* follows the 14px floor (our decision) */
+    }
+
+    .process__panel p {
+      line-height: 20px;
+    }
+  }
+
+  /* Desktop >= 1024: all six cards in one row. */
+  @media (min-width: 1024px) {
+    .process__track {
+      margin-inline-end: 0;
+      padding-inline-end: 0;
+      overflow: visible;
+      scroll-snap-type: none;
+    }
+
+    .process__list {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: calc(30 * var(--px));
+      width: auto;
+    }
+  }
+</style>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-process]')) {
+    const tabs = [...root.querySelectorAll<HTMLElement>('[data-process-tab]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-process-panel]')];
+    const track = root.querySelector<HTMLElement>('.process__track');
+
+    const select = (index: number, focus: boolean) => {
+      tabs.forEach((tab, i) => {
+        const on = i === index;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        panels[i].hidden = !on;
+      });
+      const tab = tabs[index];
+      if (focus) tab.focus({ preventScroll: true });
+      // Scroller (< 1024): bring the selected card fully into view, horizontally only.
+      if (track && track.scrollWidth > track.clientWidth) {
+        const left = tab.offsetLeft - track.offsetLeft;
+        const right = left + tab.offsetWidth;
+        const view = track.clientWidth;
+        let target: number | null = null;
+        if (left < track.scrollLeft) target = left;
+        else if (right > track.scrollLeft + view) target = right - view;
+        if (target !== null) {
+          track.scrollTo({ left: target, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+        }
+      }
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i, false));
+      tab.addEventListener('keydown', (event) => {
+        const last = tabs.length - 1;
+        let next: number | null = null;
+        if (event.key === 'ArrowRight') next = i === last ? 0 : i + 1;
+        else if (event.key === 'ArrowLeft') next = i === 0 ? last : i - 1;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = last;
+        if (next === null) return;
+        event.preventDefault();
+        select(next, true);
+      });
+    });
+  }
+</script>

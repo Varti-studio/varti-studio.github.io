@@ -4,7 +4,8 @@
  * slugs + short names: `SERVICE_NAV` in data/services.ts. Layout from Figma `Services_desktop_1`
  * (407:1370) / mobile 407:1882, sections in the Figma order. Every section except the hero is
  * optional: no data → not rendered. Empty `<section>` anchors are replaced by their components
- * as the blocks land (S1 hero = `sections/ServiceHero.astro`, S2 …). Breadcrumbs: JSON-LD only
+ * as the blocks land (S1 hero = `sections/ServiceHero.astro`, S2 work process =
+ * `sections/ServiceProcess.astro`, S3 …). Breadcrumbs: JSON-LD only
  * (the Figma frame 407:1389 is hidden).
  *
  * Root-level route next to `[slug].astro` (blog articles): a blog slug equal to a service slug
@@ -15,6 +16,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WebPageSchema from '../components/seo/WebPageSchema.astro';
 import ServiceHero from '../components/sections/ServiceHero.astro';
+import ServiceProcess from '../components/sections/ServiceProcess.astro';
 import { SITE } from '../config/site';
 import { SERVICE_SLUGS, serviceLabel, servicePath } from '../data/services';
 import { getServiceProjects } from '../data/projects';
@@ -99,8 +101,11 @@ const faqNode = data.faq && {
       image={data.heroImage}
       imageAlt={data.heroImageAlt}
     />
-    <!-- Work process: heading, intro, 6 steps (407:1602 / 1654 / 1759 …) -->
-    {data.workProcess && <section id="work-process" />}
+    {
+      data.workProcess && (
+        <ServiceProcess id="work-process" intro={data.workProcess.intro} steps={data.workProcess.steps} />
+      )
+    }
     <!-- "We also work with tools such as …" (407:1603, 407:1604 …) -->
     {data.tools && <section id="tools" />}
     <!-- Latest projects carousel (407:1584, 407:1567 …) -->
