@@ -1,42 +1,42 @@
 ---
 /**
- * One "Our services" card (block S5, Figma 407:1790 … in `Services_desktop_1`, mobile 407:2092 …):
- * decorative icon (inline SVG, `aria-hidden`) + the service name as `<h3>`. Used by
- * `sections/ServiceList.astro`.
+ * One "Our services" card (block S5, Figma 407:1790 … in `Services_desktop_1`, mobile 407:2092 …;
+ * tile geometry = live `.ourservices-item`, owner): decorative icon (inline SVG, `aria-hidden`) +
+ * the service name as `<h3>`. Used by `sections/ServiceList.astro`.
  *
  * - Link card → `<a>`; the current service (`current`) is a `<div aria-current="page">` without a
  *   link to itself, drawn in the hover look.
- * - Line breaks as Figma: desktop after `desktopBreak` words (Figma 183-wide boxes), mobile after
- *   `mobileBreak` words (Figma mobile frame: the first word, "2D & 3D" as one). A space before every `<br />` keeps `textContent` clean.
+ * - One line break after `lineBreak` words, on every width (= the live `<br>`s, = Figma desktop).
+ *   The Figma mobile breaks ("Graphics / and Illustration") do not fit the live mobile padding.
+ *   A space before the `<br />` keeps `textContent` clean.
  * - States (owner): hover / `:focus-visible` / current → `--color-white-03`, pressed (`:active`) →
  *   `--color-white-08`; 0.3s (ours).
- * - Desktop (`--px`): 1px `--color-orbit` frame, min-height 262, content centred: icon 80 (glyph
- *   64) → 16 → name Medium 30 / 36 (Figma "normal", 2 lines = 72) White 80%, max 183. Mobile: 124 high, icon 48 (glyph 40)
- *   → 8 → name Medium 16/18 white.
+ * - Size = the live tiles (owner; measured at 375 / 661 / 768 / 900 / 1024 / 1440), height from
+ *   content, 1px `--color-orbit` frame, centred:
+ *   - desktop (`--px`): padding 47 / 40, icon 80 (glyph 64) → 16 + 3 → name Medium 30, 37 per
+ *     line, White 80% (Figma) → 262.5 × 268.9 at 1440;
+ *   - tablet 661–1023 (live scales with the viewport): padding / icon / name in `--vw-px`, the 16
+ *     under the icon in `--px` (live keeps it at the frozen 11.37);
+ *   - mobile: padding 14 / 28, icon box 48 (glyph 40) → 8 + 3 → name Medium 16, 19 per line, white
+ *     → 163.5 × 127 at 375.
+ *   The extra 3px = the live gap under its inline `<img>` (line box of the 14px body text), the
+ *   same at every width.
  */
 interface Props {
   label: string;
   href: string;
   /** prepared inline SVG markup (80×80 Figma frame, glyph inside) */
   icon: string;
-  /** words on the first desktop line */
-  desktopBreak: number;
-  /** words on the first mobile line (Figma: 1, "2D & 3D" 3) */
-  mobileBreak?: number;
+  /** words on the first line */
+  lineBreak: number;
   current?: boolean;
 }
 
-const { label, href, icon, desktopBreak, mobileBreak = 1, current = false } = Astro.props;
+const { label, href, icon, lineBreak, current = false } = Astro.props;
 
 const words = label.split(' ');
-// Segments between breaks: `d` = desktop-only, `m` = mobile-only, `both` = every width.
-const parts = words.map((word, i) => {
-  const after = i + 1;
-  if (after === words.length) return { word, br: null };
-  const d = after === desktopBreak;
-  const m = after === mobileBreak;
-  return { word, br: d && m ? 'both' : d ? 'd' : m ? 'm' : null };
-});
+const first = words.slice(0, lineBreak).join(' ');
+const rest = words.slice(lineBreak).join(' ');
 const Tag = current ? 'div' : 'a';
 ---
 
@@ -47,35 +47,28 @@ const Tag = current ? 'div' : 'a';
 >
   <span class="service-card__icon" aria-hidden="true" set:html={icon} />
   <h3 class="service-card__name">
+    {first}
     {
-      parts.map((p) => (
+      rest && (
         <>
-          {p.word}
-          {p.br ? (
-            <>
-              {' '}
-              <br class={`service-card__br service-card__br--${p.br}`} />
-            </>
-          ) : (
-            ' '
-          )}
+          {' '}
+          <br />
+          {rest}
         </>
-      ))
+      )
     }
   </h3>
 </Tag>
 
 <style>
-  /* Base = mobile (Figma 407:2092 …, 164×124) */
+  /* Base = mobile (live 163.5 × 127 at 375) */
   .service-card {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 8px;
     height: 100%;
-    min-height: 124px;
-    padding: 8px;
+    padding: 14px 28px;
     border: 1px solid var(--color-orbit);
     color: var(--color-white);
     text-align: center;
@@ -118,14 +111,10 @@ const Tag = current ? 'div' : 'a';
   }
 
   .service-card__name {
-    margin: 0;
+    margin: 11px 0 0; /* 8 + 3 (live) */
     font-weight: var(--fw-medium);
     font-size: 16px;
-    line-height: 18px;
-  }
-
-  .service-card__br--d {
-    display: none;
+    line-height: 19px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -134,12 +123,30 @@ const Tag = current ? 'div' : 'a';
     }
   }
 
-  /* >= 661px (Figma 407:1790 …, 263×262, design px) */
+  /* Tablet 661–1023: the live tile scales with the viewport (`--vw-px`). */
   @media (min-width: 661px) {
     .service-card {
-      gap: calc(16 * var(--px));
-      min-height: calc(262 * var(--px));
-      padding: calc(16 * var(--px));
+      padding: calc(47 * var(--vw-px)) calc(40 * var(--vw-px));
+    }
+
+    .service-card__icon,
+    .service-card__icon :global(svg) {
+      width: calc(80 * var(--vw-px));
+      height: calc(80 * var(--vw-px));
+    }
+
+    .service-card__name {
+      margin-top: calc(16 * var(--px) + 3px);
+      font-size: calc(30 * var(--vw-px));
+      line-height: calc(37 * var(--vw-px));
+      color: var(--color-white-80);
+    }
+  }
+
+  /* Desktop >= 1024 (`--px`; = `--vw-px` here, written for the fluid rule). */
+  @media (min-width: 1024px) {
+    .service-card {
+      padding: calc(47 * var(--px)) calc(40 * var(--px));
     }
 
     .service-card__icon,
@@ -149,18 +156,8 @@ const Tag = current ? 'div' : 'a';
     }
 
     .service-card__name {
-      max-width: calc(183 * var(--px));
       font-size: calc(30 * var(--px));
-      line-height: calc(36 * var(--px)); /* Figma "normal": 2 lines = 72 */
-      color: var(--color-white-80);
-    }
-
-    .service-card__br--d {
-      display: inline;
-    }
-
-    .service-card__br--m {
-      display: none;
+      line-height: calc(37 * var(--px));
     }
   }
 </style>

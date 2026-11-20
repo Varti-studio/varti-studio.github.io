@@ -13,10 +13,10 @@
  *   the mobile frame's Web App "graphic-design" icon is not used). The inner `#181818` strokes are
  *   Figma's inside-stroke trick (they thin the white shapes on the dark card) and stay.
  * - Desktop (`--px`): 180 top (reviews end 3922 → title 4102), H2 40/44 → 32 → lead Light 16/24
- *   white max 748 → 80 → 4 columns (263, gap 30; rows 262, gap 30); 0 bottom (expertise keeps its
- *   own 180). Tablet: the columns follow the container (live keeps 4 columns, ours).
- * - Mobile (375): 56 top, H2 26 / normal (22 at <=359) → 16 → lead Light 14/18 white → 48 → 2 × 164
- *   columns, gaps 15 / 16 → 56. Glows: `fire` 407:2087 + 407:2089 (same 305×165 ellipse, the
+ *   white max 748 → 80 → 4 columns (263, gap 30; live tiles 268.9 high, rows 30 apart); 0 bottom (expertise
+ *   keeps its own 180). Tablet: 4 columns (live), tiles and gaps scale with `--vw-px` (live).
+ * - Mobile (375): 56 top, H2 26 / normal (22 at <=359) → 16 → lead Light 14/18 white → 48 → 2 columns
+ *   (live tiles 163.5 × 127, gaps 16 / 16) → 56. Glows: `fire` 407:2087 + 407:2089 (same 305×165 ellipse, the
  *   `fire-about-mobile.svg` export, twice as in Figma) at (−236, −65) / (−225, −62), < 661, run
  *   into the reviews block above (section `overflow-x: clip` only).
  */
@@ -50,8 +50,8 @@ function icon(slug: ServiceSlug): string {
   return prepare(raw, `svc-${slug}`);
 }
 
-/** Words on the first desktop line (Figma 183-wide text boxes; UX Expertise 160). */
-const DESKTOP_BREAK: Record<ServiceSlug, number> = {
+/** Words on the first line (live `<br>`s = Figma desktop 183-wide boxes; UX Expertise 160). */
+const LINE_BREAK: Record<ServiceSlug, number> = {
   'website-design-services': 1,
   'mobile-application-design': 2,
   'web-application-design': 2,
@@ -95,8 +95,7 @@ const titleId = `${id}-title`;
               label={s.label}
               href={s.href}
               icon={icon(s.slug!)}
-              desktopBreak={DESKTOP_BREAK[s.slug!]}
-              mobileBreak={s.slug === '2d-3d-animation' ? 3 : 1}
+              lineBreak={LINE_BREAK[s.slug!]}
               current={s.slug === current}
             />
           </li>
@@ -164,7 +163,7 @@ const titleId = `${id}-title`;
   .services__list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px 15px;
+    gap: 16px; /* live (Figma 15 / 16) */
     margin: 48px 0 0;
     padding: 0;
     list-style: none;
@@ -209,8 +208,14 @@ const titleId = `${id}-title`;
 
     .services__list {
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: calc(30 * var(--px));
+      gap: calc(30 * var(--vw-px)); /* live: scales with the viewport on tablet */
       margin-top: calc(80 * var(--px)); /* lead ends 4226, cards 4306 */
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .services__list {
+      gap: calc(30 * var(--px));
     }
   }
 </style>
