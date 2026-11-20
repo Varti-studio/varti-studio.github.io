@@ -23,12 +23,12 @@
  *   (live `focusOnSelect`). Keyboard focus on a card selects it (our decision). Swipe / drag
  *   moves one step (our decision; mobile has no arrows in Figma).
  * - "View all" (`Button/Primary/Border`) → `viewAllHref` (Home /projects, owner; live goes to
- *   Behance). `service`: mobile only (the desktop frame has none).
+ *   Behance). `service`: also on desktop (live site, owner; the Figma frame has none).
  * - `variant`:
  *   `home` — 100 / 100 design px, View all under the title, cards 54 above its bottom;
  *   `service` — 180 above (block rhythm) / 0 below (the next block sets its own 180), selected
- *   cover 74 below the title top (= Home), title row 74 high (a 2-line title runs on left of the
- *   selected cover, where the small ones start 216 lower), spot 53 above the title.
+ *   cover 74 below the title top (= Home), whatever the title height, View all 38 under
+ *   the title (left of the small covers, which start 216 lower), spot 53 above the title.
  * - Glows (decorative): mobile `fire` (339:1989 / 407:1966, same geometry) < 661px; desktop/tablet
  *   `fire` (Home 336:142 / service 407:1562, same ellipse) >= 661px, behind the title.
  */
@@ -304,19 +304,22 @@ const initial = count + Math.min(Math.max(initialProp, 0), count - 1);
       top: calc(-8.914 * var(--px));
     }
 
-    /* Title row 74 high: the selected cover starts 74 below the title top (Figma 2114 → 2188);
-       a 2-line title (100) runs on beside it, the small covers start 216 lower. */
+    /* Selected cover 74 below the title top (Figma 2114 → 2188) whatever the title height: the
+       stage starts in the title row and spans the title + View all rows; the trailing 1fr row takes
+       its height, so the title / button rows keep their own sizes. View all (live site, owner; the
+       Figma frame has none) sits 38 under the title as on Home, left of the small covers. */
     .projects--service .projects__inner {
-      grid-template-rows: calc(74 * var(--px)) auto;
-    }
-
-    .projects--service .projects__all {
-      display: none; /* mobile only (the desktop frame has none) */
+      grid-template-rows: auto auto 1fr;
     }
 
     .projects--service .projects__stage {
-      grid-area: 2 / 1 / auto / -1;
-      margin-top: 0;
+      grid-area: 1 / 1 / 4 / -1;
+      margin-top: calc(74 * var(--px));
+    }
+
+    .projects--service .projects__nav {
+      position: relative;
+      z-index: 1; /* above the stage box */
     }
   }
 
