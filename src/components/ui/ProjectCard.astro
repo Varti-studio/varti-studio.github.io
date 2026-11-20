@@ -10,8 +10,9 @@
  *   service pages the collection `coverAlt`).
  * - Selected = `data-selected` on the <li> (server renders the initial one; ProjectsCarousel's
  *   script moves it). Selected: full size, no overlay, `Shadow/Project`.
- * - Unselected: Figma `dark_bg` overlay (80% black + background blur 2 / mobile 1) over the
- *   colour cover — no separate black & white images.
+ * - Unselected: Figma `dark_bg` overlay (80% black) over the colour cover — no separate black &
+ *   white images. Figma's background blur (2 / mobile 1) is not used (owner): `backdrop-filter`
+ *   inside the moving track left a bright undimmed fringe along the card edges.
  * - Size, overlay and shadow animate together with the track (0.3s, live slick `speed`).
  * - `clone`: loop copy (ProjectsCarousel renders one set before and one after the real cards).
  *   Hidden from assistive tech and the tab order, no H3 and an empty alt, so the HTML keeps
@@ -180,7 +181,6 @@ const gridExternal = grid?.external ?? false;
   .project--carousel {
     --size: 130px;
     --size-selected: 204px;
-    --blur: 1px;
 
     flex: none;
     width: var(--size);
@@ -212,14 +212,12 @@ const gridExternal = grid?.external ?? false;
     object-fit: cover;
   }
 
-  /* Figma `dark_bg`: rgba(24,24,24,.8) + background blur. */
+  /* Figma `dark_bg`: rgba(24,24,24,.8); no background blur (owner, see the header). */
   .project--carousel .project__link::after {
     content: '';
     position: absolute;
     inset: 0;
     background-color: var(--color-overlay);
-    -webkit-backdrop-filter: blur(var(--blur));
-    backdrop-filter: blur(var(--blur));
     transition: opacity var(--duration) ease;
   }
 
@@ -246,7 +244,6 @@ const gridExternal = grid?.external ?? false;
     .project--carousel {
       --size: calc(264 * var(--px));
       --size-selected: calc(480 * var(--px));
-      --blur: calc(2 * var(--px));
     }
   }
 

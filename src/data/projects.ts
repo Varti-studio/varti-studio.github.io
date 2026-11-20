@@ -128,7 +128,7 @@ export async function getServiceCarousel(
       alt: p.data.coverAlt,
       href: projectHref(p),
       external: isExternalProject(p),
-      cover: p.data.cover,
+      cover: p.data.carouselCover ?? p.data.cover,
     })),
   };
 }
