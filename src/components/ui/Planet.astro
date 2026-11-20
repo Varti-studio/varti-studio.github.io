@@ -15,6 +15,8 @@
  * The photo is above the fold: `loading="eager"` + `fetchpriority="high"`. A first `<source>`
  * with a 1×1 data URI covers the widths where the planet is hidden, so phones do not download
  * the photo despite `eager` (our decision).
+ * No `decoding="async"`: with the data-URI `<source>` Chrome decodes the photo but never paints
+ * it (reproduced in headless Chrome, block S1).
  */
 import type { HTMLAttributes } from 'astro/types';
 import { getImage } from 'astro:assets';
@@ -54,7 +56,6 @@ const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
         alt=""
         loading="eager"
         fetchpriority="high"
-        decoding="async"
       />
     </picture>
   </div>
