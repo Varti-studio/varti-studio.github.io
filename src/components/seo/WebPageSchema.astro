@@ -19,11 +19,13 @@ export interface Props {
   path: string;
   /** Home first, this page last. */
   breadcrumbs: ReadonlyArray<Crumb>;
-  /** Optional `mainEntity` of the page node (e.g. an ItemList on a CollectionPage). */
+  /** Optional `mainEntity` of the page node (e.g. an ItemList on a CollectionPage, or an `@id` ref). */
   mainEntity?: Record<string, unknown>;
+  /** Extra nodes appended to the same `@graph` (e.g. Service, FAQPage on service pages). */
+  extraNodes?: ReadonlyArray<Record<string, unknown>>;
 }
 
-const { type = 'WebPage', title, description, path, breadcrumbs, mainEntity } = Astro.props;
+const { type = 'WebPage', title, description, path, breadcrumbs, mainEntity, extraNodes = [] } = Astro.props;
 
 const toUrl = (p: string) => (p === '/' ? SITE.url : `${SITE.url}${p}`);
 const url = toUrl(path);
@@ -63,6 +65,7 @@ const schema = {
         item: toUrl(c.path),
       })),
     },
+    ...extraNodes,
   ],
 };
 ---

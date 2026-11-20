@@ -1,0 +1,130 @@
+---
+/**
+ * Service pages — ONE template for the 8 services (block S0). Data: `content/services/<slug>.md`;
+ * slugs + short names: `SERVICE_NAV` in data/services.ts. Layout from Figma `Services_desktop_1`
+ * (407:1370) / mobile 407:1882, sections in the Figma order. Every section except the hero is
+ * optional: no data → not rendered. Empty `<section>` anchors are replaced by their components
+ * as the blocks land (S1 …). Breadcrumbs: JSON-LD only (the Figma frame 407:1389 is hidden).
+ *
+ * Root-level route next to `[slug].astro` (blog articles): a blog slug equal to a service slug
+ * fails the build here.
+ */
+import type { GetStaticPaths } from 'astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WebPageSchema from '../components/seo/WebPageSchema.astro';
+import Button from '../components/ui/Button.astro';
+import { SITE } from '../config/site';
+import { SERVICE_SLUGS, serviceLabel, servicePath } from '../data/services';
+import { getServiceProjects } from '../data/projects';
+
+export const getStaticPaths = (async () => {
+  const services = await getCollection('services');
+  const ids = new Set(services.map((s) => s.id));
+  const missing = SERVICE_SLUGS.filter((slug) => !ids.has(slug));
+  if (missing.length) {
+    throw new Error(`content/services: no file for ${missing.map((s) => `"${s}"`).join(', ')}`);
+  }
+  const clash = (await getCollection('blog')).filter((p) => ids.has(p.id));
+  if (clash.length) {
+    throw new Error(
+      `Root URL collision: blog post(s) ${clash.map((p) => `"${p.id}"`).join(', ')} use a service page slug`,
+    );
+  }
+  return services.map((service) => ({ params: { service: service.id }, props: { service } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  service: CollectionEntry<'services'>;
+}
+
+const { data } = Astro.props.service;
+const path = servicePath(data.slug);
+const url = `${SITE.url}${path}`;
+const label = serviceLabel(data.slug);
+
+// Owner's SEO rule: title ≲ 60, description 140–160 characters.
+if (data.seoTitle.length > 60) {
+  console.warn(`[SEO] ${path}: seoTitle is ${data.seoTitle.length} characters (max 60).`);
+}
+if (data.seoDescription.length < 140 || data.seoDescription.length > 160) {
+  console.warn(`[SEO] ${path}: seoDescription is ${data.seoDescription.length} characters (140–160).`);
+}
+
+// Projects carousel: only with a heading and at least one matching project.
+const projects = data.projectsTitle ? await getServiceProjects(data.projectsService) : [];
+
+const serviceNode = {
+  '@type': 'Service',
+  '@id': `${url}#service`,
+  name: label,
+  serviceType: label,
+  description: data.seoDescription,
+  url,
+  provider: { '@id': SITE.schemaIds.organization },
+  areaServed: { '@type': 'Place', name: 'Worldwide' },
+};
+const faqNode = data.faq && {
+  '@type': 'FAQPage',
+  '@id': `${url}#faq`,
+  url,
+  isPartOf: { '@id': `${url}#webpage` },
+  mainEntity: data.faq.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: { '@type': 'Answer', text: f.answer },
+  })),
+};
+---
+
+<BaseLayout title={data.seoTitle} description={data.seoDescription}>
+  <WebPageSchema
+    slot="head"
+    title={data.seoTitle}
+    description={data.seoDescription}
+    path={path}
+    breadcrumbs={[
+      { name: 'Home', path: '/' },
+      { name: label, path },
+    ]}
+    mainEntity={{ '@id': serviceNode['@id'] }}
+    extraNodes={faqNode ? [serviceNode, faqNode] : [serviceNode]}
+  />
+  <main class="service">
+    <!-- Hero (Figma 407:1405 / 1404 / 1406 / 1371). TEMPORARY markup — styled in its own block. -->
+    <section id="hero">
+      <h1>{data.title}</h1>
+      <p>{data.heroText}</p>
+      <Button href="/contacts" data-contact-modal>Contact us</Button>
+      {
+        data.heroImage && data.heroImageAlt && (
+          <Image
+            src={data.heroImage}
+            alt={data.heroImageAlt}
+            width={600}
+            height={600}
+            loading="eager"
+            fetchpriority="high"
+          />
+        )
+      }
+    </section>
+    <!-- Work process: heading, intro, 6 steps (407:1602 / 1654 / 1759 …) -->
+    {data.workProcess && <section id="work-process" />}
+    <!-- "We also work with tools such as …" (407:1603, 407:1604 …) -->
+    {data.tools && <section id="tools" />}
+    <!-- Latest projects carousel (407:1584, 407:1567 …) -->
+    {projects.length > 0 && <section id="projects" />}
+    <!-- Technology stack (407:1585, 407:1655 …) -->
+    {data.techStack && <section id="tech-stack" />}
+    <!-- Our customers love what we do — shared with Home / About (407:1601 …) -->
+    <section id="reviews"></section>
+    <!-- Our services — the 8 service cards, same on every page (407:1787) -->
+    <section id="services"></section>
+    <!-- Our expertise (407:1765 / 1766, 407:1767 …) -->
+    {data.expertise && <section id="expertise" />}
+    <!-- FAQ (407:1408 / 1409) -->
+    {data.faq && <section id="faq" />}
+  </main>
+</BaseLayout>

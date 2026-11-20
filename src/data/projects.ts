@@ -12,6 +12,7 @@
  */
 import type { ImageMetadata } from 'astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
+import type { Service } from './taxonomy';
 import healhub from '../assets/images/projects/healhub.jpg';
 import happyNewYear from '../assets/images/projects/happy-new-year.jpg';
 import neobank from '../assets/images/projects/neobank.jpg';
@@ -72,6 +73,13 @@ export async function getProjects(): Promise<Project[]> {
   });
   return projects;
 }
+
+/**
+ * Service page projects carousel: the projects tagged with `service` (taxonomy value), in display
+ * order; no service = all projects (White Label, owner).
+ */
+export const getServiceProjects = async (service?: Service): Promise<Project[]> =>
+  (await getProjects()).filter((p) => !service || p.data.services.includes(service));
 
 /** Projects with a case-study page of their own (`/projects/<slug>`). */
 export const getCaseStudies = async () => (await getProjects()).filter((p) => p.data.hasCaseStudy);
