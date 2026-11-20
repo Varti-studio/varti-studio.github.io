@@ -14,6 +14,11 @@ export const SITE = {
   email: 'info@varti-studio.com',
   location: 'Ukraine',
   addressCountry: 'UA',
+  /** Organization `contactPoint` (owner). */
+  contactPoint: {
+    contactType: 'sales',
+    availableLanguage: ['English', 'Ukrainian'],
+  },
   /** JSON-LD node ids, shared across pages so the entities link up. */
   schemaIds: {
     organization: 'https://varti-studio.com/#organization',

@@ -12,7 +12,17 @@
  *   live while typing. Error = red centred text under the field (owner screenshot), `aria-invalid`
  *   + `aria-describedby`. A failed submit focuses the first invalid field.
  * - Submit: TODO — service (`PUBLIC_FORM_ENDPOINT`) and the "Thanks" state are not decided yet.
- *   A valid submit only dispatches `contact-form:valid` (bubbles, `detail` = FormData).
+ *   A valid submit dispatches `contact-form:valid` (bubbles, `detail` = FormData without the
+ *   honeypot) and pushes the GTM event `{ event: 'form_submit', form_location }` to `dataLayer`
+ *   (move it after a successful send once the service is wired).
+ * - Honeypot: a visually hidden `botcheck` field (off screen, `aria-hidden`, `tabindex=-1`).
+ *   Filled → the submit is dropped silently (no event, no GTM push).
+ * - Props: `formLocation` (GTM parameter: `contact_modal`, `contacts_page`, …);
+ *   `theme` `light` (pop-up, white background) | `dark` (Contacts page, Figma `Master/Text_field`
+ *   439:1575…1577: #181818 field, white 0.6 stroke, White 20% / 60% labels, white text);
+ *   `layout` `modal` (pop-up: 480 wide, centred orange SEND) | `page` (Contacts: 555 wide, boxes
+ *   40 / mobile 44 apart, 16px text on mobile, white `primary-border` SEND 176 left-aligned, full
+ *   width on mobile — Figma 439:1574 / 439:1614).
  * - `id` prefixes every field id, so two forms can live on one page.
  * - Slot `after`: extra controls under SEND (the pop-up's "Back to the site").
  */
@@ -21,10 +31,23 @@ import Button from './Button.astro';
 type Props = {
   id?: string;
   class?: string;
+  /** GTM `form_location` parameter. */
+  formLocation: string;
+  theme?: 'light' | 'dark';
+  layout?: 'modal' | 'page';
   [attr: `data-${string}`]: unknown; // incl. the parent's scope attribute, so `class` styles apply
 };
 
-const { id = 'contact-form', class: className, ...rest } = Astro.props;
+const {
+  id = 'contact-form',
+  class: className,
+  formLocation,
+  theme = 'light',
+  layout = 'modal',
+  ...rest
+} = Astro.props;
+
+const trapId = `${id}-botcheck`;
 
 const fields = [
   {
@@ -51,7 +74,14 @@ const fields = [
 ] as const;
 ---
 
-<form id={id} class:list={['contact-form', className]} novalidate data-contact-form {...rest}>
+<form
+  id={id}
+  class:list={['contact-form', `contact-form--${theme}`, `contact-form--${layout}`, className]}
+  novalidate
+  data-contact-form
+  data-form-location={formLocation}
+  {...rest}
+>
   <div class="contact-form__fields">
     {
       fields.map((f) => {
@@ -83,7 +113,19 @@ const fields = [
     }
   </div>
 
-  <Button class="contact-form__submit" variant="accent-border" type="submit">Send</Button>
+  <!-- Honeypot: invisible to people, bots fill it in. -->
+  <div class="contact-form__trap" aria-hidden="true">
+    <label for={trapId}>Leave this field empty</label>
+    <input id={trapId} name="botcheck" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <Button
+    class="contact-form__submit"
+    variant={layout === 'page' ? 'primary-border' : 'accent-border'}
+    type="submit"
+  >
+    Send
+  </Button>
   <slot name="after" />
 </form>
 
@@ -93,6 +135,8 @@ const fields = [
   const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   type Control = HTMLInputElement | HTMLTextAreaElement;
+
+  const TRAP = 'botcheck';
 
   const initForm = (form: HTMLFormElement) => {
     const controls = [...form.querySelectorAll<Control>('.field__control')];
@@ -146,6 +190,9 @@ const fields = [
 
     form.addEventListener('submit', (event) => {
       event.preventDefault();
+      // Honeypot filled → a bot: drop silently.
+      const trap = form.elements.namedItem(TRAP) as HTMLInputElement | null;
+      if (trap?.value) return;
       controls.forEach((c) => touched.add(c));
       const invalid = controls.filter((c) => !render(c));
       if (invalid.length) {
@@ -153,10 +200,15 @@ const fields = [
         return;
       }
       // TODO: send to PUBLIC_FORM_ENDPOINT and show the "Thanks for your application" state
-      // (service and design pending).
-      form.dispatchEvent(
-        new CustomEvent('contact-form:valid', { bubbles: true, detail: new FormData(form) }),
-      );
+      // (service and design pending); push the GTM event after a successful send then.
+      const data = new FormData(form);
+      data.delete(TRAP);
+      const w = window as Window & { dataLayer?: unknown[] };
+      (w.dataLayer = w.dataLayer || []).push({
+        event: 'form_submit',
+        form_location: form.dataset.formLocation,
+      });
+      form.dispatchEvent(new CustomEvent('contact-form:valid', { bubbles: true, detail: data }));
     });
 
     // Native reset (e.g. after a future successful send): clear states once values are reset.
@@ -181,6 +233,7 @@ const fields = [
    * Single-line wrapper = 16 label zone + 48 field + error zone; wrappers 4 apart.
    */
   .contact-form {
+    position: relative; /* holds the off-screen honeypot */
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -306,6 +359,60 @@ const fields = [
     margin-top: calc(32 * var(--px));
   }
 
+  /* Honeypot: off screen (not `display: none`, which some bots skip). */
+  .contact-form__trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  /* ---------- Theme: dark (Contacts page, Figma Master/Text_field 439:1575…1577) ---------- */
+  .contact-form--dark .field__control {
+    background-color: var(--color-black);
+    box-shadow: inset 0 0 0 0.6px var(--color-white);
+    color: var(--color-white);
+  }
+
+  .contact-form--dark .field__control:-webkit-autofill {
+    -webkit-text-fill-color: var(--color-white);
+    box-shadow:
+      inset 0 0 0 0.6px var(--color-white),
+      inset 0 0 0 100vmax var(--color-black);
+  }
+
+  .contact-form--dark .field__label {
+    color: var(--color-white-60);
+  }
+
+  :global(.js) .contact-form--dark .field:not(.is-filled):not(:focus-within) .field__label {
+    color: var(--color-white-20);
+  }
+
+  :global(.js) .contact-form--dark .field:has(.field__control:autofill) .field__label {
+    color: var(--color-white-60);
+  }
+
+  :global(.js) .contact-form--dark .field:has(.field__control:-webkit-autofill) .field__label {
+    color: var(--color-white-60);
+  }
+
+  /* ---------- Layout: page (Contacts, Figma 439:1557): 555 wide, boxes 40 apart ---------- */
+  .contact-form--page {
+    align-items: flex-start;
+    width: min(calc(555 * var(--px)), 100%);
+    margin-inline: 0;
+  }
+
+  .contact-form--page .contact-form__fields {
+    gap: calc(8 * var(--px)); /* 16 error zone + 8 + 16 label zone = 40 between boxes */
+  }
+
+  .contact-form--page .contact-form__submit {
+    width: calc(176 * var(--px)); /* Figma 439:1574 */
+  }
+
   /* ---------- Mobile (Figma 375 frame, fixed px) ---------- */
   @media (max-width: 660.98px) {
     /* Figma wrappers: Name 72, Email 76 → error zones 8 / 12. */
@@ -341,6 +448,36 @@ const fields = [
     .contact-form__submit {
       width: 100%;
       margin-top: 24px;
+    }
+
+    /* Page layout (Figma 439:1610): 16 error zone + 12 + 16 = 44 between boxes, 16px text,
+       textarea 128, SEND 32 below, full width. */
+    .contact-form--page .contact-form__fields {
+      gap: 12px;
+    }
+
+    .contact-form--page .field:not(.field--multiline),
+    .contact-form--page .field:not(.field--multiline).has-error {
+      --err-zone: 16px;
+    }
+
+    .contact-form--page .field--multiline {
+      --box-h: 128px;
+      --label-y: calc(var(--zone) + var(--inset) + 0.6 * var(--text-body-l));
+    }
+
+    .contact-form--page .field__control {
+      font-size: var(--text-body-l);
+      line-height: normal;
+    }
+
+    :global(.js) .contact-form--page .field:not(.is-filled):not(:focus-within) .field__label {
+      font-size: var(--text-body-l);
+    }
+
+    .contact-form--page .contact-form__submit {
+      width: 100%;
+      margin-top: 32px;
     }
   }
 </style>

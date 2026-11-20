@@ -1,22 +1,11 @@
 ---
 /**
- * Organization JSON-LD (home page). `sameAs` = the studio profiles from data/socials.ts
- * (same list as the footer icons).
- * TODO: add `logo` once a raster logo >= 112×112 exists.
+ * Organization JSON-LD (home page). Node = `organizationNode()` (data/organization.ts, shared
+ * with the Contacts page graph): `sameAs` = the footer profiles, `contactPoint` = sales email.
  */
-import { SITE } from '../../config/site';
-import { SOCIALS } from '../../data/socials';
+import { organizationNode } from '../../data/organization';
 
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  '@id': SITE.schemaIds.organization,
-  name: SITE.name,
-  url: SITE.url,
-  email: SITE.email,
-  address: { '@type': 'PostalAddress', addressCountry: SITE.addressCountry },
-  sameAs: SOCIALS.map((s) => s.url),
-};
+const schema = { '@context': 'https://schema.org', ...organizationNode() };
 ---
 
 <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />

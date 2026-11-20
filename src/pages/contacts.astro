@@ -1,8 +1,33 @@
 ---
-import PlaceholderLayout from '../layouts/PlaceholderLayout.astro';
+/**
+ * Contacts page (Figma `Contacts_desktop` 439:1557 / `Contacts_mobile` 439:1610).
+ * Compact footer (bottom row only), no Contact pop-up — the form is on the page.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WebPageSchema from '../components/seo/WebPageSchema.astro';
+import ContactsMain from '../components/sections/ContactsMain.astro';
+import { organizationNode } from '../data/organization';
+
+const PATH = '/contacts';
+const TITLE = 'Contact Varti Studio — Start Your Design Project';
+const DESCRIPTION =
+  'Have an idea for a website, app, or brand? Tell us about your project and the Varti Studio team will get back to you shortly, or email info@varti-studio.com.';
 ---
 
-<PlaceholderLayout
-  title="Contacts - Varti Studio"
-  h1="Let’s create"
-/>
+<BaseLayout title={TITLE} description={DESCRIPTION} footer="compact" contactModal={false}>
+  <WebPageSchema
+    slot="head"
+    type="ContactPage"
+    title={TITLE}
+    description={DESCRIPTION}
+    path={PATH}
+    breadcrumbs={[
+      { name: 'Home', path: '/' },
+      { name: 'Contacts', path: PATH },
+    ]}
+    extraNodes={[organizationNode()]}
+  />
+  <main>
+    <ContactsMain />
+  </main>
+</BaseLayout>

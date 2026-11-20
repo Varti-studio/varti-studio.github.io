@@ -1,0 +1,388 @@
+---
+/**
+ * Contacts page main block (Figma `Contacts_desktop` 439:1557 / `Contacts_mobile` 439:1610).
+ *
+ * - H1 "Let’s create" (the page's only H1; uppercase by CSS), Encode Black 50 / 26, centred —
+ *   the Projects H1 geometry (top 200 / 112 incl. the header).
+ * - Form block: H2 "Have an idea?" + lead (Figma copy) + the shared `ui/ContactForm`
+ *   (`theme="dark"`, `layout="page"`, GTM `form_location: contacts_page`).
+ * - Contacts block: H2 "Contacts" (email `mailto:` + country from `config/site.ts`) and H2 "Social"
+ *   (`CONTACTS_SOCIALS` from `data/socials.ts`: the 7 mockup profiles, new tab).
+ * - DOM order = form first, contacts second (the mobile order); >= 661 the form moves to the right
+ *   column with CSS grid (our decision).
+ * - On this page the Contact pop-up is not rendered (BaseLayout `contactModal={false}`): any
+ *   `[data-contact-modal]` trigger or link to /contacts (header "Contacts", Services items without
+ *   a page) smooth-scrolls to the form instead and focuses its H2 (our decision). Without JS they
+ *   navigate as usual. Reduced motion → instant (global `scroll-behavior`).
+ * - Glows (decorative): desktop 439:1572 (`fire-about-left.svg`) + 439:1573
+ *   (`fire-service-hero.svg`), >= 661, design px; mobile 439:1611 (`fire-service-hero-mobile.svg`),
+ *   < 661. Identical to those exports (compared without ids).
+ */
+import ContactForm from '../ui/ContactForm.astro';
+import SocialIcon from '../ui/SocialIcon.astro';
+import { SITE } from '../../config/site';
+import { CONTACTS_SOCIALS } from '../../data/socials';
+
+import fireLeft from '../../assets/images/fire-about-left.svg';
+import fireRight from '../../assets/images/fire-service-hero.svg';
+import fireMobile from '../../assets/images/fire-service-hero-mobile.svg';
+---
+
+<section class="contacts">
+  <div class="contacts__fx" aria-hidden="true">
+    <img class="contacts__glow contacts__glow--left" src={fireLeft.src} width={fireLeft.width} height={fireLeft.height} alt="" />
+    <img class="contacts__glow contacts__glow--right" src={fireRight.src} width={fireRight.width} height={fireRight.height} alt="" />
+    <img class="contacts__glow contacts__glow--mobile" src={fireMobile.src} width={fireMobile.width} height={fireMobile.height} alt="" />
+  </div>
+
+  <div class="container contacts__inner">
+    <h1 class="contacts__title">Let’s create</h1>
+
+    <div class="contacts__grid">
+      <div class="contacts__form" id="contact-form" data-contacts-form>
+        <h2 class="contacts__heading contacts__heading--form" tabindex="-1" data-contacts-form-title>
+          Have an idea?
+        </h2>
+        <p class="contacts__lead">
+          Our services are aimed to realize our mission: to make your business better with visual
+          solutions.
+        </p>
+        <ContactForm
+          id="contacts-form"
+          class="contacts__contact-form"
+          theme="dark"
+          layout="page"
+          formLocation="contacts_page"
+        />
+      </div>
+
+      <div class="contacts__info">
+        <h2 class="contacts__heading">Contacts</h2>
+        <ul class="contacts__details" role="list">
+          <li><a class="contacts__link" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          <li>{SITE.location}</li>
+        </ul>
+
+        <h2 class="contacts__heading contacts__heading--social">Social</h2>
+        <ul class="contacts__socials" role="list">
+          {
+            CONTACTS_SOCIALS.map((s) => (
+              <li>
+                <a
+                  class="contacts__social"
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={`${SITE.name} on ${s.name}`}
+                >
+                  <SocialIcon id={s.id} class="contacts__social-icon" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // The form is on this page: "Contact us" triggers and links to /contacts scroll to it instead of
+  // opening the pop-up / reloading the page.
+  const block = document.querySelector<HTMLElement>('[data-contacts-form]');
+  const title = document.querySelector<HTMLElement>('[data-contacts-form-title]');
+
+  if (block && title) {
+    const isContactsLink = (el: Element) => {
+      if (el.matches('[data-contact-modal]')) return true;
+      if (!(el instanceof HTMLAnchorElement)) return false;
+      const url = new URL(el.href, location.href);
+      return url.origin === location.origin && url.pathname.replace(/\/$/, '') === '/contacts' && !url.hash;
+    };
+
+    document.addEventListener('click', (event) => {
+      const target = (event.target as Element | null)?.closest?.('a, [data-contact-modal]');
+      if (!target || !isContactsLink(target)) return;
+      if (event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (target.getAttribute('target') === '_blank') return;
+      event.preventDefault();
+      // `scroll-behavior: smooth` on <html> (off under reduced motion, reset.css).
+      block.scrollIntoView({ block: 'start' });
+      title.focus({ preventScroll: true });
+    });
+  }
+</script>
+
+<style>
+  /* ======================================================================
+     Base = mobile (Figma Contacts_mobile 439:1610, fixed px)
+     ====================================================================== */
+  .contacts {
+    position: relative;
+    overflow-x: clip; /* glows run past the viewport edges */
+    padding-top: 112px; /* H1 top, header included */
+    padding-bottom: 56px; /* icons bottom → footer (Figma 312 → 368) */
+  }
+
+  .contacts__fx {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .contacts__glow {
+    position: absolute;
+    max-width: none;
+    height: auto;
+  }
+
+  .contacts__glow--left,
+  .contacts__glow--right {
+    display: none;
+  }
+
+  /* 439:1611: ellipse 233.77×175.71, Figma matrix (167.33° + slight skew) as 407:1884 →
+     centre (-54.56, 135.50); the matrix is applied about the SVG centre (= the ellipse centre). */
+  .contacts__glow--mobile {
+    left: -225.555px; /* -54.56 - 170.995 */
+    top: -6.462px; /* 135.5 - 141.962 */
+    width: 341.989px;
+    transform: matrix(-0.975635, -0.219402, 0.26644, -0.963852, 0, 0);
+  }
+
+  .contacts__inner {
+    position: relative; /* above the glows */
+  }
+
+  .contacts__title {
+    font-family: var(--font-display);
+    font-weight: var(--fw-black);
+    font-size: var(--text-display-s);
+    line-height: normal; /* Figma box 33 / 63 */
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .contacts__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 40px; /* H1 box bottom 145 → "Have an idea?" 185 */
+  }
+
+  .contacts__form {
+    scroll-margin-top: calc(var(--header-h) + 24px);
+  }
+
+  .contacts__heading {
+    font-size: var(--text-body-l);
+    line-height: var(--lh-contact); /* 16 / 22 */
+    font-weight: var(--fw-regular);
+    color: var(--color-white-60);
+  }
+
+  .contacts__heading:focus {
+    outline: none; /* focused programmatically after the scroll only */
+  }
+
+  .contacts__heading--form {
+    font-size: var(--text-title-s); /* 20 */
+    line-height: 18px; /* Figma */
+    font-weight: var(--fw-semibold);
+    color: var(--color-white);
+  }
+
+  .contacts__lead {
+    margin-top: 12px;
+    font-size: var(--text-body-m);
+    line-height: var(--lh-body-m); /* 14 / 18 */
+    font-weight: var(--fw-light);
+    color: var(--color-white-80);
+  }
+
+  .contacts__form :global(.contacts__contact-form) {
+    margin-top: 40px; /* lead bottom 251 → Name wrapper 291 (box 307) */
+  }
+
+  .contacts__info {
+    margin-top: 112px; /* SEND bottom 691 → "Contacts" 803 */
+  }
+
+  .contacts__details {
+    display: grid;
+    gap: 8px; /* pitch 30 */
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-contact);
+    line-height: var(--lh-contact); /* 20 / 22 */
+    color: var(--color-white);
+  }
+
+  .contacts__heading--social {
+    margin-top: 40px;
+  }
+
+  .contacts__socials {
+    display: grid;
+    grid-template-columns: repeat(5, 32px);
+    gap: 24px 32px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .contacts__social {
+    display: block;
+    width: 32px;
+    height: 32px;
+  }
+
+  .contacts__social-icon {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Hover (as the footer, our decision). */
+  .contacts__link,
+  .contacts__social {
+    color: var(--color-white);
+    transition: color var(--duration);
+  }
+
+  .contacts__link:hover,
+  .contacts__social:hover {
+    color: var(--color-orange);
+  }
+
+  /* Large phones: keep the lead readable (our decision, as other blocks). */
+  @media (min-width: 481px) and (max-width: 660.98px) {
+    .contacts__lead {
+      max-width: 520px;
+    }
+  }
+
+  @media (max-width: 359.98px) {
+    .contacts__title {
+      font-size: 22px; /* (live, as other H1s) */
+    }
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661px (Figma 1440 frame, design px)
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .contacts {
+      padding-top: calc(200 * var(--px));
+      padding-bottom: calc(88 * var(--px)); /* SEND bottom 855 → footer row 943 */
+    }
+
+    .contacts__glow--mobile {
+      display: none;
+    }
+
+    /* 439:1572: ellipse 541×446, rotation 166° → centre (6.484, 480.186) (= About 372:1842);
+       SVG 812.828×717.828 incl. the blur bleed. */
+    .contacts__glow--left {
+      display: block;
+      left: calc(-399.93 * var(--px)); /* 6.484 - 406.414 */
+      top: calc(121.272 * var(--px)); /* 480.186 - 358.914 */
+      width: calc(812.828 * var(--px));
+      rotate: -166deg;
+    }
+
+    /* 439:1573: ellipse 186×188 at (1299, 217), blur bleed 135.914 → SVG 457.828×459.828 at
+       (1163.086, 81.086); right-anchored. */
+    .contacts__glow--right {
+      display: block;
+      top: calc(81.086 * var(--px));
+      right: calc(-180.914 * var(--px));
+      width: calc(457.828 * var(--px));
+    }
+
+    .contacts__title {
+      font-size: var(--text-display-l);
+    }
+
+    /* Columns at 343 (H1 box bottom 263 → 80). Form = right column, 555 wide, right edge =
+       container edge; contacts = left column, 98 in from the container edge (x 248). */
+    /* Left column sized by its content (email / icon row), the form takes the rest up to 555:
+       on narrow tablets the form shrinks, never the contacts (our decision). */
+    .contacts__grid {
+      grid-template-columns: max-content minmax(0, calc(555 * var(--px)));
+      justify-content: space-between;
+      column-gap: calc(48 * var(--px)); /* minimum (our decision; Figma 175 at 1440) */
+      margin-top: calc(80 * var(--px));
+    }
+
+    .contacts__form {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .contacts__info {
+      grid-column: 1;
+      grid-row: 1;
+      margin-top: 0;
+    }
+
+    .contacts__heading,
+    .contacts__heading--form {
+      font-size: var(--text-title-m); /* SemiBold 24 / 24 */
+      line-height: 1;
+      font-weight: var(--fw-semibold);
+      color: var(--color-white);
+    }
+
+    .contacts__lead {
+      margin-top: calc(24 * var(--px));
+      font-size: var(--text-body-l);
+      line-height: var(--lh-body-l); /* 16 / 24 */
+      color: var(--color-white);
+    }
+
+    .contacts__form :global(.contacts__contact-form) {
+      margin-top: calc(24 * var(--px)); /* lead bottom 439 → Name wrapper 463 */
+    }
+
+    /* Email 391, Ukraine 423: Light 20, 24 line boxes 8 apart. */
+    .contacts__details {
+      gap: calc(8 * var(--px));
+      margin-top: calc(24 * var(--px));
+      font-size: var(--text-contact);
+      line-height: calc(24 * var(--px));
+      font-weight: var(--fw-light);
+    }
+
+    .contacts__heading--social {
+      margin-top: calc(68 * var(--px)); /* Ukraine bottom 447 → "Social" 515 */
+    }
+
+    .contacts__socials {
+      grid-template-columns: repeat(5, calc(32 * var(--px)));
+      gap: calc(32 * var(--px));
+      margin-top: calc(24 * var(--px)); /* "Social" bottom 539 → icons 563 */
+    }
+
+    .contacts__social {
+      width: calc(32 * var(--px));
+      height: calc(32 * var(--px));
+    }
+  }
+
+  /* Left column 98 in from the container edge (Figma x 248) where it fits; at 661–768 the frozen
+     1024 sizes leave no room for it (our decision). */
+  @media (min-width: 769px) {
+    .contacts__info {
+      padding-left: calc(98 * var(--px));
+    }
+  }
+
+  /* Tablet: the 24 line box follows the 16px contact floor (tokens). */
+  @media (min-width: 661px) and (max-width: 1023.98px) {
+    .contacts__details {
+      line-height: var(--lh-contact);
+    }
+  }
+</style>

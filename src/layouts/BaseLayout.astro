@@ -1,8 +1,10 @@
 ---
 /**
  * Base HTML document: <head> (SEO, GTM, fonts, favicon, global styles) + global Header + page slot
- * + global Footer.
+ * + global Footer + Contact us pop-up.
  * Every page renders through this layout.
+ * - `footer`: `full` (default) | `compact` (bottom row only — Contacts page).
+ * - `contactModal`: `false` drops the pop-up (Contacts page: the form is on the page itself).
  */
 import SEO, { type Props as SEOProps } from '../components/seo/SEO.astro';
 import GTM from '../components/seo/GTM.astro';
@@ -19,9 +21,12 @@ import '../styles/reset.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
 
-export type Props = SEOProps;
+export type Props = SEOProps & {
+  footer?: 'full' | 'compact';
+  contactModal?: boolean;
+};
 
-const seo = Astro.props;
+const { footer = 'full', contactModal = true, ...seo } = Astro.props;
 ---
 
 <!doctype html>
@@ -45,8 +50,8 @@ const seo = Astro.props;
     <GTM part="body" />
     <Header />
     <slot />
-    <Footer />
-    <ContactModal />
+    <Footer variant={footer} />
+    {contactModal && <ContactModal />}
     <script>
       // Scroll reveal (see global.css): reveal each block once when its top enters the lower
       // 90% of the viewport. Reduced motion / no IntersectionObserver → reveal everything.

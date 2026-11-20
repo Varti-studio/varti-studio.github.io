@@ -1,0 +1,37 @@
+---
+/**
+ * Social platform icon (32×32 inline SVG, `currentColor`, decorative). Shared by the footer and
+ * the Contacts page; the link around it carries the accessible name.
+ */
+import IconBehance from '../../assets/images/social/behance.svg';
+import IconDribbble from '../../assets/images/social/dribbble.svg';
+import IconLinkedin from '../../assets/images/social/linkedin.svg';
+import IconX from '../../assets/images/social/x.svg';
+import IconTrustpilot from '../../assets/images/social/trustpilot.svg';
+import IconClutch from '../../assets/images/social/clutch.svg';
+import IconUi8 from '../../assets/images/social/ui8.svg';
+import IconWebflow from '../../assets/images/social/webflow.svg';
+import type { SocialId } from '../../data/socials';
+
+type Props = {
+  id: SocialId;
+  class?: string;
+  [attr: `data-${string}`]: unknown; // incl. the parent's scope attribute, so `class` styles apply
+};
+
+const ICONS: Record<SocialId, typeof IconBehance> = {
+  behance: IconBehance,
+  dribbble: IconDribbble,
+  linkedin: IconLinkedin,
+  x: IconX,
+  trustpilot: IconTrustpilot,
+  clutch: IconClutch,
+  ui8: IconUi8,
+  webflow: IconWebflow,
+};
+
+const { id, class: className, ...rest } = Astro.props;
+const Icon = ICONS[id];
+---
+
+<Icon class={className} aria-hidden="true" focusable="false" {...rest} />
