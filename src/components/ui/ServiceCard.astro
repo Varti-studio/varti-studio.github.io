@@ -1,0 +1,166 @@
+---
+/**
+ * One "Our services" card (block S5, Figma 407:1790 … in `Services_desktop_1`, mobile 407:2092 …):
+ * decorative icon (inline SVG, `aria-hidden`) + the service name as `<h3>`. Used by
+ * `sections/ServiceList.astro`.
+ *
+ * - Link card → `<a>`; the current service (`current`) is a `<div aria-current="page">` without a
+ *   link to itself, drawn in the hover look.
+ * - Line breaks as Figma: desktop after `desktopBreak` words (Figma 183-wide boxes), mobile after
+ *   `mobileBreak` words (Figma mobile frame: the first word, "2D & 3D" as one). A space before every `<br />` keeps `textContent` clean.
+ * - States (owner): hover / `:focus-visible` / current → `--color-white-03`, pressed (`:active`) →
+ *   `--color-white-08`; 0.3s (ours).
+ * - Desktop (`--px`): 1px `--color-orbit` frame, min-height 262, content centred: icon 80 (glyph
+ *   64) → 16 → name Medium 30 / 36 (Figma "normal", 2 lines = 72) White 80%, max 183. Mobile: 124 high, icon 48 (glyph 40)
+ *   → 8 → name Medium 16/18 white.
+ */
+interface Props {
+  label: string;
+  href: string;
+  /** prepared inline SVG markup (80×80 Figma frame, glyph inside) */
+  icon: string;
+  /** words on the first desktop line */
+  desktopBreak: number;
+  /** words on the first mobile line (Figma: 1, "2D & 3D" 3) */
+  mobileBreak?: number;
+  current?: boolean;
+}
+
+const { label, href, icon, desktopBreak, mobileBreak = 1, current = false } = Astro.props;
+
+const words = label.split(' ');
+// Segments between breaks: `d` = desktop-only, `m` = mobile-only, `both` = every width.
+const parts = words.map((word, i) => {
+  const after = i + 1;
+  if (after === words.length) return { word, br: null };
+  const d = after === desktopBreak;
+  const m = after === mobileBreak;
+  return { word, br: d && m ? 'both' : d ? 'd' : m ? 'm' : null };
+});
+const Tag = current ? 'div' : 'a';
+---
+
+<Tag
+  class="service-card"
+  href={current ? undefined : href}
+  aria-current={current ? 'page' : undefined}
+>
+  <span class="service-card__icon" aria-hidden="true" set:html={icon} />
+  <h3 class="service-card__name">
+    {
+      parts.map((p) => (
+        <>
+          {p.word}
+          {p.br ? (
+            <>
+              {' '}
+              <br class={`service-card__br service-card__br--${p.br}`} />
+            </>
+          ) : (
+            ' '
+          )}
+        </>
+      ))
+    }
+  </h3>
+</Tag>
+
+<style>
+  /* Base = mobile (Figma 407:2092 …, 164×124) */
+  .service-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 100%;
+    min-height: 124px;
+    padding: 8px;
+    border: 1px solid var(--color-orbit);
+    color: var(--color-white);
+    text-align: center;
+    text-decoration: none;
+    transition: background-color var(--duration) var(--ease);
+  }
+
+  .service-card[aria-current='page'] {
+    background-color: var(--color-white-03);
+  }
+
+  @media (hover: hover) {
+    a.service-card:hover {
+      background-color: var(--color-white-03);
+    }
+  }
+
+  a.service-card:focus-visible {
+    background-color: var(--color-white-03);
+  }
+
+  a.service-card:active {
+    background-color: var(--color-white-08);
+  }
+
+  /* Box 48, glyph 40: the 80 Figma frame (glyph 64) drawn at 50, centred in the 48 box. */
+  .service-card__icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    flex: none;
+  }
+
+  .service-card__icon :global(svg) {
+    display: block;
+    width: 50px;
+    height: 50px;
+    max-width: none;
+  }
+
+  .service-card__name {
+    margin: 0;
+    font-weight: var(--fw-medium);
+    font-size: 16px;
+    line-height: 18px;
+  }
+
+  .service-card__br--d {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .service-card {
+      transition: none;
+    }
+  }
+
+  /* >= 661px (Figma 407:1790 …, 263×262, design px) */
+  @media (min-width: 661px) {
+    .service-card {
+      gap: calc(16 * var(--px));
+      min-height: calc(262 * var(--px));
+      padding: calc(16 * var(--px));
+    }
+
+    .service-card__icon,
+    .service-card__icon :global(svg) {
+      width: calc(80 * var(--px));
+      height: calc(80 * var(--px));
+    }
+
+    .service-card__name {
+      max-width: calc(183 * var(--px));
+      font-size: calc(30 * var(--px));
+      line-height: calc(36 * var(--px)); /* Figma "normal": 2 lines = 72 */
+      color: var(--color-white-80);
+    }
+
+    .service-card__br--d {
+      display: inline;
+    }
+
+    .service-card__br--m {
+      display: none;
+    }
+  }
+</style>

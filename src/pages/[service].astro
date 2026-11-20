@@ -7,7 +7,9 @@
  * as the blocks land (S1 hero = `sections/ServiceHero.astro`, S2 work process =
  * `sections/ServiceProcess.astro`, S3 tools = `sections/ServiceTools.astro` + tech stack =
  * `sections/ServiceTechStack.astro`, S4 projects = the shared `sections/ProjectsCarousel.astro` +
- * reviews = the shared `sections/Reviews.astro`, both `variant="service"`, S5 …). Breadcrumbs: JSON-LD only
+ * reviews = the shared `sections/Reviews.astro`, both `variant="service"`, S5 our services =
+ * `sections/ServiceList.astro` + expertise = `sections/ServiceExpertise.astro` (shared
+ * `FeatureColumns.astro`), FAQ …). Breadcrumbs: JSON-LD only
  * (the Figma frame 407:1389 is hidden).
  *
  * Root-level route next to `[slug].astro` (blog articles): a blog slug equal to a service slug
@@ -23,6 +25,8 @@ import ServiceTools from '../components/sections/ServiceTools.astro';
 import ServiceTechStack from '../components/sections/ServiceTechStack.astro';
 import ProjectsCarousel from '../components/sections/ProjectsCarousel.astro';
 import Reviews from '../components/sections/Reviews.astro';
+import ServiceList from '../components/sections/ServiceList.astro';
+import ServiceExpertise from '../components/sections/ServiceExpertise.astro';
 import { SITE } from '../config/site';
 import { SERVICE_SLUGS, serviceLabel, servicePath } from '../data/services';
 import { HOME_PROJECTS_INITIAL, getServiceCarousel } from '../data/projects';
@@ -134,10 +138,12 @@ const faqNode = data.faq && {
     }
     {data.techStack && <ServiceTechStack id="tech-stack" items={data.techStack} />}
     <Reviews id="reviews" variant="service" />
-    <!-- Our services — the 8 service cards, same on every page (407:1787) -->
-    <section id="services"></section>
-    <!-- Our expertise (407:1765 / 1766, 407:1767 …) -->
-    {data.expertise && <section id="expertise" />}
+    <ServiceList id="services" current={data.slug} />
+    {
+      data.expertise && (
+        <ServiceExpertise id="expertise" lead={data.expertise.text} items={data.expertise.items} />
+      )
+    }
     <!-- FAQ (407:1408 / 1409) -->
     {data.faq && <section id="faq" />}
   </main>

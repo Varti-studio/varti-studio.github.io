@@ -1,0 +1,216 @@
+---
+/**
+ * Service pages "Our services" (block S5, Figma `Services_desktop_1` 407:1370: `Group 32` 407:1787;
+ * mobile `our_services` 407:2086). The same 8 cards on every service page.
+ *
+ * - H2 "Our services" (uppercase by CSS) + lead `<p>` (Figma copy, single use → inline) + one `<ul>`
+ *   of `ui/ServiceCard.astro`. Items = the header / footer "Services" list (`NAV_SERVICES` in
+ *   data/navigation.ts) — only the 8 entries with a page; order and labels from there (= Figma).
+ * - The current service (`current` = its slug) has no link to itself: `aria-current="page"`,
+ *   hover look (owner).
+ * - Icons = Figma desktop glyphs (`assets/images/services/icons/<slug>.svg`, 80×80 frames, glyph
+ *   64 at 8,8 as in Figma; ids dropped / prefixed, `currentColor`). The same file on mobile (owner:
+ *   the mobile frame's Web App "graphic-design" icon is not used). The inner `#181818` strokes are
+ *   Figma's inside-stroke trick (they thin the white shapes on the dark card) and stay.
+ * - Desktop (`--px`): 180 top (reviews end 3922 → title 4102), H2 40/44 → 32 → lead Light 16/24
+ *   white max 748 → 80 → 4 columns (263, gap 30; rows 262, gap 30); 0 bottom (expertise keeps its
+ *   own 180). Tablet: the columns follow the container (live keeps 4 columns, ours).
+ * - Mobile (375): 56 top, H2 26 / normal (22 at <=359) → 16 → lead Light 14/18 white → 48 → 2 × 164
+ *   columns, gaps 15 / 16 → 56. Glows: `fire` 407:2087 + 407:2089 (same 305×165 ellipse, the
+ *   `fire-about-mobile.svg` export, twice as in Figma) at (−236, −65) / (−225, −62), < 661, run
+ *   into the reviews block above (section `overflow-x: clip` only).
+ */
+import ServiceCard from '../ui/ServiceCard.astro';
+import { NAV_SERVICES } from '../../data/navigation';
+import type { ServiceSlug } from '../../data/services';
+import fire from '../../assets/images/fire-about-mobile.svg';
+
+const RAW = import.meta.glob<string>('../../assets/images/services/icons/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+
+/** Drop unreferenced ids, prefix referenced ones (`url(#…)`, `href="#…"`), mark decorative. */
+function prepare(raw: string, prefix: string): string {
+  const refs = new Set(
+    [...raw.matchAll(/url\(#([^)]+)\)|href="#([^"]+)"/g)].map((m) => m[1] ?? m[2]),
+  );
+  return raw
+    .replace(/\s+id="([^"]*)"/g, (_, id: string) => (refs.has(id) ? ` id="${prefix}-${id}"` : ''))
+    .replace(/url\(#([^)]+)\)/g, (_, id: string) => `url(#${prefix}-${id})`)
+    .replace(/href="#([^"]+)"/g, (_, id: string) => `href="#${prefix}-${id}"`)
+    .replace('<svg ', '<svg focusable="false" ')
+    .trim();
+}
+
+function icon(slug: ServiceSlug): string {
+  const raw = RAW[`../../assets/images/services/icons/${slug}.svg`];
+  if (!raw) throw new Error(`ServiceList: no icon assets/images/services/icons/${slug}.svg`);
+  return prepare(raw, `svc-${slug}`);
+}
+
+/** Words on the first desktop line (Figma 183-wide text boxes; UX Expertise 160). */
+const DESKTOP_BREAK: Record<ServiceSlug, number> = {
+  'website-design-services': 1,
+  'mobile-application-design': 2,
+  'web-application-design': 2,
+  'branding-and-identity': 2,
+  'graphics-and-illustration': 2,
+  'user-experience-expertise': 1,
+  '2d-3d-animation': 3,
+  'white-label': 1,
+};
+
+interface Props {
+  id?: string;
+  /** slug of the page's own service (no link, `aria-current="page"`) */
+  current?: ServiceSlug;
+}
+
+const { id = 'services', current } = Astro.props;
+const items = NAV_SERVICES.filter((s) => s.hasPage && s.slug);
+const titleId = `${id}-title`;
+---
+
+<section class="services" id={id} aria-labelledby={titleId} data-reveal>
+  <div class="services__fx" aria-hidden="true">
+    <img class="services__fire services__fire--1" src={fire.src} width={fire.width} height={fire.height} alt="" />
+    <img class="services__fire services__fire--2" src={fire.src} width={fire.width} height={fire.height} alt="" />
+  </div>
+
+  <div class="container services__inner">
+    <h2 class="services__title" id={titleId}>Our services</h2>
+    <p class="services__lead">
+      Varti Studio is a digital design company with experience in a variety of industries. We use
+      our expertise to bring your ideas to life. Below are services that our team is ready to
+      implement.
+    </p>
+
+    <ul class="services__list">
+      {
+        items.map((s) => (
+          <li>
+            <ServiceCard
+              label={s.label}
+              href={s.href}
+              icon={icon(s.slug!)}
+              desktopBreak={DESKTOP_BREAK[s.slug!]}
+              mobileBreak={s.slug === '2d-3d-animation' ? 3 : 1}
+              current={s.slug === current}
+            />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* ======================================================================
+     Base = mobile (Figma our_services 407:2086, 375×825)
+     ====================================================================== */
+  .services {
+    position: relative;
+    overflow-x: clip; /* the glows bleed past the viewport */
+    padding-block: 56px;
+  }
+
+  .services__fx {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  /* SVG 459.853×319.853 = the 305×165 ellipse + 77.427 blur bleed. */
+  .services__fire {
+    position: absolute;
+    width: 459.853px;
+    height: 319.853px;
+    max-width: none;
+  }
+
+  .services__fire--1 {
+    left: -313.427px; /* -236 - 77.427 */
+    top: -142.427px; /* -65 - 77.427 */
+  }
+
+  .services__fire--2 {
+    left: -302.427px; /* -225 - 77.427 */
+    top: -139.427px; /* -62 - 77.427 */
+  }
+
+  .services__inner {
+    position: relative; /* above the glows */
+    color: var(--color-white);
+  }
+
+  .services__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: var(--fw-black);
+    font-size: var(--text-display-s);
+    line-height: normal; /* Figma */
+    text-transform: uppercase;
+  }
+
+  .services__lead {
+    margin: 16px 0 0;
+    font-weight: var(--fw-light);
+    font-size: var(--text-body-m);
+    line-height: var(--lh-body-m);
+  }
+
+  .services__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 15px;
+    margin: 48px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (max-width: 359.98px) {
+    .services__title {
+      font-size: 22px;
+    }
+  }
+
+  /* Large phones 481–660: keep the lead readable (ours, as the other service blocks). */
+  @media (min-width: 481px) and (max-width: 660.98px) {
+    .services__lead {
+      max-width: 520px;
+    }
+  }
+
+  /* ======================================================================
+     >= 661px (Figma Group 32 407:1787, 1140×758, design px)
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .services {
+      padding-block: calc(180 * var(--px)) 0;
+    }
+
+    .services__fx {
+      display: none;
+    }
+
+    .services__title {
+      font-size: var(--text-display-m);
+      line-height: calc(44 * var(--px));
+    }
+
+    .services__lead {
+      max-width: calc(748 * var(--px));
+      margin-top: calc(32 * var(--px)); /* title 4102–4146, lead 4178 */
+      font-size: var(--text-body-l);
+      line-height: var(--lh-body-l);
+    }
+
+    .services__list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: calc(30 * var(--px));
+      margin-top: calc(80 * var(--px)); /* lead ends 4226, cards 4306 */
+    }
+  }
+</style>

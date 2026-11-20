@@ -2,16 +2,18 @@
  * Site navigation — the single source for the header and the footer menus.
  * Labels / order as on the live site; `sub` = the header sub-label (header only).
  */
-import { SERVICE_NAV, servicePath } from './services';
+import { SERVICE_NAV, servicePath, type ServiceSlug } from './services';
 
 export interface NavLink {
   label: string;
   href: string;
 }
 
-/** Service menu link; `hasPage: false` = no page yet (links to /contacts, never marked current). */
+/** Service menu link; `hasPage: false` = no page yet (links to /contacts, never marked current).
+ *  `slug` = the service page (only with `hasPage`; service cards key their icons by it). */
 export interface NavServiceLink extends NavLink {
   hasPage: boolean;
+  slug?: ServiceSlug;
 }
 
 /** "Services" dropdown (header + footer): the 8 service pages (`SERVICE_NAV` in data/services.ts,
@@ -22,7 +24,7 @@ export interface NavServiceLink extends NavLink {
 const SERVICES_WITHOUT_PAGE: ReadonlyArray<string> = ['Webflow', 'AI Visual Content', 'AI Engineering'];
 
 export const NAV_SERVICES: ReadonlyArray<NavServiceLink> = [
-  ...SERVICE_NAV.map((s) => ({ label: s.label, href: servicePath(s.slug), hasPage: true })),
+  ...SERVICE_NAV.map((s) => ({ label: s.label, href: servicePath(s.slug), hasPage: true, slug: s.slug })),
   ...SERVICES_WITHOUT_PAGE.map((label) => ({ label, href: '/contacts', hasPage: false })),
 ];
 
