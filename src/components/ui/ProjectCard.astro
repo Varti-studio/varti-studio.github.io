@@ -311,9 +311,10 @@ const gridExternal = grid?.external ?? false;
     scale: -1 1;
   }
 
-  /* Active card: pointer hover, keyboard focus, touch press (owner). */
+  /* Active card: pointer hover, keyboard focus, touch press (owner). Grid only — the carousel
+     cards have no hover (owner: the zoomed cover stuck out of the dimming overlay). */
   @media (hover: hover) {
-    .project__link:hover .project__cover {
+    .project--grid .project__link:hover .project__cover {
       filter: grayscale(0);
       scale: 1.03;
     }
@@ -327,8 +328,8 @@ const gridExternal = grid?.external ?? false;
     }
   }
 
-  .project__link:focus-visible .project__cover,
-  .project__link:active .project__cover {
+  .project--grid .project__link:focus-visible .project__cover,
+  .project--grid .project__link:active .project__cover {
     filter: grayscale(0);
     scale: 1.03;
   }
