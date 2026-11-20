@@ -1,0 +1,281 @@
+---
+/**
+ * FAQ accordion (block S6, Figma `Services_desktop_1` 407:1370: H2 407:1408, list 407:1409;
+ * answers = designer note 407:3441; mobile `FAQ` 407:2187). Reusable: any page passes `items`
+ * and builds its `FAQPage` JSON-LD from the SAME array with `faqPageNode()` (`data/faq.ts`).
+ *
+ * - SEO: H2 "FAQ" (uppercase by CSS); each question = `<h3>` inside `<summary>`; every answer is
+ *   in the HTML (closed `<details>` too). Native `<details>` / `<summary>`: the first one is open
+ *   by default, several can be open at once (no `name`). −/+ = Figma `icon/32/minus` / `plus`
+ *   (`assets/images/faq/*.svg`, inlined `?raw`, decorative); minus while open.
+ * - Smooth expansion (progressive enhancement, script below): a summary click animates the answer
+ *   height (Web Animations, 0.3s ease-in-out, ours); a click during the animation reverses it.
+ *   No JS / `prefers-reduced-motion: reduce` → the native instant toggle.
+ * - States: open row `--color-white-08` (Figma); hover / keyboard focus on a closed row
+ *   `--color-white-03` (owner); fill 0.3s (ours); global focus outline kept.
+ * - Desktop (`--px`): 180 top (expertise ends 5478 → title 5658), H2 Encode Black 40 / normal
+ *   centred → 80 → items 24 apart; row padding 24 / 32, question SemiBold 24 / 32, icon 32;
+ *   open: question → 32 → answer Light 18 / 24 max 812 → 32 (192 for 3 lines; Figma answer x 34 =
+ *   slip → 32); 120 bottom (list ends 6188, footer 6308). Tablet: frozen 1024, answer floor 14 / 20.
+ * - Mobile (fixed px): 56 / 56, H2 26 (22 at <=359) → 40 → items 0 apart; row padding 24 / 16,
+ *   question 18 / 20, icon 24 centred to the question (Figma open row 4px higher = slip), 16 gap;
+ *   open: question → 20 → answer Light 14 / 18 → 24.
+ * - No glows in either frame.
+ */
+import type { FaqItem } from '../../data/faq';
+import plus from '../../assets/images/faq/plus.svg?raw';
+import minus from '../../assets/images/faq/minus.svg?raw';
+
+interface Props {
+  id?: string;
+  title?: string;
+  items: ReadonlyArray<FaqItem>;
+}
+
+const { id = 'faq', title = 'FAQ', items } = Astro.props;
+const titleId = `${id}-title`;
+
+/** Figma export → decorative inline icon (no ids, no inline style, sized by CSS). */
+const icon = (raw: string, cls: string) =>
+  raw
+    .replace(/\s+id="[^"]*"/g, '')
+    .replace(/\s+(?:style|preserveAspectRatio|overflow)="[^"]*"/g, '')
+    .replace('<svg ', `<svg class="faq__icon ${cls}" aria-hidden="true" focusable="false" `)
+    .trim();
+const plusIcon = icon(plus, 'faq__icon--plus');
+const minusIcon = icon(minus, 'faq__icon--minus');
+---
+
+<section class="faq" id={id} aria-labelledby={titleId} data-reveal>
+  <div class="container">
+    <h2 class="faq__title" id={titleId}>{title}</h2>
+
+    <div class="faq__list" data-faq>
+      {
+        items.map((item, i) => (
+          <details class="faq__item" open={i === 0}>
+            <summary class="faq__summary">
+              <h3 class="faq__question">{item.question}</h3>
+              <Fragment set:html={plusIcon} />
+              <Fragment set:html={minusIcon} />
+            </summary>
+            <div class="faq__body">
+              <div class="faq__inner">
+                <p class="faq__answer">{item.answer}</p>
+              </div>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  const DURATION = 300; // --duration (live 0.3s)
+  const EASING = 'ease-in-out'; // --ease
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const running = new WeakMap<HTMLDetailsElement, Animation>();
+
+  function toggle(details: HTMLDetailsElement, body: HTMLElement) {
+    const current = running.get(details);
+    const from = body.getBoundingClientRect().height;
+    const opening = !details.open || details.classList.contains('is-closing');
+    current?.cancel();
+
+    details.classList.toggle('is-closing', !opening);
+    details.open = true;
+    body.classList.add('is-animating');
+    const to = opening ? body.scrollHeight : 0;
+    const start = current ? from : opening ? 0 : from;
+
+    const animation = body.animate([{ height: `${start}px` }, { height: `${to}px` }], {
+      duration: DURATION,
+      easing: EASING,
+    });
+    running.set(details, animation);
+    animation.onfinish = () => {
+      running.delete(details);
+      body.classList.remove('is-animating');
+      if (!opening) {
+        details.open = false;
+        details.classList.remove('is-closing');
+      }
+    };
+  }
+
+  for (const list of document.querySelectorAll<HTMLElement>('[data-faq]')) {
+    for (const details of list.querySelectorAll<HTMLDetailsElement>('details')) {
+      const summary = details.querySelector('summary');
+      const body = details.querySelector<HTMLElement>('.faq__body');
+      if (!summary || !body) continue;
+      summary.addEventListener('click', (event) => {
+        if (reduce.matches) return; // native instant toggle
+        event.preventDefault();
+        toggle(details, body);
+      });
+    }
+  }
+</script>
+
+<style>
+  /* ======================================================================
+     Base = mobile (Figma 407:2187, fixed px)
+     ====================================================================== */
+  .faq {
+    padding-block: 56px;
+    color: var(--color-white);
+  }
+
+  .faq__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: var(--fw-black);
+    font-size: var(--text-display-s); /* 26 */
+    line-height: normal; /* Figma */
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .faq__list {
+    display: flex;
+    flex-direction: column;
+    margin-top: 40px; /* title 56–89, list 129 */
+  }
+
+  .faq__item {
+    transition: background-color var(--duration) var(--ease);
+  }
+
+  .faq__item[open]:not(.is-closing) {
+    background-color: var(--color-white-08);
+  }
+
+  @media (hover: hover) {
+    .faq__item:is(:not([open]), .is-closing):hover {
+      background-color: var(--color-white-03); /* owner */
+    }
+  }
+
+  .faq__item:is(:not([open]), .is-closing):has(> .faq__summary:focus-visible) {
+    background-color: var(--color-white-03);
+  }
+
+  .faq__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px 16px;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .faq__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__question {
+    margin: 0;
+    font-weight: var(--fw-semibold);
+    font-size: 18px;
+    line-height: 20px;
+  }
+
+  .faq__summary :global(.faq__icon) {
+    display: block;
+    flex: none;
+    width: 24px;
+    height: 24px;
+  }
+
+  .faq__item:is(:not([open]), .is-closing) .faq__summary :global(.faq__icon--minus),
+  .faq__item[open]:not(.is-closing) .faq__summary :global(.faq__icon--plus) {
+    display: none;
+  }
+
+  /* Animated box: no padding of its own, so its height can reach 0 (the spacing lives in
+     `.faq__inner`). */
+  .faq__body {
+    display: flow-root; /* the answer's negative margin stays inside */
+  }
+
+  .faq__inner {
+    padding: 0 16px 24px;
+  }
+
+  .faq__body.is-animating {
+    overflow: hidden;
+  }
+
+  .faq__answer {
+    margin: -4px 0 0; /* question → answer 20 (summary keeps its 24 bottom padding) */
+    font-weight: var(--fw-light);
+    font-size: var(--text-body-m); /* 14 / 18 */
+    line-height: var(--lh-body-m);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq__item {
+      transition: none;
+    }
+  }
+
+  /* <= 359: smaller H2, as every section title (live `.title-3`). */
+  @media (max-width: 359.98px) {
+    .faq__title {
+      font-size: 22px;
+    }
+  }
+
+  /* Large phones 481–660: keep the lines readable (our decision). */
+  @media (min-width: 481px) and (max-width: 660.98px) {
+    .faq__answer {
+      max-width: 520px;
+    }
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661px (design px)
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .faq {
+      padding-block: calc(180 * var(--px)) calc(120 * var(--px));
+    }
+
+    .faq__title {
+      font-size: var(--text-display-m); /* 40 */
+    }
+
+    .faq__list {
+      gap: var(--space-24);
+      margin-top: calc(80 * var(--px)); /* title 5658–5708, list 5788 */
+    }
+
+    .faq__summary {
+      gap: var(--space-32);
+      padding: var(--space-24) var(--space-32);
+    }
+
+    .faq__question {
+      font-size: var(--text-title-m); /* 24 / 32 */
+      line-height: var(--lh-question);
+    }
+
+    .faq__summary :global(.faq__icon) {
+      width: calc(32 * var(--px));
+      height: calc(32 * var(--px));
+    }
+
+    .faq__inner {
+      padding: calc(8 * var(--px)) var(--space-32) var(--space-32); /* question → answer 32 */
+    }
+
+    .faq__answer {
+      max-width: calc(812 * var(--px));
+      margin-top: 0;
+      font-size: var(--text-body-lead); /* 18 / 24 */
+      line-height: var(--lh-body-lead);
+    }
+  }
+</style>

@@ -106,6 +106,9 @@
   --lh-title-s: calc(24 * var(--px));
   --text-title-m: calc(24 * var(--px)); /* card title, SemiBold (post card, About best fit) */
   --lh-title-m: calc(28 * var(--px));
+  --lh-question: calc(32 * var(--px)); /* FAQ question, SemiBold 24 / 32 (Figma 407:1411) */
+  --text-body-lead: calc(18 * var(--px)); /* FAQ answer, Light 18 / 24 (Figma 407:1413) */
+  --lh-body-lead: calc(24 * var(--px));
   --text-eyebrow: calc(12 * var(--px));
   --lh-eyebrow: calc(20 * var(--px));
   --ls-eyebrow: calc(2 * var(--px));
@@ -188,6 +191,8 @@
     --lh-title-s: 20px;
     --text-body-xl: 16px;
     --lh-body-xl: 21px;
+    --text-body-lead: 14px;
+    --lh-body-lead: 20px;
     --text-contact: 16px;
     --lh-contact: 20px;
     --text-menu-item: 16px;

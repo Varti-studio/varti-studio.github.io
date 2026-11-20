@@ -9,7 +9,8 @@
  * `sections/ServiceTechStack.astro`, S4 projects = the shared `sections/ProjectsCarousel.astro` +
  * reviews = the shared `sections/Reviews.astro`, both `variant="service"`, S5 our services =
  * `sections/ServiceList.astro` + expertise = `sections/ServiceExpertise.astro` (shared
- * `FeatureColumns.astro`), FAQ …). Breadcrumbs: JSON-LD only
+ * `FeatureColumns.astro`), S6 FAQ = `sections/Faq.astro` (visible Q&A and the `FAQPage` node from the
+ * same `faq` array, `faqPageNode()` in data/faq.ts). Breadcrumbs: JSON-LD only
  * (the Figma frame 407:1389 is hidden).
  *
  * Root-level route next to `[slug].astro` (blog articles): a blog slug equal to a service slug
@@ -27,10 +28,12 @@ import ProjectsCarousel from '../components/sections/ProjectsCarousel.astro';
 import Reviews from '../components/sections/Reviews.astro';
 import ServiceList from '../components/sections/ServiceList.astro';
 import ServiceExpertise from '../components/sections/ServiceExpertise.astro';
+import Faq from '../components/sections/Faq.astro';
 import { SITE } from '../config/site';
 import { SERVICE_SLUGS, serviceLabel, servicePath } from '../data/services';
 import { HOME_PROJECTS_INITIAL, getServiceCarousel } from '../data/projects';
 import { filterSlug } from '../data/taxonomy';
+import { faqPageNode } from '../data/faq';
 
 export const getStaticPaths = (async () => {
   const services = await getCollection('services');
@@ -84,17 +87,8 @@ const serviceNode = {
   provider: { '@id': SITE.schemaIds.organization },
   areaServed: { '@type': 'Place', name: 'Worldwide' },
 };
-const faqNode = data.faq && {
-  '@type': 'FAQPage',
-  '@id': `${url}#faq`,
-  url,
-  isPartOf: { '@id': `${url}#webpage` },
-  mainEntity: data.faq.map((f) => ({
-    '@type': 'Question',
-    name: f.question,
-    acceptedAnswer: { '@type': 'Answer', text: f.answer },
-  })),
-};
+// Same array as the visible FAQ block below → schema and page text never diverge.
+const faqNode = data.faq && faqPageNode({ url, items: data.faq });
 ---
 
 <BaseLayout title={data.seoTitle} description={data.seoDescription}>
@@ -144,7 +138,6 @@ const faqNode = data.faq && {
         <ServiceExpertise id="expertise" lead={data.expertise.text} items={data.expertise.items} />
       )
     }
-    <!-- FAQ (407:1408 / 1409) -->
-    {data.faq && <section id="faq" />}
+    {data.faq && <Faq id="faq" items={data.faq} />}
   </main>
 </BaseLayout>
