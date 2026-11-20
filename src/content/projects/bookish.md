@@ -3,6 +3,7 @@ title: "Bookish"
 slug: "bookish"
 order: 8
 cover: ../../assets/images/projects/list/bookish.jpg
+carouselCover: ../../assets/images/projects/bookish.jpg
 coverAlt: "Bookish — mobile app"
 services: ["Mobile App"]
 industries: ["Entertainment"]

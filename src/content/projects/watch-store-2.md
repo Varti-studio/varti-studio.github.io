@@ -3,6 +3,7 @@ title: "Watch store"
 slug: "watch-store-2"
 order: 9
 cover: ../../assets/images/projects/list/watch-store-2.jpg
+carouselCover: ../../assets/images/projects/watch-store.jpg
 coverAlt: "Watch store — website & landings and Webflow"
 services: ["Website & Landings", "Webflow"]
 industries: ["E-commerce"]
