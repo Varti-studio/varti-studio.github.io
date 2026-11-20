@@ -10,7 +10,10 @@
  *            glows `fire` 336:250 (right, >= 661) + 339:2040 (mobile);
  *   `about` — 0 top (the gallery above ends with 140) / 110 bottom (→ footer), H2 → lead 32,
  *            lead 494 wide, lead → badge 34 (Figma: from the 2nd line; its text box is a fixed
- *            72 high), glow `fire` 372:1843 (left, >= 661), no mobile glow; mobile = Home.
+ *            72 high), glow `fire` 372:1843 (left, >= 661), no mobile glow; mobile = Home;
+ *   `service` — service pages (block S4, Figma 407:1601 / 1600 / 1587, mobile 407:2050):
+ *            180 top (block rhythm) / 0 bottom (the next block sets its own 180), H2 → lead 32,
+ *            lead 458 wide, lead → badge 40 (= Home), no glows; mobile = Home without the glow.
  *
  * - H2 + paragraph + Clutch badge on the left, slider on the right (stacked on mobile).
  * - Reviews: the 8 live reviews (`data/reviews.ts`), one per slide, in `ui/ReviewCard.astro`.
@@ -38,7 +41,7 @@ import fireAbout from '../../assets/images/fire-about-reviews.svg';
 
 interface Props {
   id?: string;
-  variant?: 'home' | 'about';
+  variant?: 'home' | 'about' | 'service';
 }
 
 const { id = 'reviews', variant = 'home' } = Astro.props;
@@ -75,7 +78,7 @@ const dots = Math.min(count, 5);
           aria-hidden="true"
         />
       </>
-    ) : (
+    ) : variant === 'about' ? (
       <img
         class="reviews__fire reviews__fire--about"
         src={fireAbout.src}
@@ -84,7 +87,7 @@ const dots = Math.min(count, 5);
         alt=""
         aria-hidden="true"
       />
-    )
+    ) : null
   }
 
   <div class="container reviews__inner">
@@ -366,6 +369,16 @@ const dots = Math.min(count, 5);
 
     .reviews--about .reviews__badge {
       margin-top: calc(34 * var(--px));
+    }
+
+    /* ---------- Service pages (Figma 407:1601, block S4) ---------- */
+    .reviews--service {
+      padding-block: calc(180 * var(--px)) 0; /* tech stack end → title 180; progress → next block 180 */
+    }
+
+    .reviews--service .reviews__lead {
+      max-width: calc(458 * var(--px));
+      margin-top: calc(32 * var(--px));
     }
 
     /* Figma fire 372:1843: 535.63×290.69 ellipse at (-250, 4239) of the page, the section starts

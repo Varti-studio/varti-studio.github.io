@@ -6,7 +6,8 @@
  * optional: no data → not rendered. Empty `<section>` anchors are replaced by their components
  * as the blocks land (S1 hero = `sections/ServiceHero.astro`, S2 work process =
  * `sections/ServiceProcess.astro`, S3 tools = `sections/ServiceTools.astro` + tech stack =
- * `sections/ServiceTechStack.astro`, S4 …). Breadcrumbs: JSON-LD only
+ * `sections/ServiceTechStack.astro`, S4 projects = the shared `sections/ProjectsCarousel.astro` +
+ * reviews = the shared `sections/Reviews.astro`, both `variant="service"`, S5 …). Breadcrumbs: JSON-LD only
  * (the Figma frame 407:1389 is hidden).
  *
  * Root-level route next to `[slug].astro` (blog articles): a blog slug equal to a service slug
@@ -20,9 +21,12 @@ import ServiceHero from '../components/sections/ServiceHero.astro';
 import ServiceProcess from '../components/sections/ServiceProcess.astro';
 import ServiceTools from '../components/sections/ServiceTools.astro';
 import ServiceTechStack from '../components/sections/ServiceTechStack.astro';
+import ProjectsCarousel from '../components/sections/ProjectsCarousel.astro';
+import Reviews from '../components/sections/Reviews.astro';
 import { SITE } from '../config/site';
 import { SERVICE_SLUGS, serviceLabel, servicePath } from '../data/services';
-import { getServiceProjects } from '../data/projects';
+import { HOME_PROJECTS_INITIAL, getServiceCarousel } from '../data/projects';
+import { filterSlug } from '../data/taxonomy';
 
 export const getStaticPaths = (async () => {
   const services = await getCollection('services');
@@ -57,8 +61,14 @@ if (data.seoDescription.length < 140 || data.seoDescription.length > 160) {
   console.warn(`[SEO] ${path}: seoDescription is ${data.seoDescription.length} characters (140–160).`);
 }
 
-// Projects carousel: only with a heading and at least one matching project.
-const projects = data.projectsTitle ? await getServiceProjects(data.projectsService) : [];
+// Projects carousel (block S4): the service's projects, or the featured ones when fewer than 3
+// match (owner). Mobile "View all" opens /projects with that service filter — unfiltered when the
+// carousel shows featured projects or the page has no service (White Label), owner.
+const carousel = data.projectsTitle ? await getServiceCarousel(data.projectsService) : null;
+const viewAllHref =
+  carousel?.filtered && data.projectsService
+    ? `/projects?service=${filterSlug(data.projectsService)}`
+    : '/projects';
 
 const serviceNode = {
   '@type': 'Service',
@@ -110,11 +120,20 @@ const faqNode = data.faq && {
       )
     }
     {data.tools && <ServiceTools id="tools" title={data.tools.title} items={data.tools.items} />}
-    <!-- Latest projects carousel (407:1584, 407:1567 …) -->
-    {projects.length > 0 && <section id="projects" />}
+    {
+      carousel && data.projectsTitle && (
+        <ProjectsCarousel
+          id="projects"
+          variant="service"
+          title={data.projectsTitle}
+          projects={carousel.projects}
+          initial={HOME_PROJECTS_INITIAL}
+          viewAllHref={viewAllHref}
+        />
+      )
+    }
     {data.techStack && <ServiceTechStack id="tech-stack" items={data.techStack} />}
-    <!-- Our customers love what we do — shared with Home / About (407:1601 …) -->
-    <section id="reviews"></section>
+    <Reviews id="reviews" variant="service" />
     <!-- Our services — the 8 service cards, same on every page (407:1787) -->
     <section id="services"></section>
     <!-- Our expertise (407:1765 / 1766, 407:1767 …) -->

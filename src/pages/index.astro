@@ -3,12 +3,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeHero from '../components/sections/HomeHero.astro';
 import HomeServices from '../components/sections/HomeServices.astro';
 import HomeIndustries from '../components/sections/HomeIndustries.astro';
-import HomeProjects from '../components/sections/HomeProjects.astro';
+import ProjectsCarousel from '../components/sections/ProjectsCarousel.astro';
 import Reviews from '../components/sections/Reviews.astro';
 import HomeAdvantages from '../components/sections/HomeAdvantages.astro';
 import HomeAiBanner from '../components/sections/HomeAiBanner.astro';
 import HomeBlog from '../components/sections/HomeBlog.astro';
 import OrganizationSchema from '../components/seo/OrganizationSchema.astro';
+import { HOME_PROJECTS_INITIAL, homeCarouselProjects } from '../data/projects';
+
+const homeProjects = await homeCarouselProjects();
 ---
 
 <BaseLayout
@@ -20,7 +23,12 @@ import OrganizationSchema from '../components/seo/OrganizationSchema.astro';
     <HomeHero nextId="services" />
     <HomeServices id="services" />
     <HomeIndustries id="industries" />
-    <HomeProjects id="projects" />
+    <ProjectsCarousel
+      id="projects"
+      title="Our projects"
+      projects={homeProjects}
+      initial={HOME_PROJECTS_INITIAL}
+    />
     <Reviews id="reviews" />
     <HomeAdvantages id="advantages" />
     <HomeAiBanner id="ai-visuals" />

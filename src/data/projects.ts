@@ -53,8 +53,34 @@ export const HOME_PROJECTS: HomeProject[] = [
   },
 ];
 
-/** Index of the project selected on load (live `initialSlide: 3`). */
+/** Index of the project selected on load (live `initialSlide: 3`); service carousels too (owner). */
 export const HOME_PROJECTS_INITIAL = 3;
+
+/** One card of the projects carousel (`sections/ProjectsCarousel.astro`, Home + service pages). */
+export type CarouselProject = {
+  name: string;
+  alt: string;
+  href: string;
+  external: boolean;
+  cover: ImageMetadata;
+};
+
+/** Home carousel items; every internal link must point to an existing case study (build check). */
+export async function homeCarouselProjects(): Promise<CarouselProject[]> {
+  const caseSlugs = new Set((await getCollection('projects')).map((entry) => entry.id));
+  return HOME_PROJECTS.map((project) => {
+    if (project.slug !== undefined && !caseSlugs.has(project.slug)) {
+      throw new Error(`HOME_PROJECTS: no case study "${project.slug}" in content/projects`);
+    }
+    return {
+      name: project.name,
+      alt: `${project.name} - ${project.type}`,
+      href: project.slug !== undefined ? `/projects/${project.slug}` : (project.href as string),
+      external: project.slug === undefined,
+      cover: project.cover,
+    };
+  });
+}
 
 /* ------------------------------------------------------------------------------------------------
  * /projects list (block P0): data from `content/projects` (schema in `content.config.ts`).
@@ -80,6 +106,32 @@ export async function getProjects(): Promise<Project[]> {
  */
 export const getServiceProjects = async (service?: Service): Promise<Project[]> =>
   (await getProjects()).filter((p) => !service || p.data.services.includes(service));
+
+/** Fewer matching projects than this → the service carousel shows the `featured` ones (owner). */
+export const SERVICE_CAROUSEL_MIN = 3;
+
+/**
+ * Service page carousel (block S4): the service's projects in display order, or the `featured`
+ * ones when fewer than SERVICE_CAROUSEL_MIN match (`filtered: false` → "View all" goes to the
+ * unfiltered /projects, owner).
+ */
+export async function getServiceCarousel(
+  service?: Service,
+): Promise<{ projects: CarouselProject[]; filtered: boolean }> {
+  const matching = await getServiceProjects(service);
+  const filtered = matching.length >= SERVICE_CAROUSEL_MIN;
+  const list = filtered ? matching : (await getProjects()).filter((p) => p.data.featured);
+  return {
+    filtered,
+    projects: list.map((p) => ({
+      name: p.data.title,
+      alt: p.data.coverAlt,
+      href: projectHref(p),
+      external: isExternalProject(p),
+      cover: p.data.cover,
+    })),
+  };
+}
 
 /** Projects with a case-study page of their own (`/projects/<slug>`). */
 export const getCaseStudies = async () => (await getProjects()).filter((p) => p.data.hasCaseStudy);

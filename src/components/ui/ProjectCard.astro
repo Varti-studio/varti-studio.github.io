@@ -2,16 +2,18 @@
 /**
  * Project card — two variants of one component:
  *
- * `carousel` (default) — cover for the Home "Our projects" carousel
- * (Figma: desktop `project` 264×264 / `select project` 480×480; mobile 130 / 204).
+ * `carousel` (default) — cover for the projects carousel (`sections/ProjectsCarousel.astro`: Home
+ * "Our projects", service pages; Figma: desktop `project` 264×264 / `select project` 480×480;
+ * mobile 130 / 204).
  * - The whole cover is a link. The project name is a visually hidden H3 (so the name is in
- *   the HTML, not only in the picture); the cover alt is "<name> - <type>".
- * - Selected = `data-selected` on the <li> (server renders the initial one; HomeProjects'
+ *   the HTML, not only in the picture); `alt` comes from the data (Home "<name> - <type>",
+ *   service pages the collection `coverAlt`).
+ * - Selected = `data-selected` on the <li> (server renders the initial one; ProjectsCarousel's
  *   script moves it). Selected: full size, no overlay, `Shadow/Project`.
  * - Unselected: Figma `dark_bg` overlay (80% black + background blur 2 / mobile 1) over the
  *   colour cover — no separate black & white images.
  * - Size, overlay and shadow animate together with the track (0.3s, live slick `speed`).
- * - `clone`: loop copy (HomeProjects renders one set before and one after the real cards).
+ * - `clone`: loop copy (ProjectsCarousel renders one set before and one after the real cards).
  *   Hidden from assistive tech and the tab order, no H3 and an empty alt, so the HTML keeps
  *   one heading / one alt per project. Still clickable like the real card.
  *
@@ -36,7 +38,7 @@ type DataAttributes = { [key: `data-${string}`]: string | boolean | undefined };
 type CarouselProps = {
   variant?: 'carousel';
   name: string;
-  type: string;
+  alt: string;
   href: string;
   external?: boolean;
   cover: ImageMetadata;
@@ -65,12 +67,22 @@ type Props = CarouselProps | GridProps;
 
 const props = Astro.props;
 
+/* Carousel cover: 1x / 2x of 204 / 264 / 480 (+ fluid desktop), never above the file
+   (collection covers ~920², NeoBank 458²; Home covers 1616²). */
+const CAROUSEL_WIDTHS = [204, 264, 408, 528, 960, 1280, 1616];
+
 /* Grid cover: 1x / 2x of the mobile (343) and desktop (458) cards, never above the file (max 916 = 2 × 458). */
 const GRID_WIDTHS = [343, 458, 652, 686, 916];
 /* 458/1440 · desktop; tablet 458 × 0.711 (columns shrink with the container below 768);
    481–660 one column, max 458; mobile = container. */
 const GRID_SIZES =
   '(min-width: 1024px) 31.8056vw, (min-width: 768px) 326px, (min-width: 661px) calc(50vw - 27px), (min-width: 481px) min(458px, calc(100vw - 32px)), calc(100vw - 32px)';
+
+/* Carousel: the steps below the file + the file's own width (e.g. NeoBank 458 for the 480 slot). */
+const carouselWidths =
+  props.variant === 'grid'
+    ? []
+    : [...new Set([...CAROUSEL_WIDTHS.filter((w) => w < props.cover.width), Math.min(props.cover.width, 1616)])];
 
 /* Grid: the `data-*` attributes (filters) go on the <li>. */
 const grid = props.variant === 'grid' ? props : null;
@@ -148,8 +160,8 @@ const gridExternal = grid?.external ?? false;
         <Image
           class="project__cover"
           src={props.cover}
-          alt={props.clone ? '' : `${props.name} - ${props.type}`}
-          widths={[204, 264, 408, 528, 960, 1280, 1616]}
+          alt={props.clone ? '' : props.alt}
+          widths={carouselWidths}
           sizes="(min-width: 1024px) 33.3333vw, (min-width: 661px) 342px, (min-width: 481px) 54.4vw, 204px"
           loading="lazy"
           draggable="false"
@@ -221,7 +233,7 @@ const gridExternal = grid?.external ?? false;
   }
 
   /* Large mobile 481–660: the 375 frame scales with the viewport so the strip is not mostly
-     empty (our decision; exactly Figma at 375). Keep in sync with HomeProjects `.projects__stage`. */
+     empty (our decision; exactly Figma at 375). Keep in sync with ProjectsCarousel `.projects__stage`. */
   @media (min-width: 481px) and (max-width: 660.98px) {
     .project--carousel {
       --size: calc(130 / 375 * 100vw);
