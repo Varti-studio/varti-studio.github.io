@@ -109,6 +109,8 @@
   --ls-eyebrow: calc(2 * var(--px));
   --text-body-l: calc(16 * var(--px));
   --lh-body-l: calc(24 * var(--px));
+  --text-body-xl: calc(20 * var(--px)); /* service work-process step description, Regular (Figma note 407:3440) */
+  --lh-body-xl: calc(26 * var(--px));
   --text-caption: calc(12 * var(--px)); /* "Scroll down" */
   --text-nav-label: calc(16 * var(--px)); /* SemiBold */
   --lh-nav-label: calc(20 * var(--px));
@@ -182,6 +184,8 @@
     --text-nav-sub: 11px;
     --text-title-s: 16px;
     --lh-title-s: 20px;
+    --text-body-xl: 16px;
+    --lh-body-xl: 21px;
     --text-contact: 16px;
     --lh-contact: 20px;
     --text-menu-item: 16px;

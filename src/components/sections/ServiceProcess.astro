@@ -12,8 +12,9 @@
  * - SEO: H2 "Work process" (uppercase by CSS), step titles = H3; all 6 descriptions are in the
  *   HTML, inactive panels carry `hidden`.
  * - Description slot: the Figma placeholders 407:1399…1403 are stale (they sit on the cards).
- *   Owner: under the card row and centred on every breakpoint, like the mobile frame (Regular
- *   16/20 white; desktop max 555 design px = 343 mobile scaled, our decision). Owner: the slot
+ *   Owner: under the card row and centred on every breakpoint, like the mobile frame. Desktop
+ *   type = Figma note 407:3440 (Regular 20/26 white, box 555); tablet 16/21 floor, max 440
+ *   (ours); mobile 16/20 (mobile frame). Owner: the slot
  *   keeps the height of the longest description — all panels share one grid cell, hidden ones
  *   are `visibility: hidden` (out of the a11y tree, still in the HTML), so nothing below jumps.
  *   No JS: every description is shown, stacked.
@@ -270,20 +271,17 @@ const panelId = (i: number) => `${id}-panel-${i + 1}`;
       margin: var(--space-32) auto 0;
     }
 
+    /* Figma note 407:3440 (1440): Regular 20 / 26, centred, box 555. */
     .process__panel p {
-      font-size: var(--text-body-l);
-      line-height: calc(20 * var(--px));
+      font-size: var(--text-body-xl);
+      line-height: var(--lh-body-xl);
     }
   }
 
-  /* Tablet: the 14px body floor needs its own line height. */
+  /* Tablet: the 16/21 floor (tokens) in a narrower box (our decision). */
   @media (min-width: 661px) and (max-width: 1023.98px) {
     .process__panels {
-      max-width: 400px; /* follows the 14px floor (our decision) */
-    }
-
-    .process__panel p {
-      line-height: 20px;
+      max-width: 440px;
     }
   }
 
