@@ -18,7 +18,7 @@
   --color-grey: #2b2c2d; /* Color/Secondary/Grey */
   --color-white-60: rgb(255 255 255 / 0.6); /* Opasity/White_60 */
   --color-white-80: rgb(255 255 255 / 0.8); /* 80% (mobile services caption) */
-  --color-orbit: #3c3a3a; /* Orbit ring stroke (main_banner) */
+  --color-orbit: #3c3a3a; /* Orbit ring stroke (main_banner); service tool / tech stack pill frames */
   --color-header-scrolled: rgb(24 24 24 / 0.9); /* (live) header background after scroll */
   --color-white-20: rgb(255 255 255 / 0.2); /* (live) button :active */
   --color-overlay: rgb(24 24 24 / 0.8); /* `dark_bg` over unselected project covers */
@@ -100,6 +100,7 @@
   --text-display-l: calc(50 * var(--px)); /* desktop H1 */
   --text-display-m: calc(40 * var(--px)); /* desktop H2 (industries) */
   --lh-display-m: calc(44 * var(--px));
+  --lh-phrase: calc(48 * var(--px)); /* 40 / 48 SemiBold phrase (About stats, service tools title) */
   --text-title-s: calc(20 * var(--px)); /* card number / name, SemiBold (industries) */
   --lh-title-s: calc(24 * var(--px));
   --text-title-m: calc(24 * var(--px)); /* card title, SemiBold (post card, About best fit) */

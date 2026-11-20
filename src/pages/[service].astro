@@ -5,7 +5,8 @@
  * (407:1370) / mobile 407:1882, sections in the Figma order. Every section except the hero is
  * optional: no data → not rendered. Empty `<section>` anchors are replaced by their components
  * as the blocks land (S1 hero = `sections/ServiceHero.astro`, S2 work process =
- * `sections/ServiceProcess.astro`, S3 …). Breadcrumbs: JSON-LD only
+ * `sections/ServiceProcess.astro`, S3 tools = `sections/ServiceTools.astro` + tech stack =
+ * `sections/ServiceTechStack.astro`, S4 …). Breadcrumbs: JSON-LD only
  * (the Figma frame 407:1389 is hidden).
  *
  * Root-level route next to `[slug].astro` (blog articles): a blog slug equal to a service slug
@@ -17,6 +18,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import WebPageSchema from '../components/seo/WebPageSchema.astro';
 import ServiceHero from '../components/sections/ServiceHero.astro';
 import ServiceProcess from '../components/sections/ServiceProcess.astro';
+import ServiceTools from '../components/sections/ServiceTools.astro';
+import ServiceTechStack from '../components/sections/ServiceTechStack.astro';
 import { SITE } from '../config/site';
 import { SERVICE_SLUGS, serviceLabel, servicePath } from '../data/services';
 import { getServiceProjects } from '../data/projects';
@@ -106,12 +109,10 @@ const faqNode = data.faq && {
         <ServiceProcess id="work-process" intro={data.workProcess.intro} steps={data.workProcess.steps} />
       )
     }
-    <!-- "We also work with tools such as …" (407:1603, 407:1604 …) -->
-    {data.tools && <section id="tools" />}
+    {data.tools && <ServiceTools id="tools" title={data.tools.title} items={data.tools.items} />}
     <!-- Latest projects carousel (407:1584, 407:1567 …) -->
     {projects.length > 0 && <section id="projects" />}
-    <!-- Technology stack (407:1585, 407:1655 …) -->
-    {data.techStack && <section id="tech-stack" />}
+    {data.techStack && <ServiceTechStack id="tech-stack" items={data.techStack} />}
     <!-- Our customers love what we do — shared with Home / About (407:1601 …) -->
     <section id="reviews"></section>
     <!-- Our services — the 8 service cards, same on every page (407:1787) -->

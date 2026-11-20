@@ -1,0 +1,134 @@
+---
+/**
+ * One tool / technology (block S3): `<li>` = decorative icon + the name as text. Used by
+ * `sections/ServiceTools.astro` (`variant="tools"`, Figma 407:1604 … / mobile 407:1933 …) and
+ * `sections/ServiceTechStack.astro` (`variant="stack"`, 407:1655 … / mobile 407:1983 …).
+ *
+ * - Pill frame: 1px `--color-orbit` (#3c3a3a), radius 400 design px / 300 mobile (Figma).
+ * - Icon: inline SVG from `data/tools.ts` (`aria-hidden`), glyph size per icon from Figma, centred
+ *   in a 64 design px box (mobile 40; Squarespace 32 — Figma has no box there). No icon yet →
+ *   placeholder: a 1px `--color-orbit` circle of the usual glyph size (48 / 32), our decision until
+ *   the owner delivers the files.
+ * - Desktop (`--px`): tools 144 high, 24 top, icon → 8 → name; stack min 162, 32 top / bottom,
+ *   icon → 10 → name; name Light 20/24 (tablet floor 16/20 via `--text-title-s`), may wrap on
+ *   narrow tablets (our decision). Mobile: 164×104 (fixed px), content centred vertically,
+ *   icon → 8 → name Light 16/20.
+ */
+import { toolIcon } from '../../data/tools';
+
+interface Props {
+  name: string;
+  variant: 'tools' | 'stack';
+}
+
+const { name, variant } = Astro.props;
+const icon = toolIcon(name);
+const style = icon
+  ? [
+      `--icon-w: ${icon.desktop[0]}`,
+      `--icon-h: ${icon.desktop[1]}`,
+      `--icon-mw: ${icon.mobile[0]}px`,
+      `--icon-mh: ${icon.mobile[1]}px`,
+      icon.mobileBox ? `--icon-mbox: ${icon.mobileBox}px` : '',
+    ]
+      .filter(Boolean)
+      .join('; ')
+  : undefined;
+---
+
+<li class:list={['tool', `tool--${variant}`]}>
+  <span class="tool__icon" style={style} aria-hidden="true">
+    {icon ? <Fragment set:html={icon.svg} /> : <span class="tool__placeholder" />}
+  </span>
+  <span class="tool__name">{name}</span>
+</li>
+
+<style>
+  /* ---------- Base = mobile (Figma 375) ---------- */
+  .tool {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-sizing: border-box;
+    height: 104px;
+    padding-inline: 8px;
+    border: 1px solid var(--color-orbit);
+    border-radius: 300px;
+    text-align: center;
+  }
+
+  .tool__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--icon-mbox, 40px);
+    height: var(--icon-mbox, 40px);
+  }
+
+  .tool__icon :global(svg) {
+    display: block;
+    flex: none;
+    width: var(--icon-mw);
+    height: var(--icon-mh);
+  }
+
+  .tool__placeholder {
+    box-sizing: border-box;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--color-orbit);
+    border-radius: 50%;
+  }
+
+  .tool__name {
+    font-weight: var(--fw-light);
+    font-size: 16px;
+    line-height: 20px;
+    color: var(--color-white);
+  }
+
+  /* ---------- Tablet + desktop >= 661px (design px) ---------- */
+  @media (min-width: 661px) {
+    .tool {
+      justify-content: flex-start;
+      height: auto;
+      padding-inline: calc(16 * var(--px));
+      border-radius: calc(400 * var(--px));
+    }
+
+    .tool--tools {
+      gap: calc(8 * var(--px));
+      min-height: calc(144 * var(--px));
+      padding-block: calc(24 * var(--px) - 1px); /* Figma stroke is inside the 144 */
+    }
+
+    .tool--stack {
+      gap: calc(10 * var(--px));
+      min-height: calc(162 * var(--px));
+      padding-block: calc(32 * var(--px) - 1px); /* inside stroke, 162 total */
+    }
+
+    .tool__icon {
+      width: calc(64 * var(--px));
+      height: calc(64 * var(--px));
+    }
+
+    .tool__icon :global(svg) {
+      width: calc(var(--icon-w) * var(--px));
+      height: calc(var(--icon-h) * var(--px));
+    }
+
+    .tool__placeholder {
+      width: calc(48 * var(--px));
+      height: calc(48 * var(--px));
+    }
+
+    .tool__name {
+      font-size: var(--text-title-s);
+      line-height: var(--lh-title-s);
+    }
+  }
+</style>

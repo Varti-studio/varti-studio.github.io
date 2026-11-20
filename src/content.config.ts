@@ -123,7 +123,7 @@ const services = defineCollection({
         projectsTitle: nonEmpty.optional(),
         /** Filters the carousel (taxonomy value); none = latest projects unfiltered (White Label). */
         projectsService: z.enum(SERVICES).optional(),
-        /** Tool names (icons come with the Technology stack block). */
+        /** Tool names; icons by name in `data/tools.ts` (no icon → placeholder). */
         techStack: z.array(nonEmpty).min(1).optional(),
         expertise: z
           .object({

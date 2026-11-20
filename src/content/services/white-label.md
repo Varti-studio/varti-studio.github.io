@@ -25,7 +25,7 @@ workProcess:
       title: "Design review.\nSupport"
       description: "Our team evaluates the results after implementation. We also continue cooperating with you after the web app launch and offer support if you want to add new features."
 tools:
-  title: "We also work with tools such as Webflow, Wix and Squarespace"
+  title: "We also work with tools\nsuch as Webflow, Wix and Squarespace"
   items:
     - "Webflow"
     - "Wix"

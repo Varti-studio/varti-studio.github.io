@@ -1,0 +1,188 @@
+---
+/**
+ * Service page "Technology stack" (block S3). Optional: rendered only with `techStack` in the
+ * `services` entry (all 8 pages today). Figma `Services_desktop_1` 407:1370 (H2 407:1585, tiles
+ * 407:1655 / 1673 / 1704 / 1723 / 1684 / 1693 / 1712 / 1664) and mobile `technology_stack` 407:1980.
+ *
+ * - H2 "Technology stack" (uppercase by CSS), Encode Black 40 / normal centred; mobile 26 / normal
+ *   left-aligned (22 at <=359, live).
+ * - Items in rows of 4 (live markup), one `<ul>` per row of `ui/ToolItem.astro`
+ *   (`variant="stack"`). Tools without a Figma icon show the ToolItem placeholder.
+ * - >= 661 (design px): every row is the same 4-column grid (262 at 1440), gap 30, rows 32 —
+ *   together one grid; a short last row stays left-aligned (live). Tablet: columns follow the
+ *   container (live), names may wrap (our decision).
+ * - < 661 (live `tools-marquee`, = the mobile frame's offset rows): each row is one line of
+ *   164×104 tiles 8 apart with 16 side padding, bleeding to the viewport edges; it slides
+ *   back and forth (linear, infinite, alternate) far enough to show its last tile — row 1 to the
+ *   left, row 2 starts right-aligned and moves to the right (odd / even rows). Duration = 2s per
+ *   tile (live: 8s for 4, 6s for 3, 4s for 2); a row that fits doesn't move. Paused on hover,
+ *   focus inside or touch press (our decision). Reduced motion: no animation, each row is a
+ *   native horizontal scroller (our decision).
+ * - Spacing: desktop 180 above (Figma: projects end 2668 → title 2848), title → 80 → tiles,
+ *   0 below (the next block sets its own top). Mobile 56 / title → 48 → rows 24 apart / 56.
+ */
+import ToolItem from '../ui/ToolItem.astro';
+
+interface Props {
+  id?: string;
+  items: string[];
+}
+
+const { id = 'tech-stack', items } = Astro.props;
+const ROW = 4;
+const rows: string[][] = [];
+for (let i = 0; i < items.length; i += ROW) rows.push(items.slice(i, i + ROW));
+---
+
+<section class="stack" id={id} aria-labelledby={`${id}-title`} data-reveal>
+  <div class="container">
+    <h2 class="stack__title" id={`${id}-title`}>Technology stack</h2>
+    <div class="stack__rows">
+      {
+        rows.map((row) => (
+          <div class="stack__row">
+            <ul class="stack__list" role="list" style={`--marquee-duration: ${row.length * 2}s`}>
+              {row.map((name) => (
+                <ToolItem name={name} variant="stack" />
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ---------- Base = mobile (Figma technology_stack 407:1980, 375×425) ---------- */
+  .stack {
+    position: relative; /* above the page glows */
+    overflow-x: clip; /* the marquee rows run past the viewport */
+    padding-block: 56px;
+    color: var(--color-white);
+  }
+
+  .stack__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: var(--fw-black);
+    font-size: var(--text-display-s);
+    line-height: normal;
+    text-transform: uppercase;
+  }
+
+  .stack__rows {
+    display: grid;
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  /* From the container's content edge to both viewport edges (mobile container = 100% + 16px
+     padding). */
+  .stack__row {
+    margin-inline: -16px;
+  }
+
+  .stack__list {
+    display: flex;
+    gap: 8px;
+    width: max-content;
+    margin: 0;
+    padding: 0 16px;
+    list-style: none;
+  }
+
+  .stack__list > :global(.tool) {
+    flex: none;
+    width: 164px;
+  }
+
+  /* Mobile only: >= 661 the rows are a static grid. */
+  @media (max-width: 660.98px) and (prefers-reduced-motion: no-preference) {
+    .stack__list {
+      animation: stack-left var(--marquee-duration, 8s) linear infinite alternate;
+    }
+
+    .stack__row:nth-child(even) .stack__list {
+      animation-name: stack-right;
+    }
+
+    .stack__row:hover .stack__list,
+    .stack__row:focus-within .stack__list,
+    .stack__row:active .stack__list {
+      animation-play-state: paused;
+    }
+  }
+
+  /* Reduced motion: still reachable — each row scrolls by hand. */
+  @media (max-width: 660.98px) and (prefers-reduced-motion: reduce) {
+    .stack__row {
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+    }
+
+    .stack__row::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  /* Overflow = row width (100% of the list) − viewport; `min()` keeps a row that fits still. */
+  @keyframes stack-left {
+    from {
+      translate: 0;
+    }
+    to {
+      translate: min(0px, calc(100vw - 100%));
+    }
+  }
+
+  @keyframes stack-right {
+    from {
+      translate: min(0px, calc(100vw - 100%));
+    }
+    to {
+      translate: 0;
+    }
+  }
+
+  @media (max-width: 359.98px) {
+    .stack__title {
+      font-size: 22px; /* (live, as every section title) */
+    }
+  }
+
+  /* ---------- Tablet + desktop >= 661px (design px) ---------- */
+  @media (min-width: 661px) {
+    .stack {
+      overflow-x: visible;
+      padding-block: calc(180 * var(--px)) 0;
+    }
+
+    .stack__title {
+      font-size: var(--text-display-m);
+      text-align: center;
+    }
+
+    .stack__rows {
+      gap: calc(32 * var(--px));
+      margin-top: calc(80 * var(--px)); /* title ends 2898, tiles at 2978 */
+    }
+
+    .stack__row {
+      margin-inline: 0;
+    }
+
+    .stack__list {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: calc(30 * var(--px));
+      width: auto;
+      padding: 0;
+    }
+
+    .stack__list > :global(.tool) {
+      width: auto;
+    }
+  }
+</style>

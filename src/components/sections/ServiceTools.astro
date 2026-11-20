@@ -1,0 +1,93 @@
+---
+/**
+ * Service page "We also work with tools such as …" (block S3). Optional: rendered only with
+ * `tools` in the `services` entry (Website Design, White Label). Figma `Services_desktop_1`
+ * 407:1370 (title 407:1603, pills 407:1604 / 1615 / 1626 / 1637) and mobile `tools` 407:1931.
+ *
+ * - The phrase is the H2, styled as in Figma (Urbanist SemiBold, not the display face): 40/48
+ *   centred, max 750 (design px); mobile 22 / normal. `\n` in the title = the mobile frame's
+ *   line break ("…with tools / such as …"), a `<br>` shown < 661 only (desktop wraps naturally).
+ * - One `<ul>` of `ui/ToolItem.astro` (`variant="tools"`). >= 1024: pills 220 wide, 40 apart,
+ *   centred (Figma). 661–1023: the same row inside the container — columns shrink below 220
+ *   (live keeps 4 columns), names may wrap (our decision). < 661: 2 columns 15 apart, rows 16
+ *   (mobile frame).
+ * - Spacing: desktop 180 above (after the Work process description slot — Figma has no reliable
+ *   distance there; 180 = the gap between the later blocks in the frame, our decision), title → 64
+ *   → pills, 0 below (the next block sets its own top). Mobile 56 / title → 40 → pills / 56.
+ */
+import ToolItem from '../ui/ToolItem.astro';
+
+interface Props {
+  id?: string;
+  title: string;
+  items: string[];
+}
+
+const { id = 'tools', title, items } = Astro.props;
+const lines = title.split('\n');
+---
+
+<section class="tools" id={id} aria-labelledby={`${id}-title`} data-reveal>
+  <div class="container">
+    <h2 class="tools__title" id={`${id}-title`}>
+      {lines.map((line, i) => (i === 0 ? line : <Fragment>{' '}<br class="tools__br" />{line}</Fragment>))}
+    </h2>
+    <ul class="tools__list" role="list">
+      {items.map((name) => <ToolItem name={name} variant="tools" />)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* ---------- Base = mobile (Figma tools 407:1931, 375×454) ---------- */
+  .tools {
+    position: relative; /* above the page glows */
+    padding-block: 56px;
+    color: var(--color-white);
+  }
+
+  .tools__title {
+    margin: 0;
+    font-family: var(--font-body);
+    font-weight: var(--fw-semibold);
+    font-size: 22px;
+    line-height: normal;
+    text-align: center;
+  }
+
+  .tools__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 15px;
+    margin: 40px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* ---------- Tablet + desktop >= 661px (design px) ---------- */
+  @media (min-width: 661px) {
+    .tools__br {
+      display: none;
+    }
+
+    .tools {
+      padding-block: calc(180 * var(--px)) 0;
+    }
+
+    .tools__title {
+      max-width: calc(750 * var(--px));
+      margin-inline: auto;
+      font-size: var(--text-display-m);
+      line-height: var(--lh-phrase);
+    }
+
+    .tools__list {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, calc(220 * var(--px)));
+      justify-content: center;
+      gap: calc(40 * var(--px));
+      margin-top: calc(64 * var(--px)); /* title ends 1726, pills at 1790 */
+    }
+  }
+</style>
