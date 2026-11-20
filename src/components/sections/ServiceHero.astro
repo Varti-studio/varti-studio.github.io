@@ -1,0 +1,264 @@
+---
+/**
+ * Service page hero (block S1) — one template for the 8 service pages, data from the `services`
+ * collection. Figma `Services_desktop_1` 407:1370 (H1 407:1405, text 407:1404, button 407:1406,
+ * illustration 407:1371, glows 407:1397 / 407:1398) and mobile `main_banner` 407:1883
+ * (Pro file qwFb1FZdeyem4FdRrPxkGT).
+ *
+ * - The fixed site header overlays the top of this section (the Figma frames include it).
+ * - H1 = the service title (the page's only H1). Figma 65 / 80 ExtraBold; we ship Encode 900 only
+ *   (as About). The column runs up to the illustration's left edge (586 at 1440) instead of
+ *   Figma's 458, so the long words of the other pages fit (owner): ILLUSTRATION ≈ 550,
+ *   APPLICATION ≈ 515. On narrow tablets the size is capped by the column width (`cqi`) so the
+ *   longest word never overflows (our decision); at 1440 it is exactly 65 / 80.
+ * - "Contact us" = shared secondary button with the live typography (as the Home hero), opens
+ *   the Contact pop-up (`data-contact-modal`; `/contacts` without JS).
+ * - Illustration (`heroImage`, unique per service): >= 661 only (the mobile frame has none, live
+ *   hides it too), scaled with the viewport (`--vw-px`, live ≈ 41vw on desktop and tablet),
+ *   600 design px, top 96, right edge 46 past the container edge (Figma). `eager` +
+ *   `fetchpriority="high"`; a first `<source>` with a 1×1 data URI covers < 661, so phones never
+ *   download it (as `ui/Planet.astro`). srcset 1x–4x capped at the file (owner). No
+ *   `decoding="async"`: with the data-URI `<source>` Chrome then decodes the image but never
+ *   paints it (reproduced in headless Chrome; also hurts LCP).
+ * - Spacing: the hero ends at the illustration bottom (696 design px, also without an
+ *   illustration); the next block sets its own top padding. Mobile: 112 top / 56 bottom.
+ * - Glows: desktop right 407:1398 (`fire-service-hero.svg`, = About `fire-about.svg` geometry
+ *   with opacity 0.516, `--vw-px`, right-anchored); desktop left 407:1397 (= `fire-about-left.svg`,
+ *   rotated 166°, `--px`, left edge) — not clipped vertically, runs on into Work process;
+ *   mobile 407:1884 (`fire-service-hero-mobile.svg`, Figma matrix: 167.33° + slight skew), < 661.
+ *   Positions from the nodes' `relativeTransform` (Figma x / y = rotated origin corner).
+ */
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Button from '../ui/Button.astro';
+
+import fireRight from '../../assets/images/fire-service-hero.svg';
+import fireLeft from '../../assets/images/fire-about-left.svg';
+import fireMobile from '../../assets/images/fire-service-hero-mobile.svg';
+
+interface Props {
+  id?: string;
+  title: string;
+  text: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
+}
+
+const { id, title, text, image, imageAlt } = Astro.props;
+
+/** Illustration: 600 design px = 41.6667vw (`--vw-px`), widths 1x–4x capped at the file. */
+const IMAGE_SIZE = 600;
+const IMAGE_SIZES = '41.6667vw';
+const photo =
+  image &&
+  (await getImage({
+    src: image,
+    width: IMAGE_SIZE,
+    widths: [...new Set([1, 2, 3, 4].map((k) => Math.min(IMAGE_SIZE * k, image.width)))],
+    sizes: IMAGE_SIZES,
+    format: 'webp',
+  }));
+
+/** 1×1 transparent GIF: the source below 661px, so phones do not download the illustration. */
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+---
+
+<section class="service-hero" id={id}>
+  <img class="service-hero__glow service-hero__glow--right" src={fireRight.src} width={fireRight.width} height={fireRight.height} alt="" aria-hidden="true" />
+  <img class="service-hero__glow service-hero__glow--left" src={fireLeft.src} width={fireLeft.width} height={fireLeft.height} alt="" aria-hidden="true" />
+  <img class="service-hero__glow service-hero__glow--mobile" src={fireMobile.src} width={fireMobile.width} height={fireMobile.height} alt="" aria-hidden="true" />
+
+  <div class="container service-hero__content">
+    <div class="service-hero__text">
+      <h1 class="service-hero__title">{title}</h1>
+      <p class="service-hero__lead">{text}</p>
+      <Button variant="secondary" href="/contacts" class="service-hero__cta" data-contact-modal>Contact us</Button>
+    </div>
+
+    {
+      photo && (
+        <picture>
+          <source media="(max-width: 660.98px)" srcset={BLANK} />
+          <img
+            class="service-hero__image"
+            src={photo.src}
+            srcset={photo.srcSet.attribute}
+            sizes={IMAGE_SIZES}
+            width={IMAGE_SIZE}
+            height={IMAGE_SIZE}
+            alt={imageAlt ?? ''}
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  /* ======================================================================
+     Base = mobile (Figma main_banner 375×434, header included)
+     ====================================================================== */
+  .service-hero {
+    position: relative;
+    /* Horizontal clip only: the glows run on below the hero (as in the page frame). */
+    overflow-x: clip;
+  }
+
+  /* ---------- Glows ---------- */
+  .service-hero__glow {
+    position: absolute;
+    max-width: none;
+    pointer-events: none;
+  }
+
+  .service-hero__glow--right,
+  .service-hero__glow--left {
+    display: none;
+  }
+
+  /* 407:1884: ellipse 233.772×175.706 (SVG 341.989×283.923), Figma relativeTransform
+     (rotation 167.33° with a slight skew) → centre (-37.96, 154.32); the matrix is applied
+     about the SVG centre (= the ellipse centre). */
+  .service-hero__glow--mobile {
+    left: -208.955px; /* -37.96 - 170.995 */
+    top: 12.358px; /* 154.32 - 141.962 */
+    transform: matrix(-0.975635, -0.219402, 0.26644, -0.963852, 0, 0);
+  }
+
+  /* ---------- Content ---------- */
+  .service-hero__content {
+    position: relative;
+    padding-top: 112px;
+    padding-bottom: 56px;
+    text-align: center;
+  }
+
+  .service-hero__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: var(--fw-black); /* Figma mobile Black */
+    font-size: var(--text-display-s);
+    line-height: normal; /* Figma (2 lines = 66) */
+    text-transform: uppercase;
+  }
+
+  .service-hero__lead {
+    margin: 24px auto 0;
+    font-weight: var(--fw-light);
+    font-size: var(--text-body-m);
+    line-height: var(--lh-body-m);
+  }
+
+  .service-hero__text :global(.service-hero__cta) {
+    margin-top: 64px;
+  }
+
+  .service-hero__image {
+    display: none;
+  }
+
+  /* Large phones: keep the lines readable (our decision, as other blocks). */
+  @media (min-width: 481px) and (max-width: 660.98px) {
+    .service-hero__lead {
+      max-width: 520px;
+    }
+  }
+
+  @media (max-width: 359px) {
+    .service-hero__title {
+      font-size: 22px; /* (live, as the other heroes) */
+    }
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661px (Figma Services_desktop_1, 1440 frame).
+     Fluid from 1024px; frozen at the 1024 size on tablet (live).
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .service-hero {
+      min-height: calc(696 * var(--px)); /* illustration bottom (96 + 600) */
+    }
+
+    .service-hero__glow--mobile {
+      display: none;
+    }
+
+    /* 407:1398: ellipse 186×188 at (1312, 169) → centre (1405, 263); SVG 457.828×459.828.
+       Scales with the viewport like the illustration. */
+    .service-hero__glow--right {
+      display: block;
+      right: calc(-193.914 * var(--vw-px)); /* 1440 - (1405 + 228.914) */
+      top: calc(33.086 * var(--vw-px)); /* 263 - 229.914 */
+      width: calc(457.828 * var(--vw-px));
+      height: calc(459.828 * var(--vw-px));
+    }
+
+    /* 407:1397: ellipse 541×446, rotation 166°, rotated origin (215, 864) → centre
+       (6.484, 582.184) (= About 372:1842, 28 lower); SVG 812.828×717.828 (= fire-about-left).
+       Not clipped vertically: it runs on into Work process. */
+    .service-hero__glow--left {
+      display: block;
+      left: calc(-399.93 * var(--px)); /* 6.484 - 406.414 */
+      top: calc(223.27 * var(--px)); /* 582.184 - 358.914 */
+      width: calc(812.828 * var(--px));
+      height: calc(717.828 * var(--px));
+      rotate: -166deg;
+    }
+
+    .service-hero__content {
+      padding-top: calc(176 * var(--px));
+      padding-bottom: 0;
+      text-align: left;
+    }
+
+    /* Column up to the illustration's left edge: content width - (600 - 46) illustration px
+       (586 at 1440 = 736 - 150), never wider than 586 design px. */
+    .service-hero__text {
+      width: min(calc(586 * var(--px)), 100% - 554 * var(--vw-px));
+      container-type: inline-size;
+    }
+
+    /* 65 / 80 (Figma); `11.5cqi` keeps the longest word (ILLUSTRATION, ~8.5em) inside the
+       column on narrow tablets (our decision). */
+    .service-hero__title {
+      font-size: min(calc(65 * var(--px)), 11.5cqi);
+      line-height: 1.230769; /* 80 / 65 */
+    }
+
+    .service-hero__lead {
+      max-width: calc(458 * var(--px));
+      margin: calc(32 * var(--px)) 0 0;
+      font-size: var(--text-body-s);
+      line-height: var(--lh-body-s);
+    }
+
+    .service-hero__text :global(.service-hero__cta) {
+      margin-top: calc(80 * var(--px));
+    }
+
+    /* 600×600 at (736, 96): right edge 46 past the container content edge (1290). The
+       containing block is the container's padding box (16px padding) → right = 16 - 46. */
+    .service-hero__image {
+      display: block;
+      position: absolute;
+      top: calc(96 * var(--px));
+      right: calc(16px - 46 * var(--vw-px));
+      width: calc(600 * var(--vw-px));
+      height: calc(600 * var(--vw-px));
+      max-width: none;
+    }
+  }
+
+  /* Live tweaks at 661–768: 32px heading, 16 heading → paragraph. */
+  @media (min-width: 661px) and (max-width: 768px) {
+    .service-hero__title {
+      font-size: 32px; /* (live) */
+    }
+
+    .service-hero__lead {
+      margin-top: 16px; /* (live) */
+    }
+  }
+</style>

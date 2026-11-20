@@ -118,6 +118,7 @@
   --text-contact: calc(20 * var(--px)); /* footer email / location value, Regular */
   --lh-contact: calc(22 * var(--px)); /* footer email / location label + value */
   --text-body-s: calc(14 * var(--px)); /* footer copyright (Light) / legal links (Regular) */
+  --lh-body-s: calc(20 * var(--px)); /* service hero paragraph (Light 14/20) */
   --text-filter-toggle: calc(24 * var(--px)); /* Projects filter toggle, SemiBold, uppercase */
   --ls-filter-toggle: calc(1 * var(--px));
   --text-filter: calc(20 * var(--px)); /* Projects filter chips + dropdown items, Regular */
@@ -167,6 +168,7 @@
     --btn-w-border: 107px; /* follows the fixed 14px label (our decision) */
     --btn-w-contact: 140px; /* follows the fixed 14px label (our decision) */
     --text-body-s: 14px; /* (live) footer bottom bar stays 14px below 1024 */
+    --lh-body-s: 20px; /* follows the 14px floor (our decision) */
 
     /* Readability floors (our decision, owner asked for our own tablet adaptive): the frozen
        0.711 scale made body text 11.4px and small labels 8.5px. Layout stays frozen. */
