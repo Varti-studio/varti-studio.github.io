@@ -7,8 +7,8 @@
  * same layout with 2 px differences (tile 162, name 24 line-height, icon → name 8).
  *
  * - Pill frame: 1px `--color-orbit` (#3c3a3a), radius 400 design px / 300 mobile.
- * - Icon: the live 64×64 file from `data/tools.ts` (glyph already placed in the box), 64 design
- *   px / 40 mobile; inline SVG, or `<img alt="">` for the heavy Balsamiq file. No icon yet →
+ * - Icon: the live 64×64 file from `data/tools.ts` (glyph already placed in the box), fixed
+ *   64 px at every width >= 661 (live: not scaled, unlike the rest) / 40 mobile; inline SVG, or `<img alt="">` for the heavy Balsamiq file. No icon yet →
  *   placeholder: a 1px `--color-orbit` circle of the usual glyph size (75% of the box, our
  *   decision) until the owner delivers the files.
  * - Desktop (`--px`, live): padding 24 (tools) / 32 (stack) + the 1px frame, 16 at the sides →
@@ -100,9 +100,10 @@ const icon = toolIcon(name);
       padding-block: calc(32 * var(--px));
     }
 
+    /* (live) the icon stays 64 px at every width >= 661 — it does not scale with the screen. */
     .tool__icon {
-      width: calc(64 * var(--px));
-      height: calc(64 * var(--px));
+      width: 64px;
+      height: 64px;
     }
 
     .tool__name {
