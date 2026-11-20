@@ -7,9 +7,9 @@
  * - The phrase is the H2, styled as in Figma (Urbanist SemiBold, not the display face): 40/48
  *   centred, max 750 (design px); mobile 22 / normal. `\n` in the title = the mobile frame's
  *   line break ("…with tools / such as …"), a `<br>` shown < 661 only (desktop wraps naturally).
- * - One `<ul>` of `ui/ToolItem.astro` (`variant="tools"`). >= 1024: pills 220 wide, 40 apart,
+ * - One `<ul>` of `ui/ToolItem.astro` (`variant="tools"`). >= 1024: pills 220 wide, 30 apart (live; Figma 40),
  *   centred (Figma). 661–1023: the same row inside the container — columns shrink below 220
- *   (live keeps 4 columns), names may wrap (our decision). < 661: 2 columns 15 apart, rows 16
+ *   (live keeps 4 columns), names may wrap (our decision). < 661: 2 columns, gap 16 (live)
  *   (mobile frame).
  * - Spacing: desktop 180 above (after the Work process description slot — Figma has no reliable
  *   distance there; 180 = the gap between the later blocks in the frame, our decision), title → 64
@@ -58,7 +58,7 @@ const lines = title.split('\n');
   .tools__list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px 15px;
+    gap: 16px; /* (live; Figma 15 columns) */
     margin: 40px 0 0;
     padding: 0;
     list-style: none;
@@ -86,7 +86,7 @@ const lines = title.split('\n');
       grid-auto-flow: column;
       grid-auto-columns: minmax(0, calc(220 * var(--px)));
       justify-content: center;
-      gap: calc(40 * var(--px));
+      gap: calc(30 * var(--px)); /* (live; Figma 40) */
       margin-top: calc(64 * var(--px)); /* title ends 1726, pills at 1790 */
     }
   }

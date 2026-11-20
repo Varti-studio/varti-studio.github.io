@@ -8,7 +8,7 @@
  *   left-aligned (22 at <=359, live).
  * - Items in rows of 4 (live markup), one `<ul>` per row of `ui/ToolItem.astro`
  *   (`variant="stack"`). Tools without a Figma icon show the ToolItem placeholder.
- * - >= 661 (design px): every row is the same 4-column grid (262 at 1440), gap 30, rows 32 —
+ * - >= 661 (design px): every row is the same 4-column grid (262 at 1440), gap 30, rows 30 (live; Figma 32) —
  *   together one grid; a short last row stays left-aligned (live). Tablet: columns follow the
  *   container (live), names may wrap (our decision).
  * - < 661 (live `tools-marquee`, = the mobile frame's offset rows): each row is one line of
@@ -165,7 +165,7 @@ for (let i = 0; i < items.length; i += ROW) rows.push(items.slice(i, i + ROW));
     }
 
     .stack__rows {
-      gap: calc(32 * var(--px));
+      gap: calc(30 * var(--px)); /* (live; Figma 32) */
       margin-top: calc(80 * var(--px)); /* title ends 2898, tiles at 2978 */
     }
 

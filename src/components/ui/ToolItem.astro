@@ -1,18 +1,20 @@
 ---
 /**
  * One tool / technology (block S3): `<li>` = decorative icon + the name as text. Used by
- * `sections/ServiceTools.astro` (`variant="tools"`, Figma 407:1604 … / mobile 407:1933 …) and
- * `sections/ServiceTechStack.astro` (`variant="stack"`, 407:1655 … / mobile 407:1983 …).
+ * `sections/ServiceTools.astro` (`variant="tools"`) and `sections/ServiceTechStack.astro`
+ * (`variant="stack"`). Owner: the items look exactly as on the live site — geometry measured on
+ * varti-studio.com (`.services_tools-item`, 1440 and 375); Figma 407:1604 … / 407:1655 … is the
+ * same layout with 2 px differences (tile 162, name 24 line-height, icon → name 8).
  *
- * - Pill frame: 1px `--color-orbit` (#3c3a3a), radius 400 design px / 300 mobile (Figma).
- * - Icon: inline SVG from `data/tools.ts` (`aria-hidden`), glyph size per icon from Figma, centred
- *   in a 64 design px box (mobile 40; Squarespace 32 — Figma has no box there). No icon yet →
- *   placeholder: a 1px `--color-orbit` circle of the usual glyph size (48 / 32), our decision until
- *   the owner delivers the files.
- * - Desktop (`--px`): tools 144 high, 24 top, icon → 8 → name; stack min 162, 32 top / bottom,
- *   icon → 10 → name; name Light 20/24 (tablet floor 16/20 via `--text-title-s`), may wrap on
- *   narrow tablets (our decision). Mobile: 164×104 (fixed px), content centred vertically,
- *   icon → 8 → name Light 16/20.
+ * - Pill frame: 1px `--color-orbit` (#3c3a3a), radius 400 design px / 300 mobile.
+ * - Icon: the live 64×64 file from `data/tools.ts` (glyph already placed in the box), 64 design
+ *   px / 40 mobile; inline SVG, or `<img alt="">` for the heavy Balsamiq file. No icon yet →
+ *   placeholder: a 1px `--color-orbit` circle of the usual glyph size (75% of the box, our
+ *   decision) until the owner delivers the files.
+ * - Desktop (`--px`, live): padding 24 (tools) / 32 (stack) + the 1px frame, 16 at the sides →
+ *   tools 220×144, stack 160 high; icon → 10 → name Light 20 / line-height 1 (tablet floor 16 via
+ *   `--text-title-s`), may wrap on narrow tablets (our decision). Mobile (live): 104 high,
+ *   padding 19, icon 40 → 8 → name Light 16 / 1.
  */
 import { toolIcon } from '../../data/tools';
 
@@ -23,37 +25,32 @@ interface Props {
 
 const { name, variant } = Astro.props;
 const icon = toolIcon(name);
-const style = icon
-  ? [
-      `--icon-w: ${icon.desktop[0]}`,
-      `--icon-h: ${icon.desktop[1]}`,
-      `--icon-mw: ${icon.mobile[0]}px`,
-      `--icon-mh: ${icon.mobile[1]}px`,
-      icon.mobileBox ? `--icon-mbox: ${icon.mobileBox}px` : '',
-    ]
-      .filter(Boolean)
-      .join('; ')
-  : undefined;
 ---
 
 <li class:list={['tool', `tool--${variant}`]}>
-  <span class="tool__icon" style={style} aria-hidden="true">
-    {icon ? <Fragment set:html={icon.svg} /> : <span class="tool__placeholder" />}
+  <span class="tool__icon" aria-hidden="true">
+    {
+      icon?.svg ? (
+        <Fragment set:html={icon.svg} />
+      ) : icon?.src ? (
+        <img src={icon.src} width="64" height="64" alt="" loading="lazy" decoding="async" />
+      ) : (
+        <span class="tool__placeholder" />
+      )
+    }
   </span>
   <span class="tool__name">{name}</span>
 </li>
 
 <style>
-  /* ---------- Base = mobile (Figma 375) ---------- */
+  /* ---------- Base = mobile (live, 375) ---------- */
   .tool {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
     gap: 8px;
-    box-sizing: border-box;
     height: 104px;
-    padding-inline: 8px;
+    padding: 19px;
     border: 1px solid var(--color-orbit);
     border-radius: 300px;
     text-align: center;
@@ -64,21 +61,21 @@ const style = icon
     flex: none;
     align-items: center;
     justify-content: center;
-    width: var(--icon-mbox, 40px);
-    height: var(--icon-mbox, 40px);
+    width: 40px;
+    height: 40px;
   }
 
-  .tool__icon :global(svg) {
+  .tool__icon :global(svg),
+  .tool__icon img {
     display: block;
-    flex: none;
-    width: var(--icon-mw);
-    height: var(--icon-mh);
+    width: 100%;
+    height: 100%;
   }
 
   .tool__placeholder {
     box-sizing: border-box;
-    width: 32px;
-    height: 32px;
+    width: 75%;
+    height: 75%;
     border: 1px solid var(--color-orbit);
     border-radius: 50%;
   }
@@ -86,29 +83,21 @@ const style = icon
   .tool__name {
     font-weight: var(--fw-light);
     font-size: 16px;
-    line-height: 20px;
+    line-height: 1;
     color: var(--color-white);
   }
 
-  /* ---------- Tablet + desktop >= 661px (design px) ---------- */
+  /* ---------- Tablet + desktop >= 661px (design px, live) ---------- */
   @media (min-width: 661px) {
     .tool {
-      justify-content: flex-start;
+      gap: calc(10 * var(--px));
       height: auto;
-      padding-inline: calc(16 * var(--px));
+      padding: calc(24 * var(--px)) calc(16 * var(--px));
       border-radius: calc(400 * var(--px));
     }
 
-    .tool--tools {
-      gap: calc(8 * var(--px));
-      min-height: calc(144 * var(--px));
-      padding-block: calc(24 * var(--px) - 1px); /* Figma stroke is inside the 144 */
-    }
-
     .tool--stack {
-      gap: calc(10 * var(--px));
-      min-height: calc(162 * var(--px));
-      padding-block: calc(32 * var(--px) - 1px); /* inside stroke, 162 total */
+      padding-block: calc(32 * var(--px));
     }
 
     .tool__icon {
@@ -116,19 +105,8 @@ const style = icon
       height: calc(64 * var(--px));
     }
 
-    .tool__icon :global(svg) {
-      width: calc(var(--icon-w) * var(--px));
-      height: calc(var(--icon-h) * var(--px));
-    }
-
-    .tool__placeholder {
-      width: calc(48 * var(--px));
-      height: calc(48 * var(--px));
-    }
-
     .tool__name {
       font-size: var(--text-title-s);
-      line-height: var(--lh-title-s);
     }
   }
 </style>
