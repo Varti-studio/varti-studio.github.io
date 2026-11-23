@@ -20,6 +20,9 @@ export interface Props {
   canonicalPath?: string | undefined;
   publishedTime?: Date | undefined;
   modifiedTime?: Date | undefined;
+  /** Paginated lists: root-relative paths for `<link rel="prev" / "next">`. */
+  prevPath?: string | undefined;
+  nextPath?: string | undefined;
 }
 
 const {
@@ -34,6 +37,8 @@ const {
   canonicalPath,
   publishedTime,
   modifiedTime,
+  prevPath,
+  nextPath,
 } = Astro.props;
 
 if (!description) {
@@ -52,6 +57,8 @@ const imageUrl = image ? new URL(image, SITE.url).href : undefined;
 <title>{title}</title>
 <meta name="description" content={metaDescription} />
 {!noindex && <link rel="canonical" href={canonical} />}
+{prevPath && <link rel="prev" href={`${SITE.url}${prevPath}`} />}
+{nextPath && <link rel="next" href={`${SITE.url}${nextPath}`} />}
 <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
 
 <meta property="og:locale" content={SITE.ogLocale} />

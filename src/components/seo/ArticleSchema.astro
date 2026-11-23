@@ -1,0 +1,58 @@
+---
+/**
+ * Article + BreadcrumbList JSON-LD for a blog article (block B0). Put it in the page's `head` slot.
+ * Author and publisher are the Organization (shared `@id`, with `logo` from `organizationNode()`).
+ */
+import { SITE } from '../../config/site';
+import { organizationNode } from '../../data/organization';
+
+export interface Props {
+  /** Root-relative article path (`/<slug>`). */
+  path: string;
+  headline: string;
+  description: string;
+  /** Absolute URL of the cover image (1200 px wide). */
+  image: string;
+  datePublished: Date;
+  dateModified?: Date | undefined;
+  /** Breadcrumb trail, Home first, this article last. */
+  breadcrumbs: ReadonlyArray<{ name: string; path: string }>;
+}
+
+const { path, headline, description, image, datePublished, dateModified, breadcrumbs } = Astro.props;
+const url = `${SITE.url}${path}`;
+const org = organizationNode();
+const orgRef = { '@type': 'Organization', '@id': org['@id'], name: SITE.name, url: SITE.url };
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${url}#article`,
+      headline,
+      description,
+      image: [image],
+      datePublished: datePublished.toISOString(),
+      dateModified: (dateModified ?? datePublished).toISOString(),
+      inLanguage: SITE.lang,
+      author: orgRef,
+      publisher: { ...orgRef, logo: org.logo },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+      isPartOf: { '@id': `${SITE.url}/blog#blog` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: breadcrumbs.map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: c.name,
+        item: c.path === '/' ? SITE.url : `${SITE.url}${c.path}`,
+      })),
+    },
+  ],
+};
+---
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />

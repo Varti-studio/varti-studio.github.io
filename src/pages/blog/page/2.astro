@@ -1,9 +1,26 @@
 ---
 /**
- * Static placeholder for the live URL /blog/page/2.
+ * Static /blog/page/2 (live URL). Self-referencing canonical, prev → /blog.
  * TODO: replace with a paginated `[page].astro` once the Figma blog list defines the page size.
  */
 import PlaceholderLayout from '../../../layouts/PlaceholderLayout.astro';
+import BlogSchema from '../../../components/seo/BlogSchema.astro';
+import { BLOG_DESCRIPTION, BLOG_PAGE_SIZE, BLOG_TITLE, getPosts, postHref } from '../../../data/blog';
+
+const posts = (await getPosts()).slice(BLOG_PAGE_SIZE, BLOG_PAGE_SIZE * 2);
+const title = `${BLOG_TITLE} — Page 2 | Varti Studio`;
 ---
 
-<PlaceholderLayout title="Blog - Varti Studio - Page 2" h1="Our blog" />
+<PlaceholderLayout title={title} description={BLOG_DESCRIPTION} h1="Our blog" prevPath="/blog">
+  <BlogSchema
+    slot="head"
+    path="/blog/page/2"
+    title={title}
+    description={BLOG_DESCRIPTION}
+    posts={posts.map((p) => ({ headline: p.data.title, path: postHref(p), datePublished: p.data.date }))}
+  />
+  <ul>
+    {posts.map((post) => <li><a href={postHref(post)}>{post.data.title}</a></li>)}
+  </ul>
+  <p><a href="/blog">Page 1</a></p>
+</PlaceholderLayout>

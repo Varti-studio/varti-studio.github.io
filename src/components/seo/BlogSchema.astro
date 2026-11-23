@@ -1,0 +1,53 @@
+---
+/**
+ * `Blog` + BreadcrumbList (Home → Blog) JSON-LD for /blog and /blog/page/N (block B0).
+ * The Blog node always has the same `@id` (`/blog#blog`, which the articles' `isPartOf` points
+ * to); `url` / `name` / `description` describe the page being rendered.
+ */
+import { SITE } from '../../config/site';
+
+export interface Props {
+  /** `/blog` or `/blog/page/2` (no trailing slash). */
+  path: string;
+  title: string;
+  description: string;
+  /** Articles shown on this page (newest first). */
+  posts: ReadonlyArray<{ headline: string; path: string; datePublished: Date }>;
+}
+
+const { path, title, description, posts } = Astro.props;
+const url = `${SITE.url}${path}`;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Blog',
+      '@id': `${SITE.url}/blog#blog`,
+      url,
+      name: title,
+      description,
+      inLanguage: SITE.lang,
+      publisher: { '@id': SITE.schemaIds.organization },
+      isPartOf: { '@type': 'WebSite', '@id': SITE.schemaIds.website, url: SITE.url, name: SITE.name },
+      breadcrumb: { '@id': `${url}#breadcrumb` },
+      blogPost: posts.map((p) => ({
+        '@type': 'BlogPosting',
+        headline: p.headline,
+        url: `${SITE.url}${p.path}`,
+        datePublished: p.datePublished.toISOString(),
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE.url}/blog` },
+      ],
+    },
+  ],
+};
+---
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />

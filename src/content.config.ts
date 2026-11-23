@@ -5,21 +5,42 @@ import { INDUSTRIES, SERVICES } from './data/taxonomy';
 import { SERVICE_SLUGS } from './data/services';
 
 /**
- * Entry id = file name = URL slug from the live site.
- * `title` is the on-page H1; `seoTitle` is the live <title>/og:title (AIOSEO).
+ * Blog articles (served at the site root: /<slug>). Block B0.
+ * - `slug` must equal the file name = live URL (checked in `generateId`); it must also not clash
+ *   with a page / service slug (checked in `pages/[slug].astro`, list in `data/blog.ts`).
+ * - `title` = the on-page H1. `seoTitle` = the full <title> when "<title> | Varti Studio Blog"
+ *   would exceed 60 characters. `excerpt` (<= 160) doubles as the meta description unless
+ *   `seoDescription` is set.
+ * - Body: Markdown, no H1, starts at H2, no skipped levels; images by relative path (astro:assets).
  */
-
 const blog = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+  loader: glob({
+    pattern: '**/*.md',
+    base: './src/content/blog',
+    generateId: ({ entry, data }) => {
+      const id = entry.replace(/\.md$/, '');
+      if (data.slug !== id) {
+        throw new Error(`content/blog/${entry}: slug "${String(data.slug)}" must equal the file name "${id}"`);
+      }
+      return id;
+    },
+  }),
   schema: ({ image }) =>
     z.object({
-      title: z.string(),
-      seoTitle: z.string(),
-      description: z.string(),
-      pubDate: z.coerce.date(),
-      updatedDate: z.coerce.date().optional(),
-      cover: image().optional(),
-      coverAlt: z.string().optional(),
+      title: z.string().min(1),
+      slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+      /** Live WP publish date. */
+      date: z.coerce.date(),
+      /** Live WP modified date. */
+      updated: z.coerce.date().optional(),
+      excerpt: z.string().min(1).max(160),
+      category: z.string().min(1).default('Design'),
+      cover: image(),
+      coverAlt: z.string().min(1),
+      topArticle: z.boolean().default(false),
+      seoTitle: z.string().min(1).max(60).optional(),
+      seoDescription: z.string().min(140).max(160).optional(),
+      author: z.string().min(1).default('Varti Studio'),
     }),
 });
 

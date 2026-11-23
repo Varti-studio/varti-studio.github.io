@@ -1,7 +1,6 @@
 /**
  * The studio's Organization JSON-LD node — one source for the home page (`OrganizationSchema`)
  * and the Contacts page graph (same `@id`, so crawlers merge them into one entity).
- * TODO: add `logo` once a raster logo >= 112×112 exists.
  */
 import { SITE } from '../config/site';
 import { SOCIALS } from './socials';
@@ -11,6 +10,12 @@ export const organizationNode = () => ({
   '@id': SITE.schemaIds.organization,
   name: SITE.name,
   url: SITE.url,
+  logo: {
+    '@type': 'ImageObject',
+    url: `${SITE.url}${SITE.logo.path}`,
+    width: SITE.logo.width,
+    height: SITE.logo.height,
+  },
   email: SITE.email,
   address: { '@type': 'PostalAddress', addressCountry: SITE.addressCountry },
   contactPoint: {

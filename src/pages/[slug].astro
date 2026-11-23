@@ -1,31 +1,205 @@
 ---
-/** Blog articles live at the site root: /{slug} (matches the live site). */
+/**
+ * Blog articles live at the site root: /{slug} (matches the live site). Block B0: data + SEO +
+ * minimal unstyled markup; the article design comes with its own Figma block.
+ *
+ * Build-time checks (`getStaticPaths`):
+ * - slug must not equal a reserved root URL (`RESERVED_SLUGS` in data/blog.ts: pages, services,
+ *   redirected paths) — the build fails with the slug named;
+ * - meta descriptions must be unique across articles (error); 140–160 characters (warning).
+ * Service slugs are additionally checked in `[service].astro`.
+ */
 import type { GetStaticPaths } from 'astro';
-import { getCollection, render, type CollectionEntry } from 'astro:content';
-import PlaceholderLayout from '../layouts/PlaceholderLayout.astro';
+import { Image, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleSchema from '../components/seo/ArticleSchema.astro';
+import PostCard from '../components/ui/PostCard.astro';
+import { SITE } from '../config/site';
+import {
+  RESERVED_SLUGS,
+  getPosts,
+  postDescription,
+  postHref,
+  postSeoTitle,
+  postService,
+  relatedPosts,
+  type Post,
+} from '../data/blog';
 
 export const getStaticPaths = (async () => {
-  const posts = await getCollection('blog');
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  const posts = await getPosts();
+
+  const reserved = posts.filter((p) => RESERVED_SLUGS.includes(p.id));
+  if (reserved.length) {
+    throw new Error(
+      `Blog slug collision: article(s) ${reserved.map((p) => `"${p.id}"`).join(', ')} use a reserved root URL (page, service or redirect). Rename the file + \`slug\`.`,
+    );
+  }
+
+  const seen = new Map<string, string>();
+  for (const p of posts) {
+    const d = postDescription(p);
+    const other = seen.get(d);
+    if (other) throw new Error(`Blog: "${p.id}" and "${other}" have the same meta description`);
+    seen.set(d, p.id);
+    if (d.length < 140 || d.length > 160) {
+      console.warn(`[SEO] /${p.id}: description is ${d.length} characters (140–160).`);
+    }
+    if (postSeoTitle(p).length > 60) {
+      console.warn(`[SEO] /${p.id}: title is ${postSeoTitle(p).length} characters (max 60).`);
+    }
+  }
+
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post, related: relatedPosts(post, posts) },
+  }));
 }) satisfies GetStaticPaths;
 
 interface Props {
-  post: CollectionEntry<'blog'>;
+  post: Post;
+  related: Post[];
 }
 
-const { post } = Astro.props;
+const { post, related } = Astro.props;
+const { data } = post;
+const path = postHref(post);
+const title = postSeoTitle(post);
+const description = postDescription(post);
+const service = postService(post);
+
+// Social / schema image: 1200×630 crop of the cover.
+const og = await getImage({ src: data.cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const dateFmt = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
 const { Content } = await render(post);
 ---
 
-<PlaceholderLayout
-  title={post.data.seoTitle}
-  description={post.data.description}
-  h1={post.data.title}
+<BaseLayout
+  title={title}
+  description={description}
   type="article"
-  image={post.data.cover?.src}
-  imageAlt={post.data.coverAlt}
-  publishedTime={post.data.pubDate}
-  modifiedTime={post.data.updatedDate}
+  image={og.src}
+  imageWidth={1200}
+  imageHeight={630}
+  imageAlt={data.coverAlt}
+  publishedTime={data.date}
+  modifiedTime={data.updated ?? data.date}
 >
-  <Content />
-</PlaceholderLayout>
+  <ArticleSchema
+    slot="head"
+    path={path}
+    headline={data.title}
+    description={description}
+    image={new URL(og.src, SITE.url).href}
+    datePublished={data.date}
+    dateModified={data.updated}
+    breadcrumbs={[
+      { name: 'Home', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: data.title, path },
+    ]}
+  />
+  <!-- TODO: article design (Figma) — until then plain, readable markup. -->
+  <main class="article container">
+    <article>
+      <header>
+        <p class="article__meta">
+          <span>{data.category}</span> ·
+          <time datetime={data.date.toISOString()}>{dateFmt.format(data.date)}</time> ·
+          <span>{data.author}</span>
+        </p>
+        <h1>{data.title}</h1>
+        <Image
+          src={data.cover}
+          alt={data.coverAlt}
+          widths={[480, 768, 1100]}
+          sizes="(min-width: 1100px) 1100px, 100vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </header>
+      <div class="article__body"><Content /></div>
+      <p class="article__cta">
+        Need help with this? See our <a href={service.href}>{service.label}</a> services.
+      </p>
+    </article>
+
+    <section class="article__related" aria-labelledby="related-title">
+      <h2 id="related-title">Related articles</h2>
+      <ul>
+        {
+          related.map((r) => (
+            <li>
+              <PostCard
+                href={postHref(r)}
+                title={r.data.title}
+                category={r.data.category}
+                image={r.data.cover}
+                alt={r.data.coverAlt}
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .article {
+    padding-top: calc(var(--header-h) + 4rem);
+    padding-bottom: 4rem;
+    max-width: 52rem;
+  }
+  .article__meta {
+    opacity: 0.6;
+  }
+  .article__body {
+    margin-top: 2rem;
+    line-height: 1.6;
+  }
+  .article__body :global(h2) {
+    margin: 2.5rem 0 1rem;
+  }
+  .article__body :global(h3),
+  .article__body :global(h4) {
+    margin: 2rem 0 0.75rem;
+  }
+  .article__body :global(p),
+  .article__body :global(ul),
+  .article__body :global(ol),
+  .article__body :global(table) {
+    margin: 0 0 1rem;
+  }
+  .article__body :global(ul),
+  .article__body :global(ol) {
+    padding-left: 1.5rem;
+  }
+  .article__body :global(ul) {
+    list-style: disc;
+  }
+  .article__body :global(ol) {
+    list-style: decimal;
+  }
+  .article__body :global(img) {
+    max-width: 100%;
+    height: auto;
+  }
+  .article__body :global(a),
+  .article__cta a {
+    text-decoration: underline;
+  }
+  .article__cta {
+    margin-top: 3rem;
+  }
+  .article__related {
+    margin-top: 4rem;
+  }
+  .article__related ul {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+</style>
