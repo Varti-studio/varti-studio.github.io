@@ -1,0 +1,76 @@
+---
+/**
+ * Hero planet video, Home and About (live site: the planet, its orbit and the hero glows are one
+ * looping banner video, owner's files). Decorative: `aria-hidden`, muted, no controls.
+ *
+ * Variants (live files, 1440 wide, 16s loop):
+ * - `home`: `home-hero.webm` (VP9 with alpha, 1440×888) → `home-hero.mp4` (H.264, opaque #171717
+ *   background — near the page #181818). Shown from 481px (live).
+ * - `about`: `about-hero.webm` (VP8, opaque) → `about-hero.mp4`, 1440×860. Shown from 661px (live).
+ * Source order = live (WebM first, MP4 fallback). The parent sizes and positions the element
+ * (`class`); the root is the `<video>` itself.
+ *
+ * Both `<source>`s carry the variant's `media` query: below it no source matches, so phones never
+ * download the video (live loads it and only hides it; our decision). Chosen once on load (a
+ * window widened past the breakpoint afterwards shows no video until reload).
+ * `prefers-reduced-motion: reduce` → paused on its current frame (our decision; live always plays).
+ */
+import type { HTMLAttributes } from 'astro/types';
+import homeWebm from '../../assets/video/home-hero.webm?url';
+import homeMp4 from '../../assets/video/home-hero.mp4?url';
+import aboutWebm from '../../assets/video/about-hero.webm?url';
+import aboutMp4 from '../../assets/video/about-hero.mp4?url';
+
+type Variant = 'home' | 'about';
+type Props = { variant: Variant; class?: string } & Omit<HTMLAttributes<'video'>, 'class'>;
+
+const { variant, class: className, ...rest } = Astro.props;
+
+const VIDEO: Record<Variant, { webm: string; mp4: string; minWidth: number; width: number; height: number }> = {
+  home: { webm: homeWebm, mp4: homeMp4, minWidth: 481, width: 1440, height: 888 },
+  about: { webm: aboutWebm, mp4: aboutMp4, minWidth: 661, width: 1440, height: 860 },
+};
+const cfg = VIDEO[variant];
+const media = `(min-width: ${cfg.minWidth}px)`;
+---
+
+<video
+  class:list={['hero-video', className]}
+  width={cfg.width}
+  height={cfg.height}
+  autoplay
+  muted
+  loop
+  playsinline
+  preload="auto"
+  disablepictureinpicture
+  disableremoteplayback
+  aria-hidden="true"
+  data-hero-video
+  {...rest}
+>
+  <source media={media} src={cfg.webm} type="video/webm" />
+  <source media={media} src={cfg.mp4} type="video/mp4" />
+</video>
+
+<style>
+  .hero-video {
+    max-width: none;
+    pointer-events: none;
+    object-fit: cover; /* (live) */
+  }
+</style>
+
+<script>
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const apply = () => {
+    document.querySelectorAll<HTMLVideoElement>('[data-hero-video]').forEach((video) => {
+      if (motion.matches) video.pause();
+      else video.play().catch(() => {});
+    });
+  };
+
+  apply();
+  motion.addEventListener('change', apply);
+</script>

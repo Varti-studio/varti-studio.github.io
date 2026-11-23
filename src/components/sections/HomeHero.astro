@@ -3,29 +3,28 @@
  * Home hero (Figma `main_banner` 5126:32315 desktop, `Main_banner` 5126:33927 mobile).
  *
  * - The fixed site header overlays the top of this section (the Figma frame includes it).
- * - Desktop: planet + orbit on the right, cropped by the section (overflow: hidden).
- * - Mobile: planet hidden, two blurred "fire" glows instead (as in the mobile frame).
+ * - Desktop / tablet: the live planet banner video behind the text.
+ * - Mobile: video hidden, two blurred "fire" glows instead (as in the mobile frame).
  * Breakpoints follow the live site:
  * - Desktop (>= 1024px): every dimension is fluid via `--px` (1440 frame = 1:1).
  * - Tablet (661–1023px): desktop layout frozen at its 1024 size (`--px` = 0.711px) with the
  *   live site's readability tweaks: 14px paragraph (max 400px), 40px button; <= 768px:
  *   32px heading, 60px indent.
  * - Mobile (< 661px): `--px` is 1px, mobile frame values; <= 359px: 22px heading, 25px indent (live).
- * - Planet + orbit from 481px, scaled with the viewport (`--vw-px`); glows up to 480px (live).
- * - Left glow ("spot") from 481px, like the live banner video: Figma `fire-left` from the
- *   1440 frame (qwFb1FZdeyem4FdRrPxkGT 336:198), scaled with the viewport; it is not clipped
- *   at the hero bottom and spills into the Services section (owner).
+ * - From 481px: the live banner video (`ui/HeroVideo.astro`, variant `home`: planet, orbit and the
+ *   left glow in one transparent loop), full hero width, top 0, height from its 1440×888 aspect
+ *   (live `.section-hero_video`). Not clipped at the hero bottom (888 > 800): its glow spills
+ *   into Services, as on live (the hero box is shorter than live's 902). No separate CSS glows
+ *   from 481px (live hides them). Glows up to 480px (live).
  * - "Scroll down" arrow bobs constantly (live `MoveUpDown`: 4s, up 20% and back).
- * - Planet/orbit static for now; their animation is a separate task.
  */
 import Button from '../ui/Button.astro';
-import Planet from '../ui/Planet.astro';
+import HeroVideo from '../ui/HeroVideo.astro';
 
 import scrollBorder from '../../assets/images/scroll-border.svg';
 import scrollArrow from '../../assets/images/scroll-arrow.svg';
 import fire1 from '../../assets/images/fire-1.svg';
 import fire2 from '../../assets/images/fire-2.svg';
-import fireLeft from '../../assets/images/fire-left.svg';
 
 interface Props {
   /** Anchor of the next section for the "Scroll down" link. */
@@ -36,14 +35,12 @@ const { nextId = 'next' } = Astro.props;
 ---
 
 <section class="hero">
-  <!-- Outside `.hero__fx`: not clipped at the hero bottom, spills into Services (owner). -->
-  <img class="hero__fire-left" src={fireLeft.src} width={fireLeft.width} height={fireLeft.height} alt="" aria-hidden="true" />
+  <!-- Outside `.hero__fx`: not clipped at the hero bottom, spills into Services (live). -->
+  <HeroVideo variant="home" class="hero__video" />
 
   <div class="hero__fx" aria-hidden="true">
     <img class="hero__fire hero__fire--1" src={fire1.src} width={fire1.width} height={fire1.height} alt="" />
     <img class="hero__fire hero__fire--2" src={fire2.src} width={fire2.width} height={fire2.height} alt="" />
-
-    <Planet variant="home" class="hero__planet" />
   </div>
 
   <div class="container hero__content">
@@ -111,29 +108,16 @@ const { nextId = 'next' } = Astro.props;
     rotate: -19deg;
   }
 
-  /* Left spot (>= 481px). Figma 1440 frame `Home_page_desktop_1440_new` (qwFb1FZdeyem4FdRrPxkGT
-     336:198), page-level `fire-left`: ellipse 345.07×284.18, centre (46.714, 563.449),
-     rotation 166.016° (CSS -166.016deg); SVG 616.897×556.005 with opacity/blur inside.
-     Scaled with the viewport (`--vw-px`), like the live banner video; not clipped at the hero
-     bottom — runs on into Services, as in the page frame (owner). */
-  .hero__fire-left {
+  /* ---------- Banner video (>= 481px, `ui/HeroVideo.astro`) ----------
+     Live `.section-hero_video video`: full width, top 0, height from the aspect ratio. */
+  .hero :global(.hero__video) {
     display: none;
     position: absolute;
-    pointer-events: none;
-    left: calc(-261.734 * var(--vw-px)); /* 46.714 - 308.448 */
-    top: calc(285.447 * var(--vw-px)); /* 563.449 - 278.002 */
-    width: calc(616.897 * var(--vw-px));
-    height: calc(556.005 * var(--vw-px));
-    max-width: none;
-    rotate: -166.016deg;
-  }
-
-  /* ---------- Planet + orbit (>= 481px, `ui/Planet.astro`) ----------
-     Scales with the viewport on every width (live: full-width banner video), `--vw-px`.
-     Root = the orbit SVG box: Figma `Planet` frame at x 909 / y 66 + the orbit's 32.5 / 33.5. */
-  .hero__planet {
-    top: calc(99.5 * var(--vw-px));
-    left: calc(50% + 221.5 * var(--vw-px));
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1440 / 888;
   }
 
   /* ---------- Content ---------- */
@@ -257,14 +241,14 @@ const { nextId = 'next' } = Astro.props;
   }
 
   /* ======================================================================
-     Planet instead of glows from 481px (live)
+     Video instead of glows from 481px (live)
      ====================================================================== */
   @media (min-width: 481px) {
     .hero__fire {
       display: none;
     }
 
-    .hero__fire-left {
+    .hero :global(.hero__video) {
       display: block;
     }
   }

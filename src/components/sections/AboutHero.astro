@@ -5,25 +5,22 @@
  * - The fixed site header overlays the top of this section (the Figma frames include it).
  * - Centred H1 (the page's only H1) + paragraph. Figma mobile typo "iseas" → "ideas".
  *   The H1 follows the live site (owner): one line on desktop, live sizes / line-heights / gaps.
- * - Desktop / tablet (>= 661px): planet + orbit (`ui/Planet.astro`, variant `about`) and a bottom
- *   shadow (Figma 372:1897, CSS gradient). Mobile (< 661px): no planet (mobile frame; live hides
- *   its video too).
+ * - Desktop / tablet (>= 661px): the live banner video (`ui/HeroVideo.astro`, variant `about`:
+ *   planet, orbit and both glows in one loop) + the live bottom shadow, copied from live
+ *   `.section-heroInner_video`: box = the hero (full width / height) shifted up 3.81944vw
+ *   (55 `--vw-px`), written bottom-pinned so tablet keeps it too (live: 10px down on tablet —
+ *   our H1 wraps there, see the CSS); the video fills the box width from its top
+ *   (height from the 1440×860 aspect); shadow = 14% of the box high, 10px past its bottom,
+ *   `linear-gradient(0deg, #181818 40%, transparent)`. No separate CSS glows (live has none
+ *   here). Clipped at the hero bottom. Mobile (< 661px): no video (mobile frame; live hides it).
  * - Text: `--px` (fluid from 1024, frozen at the 1024 size on tablet, tablet type floors).
- *   Planet / orbit / shadow: `--vw-px`, scale with the viewport like Home (owner), pinned to the
- *   hero bottom so the shrinking planet never reaches the frozen text on tablet (our decision).
- *   From 1024 both units are equal → exactly the 1440 frame.
- * - Glows (page-level in Figma): desktop `fire` 372:1876 (>= 661, `--vw-px`, right-anchored);
- *   mobile 372:3423 (= `fire-1`) + 372:3424 (= `fire-2`), < 661 only. Not clipped vertically:
- *   the mobile ones run on into the next block, as in the page frame. Page-level 372:1842
- *   (>= 661) sits in `__fx`: under the shadow, clipped at the hero bottom (= Figma
- *   `Rectangle 11`, a #181818 mask below the banner).
+ * - Mobile glows 372:3423 (= `fire-1`) + 372:3424 (= `fire-2`), < 661 only. Not clipped
+ *   vertically: they run on into the next block, as in the page frame.
  */
-import Planet from '../ui/Planet.astro';
+import HeroVideo from '../ui/HeroVideo.astro';
 
-import fireAbout from '../../assets/images/fire-about.svg';
 import fire1 from '../../assets/images/fire-1.svg';
 import fire2 from '../../assets/images/fire-2.svg';
-import fireLeft from '../../assets/images/fire-about-left.svg';
 
 interface Props {
   id?: string;
@@ -33,14 +30,14 @@ const { id } = Astro.props;
 ---
 
 <section class="about-hero" id={id}>
-  <img class="about-hero__glow about-hero__glow--desktop" src={fireAbout.src} width={fireAbout.width} height={fireAbout.height} alt="" aria-hidden="true" />
   <img class="about-hero__glow about-hero__glow--m1" src={fire1.src} width={fire1.width} height={fire1.height} alt="" aria-hidden="true" />
   <img class="about-hero__glow about-hero__glow--m2" src={fire2.src} width={fire2.width} height={fire2.height} alt="" aria-hidden="true" />
 
   <div class="about-hero__fx" aria-hidden="true">
-    <img class="about-hero__glow--left" src={fireLeft.src} width={fireLeft.width} height={fireLeft.height} alt="" />
-    <Planet variant="about" class="about-hero__planet" />
-    <div class="about-hero__shadow"></div>
+    <div class="about-hero__video-box">
+      <HeroVideo variant="about" class="about-hero__video" />
+      <div class="about-hero__shadow"></div>
+    </div>
   </div>
 
   <div class="container about-hero__content">
@@ -62,7 +59,7 @@ const { id } = Astro.props;
     overflow-x: clip;
   }
 
-  /* Planet + shadow stay clipped to the hero box (Figma cuts the planet at the banner bottom). */
+  /* Video + shadow stay clipped to the hero box. */
   .about-hero__fx {
     display: none;
     position: absolute;
@@ -76,10 +73,6 @@ const { id } = Astro.props;
     position: absolute;
     max-width: none;
     pointer-events: none;
-  }
-
-  .about-hero__glow--desktop {
-    display: none;
   }
 
   /* Figma x / y of a rotated layer = its rotated origin corner; centres below are derived from
@@ -139,49 +132,41 @@ const { id } = Astro.props;
       display: none;
     }
 
-    /* Figma 372:1876: ellipse 186×188 (no rotation), centre (1392, 311) of the 1440 frame. */
-    .about-hero__glow--desktop {
-      display: block;
-      right: calc(-180.914 * var(--vw-px)); /* 1440 - (1392 + 228.914) */
-      top: calc(81.086 * var(--vw-px)); /* 311 - 229.914 */
-      width: calc(457.828 * var(--vw-px));
-      height: calc(459.828 * var(--vw-px));
-    }
-
     .about-hero__fx {
       display: block;
     }
 
-    /* Figma 372:1842 (page-level): ellipse 541×446, origin (215, 836), rotated 166° →
-       centre (6.484, 554.184); SVG 812.828×717.828 with opacity / blur inside. Inside `__fx`
-       it sits under the planet + shadow and is clipped at the hero bottom — what Figma's
-       `Rectangle 11` (#181818 box below the banner, 372:1875) does. Pinned to the bottom with
-       `--vw-px` like the planet. */
-    .about-hero__glow--left {
+    /* Live `.section-heroInner_video`: the hero box raised 55 (3.81944vw) → its bottom 55 above
+       the hero bottom. Written bottom-pinned in `--vw-px` (= `--px` from 1024 → exactly live).
+       Tablet: live puts the box 10px below the top, but our H1 wraps to 2 lines up to ~855px
+       and the orbit would reach the paragraph → the same bottom pin keeps the video with the
+       hero bottom while the frozen text stays at the top (our decision, as the former planet). */
+    .about-hero__video-box {
       position: absolute;
-      left: calc(-399.93 * var(--vw-px)); /* 6.484 - 406.414 */
-      bottom: calc(-53.098 * var(--vw-px)); /* 860 - (554.184 + 358.914) */
-      width: calc(812.828 * var(--vw-px));
-      height: calc(717.828 * var(--vw-px));
-      max-width: none;
-      rotate: -166deg;
+      left: 0;
+      bottom: calc(55 * var(--vw-px));
+      width: 100%;
+      height: calc(860 * var(--vw-px));
     }
 
-    /* Circle centre at (721, 709) of the 1440 frame = 50% + 1, 151 above the hero bottom.
-       Root = orbit SVG box 673×655 with the circle centre at (336.5, 334.5). */
-    .about-hero__planet {
-      left: calc(50% - 335.5 * var(--vw-px));
-      bottom: calc(-169.5 * var(--vw-px)); /* 151 - 320.5 */
+    /* Live `.section-heroInner_video video`. */
+    .about-hero__fx :global(.about-hero__video) {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1440 / 860;
     }
 
-    /* Figma 372:1897 `shadow`: 1440×215 at the banner bottom. */
+    /* Live `.section-heroInner_video::before`. */
     .about-hero__shadow {
       position: absolute;
       left: 0;
-      right: 0;
-      bottom: 0;
-      height: calc(215 * var(--vw-px));
-      background: linear-gradient(to bottom, rgb(24 24 24 / 0), var(--color-black) 50.286%);
+      bottom: -10px;
+      width: 100%;
+      height: 14%;
+      background: linear-gradient(0deg, var(--color-black) 40%, rgb(24 24 24 / 0) 100%);
     }
 
     .about-hero__content {

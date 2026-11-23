@@ -17,12 +17,12 @@
  *   hides it too), scaled with the viewport (`--vw-px`, live ≈ 41vw on desktop and tablet),
  *   600 design px, top 96, right edge 46 past the container edge (Figma). `eager` +
  *   `fetchpriority="high"`; a first `<source>` with a 1×1 data URI covers < 661, so phones never
- *   download it (as `ui/Planet.astro`). srcset 1x–4x capped at the file (owner). No
+ *   download it. srcset 1x–4x capped at the file (owner). No
  *   `decoding="async"`: with the data-URI `<source>` Chrome then decodes the image but never
  *   paints it (reproduced in headless Chrome; also hurts LCP).
  * - Spacing: the hero ends at the illustration bottom (696 design px, also without an
  *   illustration); the next block sets its own top padding. Mobile: 112 top / 56 bottom.
- * - Glows: desktop right 407:1398 (`fire-service-hero.svg`, = About `fire-about.svg` geometry
+ * - Glows: desktop right 407:1398 (`fire-service-hero.svg`, Figma About 372:1876 geometry
  *   with opacity 0.516, `--vw-px`, right-anchored); desktop left 407:1397 (= `fire-about-left.svg`,
  *   rotated 166°, `--px`, left edge) — not clipped vertically, runs on into Work process;
  *   mobile 407:1884 (`fire-service-hero-mobile.svg`, Figma matrix: 167.33° + slight skew), < 661.
