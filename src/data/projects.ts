@@ -5,8 +5,9 @@
  * Projects, order and covers come from the live home carousel (owner's decision), not from the
  * Figma covers. Live order; NeoBank is selected on load (owner).
  * Live home links point to unpublished WP posts (404), so internal links use the public case
- * slugs; "Interior design studio" has no public case → its Behance gallery (owner), and its alt
- * type follows the Behance title. "Coming soon" is a placeholder until the owner sends the project.
+ * slugs; "Interior design studio" has no public case → not a link (owner: no Behance links on the
+ * project cards), its alt type follows its Behance title. "Coming soon" is a placeholder until the
+ * owner sends the project.
  * Covers: live originals, 1616×1616 (≥ 2× the 480px selected size).
  * `type` completes the alt: "<name> - <type>".
  */
@@ -26,7 +27,8 @@ export type HomeProject = {
   cover: ImageMetadata;
 } & (
   | { /** case study in `content/projects` → `/projects/<slug>` */ slug: string; href?: never }
-  | { /** external link (opens in a new tab) */ href: string; slug?: never }
+  | { /** other internal link */ href: string; slug?: never }
+  | { /** no page to open: the card is not a link */ slug?: never; href?: never }
 );
 
 export const HOME_PROJECTS: HomeProject[] = [
@@ -44,7 +46,6 @@ export const HOME_PROJECTS: HomeProject[] = [
   {
     name: 'Interior design studio',
     type: 'studio website UX/UI design',
-    href: 'https://www.behance.net/gallery/183580107/Interior-Design-UXUI-Design-Studio-Website-Design',
     cover: interiorDesignStudio,
   },
 ];
@@ -59,8 +60,8 @@ export const HOME_CAROUSEL_INITIAL = HOME_PROJECTS.findIndex((p) => p.slug === '
 export type CarouselProject = {
   name: string;
   alt: string;
-  href: string;
-  external: boolean;
+  /** without it the card is not a link */
+  href?: string;
   cover: ImageMetadata;
 };
 
@@ -74,8 +75,7 @@ export async function homeCarouselProjects(): Promise<CarouselProject[]> {
     return {
       name: project.name,
       alt: `${project.name} - ${project.type}`,
-      href: project.slug !== undefined ? `/projects/${project.slug}` : (project.href as string),
-      external: project.href?.startsWith('http') ?? false,
+      href: project.slug !== undefined ? `/projects/${project.slug}` : project.href,
       cover: project.cover,
     };
   });
@@ -111,7 +111,6 @@ const carouselItem = (p: Project): CarouselProject => ({
   name: p.data.title,
   alt: p.data.coverAlt,
   href: projectHref(p),
-  external: isExternalProject(p),
   cover: p.data.carouselCover ?? p.data.cover,
 });
 
@@ -142,12 +141,9 @@ export async function getServiceCarousel(
 /** Projects with a case-study page of their own (`/projects/<slug>`). */
 export const getCaseStudies = async () => (await getProjects()).filter((p) => p.data.hasCaseStudy);
 
-/** Card link: the case study, or the Behance gallery (external) when there is none. */
-export const projectHref = (p: Project): string =>
-  p.data.hasCaseStudy ? `/projects/${p.id}` : (p.data.behanceUrl as string);
-
-/** true = the card opens Behance (new tab). */
-export const isExternalProject = (p: Project) => !p.data.hasCaseStudy;
+/** Card link: the case study; none → the card is not a link (owner: no Behance links on cards). */
+export const projectHref = (p: Project): string | undefined =>
+  p.data.hasCaseStudy ? `/projects/${p.id}` : undefined;
 
 /**
  * Card tag line (block P2, owner): first service → industries → the other services, comma-separated

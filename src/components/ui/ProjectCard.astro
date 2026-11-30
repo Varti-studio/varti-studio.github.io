@@ -5,7 +5,8 @@
  * `carousel` (default) — cover for the projects carousel (`sections/ProjectsCarousel.astro`: Home
  * "Our projects", service pages; Figma: desktop `project` 264×264 / `select project` 480×480;
  * mobile 130 / 204).
- * - The whole cover is a link. The project name is a visually hidden H3 (so the name is in
+ * - The whole cover is a link; without `href` (no case study) it is an `<a>` placeholder: not
+ *   focusable, opens nothing, a click still selects it (owner: no Behance links). The project name is a visually hidden H3 (so the name is in
  *   the HTML, not only in the picture); `alt` comes from the data (Home "<name> - <type>",
  *   service pages the collection `coverAlt`).
  * - Selected = `data-selected` on the <li> (server renders the initial one; ProjectsCarousel's
@@ -40,8 +41,8 @@ type CarouselProps = {
   variant?: 'carousel';
   name: string;
   alt: string;
-  href: string;
-  external?: boolean;
+  /** without it the card is not a link */
+  href?: string;
   cover: ImageMetadata;
   selected?: boolean;
   clone?: boolean;
@@ -125,8 +126,6 @@ const GridBody = grid?.href ? 'a' : 'div';
       <a
         class="project__link"
         href={props.href}
-        target={props.external ? '_blank' : undefined}
-        rel={props.external ? 'noopener' : undefined}
         tabindex={props.clone ? -1 : undefined}
         draggable="false"
       >
@@ -175,6 +174,11 @@ const GridBody = grid?.href ? 'a' : 'div';
     width: 100%;
     height: 100%;
     -webkit-user-drag: none;
+  }
+
+  /* A dimmed card is clickable (selects) even without a link. */
+  .project--carousel:not([data-selected]) .project__link {
+    cursor: pointer;
   }
 
   .project--carousel .project__cover {

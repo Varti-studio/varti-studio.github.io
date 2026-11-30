@@ -53,7 +53,8 @@ const blog = defineCollection({
  * Projects (/projects list + /projects/<slug> case studies). Block P0.
  * - `slug` must equal the file name (checked in `generateId`, the build fails otherwise).
  * - `services` / `industries` accept only the values from `data/taxonomy.ts`.
- * - `hasCaseStudy: false` → no page of its own, the card links to `behanceUrl`. Case studies need it
+ * - `hasCaseStudy: false` → no page of its own, the card is not a link (`behanceUrl` is kept as the
+ *   source gallery, not rendered). Case studies need it
  *   too ("View on Behance" at the end of the page), plus `subtitle` and `tagline`.
  * - Case studies need `seoTitle` (<= 60), `seoDescription` (140–160, unique — checked in
  *   `pages/projects/[slug].astro`), `ogImage` and `serviceLink`.

@@ -21,7 +21,8 @@
  *   Moving into a clone animates normally; when the selected card has grown (and before every
  *   next move) the track jumps without transitions to the same project in the real set.
  * - Arrows (>= 661px) move the selection one step. Click on a dimmed card selects it, click on the selected one opens it
- *   (live `focusOnSelect`). Keyboard focus on a card selects it (our decision). A drag moves the
+ *   (live `focusOnSelect`). A project without a case study is not a link (owner): selecting works,
+ *   nothing opens. Keyboard focus on a card selects it (our decision). A drag moves the
  *   track with the pointer (live slick `draggable`); released after 40px or more it moves one
  *   step, otherwise it springs back.
  * - "View all" (`Button/Primary/Border`) → `viewAllHref` (Home /projects, owner; live goes to
@@ -128,7 +129,6 @@ const initial = count + Math.min(Math.max(initialProp, 0), count - 1);
               name={project.name}
               alt={project.alt}
               href={project.href}
-              external={project.external}
               cover={project.cover}
               selected={i === initial}
               clone={project.clone}
