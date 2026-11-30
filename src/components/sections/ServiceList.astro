@@ -4,8 +4,9 @@
  * mobile `our_services` 407:2086). The same 8 cards on every service page.
  *
  * - H2 "Our services" (uppercase by CSS) + lead `<p>` (Figma copy, single use → inline) + one `<ul>`
- *   of `ui/ServiceCard.astro`. Items = the header / footer "Services" list (`NAV_SERVICES` in
- *   data/navigation.ts) — only the 8 entries with a page; order and labels from there (= Figma).
+ *   of `ui/ServiceCard.astro`. Items = all 8 service pages (`SERVICE_PAGE_LINKS` in
+ *   data/navigation.ts, `SERVICE_NAV` order and labels = Figma) — not the header menu, which
+ *   dropped two of them (owner, 2026-11-30).
  * - The current service (`current` = its slug) has no link to itself: `aria-current="page"`,
  *   hover look (owner).
  * - Icons = Figma desktop glyphs (`assets/images/services/icons/<slug>.svg`, 80×80 frames, glyph
@@ -21,7 +22,7 @@
  *   into the reviews block above (section `overflow-x: clip` only).
  */
 import ServiceCard from '../ui/ServiceCard.astro';
-import { NAV_SERVICES } from '../../data/navigation';
+import { SERVICE_PAGE_LINKS } from '../../data/navigation';
 import type { ServiceSlug } from '../../data/services';
 import fire from '../../assets/images/fire-about-mobile.svg';
 
@@ -69,7 +70,7 @@ interface Props {
 }
 
 const { id = 'services', current } = Astro.props;
-const items = NAV_SERVICES.filter((s) => s.hasPage && s.slug);
+const items = SERVICE_PAGE_LINKS;
 const titleId = `${id}-title`;
 ---
 

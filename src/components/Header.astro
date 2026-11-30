@@ -17,7 +17,7 @@ import {
   NAV_SERVICES as services,
   NAV_SERVICES_ITEM,
   ariaCurrent,
-  isCurrentPath,
+  isServicePath,
   normalizePath,
 } from '../data/navigation';
 
@@ -25,7 +25,7 @@ import {
 // toggle is a button, not a page link, so it only gets `data-current` for the same bar.
 const path = normalizePath(Astro.url.pathname);
 const current = (href: string) => ariaCurrent(path, href);
-const servicesCurrent = services.some((s) => s.hasPage && isCurrentPath(path, s.href));
+const servicesCurrent = isServicePath(path);
 ---
 
 <header class="site-header" data-header>

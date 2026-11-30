@@ -7,13 +7,16 @@
  * - One <ul>, one <li> + <a> per service; slashes are decorative (aria-hidden).
  * - Desktop rows exactly as in Figma: DOM order = desktop rows, an empty aria-hidden
  *   `.services__break` <li> after each row forces the line break.
- * - Mobile: one centred column in the mobile-frame order (= nav order) via CSS `order`; no slashes.
+ * - Services and rows = owner's screenshot (2026-11-30): 3 rows of 3. Mobile: one centred column in
+ *   the same order (= header / footer menu order); no slashes.
+ * - The middle row ("Graphics & Motion / White Label / AI Design", ~1183 design px) is wider than the
+ *   1140 container: the list reaches 100 design px into each side margin (our decision).
  * - Rows from 661px scale with the viewport (`--vw-px`, = `--px` from 1024) so the composition
  *   stays intact on tablet (our decision); caption/paddings use `--px` like the rest of tablet.
- * - <= 359px: names 22px so "AI VISUAL CONTENT" fits (our decision, like the hero heading).
+ * - <= 359px: names 22px so "GRAPHICS & MOTION" fits (our decision, like the hero heading).
  * - Hover / :focus-visible: orange name, colour transition (Figma hover on MOBILE APP / BRANDING).
  * - Transparent background: the hero `fire-left` glow spills over the top of this section.
- * - TODO: Webflow / AI Visual Content / AI Engineering link to /contacts until their pages exist
+ * - TODO: Graphics & Motion / AI Design / Webflow link to /contacts until their pages exist
  *   (see `HOME_SERVICES` in data/services.ts).
  */
 import { HOME_SERVICES } from '../../data/services';
@@ -34,7 +37,7 @@ const { id = 'services' } = Astro.props;
       {
         HOME_SERVICES.map((item) => (
           <>
-            <li class="services__item" style={`--m-order: ${item.mobileOrder}`}>
+            <li class="services__item">
               <a class="services__link" href={item.href}>
                 {item.label}
               </a>
@@ -84,7 +87,6 @@ const { id = 'services' } = Astro.props;
   .services__item {
     display: flex;
     align-items: center;
-    order: var(--m-order);
   }
 
   .services__link {
@@ -141,10 +143,11 @@ const { id = 'services' } = Astro.props;
       gap: 0 calc(40 * var(--vw-px));
       margin-top: calc(64 * var(--px) - 20 * var(--vw-px));
       margin-bottom: calc(-20 * var(--vw-px));
+      /* Wider than the container: the middle row is ~1183 of 1140 design px (our decision). */
+      margin-inline: calc(-100 * var(--vw-px));
     }
 
     .services__item {
-      order: 0;
       gap: calc(40 * var(--vw-px));
       height: calc(56 * var(--vw-px));
       margin-block: calc(20 * var(--vw-px));

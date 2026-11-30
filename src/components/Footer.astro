@@ -36,6 +36,7 @@ import {
   NAV_SERVICES,
   NAV_SERVICES_ITEM,
   isCurrentPath,
+  isServicePath,
   normalizePath,
 } from '../data/navigation';
 
@@ -48,7 +49,7 @@ const full = variant === 'full';
 
 const path = normalizePath(Astro.url.pathname);
 const isCurrent = (href: string) => isCurrentPath(path, href);
-const servicesCurrent = NAV_SERVICES.some((s) => s.hasPage && isCurrent(s.href));
+const servicesCurrent = isServicePath(path);
 
 // Build year (static site: updates with every deploy).
 const year = new Date().getFullYear();

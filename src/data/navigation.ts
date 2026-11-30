@@ -2,7 +2,7 @@
  * Site navigation — the single source for the header and the footer menus.
  * Labels / order as on the live site; `sub` = the header sub-label (header only).
  */
-import { SERVICE_NAV, servicePath, type ServiceSlug } from './services';
+import { SERVICE_NAV, serviceLabel, servicePath, type ServiceSlug } from './services';
 
 export interface NavLink {
   label: string;
@@ -16,17 +16,42 @@ export interface NavServiceLink extends NavLink {
   slug?: ServiceSlug;
 }
 
-/** "Services" dropdown (header + footer): the 8 service pages (`SERVICE_NAV` in data/services.ts,
- *  live order, Title Case labels) + Webflow / AI items (owner's screenshot, 2026-11-19). */
+/** "Services" dropdown (header + footer), order and set = the Home services block (owner's
+ *  screenshot, 2026-11-30): full Title Case names for the pages that exist (`SERVICE_NAV`), the
+ *  new services without a page link to /contacts. Graphics and Illustration and 2D & 3D Animation
+ *  are no longer in the menu (their pages stay; "Our services" cards still list all 8). */
 
-// TODO: Webflow / AI Visual Content / AI Engineering have no pages yet → /contacts (as Home
-// services); give them their slugs once the pages exist.
-const SERVICES_WITHOUT_PAGE: ReadonlyArray<string> = ['Webflow', 'AI Visual Content', 'AI Engineering'];
+// TODO: Graphics & Motion / AI Design / Webflow have no pages yet → /contacts (as Home services);
+// give them their slugs once the pages exist.
+export const SERVICES_WITHOUT_PAGE = ['Graphics & Motion', 'AI Design', 'Webflow'] as const;
+type ServiceWithoutPage = (typeof SERVICES_WITHOUT_PAGE)[number];
+
+const page = (slug: ServiceSlug): NavServiceLink => ({
+  label: serviceLabel(slug),
+  href: servicePath(slug),
+  hasPage: true,
+  slug,
+});
+const noPage = (label: ServiceWithoutPage): NavServiceLink => ({ label, href: '/contacts', hasPage: false });
 
 export const NAV_SERVICES: ReadonlyArray<NavServiceLink> = [
-  ...SERVICE_NAV.map((s) => ({ label: s.label, href: servicePath(s.slug), hasPage: true, slug: s.slug })),
-  ...SERVICES_WITHOUT_PAGE.map((label) => ({ label, href: '/contacts', hasPage: false })),
+  page('website-design-services'),
+  page('mobile-application-design'),
+  page('web-application-design'),
+  noPage('Graphics & Motion'),
+  page('white-label'),
+  noPage('AI Design'),
+  page('branding-and-identity'),
+  noPage('Webflow'),
+  page('user-experience-expertise'),
 ];
+
+/** All 8 service pages (`SERVICE_NAV` order) — "Our services" cards on the service pages. */
+export const SERVICE_PAGE_LINKS: ReadonlyArray<NavServiceLink> = SERVICE_NAV.map((s) => page(s.slug));
+
+/** Any service page is open (marks the "Services" toggle, also for pages not in the menu). */
+export const isServicePath = (path: string) =>
+  SERVICE_PAGE_LINKS.some((s) => isCurrentPath(path, s.href));
 
 /** Top-level "Services" item (a toggle — there is no services index page). */
 export const NAV_SERVICES_ITEM = { label: 'Services', sub: 'What we do' } as const;
