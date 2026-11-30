@@ -1,20 +1,13 @@
 /**
- * Home "Our customers love what we do" reviews (layout: Figma qwFb1FZdeyem4FdRrPxkGT, desktop
+ * "Our customers love what we do" reviews (layout: Figma qwFb1FZdeyem4FdRrPxkGT, desktop
  * 336:251 / mobile 339:2003).
  *
- * Figma shows one review; all 8 reviews, their order, authors and ratings come from the live
- * home slider. Texts are verbatim — including the live "…" truncations (LOUIS, Vincent Chen)
- * and the "Amazing team" first line (`\n` = live `<br>`).
- * `link` = the studio's profile on the review's platform (owner's brief; live footer URLs).
- * The live slider linked to the single reviews instead:
- *   Lizzie Matusov  https://www.trustpilot.com/reviews/63d0aecd4b01fb3f548c16c4
- *   Solactivy       https://clutch.co/profile/varti-studio#review-180165
- *   DonorSee        https://clutch.co/profile/varti-studio?page=1#review-178161
- *   Lytics AS       https://clutch.co/profile/varti-studio#review-178155
- *   Hue Beauty      https://clutch.co/profile/varti-studio#review-24322
- *   LOUIS           https://www.trustpilot.com/reviews/625142ac2b3c3c43cfcd809e
- *   Zach Lowden     https://www.trustpilot.com/reviews/61781aac234f1b1fe56560dd
- *   Vincent Chen    https://www.trustpilot.com/users/6177d7f8359f4b0012047c0e
+ * Owner (2026-11-30): the reviews published on Clutch in 2025-2026, newest first (replaced the
+ * 8 reviews of the live slider). `text` = the reviewer's own quote from the Clutch review,
+ * verbatim; `author` = the reviewer's position and company as Clutch shows it.
+ * `link` = Clutch's share URL of that single review: it redirects to the right profile page
+ * and anchor, so it keeps working when new reviews push it to another page.
+ * Adding a review: copy the "Share" link of the review on the Clutch profile.
  */
 import type { ImageMetadata } from 'astro';
 import clutchLogo from '../assets/images/logo-clutch.svg';
@@ -42,67 +35,44 @@ export type Review = {
   link: string;
 };
 
-const clutch = REVIEW_PLATFORMS.clutch.profile;
-const trustpilot = REVIEW_PLATFORMS.trustpilot.profile;
+/** Clutch share link of one review (the id is the number in `#review-<id>`). */
+const clutchReview = (id: number) =>
+  `https://clutch.co/go-to-review/55bc3941-d282-4453-bec6-920f88ac7a5e/${id}`;
 
 export const REVIEWS: Review[] = [
   {
-    text: 'Amazing team\nI was recommended to Varti from another startup, and I can’t imagine where we’d be without them. The team is incredible. We’ve been working with them for ~4mo now, and their quality and speed is unparalleled. They iterate quickly, which gives us the opportunity to make adjustments in real time to deliver a great experience for our users. They’re also super responsive, even across timezones. I am so thankful for them!',
-    author: 'Lizzie Matusov',
-    rating: 5,
-    platform: 'trustpilot',
-    link: trustpilot,
-  },
-  {
-    text: 'Varti Studio is still working on the web app’s UX, but the client’s first impression is very positive. Their team impressed the client with their initial analog drafts, excellent requirement management, and effective communication.',
-    author: 'Manager, Solactivy',
+    // Sep 25, 2026 (Torsten Därr)
+    text: 'What stands out about Varti Studio is their high-level technical execution, human empathy, and value alignment.',
+    author: 'Co-Founder, UNO.TEAM',
     rating: 5,
     platform: 'clutch',
-    link: clutch,
+    link: clutchReview(490651),
   },
   {
-    text: 'As a result of collaboration, Varti Studio successfully increased the company’s user satisfaction, retention, and conversion. The team effectively handled communication and workflow, which the client highly recommend. Moreover, they demonstrated friendliness and excellent UI/UX prowess.',
-    author: 'CEO & Head of Product, DonorSee',
+    // Sep 15, 2026 (Emmanuel Chiappini)
+    text: 'We chose them over other options because of their high ratings and good value for cost.',
+    author: 'Head of Community, Stepful',
     rating: 5,
     platform: 'clutch',
-    link: clutch,
+    link: clutchReview(487905),
   },
   {
-    text: 'Their speed of delivery, quality of work, and easy communication are impressive.',
-    author: 'CTO, Lytics AS',
+    // Jan 22, 2026 (anonymous reviewer)
+    text: 'Varti Studio’s clear communication and quality of work are impressive.',
+    author: 'CEO, Software Company',
     rating: 5,
     platform: 'clutch',
-    link: clutch,
+    link: clutchReview(431422),
   },
   {
-    text: 'What impressed me the most is that Varti truly felt like an extension of our team.',
-    author: 'Hue Beauty',
+    // Apr 9, 2025 (Taras Oliinyk)
+    text: 'They were a professional team and high quality for a good price.',
+    author: 'CEO, U1CORE',
     rating: 5,
     platform: 'clutch',
-    link: clutch,
-  },
-  {
-    text: 'I was very lucky to have found Varti Studio online. They were very ease to contact and had a detailled look over our brief. The results are really great and are glad to have chosen them as our partner for this project. We believe…',
-    author: 'LOUIS',
-    rating: 5,
-    platform: 'trustpilot',
-    link: trustpilot,
-  },
-  {
-    text: 'Olga, Yuliia, and Liza did timely and excellent work for us across multiple projects and we are very pleased with the outcome. Highly recommend!',
-    author: 'Zach Lowden',
-    rating: 5,
-    platform: 'trustpilot',
-    link: trustpilot,
-  },
-  {
-    text: 'We are a Taiwanese Legal-Tech startup and have worked with Olga and the team of Varti on the renovation of our website. The communication was clear and they are always there to help. Both UI/UX design was delivered in…',
-    author: 'Vincent Chen',
-    rating: 5,
-    platform: 'trustpilot',
-    link: trustpilot,
+    link: clutchReview(365885),
   },
 ];
 
 /** Studio profile for the Clutch badge under the section paragraph (live footer). */
-export const CLUTCH_PROFILE = clutch;
+export const CLUTCH_PROFILE = REVIEW_PLATFORMS.clutch.profile;

@@ -7,8 +7,9 @@
  * - Stars: Figma `Rate` component (353:4037) — the variant for the rating (1–5 orange stars,
  *   the rest `Opasity/White_20`), 88×16, inline SVG icon group; screen readers get
  *   "Rated N out of 5" instead.
- * - Platform logo links to the studio's profile on that platform (new tab). Clutch = Figma
- *   `Review/Logo`; Trustpilot = live logo (no Figma variant).
+ * - The whole card opens that single review on its platform (owner), new tab: one link on the
+ *   platform logo, stretched over the card. Clutch logo = Figma `Review/Logo`; Trustpilot =
+ *   live logo (no Figma variant).
  * - Figma min height; a longer review grows the card. The slider stretches every card to the
  *   tallest one (live).
  * - Geometry unit `--u`: 1px on mobile, `--vw-px` from 661px — the card column scales with the
@@ -64,7 +65,7 @@ const Rate = RATES[rating - 1];
       href={link}
       target="_blank"
       rel="noopener"
-      aria-label={`Varti Studio on ${platformName}`}
+      aria-label={`Read the review by ${author} on ${platformName}`}
       draggable="false"
     >
       <img
@@ -159,6 +160,23 @@ const Rate = RATES[rating - 1];
   .review__platform {
     flex-shrink: 0;
     display: block;
+  }
+
+  /* Stretched link: the whole card opens the review. */
+  .review__platform::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  /* The keyboard focus frame goes around the card, not only the logo. */
+  .review__platform:focus-visible {
+    outline: none;
+  }
+
+  .review:has(.review__platform:focus-visible) {
+    outline: 2px solid var(--color-orange);
+    outline-offset: -2px;
   }
 
   .review__platform img {

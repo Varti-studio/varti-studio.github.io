@@ -16,12 +16,14 @@
  *            lead 458 wide, lead → badge 40 (= Home), no glows; mobile = Home without the glow.
  *
  * - H2 + paragraph + Clutch badge on the left, slider on the right (stacked on mobile).
- * - Reviews: the 8 live reviews (`data/reviews.ts`), one per slide, in `ui/ReviewCard.astro`.
+ * - Reviews: `data/reviews.ts` (Clutch, 2025-2026), one per slide, in `ui/ReviewCard.astro`;
+ *   a click on a card opens that review.
  * - Clutch badge: shared `ui/ClutchBadge.astro` (owner: the live "Review us on Clutch" widget,
  *   on About too).
  * - Slider (owner: with ends, as Figma): arrows (>= 661px, shared `CarouselArrows`) disabled at
  *   the first / last review; swipe / drag >= 40px = one step (our decision, same as projects).
- *   Autoplay 6s (live, owner), paused on hover / focus / off screen. Track moves by 100% per review, 0.5s ease (live slick `speed: 500`); every
+ *   Autoplay 6s (live, owner), paused on keyboard focus / off screen, not on mouse hover
+ *   (owner). Track moves by 100% per review, 0.5s ease (live slick `speed: 500`); every
  *   card is as tall as the tallest one (live), so nothing jumps. Hidden reviews are `inert`.
  * - Progress (Figma `Master/Progress_bar`, owner: live logic): 5 indicators, the active one
  *   widens to 142. Reviews 1–2 → indicators 1–2, reviews 3…n-2 → indicator 3 with an orange
@@ -402,6 +404,7 @@ const dots = Math.min(count, 5);
 
 <script>
   const SWIPE_MIN = 40; // px (our decision, as in projects)
+  const CLICK_SLOP = 10; // px: a press that moved further is not a click (our decision)
   const AUTOPLAY_MS = 6000; // (live) slick autoplaySpeed, owner approved
 
   document.querySelectorAll<HTMLElement>('[data-reviews]').forEach((section) => {
@@ -432,18 +435,17 @@ const dots = Math.min(count, 5);
     /* ---------- Autoplay (live 6s, owner) ----------
        The fill animation of the active indicator IS the timer (live: 6s linear fill): when it
        ends, the next review comes (after the last one back to the first — the slider has ends).
-       Paused (fill frozen) while the section is off screen, the tab is hidden, the mouse is over
-       the slider or keyboard focus is inside it (our decision, WCAG 2.2.2); no autoplay under
+       Paused (fill frozen) while the section is off screen, the tab is hidden or keyboard focus is
+       inside the slider (our decision); mouse hover does not pause (owner). No autoplay under
        reduced motion. Any manual step restarts the 6s. While it runs the track is not a live
        region. */
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let fillAnim: Animation | null = null;
     let visible = false;
-    let hovered = false;
     let focused = false;
 
     const canPlay = () =>
-      !reduceMotion.matches && visible && !hovered && !focused && !document.hidden && count > 1;
+      !reduceMotion.matches && visible && !focused && !document.hidden && count > 1;
 
     const sync = () => {
       const play = canPlay();
@@ -489,15 +491,6 @@ const dots = Math.min(count, 5);
     reduceMotion.addEventListener('change', () => go(index));
 
     const slider = stage.parentElement ?? stage;
-    slider.addEventListener('pointerenter', (e) => {
-      if (e.pointerType !== 'mouse') return; // touch: no hover pause
-      hovered = true;
-      sync();
-    });
-    slider.addEventListener('pointerleave', () => {
-      hovered = false;
-      sync();
-    });
     slider.addEventListener('focusin', (e) => {
       // Keyboard focus only: a mouse click on an arrow must not stop the autoplay.
       focused = (e.target as HTMLElement).matches(':focus-visible');
@@ -528,11 +521,13 @@ const dots = Math.min(count, 5);
       const dx = e.clientX - start.x;
       const dy = e.clientY - start.y;
       start = null;
+      // A drag must not open the review (the whole card is a link).
+      if (Math.hypot(dx, dy) > CLICK_SLOP) {
+        suppressClick = true;
+        setTimeout(() => (suppressClick = false), 0);
+      }
       if (Math.abs(dx) < SWIPE_MIN || Math.abs(dx) <= Math.abs(dy)) return;
       go(index + (dx < 0 ? 1 : -1));
-      // A drag that ends on the platform logo must not open it.
-      suppressClick = true;
-      setTimeout(() => (suppressClick = false), 0);
     });
 
     stage.addEventListener('pointercancel', () => (start = null));
