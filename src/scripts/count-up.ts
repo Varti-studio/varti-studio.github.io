@@ -1,14 +1,14 @@
 /**
  * Count-up for numeric values (owner approved; timing our decision — the live site has none).
- * Used by Home advantages (5+, 100+) and About statistics (10+, 100+, 1M+).
+ * Used by About statistics (10+, 200+, 1M+).
  *
- * Markup: `<span data-counter>100+</span>` (`data-counter="end"` for right-aligned values).
+ * Markup: `<span data-counter>200+</span>` (`data-counter="end"` for right-aligned values).
  * The real text stays in the DOM (SEO, screen readers, no-JS) and is only made transparent (`is-counting`); the counting number is drawn
  * by CSS from `data-count` (`[data-counter]` rules in `global.css`) — no extra text node, so
  * headings / list items always read the final value. Counts once, 1.5s ease-out, when the value
  * is fully in view. Off under reduced motion.
  *
- * Values: `N<suffix>` counts 0 → N (`100+`). `NM<suffix>` counts in thousands and ends on the
+ * Values: `N<suffix>` counts 0 → N (`200+`). `NM<suffix>` counts in thousands and ends on the
  * real value: `1M+` → 0K+ … 999K+ → 1M+ (owner).
  */
 const DURATION = 1500; // ms (our decision)

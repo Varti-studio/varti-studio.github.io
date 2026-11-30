@@ -54,5 +54,5 @@ faq:
   - question: "When and how do I pay for your services?"
     answer: "We typically charge on an hourly basis and bill either once or twice a month, as we’ve agreed upon. For our services, we accept payments through bank transfers, PayPal, Payoneer, and Wise."
 seoTitle: "Mobile App Design Services - iOS & Android | Varti Studio"
-seoDescription: "UI/UX design for iOS and Android apps: research, user flows, wireframes and polished interfaces your users enjoy. 100+ projects delivered by Varti Studio."
+seoDescription: "UI/UX design for iOS and Android apps: research, user flows, wireframes and polished interfaces your users enjoy. 200+ projects delivered by Varti Studio."
 ---

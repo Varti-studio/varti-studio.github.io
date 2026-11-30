@@ -8,7 +8,7 @@
  * - Metrics: one `<ul>`, each `<li>` = value + label ("10+ Team specialists"). Labels are
  *   sentence case in the HTML, uppercase by CSS; desktop puts them on 2 lines (`<br>`).
  * - Count-up: shared `scripts/count-up.ts` (as Home advantages). The DOM holds only the final
- *   values (10+ / 100+ / 1M+); 1M+ counts in thousands (owner). `data-counter="end"`: the
+ *   values (10+ / 200+ / 1M+); 1M+ counts in thousands (owner). `data-counter="end"`: the
  *   numbers are right-aligned (Figma), so the counting value grows away from its label.
  * - Mobile (< 661px): 64 above the phrase (20/24 SemiBold), 40 to the list, items stacked
  *   24 apart (number 48/64, 8, label Light 16/20), 56 at the bottom. Figma puts the items 10.5
@@ -33,7 +33,7 @@ const { id = 'statistics' } = Astro.props;
 
 const STATS = [
   { value: '10+', label: ['Team', 'specialists'] },
-  { value: '100+', label: ['Created', 'projects'] },
+  { value: '200+', label: ['Created', 'projects'] },
   { value: '1M+', label: ['Creative', 'ideas'] },
 ];
 ---
