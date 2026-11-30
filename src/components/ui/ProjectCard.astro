@@ -13,7 +13,8 @@
  * - Unselected: Figma `dark_bg` overlay (80% black) over the colour cover — no separate black &
  *   white images. Figma's background blur (2 / mobile 1) is not used (owner): `backdrop-filter`
  *   inside the moving track left a bright undimmed fringe along the card edges.
- * - Size, overlay and shadow animate together with the track (0.3s, live slick `speed`).
+ * - Unselected covers are also greyscale (Figma, live). On selection: size, colour and shadow
+ *   0.5s, overlay 0.3s (live `.slick-slide` transitions) while the track slides 0.3s.
  * - `clone`: loop copy (ProjectsCarousel renders one set before and one after the real cards).
  *   Hidden from assistive tech and the tab order, no H3 and an empty alt, so the HTML keeps
  *   one heading / one alt per project. Still clickable like the real card.
@@ -186,9 +187,9 @@ const gridExternal = grid?.external ?? false;
     width: var(--size);
     height: var(--size);
     transition:
-      width var(--duration) ease,
-      height var(--duration) ease,
-      box-shadow var(--duration) ease;
+      width var(--duration-card) ease,
+      height var(--duration-card) ease,
+      box-shadow var(--duration-card) ease;
   }
 
   .project--carousel[data-selected] {
@@ -210,6 +211,12 @@ const gridExternal = grid?.external ?? false;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    filter: grayscale(1);
+    transition: filter var(--duration-card) ease;
+  }
+
+  .project--carousel[data-selected] .project__cover {
+    filter: grayscale(0);
   }
 
   /* Figma `dark_bg`: rgba(24,24,24,.8); no background blur (owner, see the header). */
@@ -377,6 +384,7 @@ const gridExternal = grid?.external ?? false;
   @media (prefers-reduced-motion: reduce) {
     .project--carousel,
     .project--carousel .project__link::after,
+    .project--carousel .project__cover,
     .project--grid .project__cover,
     .project__behance {
       transition: none;

@@ -13,15 +13,17 @@
  *   edge; mobile: centred. The track bleeds past the viewport (section clips x). The title is
  *   at most 660 design px wide (= container − selected cover; Figma service title box).
  * - Selection moves by translating the track: every card before the selected one is small, so
- *   offset = index × (small + gap) — no measuring. Track, size, overlay and shadow all animate
- *   0.3s (live slick `speed: 300`); none under prefers-reduced-motion.
+ *   offset = index × (small + gap) — no measuring. Motion as on the live site: track 0.3s (slick
+ *   `speed: 300`), card size / greyscale → colour / shadow 0.5s, overlay 0.3s; none under
+ *   prefers-reduced-motion.
  * - Infinite loop (owner, live slick `infinite`): one full set of clones before and one after
  *   the real cards (enough for every viewport: at most 3 cards show left of the selected one).
- *   Moving into a clone animates normally; on `transitionend` (and before every next move)
- *   the track jumps without transitions to the same project in the real set.
+ *   Moving into a clone animates normally; when the selected card has grown (and before every
+ *   next move) the track jumps without transitions to the same project in the real set.
  * - Arrows (>= 661px) move the selection one step. Click on a dimmed card selects it, click on the selected one opens it
- *   (live `focusOnSelect`). Keyboard focus on a card selects it (our decision). Swipe / drag
- *   moves one step (our decision; mobile has no arrows in Figma).
+ *   (live `focusOnSelect`). Keyboard focus on a card selects it (our decision). A drag moves the
+ *   track with the pointer (live slick `draggable`); released after 40px or more it moves one
+ *   step, otherwise it springs back.
  * - "View all" (`Button/Primary/Border`) → `viewAllHref` (Home /projects, owner; live goes to
  *   Behance). `service`: also on desktop (live site, owner; the Figma frame has none).
  * - A `\n` in `title` is a line break.
@@ -207,8 +209,15 @@ const initial = count + Math.min(Math.max(initialProp, 0), count - 1);
     margin: 0;
     padding: 0;
     list-style: none;
-    transform: translateX(calc(var(--index) * (var(--card) + var(--gap)) * -1));
+    transform: translateX(
+      calc(var(--index) * (var(--card) + var(--gap)) * -1 + var(--drag, 0px))
+    );
     transition: transform var(--duration) ease;
+  }
+
+  .projects__track.is-dragging {
+    transition: none;
+    cursor: grabbing;
   }
 
   /* Loop jump clone → real: no transitions on the track, the cards and their overlays. */
@@ -355,7 +364,8 @@ const initial = count + Math.min(Math.max(initialProp, 0), count - 1);
 </style>
 
 <script>
-  const SWIPE_MIN = 40; // px (our decision)
+  const SWIPE_MIN = 40; // px (our decision; live: a fifth of a slide)
+  const DRAG_MIN = 5; // px before a press becomes a drag
 
   document.querySelectorAll<HTMLElement>('[data-projects]').forEach((section) => {
     const stage = section.querySelector<HTMLElement>('[data-stage]');
@@ -393,8 +403,9 @@ const initial = count + Math.min(Math.max(initialProp, 0), count - 1);
       if (parseFloat(getComputedStyle(track).transitionDuration) === 0) normalize();
     };
 
+    // The card growth (0.5s) outlasts the track slide, so it marks the end of a move.
     track.addEventListener('transitionend', (e) => {
-      if (e.target === track && e.propertyName === 'transform') normalize();
+      if (e.target === cards[index] && e.propertyName === 'width') normalize();
     });
 
     /* ---------- Arrows (loop: never disabled) ---------- */
@@ -430,26 +441,46 @@ const initial = count + Math.min(Math.max(initialProp, 0), count - 1);
       });
     });
 
-    /* ---------- Swipe / drag: one step (our decision) ---------- */
-    let start: { id: number; x: number; y: number } | null = null;
+    /* ---------- Swipe / drag: the track follows the pointer, then one step ---------- */
+    let start: { id: number; x: number; y: number; dragging: boolean } | null = null;
+
+    const release = () => {
+      start = null;
+      track.classList.remove('is-dragging');
+      void track.offsetWidth; // transitions back on before the offset changes
+      track.style.removeProperty('--drag');
+    };
 
     stage.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
-      start = { id: e.pointerId, x: e.clientX, y: e.clientY };
+      start = { id: e.pointerId, x: e.clientX, y: e.clientY, dragging: false };
+    });
+
+    stage.addEventListener('pointermove', (e) => {
+      if (!start || e.pointerId !== start.id) return;
+      const dx = e.clientX - start.x;
+      if (!start.dragging) {
+        if (Math.abs(dx) < DRAG_MIN || Math.abs(dx) <= Math.abs(e.clientY - start.y)) return;
+        start.dragging = true;
+        normalize(); // room on both sides before the track moves
+        track.classList.add('is-dragging');
+        stage.setPointerCapture(e.pointerId);
+      }
+      track.style.setProperty('--drag', `${dx}px`);
     });
 
     stage.addEventListener('pointerup', (e) => {
       if (!start || e.pointerId !== start.id) return;
       const dx = e.clientX - start.x;
-      const dy = e.clientY - start.y;
-      start = null;
-      if (Math.abs(dx) < SWIPE_MIN || Math.abs(dx) <= Math.abs(dy)) return;
-      step(dx < 0 ? 1 : -1);
+      const { dragging } = start;
+      release();
+      if (!dragging) return;
+      if (Math.abs(dx) >= SWIPE_MIN) step(dx < 0 ? 1 : -1);
       // A drag that ends on a link must not open it; touch swipes fire no click at all.
       suppressClick = true;
       setTimeout(() => (suppressClick = false), 0);
     });
 
-    stage.addEventListener('pointercancel', () => (start = null));
+    stage.addEventListener('pointercancel', release);
   });
 </script>

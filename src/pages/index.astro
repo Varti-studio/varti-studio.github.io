@@ -9,7 +9,7 @@ import HomeAdvantages from '../components/sections/HomeAdvantages.astro';
 import HomeAiBanner from '../components/sections/HomeAiBanner.astro';
 import HomeBlog from '../components/sections/HomeBlog.astro';
 import OrganizationSchema from '../components/seo/OrganizationSchema.astro';
-import { HOME_PROJECTS_INITIAL, homeCarouselProjects } from '../data/projects';
+import { HOME_CAROUSEL_INITIAL, homeCarouselProjects } from '../data/projects';
 
 const homeProjects = await homeCarouselProjects();
 ---
@@ -27,7 +27,7 @@ const homeProjects = await homeCarouselProjects();
       id="projects"
       title="Our projects"
       projects={homeProjects}
-      initial={HOME_PROJECTS_INITIAL}
+      initial={HOME_CAROUSEL_INITIAL}
     />
     <Reviews id="reviews" />
     <HomeAdvantages id="advantages" />

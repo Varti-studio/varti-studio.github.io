@@ -3,10 +3,10 @@
  * mobile 339:1988).
  *
  * Projects, order and covers come from the live home carousel (owner's decision), not from the
- * Figma covers. Live order with `initialSlide: 3` → Bookish is selected by default.
+ * Figma covers. Live order; NeoBank is selected on load (owner).
  * Live home links point to unpublished WP posts (404), so internal links use the public case
- * slugs; "Happy New Year" and "Interior design studio" have no public case → their Behance
- * galleries (owner). Their alt types follow the Behance titles.
+ * slugs; "Interior design studio" has no public case → its Behance gallery (owner), and its alt
+ * type follows the Behance title. "Coming soon" is a placeholder until the owner sends the project.
  * Covers: live originals, 1616×1616 (≥ 2× the 480px selected size).
  * `type` completes the alt: "<name> - <type>".
  */
@@ -14,7 +14,7 @@ import type { ImageMetadata } from 'astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Service } from './taxonomy';
 import healhub from '../assets/images/projects/healhub.jpg';
-import happyNewYear from '../assets/images/projects/happy-new-year.jpg';
+import placeholder from '../assets/images/projects/placeholder.jpg';
 import neobank from '../assets/images/projects/neobank.jpg';
 import bookish from '../assets/images/projects/bookish.jpg';
 import watchStore from '../assets/images/projects/watch-store.jpg';
@@ -31,12 +31,8 @@ export type HomeProject = {
 
 export const HOME_PROJECTS: HomeProject[] = [
   { name: 'Healhub', type: 'medicine search mobile app design', slug: 'healhub', cover: healhub },
-  {
-    name: 'Happy New Year',
-    type: 'graphic design and 3D motion',
-    href: 'https://www.behance.net/gallery/187725261/Happy-New-Year-Graphic-Design-3d-Motion',
-    cover: happyNewYear,
-  },
+  // Placeholder until the owner provides the project; internal link, same tab.
+  { name: 'Coming soon', type: 'new project', href: '/projects', cover: placeholder },
   { name: 'NeoBank', type: 'banking web app design', slug: 'neobank-2', cover: neobank },
   { name: 'Bookish', type: 'reader mobile app design', slug: 'bookish', cover: bookish },
   {
@@ -53,8 +49,11 @@ export const HOME_PROJECTS: HomeProject[] = [
   },
 ];
 
-/** Index of the project selected on load (live `initialSlide: 3`); service carousels too (owner). */
+/** Card selected on load in the service and case carousels (live `initialSlide: 3`, owner). */
 export const HOME_PROJECTS_INITIAL = 3;
+
+/** Home starts on NeoBank (owner). */
+export const HOME_CAROUSEL_INITIAL = HOME_PROJECTS.findIndex((p) => p.slug === 'neobank-2');
 
 /** One card of the projects carousel (`sections/ProjectsCarousel.astro`, Home + service pages). */
 export type CarouselProject = {
@@ -76,7 +75,7 @@ export async function homeCarouselProjects(): Promise<CarouselProject[]> {
       name: project.name,
       alt: `${project.name} - ${project.type}`,
       href: project.slug !== undefined ? `/projects/${project.slug}` : (project.href as string),
-      external: project.slug === undefined,
+      external: project.href?.startsWith('http') ?? false,
       cover: project.cover,
     };
   });
