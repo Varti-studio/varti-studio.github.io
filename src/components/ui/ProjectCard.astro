@@ -24,10 +24,12 @@
  * - ONE link per card: cover → H2 title → tags `<p>`. `aria-labelledby` = the title, so the link
  *   name is the project name (PostCard pattern). Behance cards (`external`) open in a new tab and get
  *   an `aria-describedby` note "Opens Behance in a new tab" (our decision).
- * - Cover: greyscale at rest (Figma). Hover (pointer devices), keyboard focus and press (touch,
- *   owner) → colour + zoom 1.03 inside the square (owner approved), 0.3s; Behance cards also show
- *   the "Behance ↗" button (Figma `behance_btn`, states 395:9387: default Grey, hover #484849,
- *   pressed Black). The button is decorative (`aria-hidden`), the card link does the job.
+ * - Hover = live `.section-allprojects_list-item:hover` (owner: as on the website): cover greyscale →
+ *   colour, tags White 20% → White, title gets the `Shadow/Button` glow, Behance cards show the
+ *   "Behance ↗" button (Figma `behance_btn`, states 395:9387: default Grey, hover #484849, pressed
+ *   Black); nothing moves (live has no zoom), all 0.3s ease (live `transition: .3s`). Same state on
+ *   keyboard focus and touch press (owner). The button is decorative (`aria-hidden`), the card link
+ *   does the job.
  * - Extra attributes (`data-project`, `data-industries`, `data-services` for the filters) go on the <li>.
  */
 import { Image } from 'astro:assets';
@@ -280,10 +282,8 @@ const gridExternal = grid?.external ?? false;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: grayscale(1); /* Figma: covers are black & white at rest */
-    transition:
-      filter var(--duration) ease,
-      scale var(--duration) ease;
+    filter: grayscale(1); /* Figma / live: covers are black & white at rest */
+    transition: filter var(--duration) ease; /* (live) */
   }
 
   /* Figma `behance_btn`: 250×72 centred in the cover; logo 108×24 + 4 + arrow 32 (53 padding). */
@@ -318,12 +318,19 @@ const gridExternal = grid?.external ?? false;
     scale: -1 1;
   }
 
-  /* Active card: pointer hover, keyboard focus, touch press (owner). Grid only — the carousel
-     cards have no hover (owner: the zoomed cover stuck out of the dimming overlay). */
+  /* Active card (live hover): pointer hover, keyboard focus, touch press (owner). Grid only — the
+     carousel cards have no hover (owner). */
   @media (hover: hover) {
     .project--grid .project__link:hover .project__cover {
       filter: grayscale(0);
-      scale: 1.03;
+    }
+
+    .project--grid .project__link:hover .project__title {
+      text-shadow: var(--text-shadow-glow);
+    }
+
+    .project--grid .project__link:hover .project__tags {
+      color: var(--color-white);
     }
 
     .project__link:hover .project__behance {
@@ -335,14 +342,19 @@ const gridExternal = grid?.external ?? false;
     }
   }
 
-  .project--grid .project__link:focus-visible .project__cover,
-  .project--grid .project__link:active .project__cover {
+  .project--grid .project__link:is(:focus-visible, :active) .project__cover {
     filter: grayscale(0);
-    scale: 1.03;
   }
 
-  .project__link:focus-visible .project__behance,
-  .project__link:active .project__behance {
+  .project--grid .project__link:is(:focus-visible, :active) .project__title {
+    text-shadow: var(--text-shadow-glow);
+  }
+
+  .project--grid .project__link:is(:focus-visible, :active) .project__tags {
+    color: var(--color-white);
+  }
+
+  .project__link:is(:focus-visible, :active) .project__behance {
     opacity: 1;
   }
 
@@ -355,6 +367,7 @@ const gridExternal = grid?.external ?? false;
     font-size: 20px;
     font-weight: var(--fw-semibold);
     line-height: 1; /* (live) */
+    transition: text-shadow var(--duration) ease; /* (live) glow on hover only */
   }
 
   .project__tags {
@@ -363,6 +376,7 @@ const gridExternal = grid?.external ?? false;
     font-weight: var(--fw-regular);
     font-size: 14px;
     line-height: 1; /* (live) */
+    transition: color var(--duration) ease; /* (live) */
   }
 
   @media (min-width: 661px) {
@@ -370,7 +384,6 @@ const gridExternal = grid?.external ?? false;
       margin-top: calc(24 * var(--px));
       font-size: var(--text-title-m);
       line-height: 1; /* (live) */
-      text-shadow: var(--text-shadow-glow);
     }
 
     .project__tags {
@@ -386,12 +399,10 @@ const gridExternal = grid?.external ?? false;
     .project--carousel .project__link::after,
     .project--carousel .project__cover,
     .project--grid .project__cover,
+    .project__title,
+    .project__tags,
     .project__behance {
       transition: none;
-    }
-
-    .project--grid .project__cover {
-      scale: none !important; /* colour change only, no zoom */
     }
   }
 </style>
