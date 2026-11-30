@@ -11,12 +11,20 @@
   src: url('../assets/fonts/urbanist-latin-wght-normal.woff2') format('woff2');
 }
 
+/* Encode Sans Expanded, both weights: the vertical metrics put the baseline where the live site's
+   files do (live: ascent 80 / descent 20; Fontsource: 103 / 22, which draws every heading 0.1em
+   lower). Ascent + descent stays 125%, so `line-height: normal` boxes keep their height.
+   Safari ignores these descriptors. */
+
 /* ExtraBold: /blog H1 + "Top articles" (live site uses ExtraBold there; Figma too). */
 @font-face {
   font-family: 'Encode Sans Expanded';
   font-style: normal;
   font-weight: 800;
   font-display: swap;
+  ascent-override: 92.5%;
+  descent-override: 32.5%;
+  line-gap-override: 0%;
   src: url('../assets/fonts/encode-sans-expanded-latin-800-normal.woff2') format('woff2');
 }
 
@@ -25,5 +33,8 @@
   font-style: normal;
   font-weight: 900;
   font-display: swap;
+  ascent-override: 92.5%;
+  descent-override: 32.5%;
+  line-gap-override: 0%;
   src: url('../assets/fonts/encode-sans-expanded-latin-900-normal.woff2') format('woff2');
 }

@@ -164,7 +164,7 @@ const { nextId = 'next' } = Astro.props;
   }
 
   .hero__body {
-    margin-top: 24px;
+    margin-top: 16px; /* (live) */
     padding-left: var(--hero-indent);
   }
 
@@ -176,7 +176,7 @@ const { nextId = 'next' } = Astro.props;
   }
 
   .hero__body :global(.hero__cta) {
-    margin-top: 56px;
+    margin-top: 27px; /* (live) */
   }
 
   /* ---------- Scroll down ---------- */
@@ -273,8 +273,9 @@ const { nextId = 'next' } = Astro.props;
       height: calc(902 * var(--px)); /* (live) */
     }
 
+    /* (live) scales with the screen on tablet too */
     .hero__content {
-      padding-top: calc(168 * var(--px));
+      padding-top: calc(168 * var(--vw-px));
     }
 
     .hero {
@@ -308,6 +309,20 @@ const { nextId = 'next' } = Astro.props;
 
   /* Tablet only: live-site readability tweaks */
   @media (min-width: 661px) and (max-width: 1023.98px) {
+    /* (live) height from the content; "Scroll down" sits above the bottom edge */
+    .hero {
+      height: auto;
+    }
+
+    .hero__content {
+      padding-bottom: calc(298 * var(--vw-px));
+    }
+
+    .hero__scroll {
+      top: auto;
+      bottom: calc(115 * var(--vw-px));
+    }
+
     .hero__text {
       max-width: 400px; /* (live) */
       font-size: var(--text-body-m); /* 14px (live), Figma mobile text style */
