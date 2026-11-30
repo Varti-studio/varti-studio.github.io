@@ -1,0 +1,164 @@
+---
+/**
+ * Numbered process cards of a case study (live `.services_process-tabs` on Healhub; values
+ * measured on the live page). Static: the live cards are `not_clickable`. `\n` in a step = a line
+ * break of the live title. Phones: one scrolling row; 661–768: 3 × 2; from 769: one row of 6.
+ */
+interface Props {
+  steps: string[];
+}
+
+const { steps } = Astro.props;
+---
+
+<div class="case-process" role="region" aria-label="Design process steps" tabindex="0">
+  <ol class="case-process__list">
+    {
+      steps.map((step, i) => (
+        <li class="case-process__card">
+          <span class="case-process__number" aria-hidden="true">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <h3 class="case-process__title">
+            <span>
+              {step.split('\n').map((line, j) => (j === 0 ? line : <Fragment> <br />{line}</Fragment>))}
+            </span>
+          </h3>
+          <svg class="case-process__arrow" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <path
+              transform="rotate(140 16 16)"
+              d="M16 4 6 14l1.41 1.41L15 7.83V28h2V7.83l7.59 7.58L26 14 16 4Z"
+              fill="currentColor"
+            />
+          </svg>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<style>
+  /* Selectors start with `.case-process` twice-deep: they must beat the `.case-body` list and
+     heading rules. */
+  .case-process {
+    margin-top: 40px; /* (live) H2 → cards on phones */
+    margin-inline: calc(-1 * var(--gutter));
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .case-process::-webkit-scrollbar {
+    display: none;
+  }
+
+  .case-process .case-process__list {
+    display: flex;
+    gap: 16px;
+    width: max-content;
+    max-width: none;
+    margin: 0;
+    padding: 0 var(--gutter);
+    list-style: none;
+  }
+
+  .case-process .case-process__card {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    width: 156px;
+    min-height: 179px;
+    margin: 0;
+    padding: 16px 12px 12px;
+    border: 1px solid var(--color-grey);
+    border-left-color: var(--color-white);
+    scroll-snap-align: start;
+  }
+
+  .case-process__number {
+    color: var(--color-orange);
+    font-weight: var(--fw-semibold);
+    font-size: 18px;
+    line-height: 18px;
+  }
+
+  /* The title sits a third of the way into the free space, as on the live cards. */
+  .case-process .case-process__title {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    margin: 16px 0;
+    /* A long word ("Implementation") may run into the right padding, as on the live card; it must
+       not break (`.case-body` sets `overflow-wrap: break-word`). */
+    overflow-wrap: normal;
+    color: var(--color-white);
+    font-weight: var(--fw-semibold);
+    font-size: 16px;
+    line-height: 1.333;
+  }
+
+  .case-process__title::before,
+  .case-process__title::after {
+    content: '';
+  }
+
+  .case-process__title::before {
+    flex: 1;
+  }
+
+  .case-process__title::after {
+    flex: 2;
+  }
+
+  .case-process__arrow {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    color: var(--color-white-20);
+  }
+
+  @media (min-width: 661px) {
+    .case-process {
+      margin: var(--space-24) 0 0;
+      overflow: visible;
+    }
+
+    .case-process .case-process__list {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: calc(30 * var(--px));
+      width: auto;
+      padding: 0;
+    }
+
+    .case-process .case-process__card {
+      width: auto;
+      min-height: calc(207 * var(--px));
+      padding: calc(24 * var(--px)) calc(16 * var(--px)) calc(16 * var(--px));
+    }
+
+    .case-process__number {
+      font-size: calc(18 * var(--px));
+      line-height: calc(18 * var(--px));
+    }
+
+    .case-process .case-process__title {
+      margin: calc(16 * var(--px)) 0;
+      font-size: calc(20 * var(--px));
+    }
+
+    .case-process__arrow {
+      width: calc(32 * var(--px));
+      height: calc(32 * var(--px));
+    }
+  }
+
+  @media (min-width: 661px) and (max-width: 768px) {
+    .case-process .case-process__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px; /* (live) */
+    }
+  }
+</style>
