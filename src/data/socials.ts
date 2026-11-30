@@ -31,9 +31,8 @@ export const SOCIALS: ReadonlyArray<Social> = [
   { id: 'clutch', name: 'Clutch', url: 'https://clutch.co/profile/varti-studio' },
   { id: 'ui8', name: 'UI8', url: 'https://ui8.net/users/varti-studio' },
   { id: 'webflow', name: 'Webflow', url: 'https://webflow.com/@varti-studio' },
-  // Owner: footer only, last. TODO: the studio's GitHub profile URL (owner to send), then drop
-  // `placeholder` so it joins `sameAs`.
-  { id: 'github', name: 'GitHub', url: 'https://github.com/', placeholder: true },
+  // Owner: footer only, last.
+  { id: 'github', name: 'GitHub', url: 'https://github.com/Varti-studio' },
 ];
 
 /** Contacts page "Social" block (Figma 439:1580 / 439:1627): Figma order, no Webflow. */
