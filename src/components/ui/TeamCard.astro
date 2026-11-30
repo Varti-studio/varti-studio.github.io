@@ -8,8 +8,12 @@
  * - Photo files = 3× renders of the Figma card (owner: look like Figma / the site; the live files
  *   are outdated photos): 783×840 = 3× the 261×280 card, built from the Figma fills with the
  *   card geometry (lanczos + light sharpen; WebP quality 90, owner: sharper). Grey 50% fill, the
- *   1px #373738 frame and the photo are baked in, so no CSS fill / stroke here. Shown edge to edge (`object-fit: fill`; the mobile 164/173 box differs
- *   from the file by 1.7%, not visible). Sources are ~683×1024, so 3× is the useful maximum.
+ *   1px #373738 frame and the photo are baked in, so no CSS fill / stroke here. Shown edge to
+ *   edge (`object-fit: fill`; the mobile 164/173 box differs from the file by 1.7%, not
+ *   visible). Sources are ~683×1024, so 3× is the useful maximum.
+ * - `placeholder` (owner, 2026-11-30: two people are joining): the same box drawn in CSS (Grey
+ *   50% fill + 1px frame) with a person silhouette, "Joining soon" as plain text — no heading
+ *   and no name, so nothing fake is indexed; the whole card is `aria-hidden` (ours).
  * - No hover (Figma's hidden layer in 372:1981 is another crop of the same photo, not a state;
  *   live has none).
  * - Width comes from the parent grid column; the box keeps Figma's ratio (261/280, mobile 164/173).
@@ -18,41 +22,56 @@ import { Image } from 'astro:assets';
 import type { TeamMember } from '../../data/team';
 import { teamAlt } from '../../data/team';
 
-interface Props {
-  member: TeamMember;
-  class?: string;
-}
+type Props =
+  | { member: TeamMember; placeholder?: false; class?: string }
+  | { member?: undefined; placeholder: true; class?: string };
 
 const { member, class: className } = Astro.props;
-const { photo } = member;
 
-/* The photo is as wide as the card column. Columns: desktop 261/1440 of the viewport; tablet
-   (container 90% − 32, 3 gaps of 32 × 0.711) / 4; mobile (100% − 32 − 15 gap) / 2. */
+/* The photo is as wide as the card column (3 columns from 661, owner 2026-11-30). Columns:
+   desktop (1140 − 2 × 32) / 3 = 358.67 design px = 24.907vw; tablet (container 90% − 32,
+   2 gaps of 32 × 0.711) / 3; mobile (100% − 32 − 15 gap) / 2. */
 const sizes =
-  '(min-width: 1024px) 18.125vw, (min-width: 661px) calc((90vw - 100.27px) / 4), calc((100vw - 47px) / 2)';
+  '(min-width: 1024px) 24.907vw, (min-width: 661px) calc((90vw - 77.51px) / 3), calc((100vw - 47px) / 2)';
 
-/* 1x–3x of the mobile column at 375 (164) / 660 (307) and 1x–3x of the 1440 column (261),
-   capped at the file. */
-const wanted = [164, 261, 307, 328, 492, 522, 614, 783];
-const widths = [...new Set([...wanted.filter((w) => w < photo.width), photo.width])].sort(
-  (x, y) => x - y,
-);
+/* 1x–3x of the mobile column at 375 (164) / 660 (307) and 1x–2x of the 1440 column (359),
+   capped at the file (783 = the 3× render of the old 261 card). */
+const wanted = [164, 307, 328, 359, 492, 614, 717, 783];
+const photo = member?.photo;
+const widths = photo
+  ? [...new Set([...wanted.filter((w) => w < photo.width), photo.width])].sort((x, y) => x - y)
+  : [];
 ---
 
-<div class:list={['team-card', className]}>
-  <Image
-    class="team-card__img"
-    src={photo}
-    alt={teamAlt(member)}
-    widths={widths}
-    sizes={sizes}
-    quality={90}
-    loading="lazy"
-    decoding="async"
-  />
-  <h3 class="team-card__name">{member.name}</h3>
-  <p class="team-card__role">{member.role}</p>
-</div>
+{
+  member && photo ? (
+    <div class:list={['team-card', className]}>
+      <Image
+        class="team-card__img"
+        src={photo}
+        alt={teamAlt(member)}
+        widths={widths}
+        sizes={sizes}
+        quality={90}
+        loading="lazy"
+        decoding="async"
+      />
+      <h3 class="team-card__name">{member.name}</h3>
+      <p class="team-card__role">{member.role}</p>
+    </div>
+  ) : (
+    <div class:list={['team-card', 'team-card--placeholder', className]} aria-hidden="true">
+      <div class="team-card__img team-card__blank">
+        <svg class="team-card__silhouette" viewBox="0 0 64 64" focusable="false">
+          <circle cx="32" cy="22" r="12" />
+          <path d="M8 60c0-13.255 10.745-24 24-24s24 10.745 24 24H8Z" />
+        </svg>
+      </div>
+      <p class="team-card__name">Joining soon</p>
+      <p class="team-card__role">New team member</p>
+    </div>
+  )
+}
 
 <style>
   /* ======================================================================
@@ -68,6 +87,25 @@ const widths = [...new Set([...wanted.filter((w) => w < photo.width), photo.widt
     height: auto;
     aspect-ratio: 164 / 173;
     object-fit: fill; /* the file is the whole card render (frame included) */
+  }
+
+  /* Placeholder box = the photo files' baked look: Grey 50% fill + 1px frame. */
+  .team-card__blank {
+    display: grid;
+    place-items: center;
+    background-color: var(--color-grey-50);
+    box-shadow: inset 0 0 0 1px var(--color-grey-stroke);
+  }
+
+  .team-card__silhouette {
+    width: 40%;
+    height: auto;
+    fill: var(--color-white-20);
+  }
+
+  .team-card--placeholder .team-card__name,
+  .team-card--placeholder .team-card__role {
+    color: var(--color-white-60);
   }
 
   .team-card__name {

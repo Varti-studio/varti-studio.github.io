@@ -1,7 +1,8 @@
 /**
  * About page team data (Figma qwFb1FZdeyem4FdRrPxkGT, `About_us_desktop_new` 372:1828).
  *
- * TEAM — "Meet our team" cards (372:1941 …), Figma order (= live). Photos = 3× renders of the
+ * TEAM — "Meet our team" cards (372:1941 …), Figma order (= live) without Lera Horbachova (left
+ * the team, owner 2026-11-30). Photos = 3× renders of the
  * Figma card (783×840: fill + frame + photo, built from the Figma fills, owner), one per person.
  * TEAM_PHOTOS — group photos under the cards (372:2001 / 2019 / 2021 / 2011; mobile 372:3409 …),
  * in DOM order = desktop rows (wide + narrow, narrow + wide) = mobile flow (wide, 2 narrow, wide).
@@ -11,7 +12,6 @@ import type { ImageMetadata } from 'astro';
 import valentyn from '../assets/images/team/valentyn-khenkin.png';
 import tetiana from '../assets/images/team/tetiana-fedor.png';
 import hanna from '../assets/images/team/hanna-babych.png';
-import lera from '../assets/images/team/lera-horbachova.png';
 import olga from '../assets/images/team/olga-varava.png';
 import diana from '../assets/images/team/diana-kalashnyk.png';
 import alina from '../assets/images/team/alina-naboka.png';
@@ -33,12 +33,17 @@ export const TEAM: TeamMember[] = [
   { name: 'Valentyn Khenkin', role: 'CEO and Art Director', photo: valentyn },
   { name: 'Tetiana Fedor', role: 'Lead of Design Department', photo: tetiana },
   { name: 'Hanna Babych', role: 'UX/UI, Lead Product Designer', photo: hanna },
-  { name: 'Lera Horbachova', role: 'UX/UI Designer, 3D Artist', photo: lera },
   { name: 'Olga Varava', role: 'Sales and Project Manager', photo: olga },
   { name: 'Diana Kalashnyk', role: 'UX/UI Designer', photo: diana },
   { name: 'Alina Naboka', role: 'UX/UI Designer', photo: alina },
   { name: 'Valeriia Popova', role: 'Sales and Project Manager', photo: valeriia },
 ];
+
+/**
+ * Empty cards after the team (owner, 2026-11-30: two more people are joining). Lower the number
+ * as real members are added to `TEAM`; 7 + 2 = 9 fills the 3-column grid.
+ */
+export const TEAM_PLACEHOLDERS = 2;
 
 /** Image alt for a team card: "[Name], [Job Title] at Varti Studio" (owner). */
 export const teamAlt = (m: TeamMember) => `${m.name}, ${m.role} at Varti Studio`;

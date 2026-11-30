@@ -1,14 +1,16 @@
 ---
 /**
- * About "Meet our team" — H2 + subheading + 8 member cards (Figma qwFb1FZdeyem4FdRrPxkGT:
+ * About "Meet our team" — H2 + subheading + member cards + empty placeholders (Figma qwFb1FZdeyem4FdRrPxkGT:
  * desktop 372:1918 / 372:1860 / cards 372:1941 … in `About_us_desktop_new`, mobile `Team`
  * 372:3342 (its lower part = the gallery, `AboutGallery`)).
  *
  * - H2 (SEO) + `<p>` + one `<ul>`, each `<li>` = `ui/TeamCard` (`<h3>` name + `<p>` title).
- *   Data: `TEAM` in `data/team.ts`. Copy = Figma (= live).
+ *   Data: `TEAM` in `data/team.ts`. Copy = Figma (= live). Then `TEAM_PLACEHOLDERS` empty
+ *   cards (`<li>` + `TeamCard placeholder`, aria-hidden; owner 2026-11-30: two people joining).
  * - From 661px (design px): 120 top (best fit ends 2334, title 2454), H2 40 (box 50) → 32 →
- *   paragraph Light 16/24 White, box 494 → 56 → grid 4 × 261 + 32 gaps, rows 48 apart → 80 to
- *   the gallery. Tablet: 4 columns following the container (live).
+ *   paragraph Light 16/24 White, box 494 → 56 → grid of **3 columns** (owner, 2026-11-30;
+ *   Figma / live 4 × 261) + 32 gaps, rows 48 apart → 80 to the gallery. Tablet: the same 3
+ *   columns following the container.
  * - Mobile (< 661): 56 top, H2 26 (22 at <=359) → 16 → paragraph Light 14/18 White 80% → 32 →
  *   2 columns 15 apart, rows 26 apart (Figma 251 step with the 40 text block) → 66 to the
  *   gallery (text bottom 1151 → 1217). 2 columns below 661 = live.
@@ -17,7 +19,7 @@
  *   (above it in Figma's layer order too); section clips only sideways. Mobile frame: no glow.
  */
 import TeamCard from '../ui/TeamCard.astro';
-import { TEAM } from '../../data/team';
+import { TEAM, TEAM_PLACEHOLDERS } from '../../data/team';
 import fire from '../../assets/images/fire-about-team.svg';
 
 interface Props {
@@ -48,6 +50,13 @@ const { id = 'team' } = Astro.props;
         TEAM.map((member) => (
           <li>
             <TeamCard member={member} />
+          </li>
+        ))
+      }
+      {
+        Array.from({ length: TEAM_PLACEHOLDERS }, () => (
+          <li aria-hidden="true">
+            <TeamCard placeholder />
           </li>
         ))
       }
@@ -141,7 +150,7 @@ const { id = 'team' } = Astro.props;
     }
 
     .team__list {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr)); /* owner, 2026-11-30 */
       gap: var(--space-48) var(--space-32);
       margin-top: calc(56 * var(--px)); /* text ends 2584, cards at 2640 */
     }
