@@ -1,11 +1,11 @@
 ---
 /**
  * /projects card grid (block P2; Figma `Projects_desktop_new_1` 396:14547, cards 396:14563 …,
- * Behance button states 395:9387; mobile `Projects_mobile` 396:14856).
+ * mobile `Projects_mobile` 396:14856).
  *
  * - Data: every project of `content/projects` in `order` (`getProjects()`); cards = `ui/ProjectCard`
- *   `variant="grid"`: case study → `/projects/<slug>`, otherwise the Behance gallery (new tab, with
- *   the "Behance ↗" hover button). Title = H2 (the cards follow the page H1 directly), tags =
+ *   `variant="grid"`: case study → `/projects/<slug>`, otherwise the card is not a link (owner: no
+ *   Behance links on the cards). Title = H2 (the cards follow the page H1 directly), tags =
  *   `projectTags()`. Cover = `carouselCover` (the 1616² Home art) else `cover`, alt = `coverAlt`.
  *   First two covers `eager` (first also high priority).
  * - Layout >= 661 (design px): 2 columns × 458, gap 30, rows 40 apart, centred; the right column sits
@@ -31,7 +31,7 @@
 import ProjectCard from '../ui/ProjectCard.astro';
 import Button from '../ui/Button.astro';
 import FilterEmpty from '../ui/FilterEmpty.astro';
-import { getProjects, isExternalProject, projectHref, projectTags } from '../../data/projects';
+import { getProjects, projectHref, projectTags } from '../../data/projects';
 import { filterSlug } from '../../data/taxonomy';
 
 import fireLeft from '../../assets/images/fire-about-left.svg';
@@ -72,8 +72,7 @@ const MOBILE_GLOWS = [1, 2, 3, 4, 5];
             variant="grid"
             name={p.data.title}
             tags={projectTags(p)}
-            href={projectHref(p)}
-            external={isExternalProject(p)}
+            href={p.data.hasCaseStudy ? projectHref(p) : undefined}
             cover={p.data.carouselCover ?? p.data.cover}
             alt={p.data.coverAlt}
             titleId={`project-${p.id}`}
@@ -144,7 +143,10 @@ const MOBILE_GLOWS = [1, 2, 3, 4, 5];
       const firstNew = shown[limit];
       limit += PAGE;
       apply();
-      firstNew?.querySelector<HTMLElement>('a')?.focus();
+      // Cards without a case study have no link: focus the card itself.
+      const target = firstNew?.querySelector<HTMLElement>('a') ?? firstNew;
+      if (target === firstNew) target?.setAttribute('tabindex', '-1');
+      target?.focus();
       if (status) status.textContent = `${Math.min(limit, shown.length)} of ${shown.length} projects shown`;
     });
 

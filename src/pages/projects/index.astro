@@ -15,7 +15,7 @@ const projects = await getProjects();
 
 const absolute = (href: string) => (href.startsWith('/') ? `${SITE.url}${href}` : href);
 
-// CollectionPage main entity: every project in display order → case page or Behance gallery.
+// CollectionPage main entity: every project in display order; `url` only for case study pages.
 const itemList = {
   '@type': 'ItemList',
   numberOfItems: projects.length,
@@ -24,7 +24,7 @@ const itemList = {
     '@type': 'ListItem',
     position: i + 1,
     name: p.data.title,
-    url: absolute(projectHref(p)),
+    ...(p.data.hasCaseStudy ? { url: absolute(projectHref(p)) } : {}),
   })),
 };
 ---
