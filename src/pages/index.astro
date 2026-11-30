@@ -9,9 +9,9 @@ import HomeAdvantages from '../components/sections/HomeAdvantages.astro';
 import HomeAiBanner from '../components/sections/HomeAiBanner.astro';
 import HomeBlog from '../components/sections/HomeBlog.astro';
 import OrganizationSchema from '../components/seo/OrganizationSchema.astro';
-import { HOME_CAROUSEL_INITIAL, homeCarouselProjects } from '../data/projects';
+import { getHomeCarousel } from '../data/projects';
 
-const homeProjects = await homeCarouselProjects();
+const carousel = await getHomeCarousel();
 ---
 
 <BaseLayout
@@ -26,8 +26,8 @@ const homeProjects = await homeCarouselProjects();
     <ProjectsCarousel
       id="projects"
       title="Our projects"
-      projects={homeProjects}
-      initial={HOME_CAROUSEL_INITIAL}
+      projects={carousel.projects}
+      initial={carousel.initial}
     />
     <Reviews id="reviews" />
     <HomeAdvantages id="advantages" />

@@ -31,7 +31,7 @@ import ServiceExpertise from '../components/sections/ServiceExpertise.astro';
 import Faq from '../components/sections/Faq.astro';
 import { SITE } from '../config/site';
 import { SERVICE_SLUGS, serviceLabel, servicePath } from '../data/services';
-import { HOME_PROJECTS_INITIAL, getServiceCarousel } from '../data/projects';
+import { CAROUSEL_INITIAL, getServiceCarousel } from '../data/projects';
 import { filterSlug } from '../data/taxonomy';
 import { faqPageNode } from '../data/faq';
 
@@ -125,7 +125,7 @@ const faqNode = data.faq && faqPageNode({ url, items: data.faq });
           variant="service"
           title={data.projectsTitle}
           projects={carousel.projects}
-          initial={HOME_PROJECTS_INITIAL}
+          initial={CAROUSEL_INITIAL}
           viewAllHref={viewAllHref}
         />
       )

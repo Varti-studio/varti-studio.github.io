@@ -18,7 +18,7 @@ import CaseOutro from '../components/sections/CaseOutro.astro';
 import CaseContent from '../components/sections/CaseContent.astro';
 import ProjectsCarousel from '../components/sections/ProjectsCarousel.astro';
 import { SITE } from '../config/site';
-import { HOME_PROJECTS_INITIAL, getLatestCarousel, projectHref, type Project } from '../data/projects';
+import { CAROUSEL_INITIAL, getLatestCarousel, projectHref, type Project } from '../data/projects';
 import { serviceLabel, servicePath } from '../data/services';
 
 import glowRight from '../assets/images/fire-service-hero.svg';
@@ -121,7 +121,7 @@ const work = {
       variant="case"
       title={'Our latest\nprojects'}
       projects={latest}
-      initial={HOME_PROJECTS_INITIAL}
+      initial={CAROUSEL_INITIAL}
     />
   </main>
 </BaseLayout>

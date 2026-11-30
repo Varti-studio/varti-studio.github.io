@@ -6,7 +6,7 @@
  * - Data: every project of `content/projects` in `order` (`getProjects()`); cards = `ui/ProjectCard`
  *   `variant="grid"`: case study → `/projects/<slug>`, otherwise the card is not a link (owner: no
  *   Behance links on the cards). Title = H2 (the cards follow the page H1 directly), tags =
- *   `projectTags()`. Cover = `carouselCover` (the 1616² Home art) else `cover`, alt = `coverAlt`.
+ *   `projectTags()`. Cover = `projectCover()` (as in the carousels), alt = `coverAlt`.
  *   First two covers `eager` (first also high priority).
  * - Layout >= 661 (design px): 2 columns × 458, gap 30, rows 40 apart, centred; the right column sits
  *   80 lower (Figma). The offset is a `translate` on every 2nd SHOWN card (`:nth-child(even of …)`
@@ -31,7 +31,7 @@
 import ProjectCard from '../ui/ProjectCard.astro';
 import Button from '../ui/Button.astro';
 import FilterEmpty from '../ui/FilterEmpty.astro';
-import { getProjects, projectHref, projectTags } from '../../data/projects';
+import { getProjects, projectCover, projectHref, projectTags } from '../../data/projects';
 import { filterSlug } from '../../data/taxonomy';
 
 import fireLeft from '../../assets/images/fire-about-left.svg';
@@ -73,7 +73,7 @@ const MOBILE_GLOWS = [1, 2, 3, 4, 5];
             name={p.data.title}
             tags={projectTags(p)}
             href={projectHref(p)}
-            cover={p.data.carouselCover ?? p.data.cover}
+            cover={projectCover(p)}
             alt={p.data.coverAlt}
             titleId={`project-${p.id}`}
             loading={i < 2 ? 'eager' : 'lazy'}

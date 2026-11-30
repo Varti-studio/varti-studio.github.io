@@ -7,8 +7,7 @@
  * mobile 130 / 204).
  * - The whole cover is a link; without `href` (no case study) it is an `<a>` placeholder: not
  *   focusable, opens nothing, a click still selects it (owner: no Behance links). The project name is a visually hidden H3 (so the name is in
- *   the HTML, not only in the picture); `alt` comes from the data (Home "<name> - <type>",
- *   service pages the collection `coverAlt`).
+ *   the HTML, not only in the picture); `alt` = the collection `coverAlt`, as in the grid.
  * - Selected = `data-selected` on the <li> (server renders the initial one; ProjectsCarousel's
  *   script moves it). Selected: full size, no overlay, `Shadow/Project`.
  * - Unselected: Figma `dark_bg` overlay (80% black) over the colour cover — no separate black &
@@ -70,7 +69,7 @@ type Props = CarouselProps | GridProps;
 const props = Astro.props;
 
 /* Carousel cover: 1x / 2x of 204 / 264 / 480 (+ fluid desktop), never above the file
-   (collection covers ~920², NeoBank 458²; Home covers 1616²). */
+   (list covers ~920², NeoBank 458²; `carouselCover` art 1616²). */
 const CAROUSEL_WIDTHS = [204, 264, 408, 528, 960, 1280, 1616];
 
 /* Grid cover: 1x–3x of the mobile (343) and desktop (458) cards, never above the file; the file's

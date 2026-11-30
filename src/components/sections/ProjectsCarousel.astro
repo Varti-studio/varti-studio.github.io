@@ -6,8 +6,9 @@
  * mobile 407:1965). One component, `variant` holds the Figma differences.
  *
  * - H2 = `title`; every project name is a visually hidden H3 inside its card (`ui/ProjectCard.astro`).
- *   Items (`CarouselProject`, data/projects.ts): Home = live home carousel (`homeCarouselProjects()`,
- *   owner); services = the `projects` collection by service, featured fallback (`getServiceCarousel()`).
+ *   Items (`CarouselProject`, data/projects.ts) always come from the `projects` collection: Home =
+ *   the `featured` ones (`getHomeCarousel()`); services = by service with the featured fallback
+ *   (`getServiceCarousel()`); case studies = `getLatestCarousel()`.
  * - Layout (Figma): one selected cover (480 / mobile 204) and small dimmed ones (264 / 130),
  *   bottom-aligned (live), gap 40 / 12. Desktop: the selected cover's right edge = container
  *   edge; mobile: centred. The track bleeds past the viewport (section clips x). The title is

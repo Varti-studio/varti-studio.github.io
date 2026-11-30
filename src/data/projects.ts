@@ -1,60 +1,10 @@
 /**
- * Home "Our projects" carousel (layout: Figma qwFb1FZdeyem4FdRrPxkGT, desktop 336:143 /
- * mobile 339:1988).
- *
- * Projects, order and covers come from the live home carousel (owner's decision), not from the
- * Figma covers. Live order; NeoBank is selected on load (owner).
- * Live home links point to unpublished WP posts (404), so internal links use the public case
- * slugs; "Interior design studio" has no public case → not a link (owner: no Behance links on the
- * project cards), its alt type follows its Behance title. "Coming soon" is a placeholder until the
- * owner sends the project.
- * Covers: live originals, 1616×1616 (≥ 2× the 480px selected size).
- * `type` completes the alt: "<name> - <type>".
+ * Projects: one source for every list and card — the `content/projects` collection (Home carousel,
+ * /projects grid, service and case carousels).
  */
 import type { ImageMetadata } from 'astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Service } from './taxonomy';
-import healhub from '../assets/images/projects/healhub.jpg';
-import placeholder from '../assets/images/projects/placeholder.jpg';
-import neobank from '../assets/images/projects/neobank.jpg';
-import bookish from '../assets/images/projects/bookish.jpg';
-import watchStore from '../assets/images/projects/watch-store.jpg';
-import interiorDesignStudio from '../assets/images/projects/interior-design-studio.jpg';
-
-export type HomeProject = {
-  name: string;
-  type: string;
-  cover: ImageMetadata;
-} & (
-  | { /** case study in `content/projects` → `/projects/<slug>` */ slug: string; href?: never }
-  | { /** other internal link */ href: string; slug?: never }
-  | { /** no page to open: the card is not a link */ slug?: never; href?: never }
-);
-
-export const HOME_PROJECTS: HomeProject[] = [
-  { name: 'Healhub', type: 'medicine search mobile app design', slug: 'healhub', cover: healhub },
-  // Placeholder until the owner provides the project; internal link, same tab.
-  { name: 'Coming soon', type: 'new project', href: '/projects', cover: placeholder },
-  { name: 'NeoBank', type: 'banking web app design', slug: 'neobank-2', cover: neobank },
-  { name: 'Bookish', type: 'reader mobile app design', slug: 'bookish', cover: bookish },
-  {
-    name: 'Watch Store',
-    type: 'e-commerce website design',
-    slug: 'watch-store-2',
-    cover: watchStore,
-  },
-  {
-    name: 'Interior design studio',
-    type: 'studio website UX/UI design',
-    cover: interiorDesignStudio,
-  },
-];
-
-/** Card selected on load in the service and case carousels (live `initialSlide: 3`, owner). */
-export const HOME_PROJECTS_INITIAL = 3;
-
-/** Home starts on NeoBank (owner). */
-export const HOME_CAROUSEL_INITIAL = HOME_PROJECTS.findIndex((p) => p.slug === 'neobank-2');
 
 /** One card of the projects carousel (`sections/ProjectsCarousel.astro`, Home + service pages). */
 export type CarouselProject = {
@@ -64,26 +14,6 @@ export type CarouselProject = {
   href?: string;
   cover: ImageMetadata;
 };
-
-/** Home carousel items; every internal link must point to an existing case study (build check). */
-export async function homeCarouselProjects(): Promise<CarouselProject[]> {
-  const caseSlugs = new Set((await getCollection('projects')).map((entry) => entry.id));
-  return HOME_PROJECTS.map((project) => {
-    if (project.slug !== undefined && !caseSlugs.has(project.slug)) {
-      throw new Error(`HOME_PROJECTS: no case study "${project.slug}" in content/projects`);
-    }
-    return {
-      name: project.name,
-      alt: `${project.name} - ${project.type}`,
-      href: project.slug !== undefined ? `/projects/${project.slug}` : project.href,
-      cover: project.cover,
-    };
-  });
-}
-
-/* ------------------------------------------------------------------------------------------------
- * /projects list (block P0): data from `content/projects` (schema in `content.config.ts`).
- * ---------------------------------------------------------------------------------------------- */
 
 export type Project = CollectionEntry<'projects'>;
 
@@ -106,13 +36,35 @@ export async function getProjects(): Promise<Project[]> {
 export const getServiceProjects = async (service?: Service): Promise<Project[]> =>
   (await getProjects()).filter((p) => !service || p.data.services.includes(service));
 
+/** Card picture, the same everywhere: the 1616² art when the entry has it, else the list cover. */
+export const projectCover = (p: Project): ImageMetadata => p.data.carouselCover ?? p.data.cover;
+
 /** A collection entry as a carousel card. */
 const carouselItem = (p: Project): CarouselProject => ({
   name: p.data.title,
   alt: p.data.coverAlt,
   href: projectHref(p),
-  cover: p.data.carouselCover ?? p.data.cover,
+  cover: projectCover(p),
 });
+
+/** Card selected on load in the service and case carousels (live `initialSlide: 3`, owner). */
+export const CAROUSEL_INITIAL = 3;
+
+/** Home starts on NeoBank (owner). */
+const HOME_INITIAL_ID = 'neobank-2';
+
+/** The `featured` projects in display order. */
+const getFeatured = async (): Promise<Project[]> => (await getProjects()).filter((p) => p.data.featured);
+
+/** Home carousel (block P3): the featured projects + the index of the card selected on load. */
+export async function getHomeCarousel(): Promise<{ projects: CarouselProject[]; initial: number }> {
+  const featured = await getFeatured();
+  return {
+    projects: featured.map(carouselItem),
+    // NeoBank no longer featured → the first card
+    initial: Math.max(featured.findIndex((p) => p.id === HOME_INITIAL_ID), 0),
+  };
+}
 
 /** Case study "Our latest projects" (block P5): the list order (= live), without the current one. */
 export const getLatestCarousel = async (currentId: string, count = 6): Promise<CarouselProject[]> =>
@@ -134,7 +86,7 @@ export async function getServiceCarousel(
 ): Promise<{ projects: CarouselProject[]; filtered: boolean }> {
   const matching = await getServiceProjects(service);
   const filtered = matching.length >= SERVICE_CAROUSEL_MIN;
-  const list = filtered ? matching : (await getProjects()).filter((p) => p.data.featured);
+  const list = filtered ? matching : await getFeatured();
   return { filtered, projects: list.map(carouselItem) };
 }
 

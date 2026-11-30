@@ -13,7 +13,7 @@
 /projects/page/*     /projects            301
 
 # Projects without a case study (owner): their WP case URLs served empty pages -> the list.
-# (Their cards on /projects still open the Behance galleries.)
+# (Their cards on /projects are not clickable.)
 /projects/slimmys-fitness      /projects            301
 /projects/gallery-of-art       /projects            301
 /projects/10-food-app          /projects            301
