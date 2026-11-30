@@ -6,12 +6,13 @@
  * - H2 + lead; card names are H3 (`ui/IndustryCard.astro`, data in `data/industries.ts`).
  * - Carousel = native horizontal scroll with scroll-snap (no library). The scroller is a
  *   focusable region (keyboard scrolling on mobile, where cards have no buttons).
- * - The scroller bleeds to the right edge of the viewport, as in Figma; its end padding lets
- *   the last card line up with the container edge (our decision).
+ * - Side margins as on live (`--side`): 16px mobile, 6.56vw from 661, 10.4167vw above 1440 (not the
+ *   page container). The scroller spans the full viewport width and is padded by `--side`, so
+ *   cards leave the screen at both edges. Arrows are always 10.4167vw from the right (live).
  * - >= 661px: ←/→ buttons scroll to the next / previous card start; `aria-disabled` + 0.2 opacity at
  *   the ends (live). Hover: orange + 5px shift (live). One card open at a time, Startups by
  *   default; click / Enter / Space opens another (live, Figma). A newly opened card that is
- *   partly off-screen is scrolled into view (our decision).
+ *   partly off-screen is scrolled into view, horizontally only (our decision).
  * - < 661px: every card open, no arrows (mobile frame, live).
  * - `fire` glow (336:226) on the right, desktop/tablet only, decorative.
  */
@@ -69,6 +70,7 @@ const { id = 'industries' } = Astro.props;
      Base = mobile (Figma industries 375×747)
      ====================================================================== */
   .industries {
+    --side: var(--gutter); /* (live) side margin of the text and the card row */
     position: relative;
     overflow-x: clip; /* the track and the glow bleed past the right edge */
     padding-block: 48px 56px; /* (live) */
@@ -101,13 +103,12 @@ const { id = 'industries' } = Astro.props;
     display: none;
   }
 
-  /* Scroller: from the container's left edge to the viewport's right edge.
-     Margin/padding % = container content width; scroll-padding % = scrollport width. */
+  /* Scroller: full width, padded by the side margin (live). */
   .industries__track {
     margin-top: 48px;
-    margin-inline-end: calc((100% - 100vw) / 2);
-    padding-inline-end: calc((100vw - 100%) / 2);
-    scroll-padding-inline-end: calc(100vw - 100%);
+    margin-inline: calc(-1 * var(--side));
+    padding-inline: var(--side);
+    scroll-padding-inline: var(--side);
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
@@ -132,14 +133,15 @@ const { id = 'industries' } = Astro.props;
      ====================================================================== */
   @media (min-width: 661px) {
     .industries {
+      --side: 6.56vw; /* (live) */
       padding-block: calc(100 * var(--px));
     }
 
-    /* (live) full-width block with 6.56vw side padding instead of the container */
+    /* (live) full-width block with its own side padding instead of the container */
     .industries__inner {
       width: 100%;
       max-width: none;
-      padding-inline: 6.56vw;
+      padding-inline: var(--side);
     }
 
     .industries__title {
@@ -149,7 +151,8 @@ const { id = 'industries' } = Astro.props;
     }
 
     .industries__lead {
-      max-width: calc(942 * var(--px));
+      /* (live) 72% of the section, side margin included; % here = section minus both margins */
+      max-width: calc(72% + 0.44 * var(--side));
       margin-top: var(--space-40);
       font-size: var(--text-body-l);
       line-height: var(--lh-body-l);
@@ -160,6 +163,7 @@ const { id = 'industries' } = Astro.props;
       display: flex;
       justify-content: flex-end;
       margin-top: var(--space-8);
+      margin-right: calc(10.4167vw - var(--side)); /* (live) */
     }
 
     .industries__track {
@@ -186,6 +190,11 @@ const { id = 'industries' } = Astro.props;
     }
   }
 
+  @media (min-width: 1441px) {
+    .industries {
+      --side: 10.4167vw; /* (live) */
+    }
+  }
 </style>
 
 <script>
@@ -210,7 +219,8 @@ const { id = 'industries' } = Astro.props;
     // One card per click: scroll to the next / previous card start (= the snap points).
     const go = (dir: 1 | -1, button: HTMLButtonElement) => {
       if (button.getAttribute('aria-disabled') === 'true') return;
-      const base = track.getBoundingClientRect().left - track.scrollLeft;
+      const pad = parseFloat(getComputedStyle(track).paddingLeft);
+      const base = track.getBoundingClientRect().left - track.scrollLeft + pad;
       const starts = cards.map((card) => card.getBoundingClientRect().left - base);
       const now = track.scrollLeft;
       const target =
@@ -228,8 +238,15 @@ const { id = 'industries' } = Astro.props;
     new ResizeObserver(updateArrows).observe(track);
 
     /* ---------- Open one card at a time ---------- */
+    // Horizontal only: the page itself must not move (live).
     const reveal = (card: HTMLElement) => {
-      card.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: behavior() });
+      const pad = parseFloat(getComputedStyle(track).paddingLeft);
+      const box = card.getBoundingClientRect();
+      const view = track.getBoundingClientRect();
+      const before = box.left - (view.left + pad);
+      const after = box.right - (view.right - pad);
+      const left = before < 0 ? before : after > 0 ? Math.min(after, before) : 0;
+      if (left) track.scrollBy({ left, behavior: behavior() });
     };
 
     cards.forEach((card) => {

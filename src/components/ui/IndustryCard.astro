@@ -9,7 +9,10 @@
  *   as on live), labelled by the H3; `aria-expanded` is managed by HomeIndustries' script.
  *   Below 661px it is `display: none`: every card is open there (mobile frame, live).
  * - Open state = `data-open` on the <li>. Server renders the first card open.
- * - Transitions (live): width/height/border 0.3s, text fades in 0.3s after a 0.3s delay.
+ * - Motion = live: card width / height / border 0.3s; from 1024 the name slides up from the bottom
+ *   (the body grows 16 → 100% of the card, 0.3s) and the text fades in 0.3s after a 0.3s delay.
+ *   Closing is instant inside the card: the name drops to the bottom and rides the shrinking
+ *   edge. Tablet: only the width animates (live).
  */
 interface Props {
   id: string;
@@ -93,8 +96,7 @@ const textId = `industry-${id}-text`;
       width: calc(264 * var(--px));
       height: calc(264 * var(--px));
       min-height: 0;
-      /* 1px border is always there (transparent), so content stays 32 from the outer edge */
-      padding: calc(32 * var(--px) - 1px);
+      padding: calc(32 * var(--px)); /* (live) inside the 1px border */
       border: 1px solid transparent;
       cursor: pointer;
       transition:
@@ -104,11 +106,15 @@ const textId = `industry-${id}-text`;
     }
 
     .industry__num {
+      margin-bottom: var(--space-32); /* (live) */
       transition: color var(--duration);
     }
 
+    /* (live) closed: a 16-high box on the bottom padding, the name starts at its top */
     .industry__body {
-      margin-top: auto; /* closed: name sits 32 from the bottom */
+      flex: none;
+      height: calc(16 * var(--px));
+      margin-top: auto;
     }
 
     .industry__name {
@@ -156,8 +162,10 @@ const textId = `industry-${id}-text`;
       color: var(--color-white);
     }
 
+    /* (live) grows to the full content height: the auto margin collapses and the name rises */
     .industry[data-open] .industry__body {
-      margin-top: var(--space-32); /* (live) */
+      height: 100%;
+      transition: height var(--duration);
     }
 
     .industry[data-open] .industry__text {
@@ -181,11 +189,18 @@ const textId = `industry-${id}-text`;
       height: auto;
       min-height: calc(352 * var(--px));
     }
+
+    .industry[data-open] .industry__body {
+      height: auto;
+      margin-top: 0;
+      transition: none;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .industry,
     .industry__num,
+    .industry[data-open] .industry__body,
     .industry[data-open] .industry__text {
       transition: none;
     }
