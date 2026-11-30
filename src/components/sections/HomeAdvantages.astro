@@ -12,9 +12,8 @@
  * - Glows (decorative): desktop `fire-left` 336:316 (>= 661px) = the hero `fire-left`
  *   ellipse/asset, not clipped at the section bottom (owner) — the section clips only
  *   horizontally. Mobile `fire` 339:2040 (< 661px) = the reviews mobile glow asset.
- * - Counter: numeric values (5+, 100+) count up once in view — shared `scripts/count-up.ts`
- *   + `[data-counter]` rules in `global.css` (also used by About statistics). The H3 always
- *   reads "5+ years of experience".
+ * - Values are static (owner removed the count-up animation here). The H3 reads
+ *   "5+ years of experience".
  */
 import { HOME_ADVANTAGES } from '../../data/advantages';
 import fire from '../../assets/images/fire-left.svg';
@@ -53,9 +52,7 @@ const { id = 'advantages' } = Astro.props;
         HOME_ADVANTAGES.map((item) => (
           <li class="advantages__item">
             <h3 class="advantages__name">
-              <span class="advantages__value" data-counter={/^\d/.test(item.value) ? '' : undefined}>
-                {item.value}
-              </span>{' '}
+              <span class="advantages__value">{item.value}</span>{' '}
               <span class="advantages__label">{item.label}</span>
             </h3>
             <p class="advantages__text">{item.text}</p>
@@ -246,6 +243,3 @@ const { id = 'advantages' } = Astro.props;
   }
 </style>
 
-<script>
-  import '../../scripts/count-up';
-</script>

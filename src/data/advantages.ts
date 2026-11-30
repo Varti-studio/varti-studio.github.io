@@ -1,8 +1,7 @@
 /**
  * Home "Partner with Varti Studio today" advantages (Figma qwFb1FZdeyem4FdRrPxkGT,
  * desktop `about_us` 336:290 / mobile `Fit` 339:2039). Texts verbatim from Figma.
- * `value` is kept apart from `label` so a counter animation can target it later
- * (5+, 100+ — pending the owner's approval).
+ * `value` and `label` are separate for styling.
  */
 export interface Advantage {
   value: string;
