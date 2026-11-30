@@ -112,7 +112,7 @@
   --lh-body-lead: calc(24 * var(--px));
   --text-eyebrow: calc(12 * var(--px));
   --lh-eyebrow: calc(20 * var(--px));
-  --ls-eyebrow: calc(2 * var(--px));
+  --ls-eyebrow: 2px; /* (live) fixed at every width */
   --text-body-l: calc(16 * var(--px));
   --lh-body-l: calc(24 * var(--px));
   --text-body-xl: calc(20 * var(--px)); /* service work-process step description, Regular (Figma note 407:3440) */

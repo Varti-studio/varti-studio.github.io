@@ -97,6 +97,7 @@ Typography and spacing follow the live site; this overrides any older Figma valu
 - **Vertical font metrics**: `fonts.css` overrides Encode (`ascent 92.5% / descent 32.5% / line-gap 0`) so headings sit on the live baseline (the Fontsource files draw them 0.1em lower); the sum stays 125% (`line-height: normal` unchanged). Safari ignores the descriptors.
 - **Header height** from 661px = `33px + 72 × --px` (live: 84 at 1024, 105 at 1440, 129 at 1920).
 - **Home hero vertical rhythm** = live: top `168 × --vw-px` from 661; tablet height from the content (+298 `--vw-px` below, “Scroll down” 115 above the bottom); eyebrow line 20 design px; phones heading → text 16, text → button 27.
+- Header sub-labels are White 60% (live uses `opacity`, which the measurement scripts do not record), the eyebrow letter-spacing is a fixed 2px, and the Home / About hero quotes are the live “Varti” / “Worthy” (replaces the earlier «…» notes).
 - Kept despite live: Figma content and extra blocks, the tablet readability floors, features live does not have.
 
 ### Figma
