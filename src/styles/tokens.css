@@ -57,7 +57,7 @@
   /* Line-heights that follow the font metrics */
   --lh-display: 1.192; /* (live) mobile H1; = Figma 31px rows at 26px */
   --lh-caption: normal;
-  --lh-nav-sub: normal;
+  --lh-nav-sub: 1; /* (live) */
   --lh-button: normal;
 
   /* ---------- Layout: fixed parts ---------- */
@@ -119,7 +119,7 @@
   --lh-body-xl: calc(26 * var(--px));
   --text-caption: calc(12 * var(--px)); /* "Scroll down" */
   --text-nav-label: calc(16 * var(--px)); /* SemiBold */
-  --lh-nav-label: calc(20 * var(--px));
+  --lh-nav-label: 1.25; /* (live) 20 at 16px */
   --text-nav-sub: calc(12 * var(--px)); /* Regular */
   --text-menu-item: calc(18 * var(--px)); /* (live) Services dropdown / mobile submenu, Medium */
   --text-button: calc(14 * var(--px)); /* SemiBold, uppercase */
@@ -185,7 +185,6 @@
     --text-eyebrow: 12px;
     --text-caption: 12px;
     --text-nav-label: 14px;
-    --lh-nav-label: 18px;
     --text-nav-sub: 11px;
     --text-title-s: 16px;
     --lh-title-s: 20px;

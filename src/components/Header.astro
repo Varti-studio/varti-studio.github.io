@@ -235,13 +235,15 @@ const servicesCurrent = services.some((s) => s.hasPage && isCurrentPath(path, s.
     z-index: 2;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     width: 40px;
     height: 40px;
   }
 
+  /* The live logo file is a 57-wide box around the 56.07-wide mark, so the mark is a little
+     narrower than its 40 / 56 slot. logo.svg is cropped to the mark. */
   .site-header__logo-img {
-    width: 40px;
+    width: calc(40px * 56.0675 / 57);
     height: auto;
   }
 
@@ -301,7 +303,7 @@ const servicesCurrent = services.some((s) => s.hasPage && isCurrentPath(path, s.
   .site-nav__link {
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
+    gap: 2px; /* (live) fixed at every width */
     padding-block: var(--space-2);
     color: var(--color-white);
   }
@@ -489,7 +491,7 @@ const servicesCurrent = services.some((s) => s.hasPage && isCurrentPath(path, s.
     }
 
     .site-header__logo-img {
-      width: calc(56 * var(--vw-px));
+      width: calc(55.08 * var(--vw-px)); /* (live) mark inside the 56 slot */
     }
 
     .site-header__burger {
@@ -508,6 +510,11 @@ const servicesCurrent = services.some((s) => s.hasPage && isCurrentPath(path, s.
     .site-nav__link {
       align-items: flex-end;
       text-align: right;
+    }
+
+    /* (live) the Services tab sits 1.5px above the other four. */
+    .site-nav__item--has-sub .site-nav__link {
+      translate: 0 -1.5px;
     }
 
     /* Dropdown panel (live) */
@@ -586,13 +593,17 @@ const servicesCurrent = services.some((s) => s.hasPage && isCurrentPath(path, s.
      Small tablet 661–768px: live-site tweaks so the full nav fits
      ====================================================================== */
   @media (min-width: 661px) and (max-width: 768px) {
-    .site-header__logo,
-    .site-header__logo-img {
+    .site-header__logo {
       width: 29.8667px; /* (live) = 56 @1440 scaled to 768 */
+      height: 29.8667px;
     }
 
-    .site-header__logo {
-      height: 29.8667px;
+    .site-header__logo-img {
+      width: 29.38px;
+    }
+
+    .site-header__inner {
+      height: 86.4px; /* (live) */
     }
 
     .site-nav__list {
