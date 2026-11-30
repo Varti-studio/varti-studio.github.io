@@ -426,7 +426,8 @@ const servicesCurrent = services.some((s) => s.hasPage && isCurrentPath(path, s.
     .site-nav__label {
       font-size: var(--text-menu-label-mobile);
       line-height: 1.25;
-      font-weight: var(--fw-bold);
+      /* (live) asks for 700, which has no file there, so it draws ExtraBold */
+      font-weight: var(--fw-extrabold);
     }
 
     .site-nav__link:is([aria-current], [data-current]) .site-nav__sub::before,

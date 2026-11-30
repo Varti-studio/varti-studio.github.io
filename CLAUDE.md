@@ -99,6 +99,7 @@ Typography and spacing follow the live site; this overrides any older Figma valu
 - **Home hero vertical rhythm** = live: top `168 × --vw-px` from 661; tablet height from the content (+298 `--vw-px` below, “Scroll down” 115 above the bottom); eyebrow line 20 design px; phones heading → text 16, text → button 27.
 - Header sub-labels are White 60% (live uses `opacity`, which the measurement scripts do not record), the eyebrow letter-spacing is a fixed 2px, and the Home / About hero quotes are the live “Varti” / “Worthy” (replaces the earlier «…» notes).
 - Nav geometry = live: label line-height 1.25, sub-label line-height 1, a fixed 2px between them; the logo mark is 55.08 inside its 56 slot (39.35 / 29.38 on phones / 661–768).
+- Font weights: compare what is drawn, not the computed number. Live Urbanist has files for 300 / 400 / 500 / 600 / 800 / 900 only (700 draws 800, 200 draws 300) and its Encode “normal” file is ExtraBold. Mobile menu labels are therefore 800.
 - Kept despite live: Figma content and extra blocks, the tablet readability floors, features live does not have.
 
 ### Figma
