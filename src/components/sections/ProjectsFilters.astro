@@ -9,14 +9,14 @@
  *   >= 1024: two equal halves (owner; Figma puts Services at x 818, we use the container centre),
  *   chips wrap to the right of the toggle. 661–1023: the groups stack (the frozen 1024 sizes leave
  *   the halves too narrow — our decision). < 661: stacked rows (Figma).
- * - Filtering (client side, no reload): OR inside a group, AND between groups. Targets are
+ * - Filtering (client side, no reload): ONE value per group (owner), AND between groups. Targets are
  *   `[data-project]` elements with `data-industries` / `data-services` = space-separated slugs
  *   (`data/taxonomy.ts`); non-matching ones get `hidden`. `[data-projects-empty]` shows when none
  *   match. After every change: `projects-filter:change` on `document`
  *   { visible: HTMLElement[], reason: 'init' | 'user' | 'history' } (Load more in `ProjectsGrid`).
  *   `replaceState` keeps `history.state` (the grid stores its Load more limit there).
- * - URL: `?industry=finance,crypto&service=web-app` (taxonomy order, empty group = no param);
- *   unknown values are dropped and the URL normalised on load. History: one entry per menu opening
+ * - URL: `?industry=finance&service=web-app-design` (empty group = no param);
+ *   unknown and extra values are dropped and the URL normalised on load. History: one entry per menu opening
  *   (first change pushes, later ones replace), one per chip removal / reset; Back / Forward
  *   re-apply. The canonical stays the bare path (SEO.astro).
  * - Without JS the filter bar is hidden and every project shows.
@@ -100,7 +100,8 @@ const GROUPS = [
       const params = new URLSearchParams(location.search);
       for (const g of GROUPS) {
         const wanted = new Set((params.get(g) ?? '').split(','));
-        state[g] = new Set(valid[g].filter((slug) => wanted.has(slug)));
+        // one value per group: a hand-typed list keeps its first value (taxonomy order)
+        state[g] = new Set(valid[g].filter((slug) => wanted.has(slug)).slice(0, 1));
       }
     };
 
@@ -179,8 +180,7 @@ const GROUPS = [
       const input = (e.target as Element).closest<HTMLInputElement>('[data-filter-input]');
       if (!input) return;
       const g = input.name as Group;
-      if (input.checked) state[g].add(input.value);
-      else state[g].delete(input.value);
+      state[g] = new Set([input.value]); // radio: replaces the previous value
       render('user');
       commitMenuChange();
     });

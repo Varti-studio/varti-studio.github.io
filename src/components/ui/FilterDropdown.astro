@@ -5,15 +5,17 @@
  *
  * - Toggle `<button aria-expanded aria-controls>`: SemiBold uppercase label + chevron (rotates 180°
  *   and turns orange while open, as in the header).
- * - Menu = ONE `<dialog>` for every breakpoint, with a `<fieldset>` of native checkboxes
- *   (multi-select; native keyboard + screen-reader support). The `<legend>` is the sheet title on
+ * - Menu = ONE `<dialog>` for every breakpoint, with a `<fieldset>` of native radio buttons
+ *   (one value per group, owner; native screen-reader support). The `<legend>` is the sheet title on
  *   mobile and visually hidden from 661px. "Show All …" is a `<button data-filter-reset>` that
  *   clears the group (handled by `ProjectsFilters`).
+ *   - A pick (click / tap, Enter, Space, or "Show All …") closes the menu and returns focus to the
+ *     toggle (our decision). ArrowUp / ArrowDown only move focus, they don't select.
  *   - >= 661px: `show()` — non-modal panel under the toggle (left edge = toggle, 24 below; our
  *     decision, Figma has no placement), click only. Closes on Esc, outside click, focus leaving.
- *   - < 661px: `showModal()` — bottom sheet with a page shade; stays open after a tap (owner).
+ *   - < 661px: `showModal()` — bottom sheet with a page shade.
  *     Closes on Esc, a tap on the shade, a swipe down >= 80px (our decision).
- *   - Any breakpoint change closes it. ArrowUp / ArrowDown move between options (our decision).
+ *   - Any breakpoint change closes it.
  * - Selected value: ExtraBold orange + 6px dot (desktop) / check icon on the right (mobile).
  *   Desktop hover: Bold white (Figma). The "Show All …" row looks selected while the group is
  *   empty (`data-current`, our decision).
@@ -67,7 +69,7 @@ const id = `filter-${group}`;
             <li>
               <label class="filter__option">
                 <input
-                  type="checkbox"
+                  type="radio"
                   class="filter__input"
                   name={group}
                   value={o.slug}
@@ -145,6 +147,13 @@ const id = `filter-${group}`;
         close(true);
         return;
       }
+      const radio = (e.target as Element).closest<HTMLInputElement>('[data-filter-input]');
+      if (radio && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        radio.click(); // selects → `change`
+        close(true);
+        return;
+      }
       if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
       if (!menu.contains(document.activeElement)) return;
       const items = [...menu.querySelectorAll<HTMLElement>('[data-filter-reset], [data-filter-input]')];
@@ -155,6 +164,15 @@ const id = `filter-${group}`;
       items[next].focus();
     });
     menu.addEventListener('close', () => close());
+
+    // One value per group → a pick closes the menu. Only clicks on the option row count: the click
+    // the browser then forwards to the hidden radio (also fired by arrow keys) is ignored. Deferred,
+    // so the radio's `change` / the "Show All" reset run first.
+    menu.addEventListener('click', (e) => {
+      const target = e.target as Element;
+      if (target instanceof HTMLInputElement || !target.closest('.filter__option')) return;
+      setTimeout(() => close(true));
+    });
 
     // Desktop panel: outside click / focus leaving the component closes it.
     document.addEventListener('click', (e) => {
@@ -337,7 +355,7 @@ const id = `filter-${group}`;
     transition: color var(--duration);
   }
 
-  /* The real control is the hidden checkbox → draw its focus ring on the text. */
+  /* The real control is the hidden radio → draw its focus ring on the text. */
   .filter__input:focus-visible + .filter__text {
     outline: 2px solid var(--color-orange);
     outline-offset: 2px;
