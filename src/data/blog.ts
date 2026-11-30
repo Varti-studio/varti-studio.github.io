@@ -14,11 +14,41 @@ export async function getPosts(): Promise<Post[]> {
   return (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date);
 }
 
-/**
- * Posts per list page. TODO: confirm with the /blog Figma layout (next block); 6 keeps
- * /blog/page/2 non-empty (3 posts) so prev / next are valid.
- */
+/** Cards per page in the /blog grid (Figma 3 × 2). */
 export const BLOG_PAGE_SIZE = 6;
+
+/** Number of "Top articles" links on /blog page 1. */
+export const BLOG_TOP_COUNT = 3;
+
+/** The newest article = the large "Recent post" card on /blog page 1. */
+export const latestPost = (posts: Post[]): Post | undefined => posts[0];
+
+/**
+ * "Top articles": the ones flagged `topArticle` (by `topOrder`, then newest first); fewer than
+ * `count` → filled with the newest of the rest. `posts` must be newest first.
+ */
+export function topPosts(posts: Post[], count = BLOG_TOP_COUNT): Post[] {
+  const flagged = posts
+    .filter((p) => p.data.topArticle)
+    .sort((a, b) => (a.data.topOrder ?? Infinity) - (b.data.topOrder ?? Infinity) || +b.data.date - +a.data.date)
+    .slice(0, count);
+  const rest = posts.filter((p) => !flagged.includes(p));
+  return [...flagged, ...rest].slice(0, count);
+}
+
+/** Grid on every page: all articles except the latest one (it has the large card). */
+export const gridPosts = (posts: Post[]): Post[] => posts.slice(1);
+
+/** Total list pages (>= 1); the grid holds `BLOG_PAGE_SIZE` per page. */
+export const blogPageCount = (posts: Post[]): number =>
+  Math.max(1, Math.ceil(gridPosts(posts).length / BLOG_PAGE_SIZE));
+
+/** Grid posts of page `page` (1-based). */
+export const blogPagePosts = (posts: Post[], page: number): Post[] =>
+  gridPosts(posts).slice((page - 1) * BLOG_PAGE_SIZE, page * BLOG_PAGE_SIZE);
+
+/** Page 1 lives at /blog, the rest at /blog/page/N (no trailing slash). */
+export const blogPagePath = (page: number): string => (page <= 1 ? '/blog' : `/blog/page/${page}`);
 
 export const BLOG_TITLE = 'Design Blog — UI/UX Tips and Guides';
 export const BLOG_DESCRIPTION =

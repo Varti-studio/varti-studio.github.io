@@ -1,0 +1,50 @@
+---
+/**
+ * /blog/page/N, N >= 2 (page 1 is /blog; `/blog/page/1` is never generated). Grid + pagination
+ * only (no large card / Top articles). Self-referencing canonical (SEO.astro derives it from the
+ * path), prev / next from the page numbers.
+ */
+import extraBoldWoff2 from '../../../assets/fonts/encode-sans-expanded-latin-800-normal.woff2?url';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BlogSchema from '../../../components/seo/BlogSchema.astro';
+import BlogList from '../../../components/sections/BlogList.astro';
+import {
+  BLOG_DESCRIPTION,
+  BLOG_TITLE,
+  blogPageCount,
+  blogPagePath,
+  blogPagePosts,
+  getPosts,
+  postHref,
+} from '../../../data/blog';
+
+export async function getStaticPaths() {
+  const all = await getPosts();
+  const total = blogPageCount(all);
+  return Array.from({ length: Math.max(0, total - 1) }, (_, i) => {
+    const page = i + 2;
+    return { params: { page: String(page) }, props: { page, total, posts: blogPagePosts(all, page) } };
+  });
+}
+
+const { page, total, posts } = Astro.props;
+const path = blogPagePath(page);
+const title = `${BLOG_TITLE} — Page ${page} | Varti Studio`;
+---
+
+<BaseLayout
+  title={title}
+  description={BLOG_DESCRIPTION}
+  prevPath={blogPagePath(page - 1)}
+  nextPath={page < total ? blogPagePath(page + 1) : undefined}
+>
+  <link slot="head" rel="preload" href={extraBoldWoff2} as="font" type="font/woff2" crossorigin />
+  <BlogSchema
+    slot="head"
+    path={path}
+    title={title}
+    description={BLOG_DESCRIPTION}
+    posts={posts.map((p) => ({ headline: p.data.title, path: postHref(p), datePublished: p.data.date }))}
+  />
+  <BlogList page={page} totalPages={total} posts={posts} />
+</BaseLayout>

@@ -10,11 +10,16 @@
  * Service slugs are additionally checked in `[service].astro`.
  */
 import type { GetStaticPaths } from 'astro';
-import { Image, getImage } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import { render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArticleSchema from '../components/seo/ArticleSchema.astro';
-import PostCard from '../components/ui/PostCard.astro';
+import HomeBlog from '../components/sections/HomeBlog.astro';
+import Pinterest from '../assets/images/article/share-pinterest.svg';
+import Facebook from '../assets/images/article/share-facebook.svg';
+import Linkedin from '../assets/images/article/share-linkedin.svg';
+import Twitter from '../assets/images/article/share-twitter.svg';
+import avatar from '../assets/images/article/author-avatar.svg';
 import { SITE } from '../config/site';
 import {
   RESERVED_SLUGS,
@@ -23,7 +28,6 @@ import {
   postHref,
   postSeoTitle,
   postService,
-  relatedPosts,
   type Post,
 } from '../data/blog';
 
@@ -51,9 +55,10 @@ export const getStaticPaths = (async () => {
     }
   }
 
+  // "Related posts" = the newest three other articles (live `.section-recent_posts`).
   return posts.map((post) => ({
     params: { slug: post.id },
-    props: { post, related: relatedPosts(post, posts) },
+    props: { post, related: posts.filter((p) => p.id !== post.id).slice(0, 3) },
   }));
 }) satisfies GetStaticPaths;
 
@@ -71,10 +76,31 @@ const service = postService(post);
 
 // Social / schema image: 1200×630 crop of the cover.
 const og = await getImage({ src: data.cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
-const dateFmt = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+// "27 October" like the live site; the year stays in <time datetime>.
+const dateFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+const words = (post.body ?? '').replace(/!?\[[^\]]*\]\([^)]*\)/g, ' ').split(/\s+/).filter(Boolean).length;
+const minutes = Math.max(1, Math.round(words / 225)); // ≈ live reading-time plugin
 
 const { Content } = await render(post);
+
+const pageUrl = `${SITE.url}${path}`;
+const enc = encodeURIComponent;
+const SHARE = [
+  { label: 'Pinterest', href: `https://pinterest.com/pin/create/button/?url=${enc(pageUrl)}&media=${enc(new URL(og.src, SITE.url).href)}&description=${enc(data.title)}`, Icon: Pinterest },
+  { label: 'Facebook', href: `https://www.facebook.com/sharer.php?u=${enc(pageUrl)}`, Icon: Facebook },
+  { label: 'LinkedIn', href: `https://www.linkedin.com/shareArticle?mini=true&url=${enc(pageUrl)}&title=${enc(data.title)}`, Icon: Linkedin },
+  { label: 'Twitter', href: `https://twitter.com/share?text=${enc(data.title)}&url=${enc(pageUrl)}`, Icon: Twitter },
+];
+
+const relatedPosts = related.map((r) => ({
+  slug: r.id,
+  title: r.data.title,
+  category: r.data.category,
+  image: r.data.cover,
+  alt: r.data.coverAlt,
+}));
 ---
+
 
 <BaseLayout
   title={title}
@@ -101,105 +127,497 @@ const { Content } = await render(post);
       { name: data.title, path },
     ]}
   />
-  <!-- TODO: article design (Figma) — until then plain, readable markup. -->
-  <main class="article container">
-    <article>
-      <header>
-        <p class="article__meta">
-          <span>{data.category}</span> ·
-          <time datetime={data.date.toISOString()}>{dateFmt.format(data.date)}</time> ·
-          <span>{data.author}</span>
-        </p>
-        <h1>{data.title}</h1>
-        <Image
-          src={data.cover}
-          alt={data.coverAlt}
-          widths={[480, 768, 1100]}
-          sizes="(min-width: 1100px) 1100px, 100vw"
-          loading="eager"
-          fetchpriority="high"
-        />
-      </header>
-      <div class="article__body"><Content /></div>
-      <p class="article__cta">
-        Need help with this? See our <a href={service.href}>{service.label}</a> services.
-      </p>
-    </article>
+  <main class="article">
+    <header class="article-head">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/blog">Blog</a></li>
+            <li aria-current="page">{data.title}</li>
+          </ol>
+        </nav>
 
-    <section class="article__related" aria-labelledby="related-title">
-      <h2 id="related-title">Related articles</h2>
-      <ul>
-        {
-          related.map((r) => (
-            <li>
-              <PostCard
-                href={postHref(r)}
-                title={r.data.title}
-                category={r.data.category}
-                image={r.data.cover}
-                alt={r.data.coverAlt}
-              />
-            </li>
-          ))
-        }
-      </ul>
-    </section>
+        <h1 class="article-head__title">{data.title}</h1>
+
+        <div class="meta">
+          <div class="meta__author">
+            <img class="meta__avatar" src={avatar.src} width="40" height="40" alt="" />
+            <p class="meta__who">
+              <span class="meta__name">{data.author}</span>
+              <span class="meta__role">Design agency</span>
+            </p>
+          </div>
+          <p class="meta__when">
+            <time datetime={data.date.toISOString()}>{dateFmt.format(data.date)}</time>
+            <span class="meta__dot" aria-hidden="true"></span>
+            <span>{minutes} min read</span>
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <div class="container article-wrap">
+      <article class="article__body">
+        <Content />
+        <p class="article__cta">
+          Need help with this? See our <a href={service.href}>{service.label}</a> services.
+        </p>
+      </article>
+
+      <aside class="share" aria-label="Share this article">
+        <p class="share__title">Share</p>
+        <ul class="share__list">
+          {
+            SHARE.map(({ label, href, Icon }) => (
+              <li>
+                <a class="share__link" href={href} target="_blank" rel="noopener noreferrer" aria-label={`Share to ${label}`}>
+                  <Icon aria-hidden="true" focusable="false" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </aside>
+    </div>
+
+    <HomeBlog id="related" variant="article" title="Related posts" posts={relatedPosts} />
   </main>
 </BaseLayout>
 
 <style>
-  .article {
-    padding-top: calc(var(--header-h) + 4rem);
-    padding-bottom: 4rem;
-    max-width: 52rem;
+  /* ======================================================================
+     Article page — measured on varti-studio.com (1440 / 375). Base = mobile (fixed px);
+     >= 1024 design px (`--px`); tablet 661–1023 keeps the mobile column with floors.
+     ====================================================================== */
+  .article-head {
+    padding-top: 60px; /* breadcrumb 60 → 77 */
   }
-  .article__meta {
-    opacity: 0.6;
+
+  /* ---- Breadcrumb: "Blog / <title>", the title is cut with "…" ---- */
+  .crumbs ol {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-weight: var(--fw-regular);
+    font-size: 14px;
+    line-height: 17px;
   }
+
+  .crumbs li {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--color-white);
+  }
+
+  .crumbs li:first-child {
+    flex: none;
+    color: var(--color-white-60);
+  }
+
+  .crumbs li:first-child::after {
+    content: '/';
+    margin-inline: 8px;
+  }
+
+  .crumbs a {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--duration);
+  }
+
+  .crumbs a:hover,
+  .crumbs a:focus-visible {
+    color: var(--color-white);
+  }
+
+  /* ---- H1 + meta ---- */
+  .article-head__title {
+    margin: 59px 0 0; /* breadcrumb bottom 77 → H1 136 */
+    font-family: var(--font-display);
+    font-weight: var(--fw-extrabold); /* live ExtraBold */
+    font-size: var(--text-display-s);
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+
+  .meta {
+    display: flex;
+    flex-direction: column-reverse; /* date row above the author (live) */
+    gap: 24px;
+    margin-top: 16px;
+  }
+
+  .meta__author {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .meta__avatar {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px var(--color-grey);
+  }
+
+  .meta__who {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+  }
+
+  .meta__name {
+    font-weight: var(--fw-semibold);
+    font-size: 14px;
+    line-height: 14px;
+    color: var(--color-white);
+  }
+
+  .meta__role {
+    font-size: 12px;
+    line-height: 12px;
+    color: var(--color-white-60);
+  }
+
+  .meta__when {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin: 0;
+    font-size: 12px;
+    line-height: 12px;
+  }
+
+  .meta__dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background-color: var(--color-white-60);
+  }
+
+  /* ---- Body ---- */
+  .article-wrap {
+    position: relative;
+    margin-top: 24px; /* header bottom 376 → article 400 */
+  }
+
   .article__body {
-    margin-top: 2rem;
-    line-height: 1.6;
+    max-width: 100%;
+    font-weight: var(--fw-light);
+    font-size: 14px;
+    line-height: 18.06px;
+    color: var(--color-white-80);
   }
-  .article__body :global(h2) {
-    margin: 2.5rem 0 1rem;
+
+  .article__body :global(p) {
+    margin: 0 0 24px;
   }
+
+  .article__body :global(h2),
   .article__body :global(h3),
   .article__body :global(h4) {
-    margin: 2rem 0 0.75rem;
+    margin: 22px 0 11px;
+    font-weight: var(--fw-semibold);
+    color: var(--color-white);
+    scroll-margin-top: calc(var(--header-h) + 24px);
   }
-  .article__body :global(p),
-  .article__body :global(ul),
-  .article__body :global(ol),
-  .article__body :global(table) {
-    margin: 0 0 1rem;
+
+  .article__body :global(h2) {
+    font-size: 24px;
+    line-height: 1.2;
   }
-  .article__body :global(ul),
-  .article__body :global(ol) {
-    padding-left: 1.5rem;
+
+  .article__body :global(h3),
+  .article__body :global(h4) {
+    font-size: 20px;
+    line-height: 1.2;
   }
-  .article__body :global(ul) {
-    list-style: disc;
+
+  .article__body :global(strong) {
+    font-weight: var(--fw-semibold);
+    color: var(--color-white);
   }
-  .article__body :global(ol) {
-    list-style: decimal;
-  }
-  .article__body :global(img) {
-    max-width: 100%;
-    height: auto;
-  }
+
   .article__body :global(a),
   .article__cta a {
     text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color var(--duration);
   }
+
+  .article__body :global(a:hover),
+  .article__cta a:hover {
+    color: var(--color-orange);
+  }
+
+  .article__body :global(ul),
+  .article__body :global(ol) {
+    margin: 0 0 24px;
+    padding-left: 16px;
+  }
+
+  .article__body :global(ul) {
+    list-style: disc;
+  }
+
+  .article__body :global(ol) {
+    list-style: decimal;
+  }
+
+  .article__body :global(li) {
+    margin-bottom: 10px;
+  }
+
+  .article__body :global(li::marker) {
+    color: var(--color-white);
+  }
+
+  /* Images: full column, 26 / 48 around (live `figure`). */
+  .article__body :global(p:has(> img:only-child)),
+  .article__body :global(p:has(> a:only-child > img:only-child)) {
+    margin: 26px 0 48px;
+  }
+
+  .article__body :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Table of contents: "**Table of Contents**" paragraph + the list after it (live `.toc-header`
+     / `.toc-list`). */
+  .article__body :global(p:has(> strong:only-child):has(+ ul)) {
+    margin: 22px 0 24px;
+    padding: 15px 40px;
+    background-color: var(--color-grey);
+    font-size: 17.06px;
+    line-height: 22px;
+  }
+
+  .article__body :global(p:has(> strong:only-child):has(+ ul) + ul) {
+    margin-bottom: 32px;
+    font-weight: 500;
+    color: var(--color-white);
+  }
+
   .article__cta {
-    margin-top: 3rem;
+    margin: 32px 0 0;
   }
-  .article__related {
-    margin-top: 4rem;
+
+  /* ---- Share ---- */
+  .share {
+    margin-top: 40px;
   }
-  .article__related ul {
-    display: grid;
-    gap: 1.5rem;
-    margin-top: 1.5rem;
+
+  .share__title {
+    display: none; /* the label is only drawn beside the desktop rail (live hides it on phones) */
+  }
+
+  .share__list {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .share__link {
+    display: block;
+    color: var(--color-white);
+    transition: color var(--duration);
+  }
+
+  .share__link:hover,
+  .share__link:focus-visible {
+    color: var(--color-orange); /* (ours, as the footer socials) */
+  }
+
+  .share__link :global(svg) {
+    display: block;
+    width: auto;
+    height: 32px;
+  }
+
+  /* ======================================================================
+     Tablet 661–1023: the phone column with readable floors (ours)
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .article__body {
+      font-size: 16px;
+      line-height: 22px;
+    }
+
+    .article__body :global(h2) {
+      font-size: 28px;
+    }
+
+    .article__body :global(h3),
+    .article__body :global(h4) {
+      font-size: 22px;
+    }
+
+    .article__body :global(ul),
+    .article__body :global(ol) {
+      padding-left: 24px;
+    }
+  }
+
+  /* ======================================================================
+     Desktop >= 1024px (1440 frame, design px)
+     ====================================================================== */
+  @media (min-width: 1024px) {
+    .article-head {
+      padding-top: calc(111 * var(--px)); /* breadcrumb at 111 */
+    }
+
+    .crumbs ol {
+      font-size: calc(14 * var(--px));
+      line-height: calc(16 * var(--px));
+    }
+
+    .crumbs li:first-child::after {
+      margin-inline: calc(8 * var(--px));
+    }
+
+    .article-head__title {
+      margin-top: calc(65 * var(--px)); /* breadcrumb bottom 127 → H1 192 */
+      font-size: var(--text-display-l);
+      line-height: var(--lh-display);
+    }
+
+    .meta {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: calc(48 * var(--px)); /* H1 bottom 312 → meta 360 */
+    }
+
+    .meta__author {
+      gap: calc(12 * var(--px));
+    }
+
+    .meta__avatar {
+      width: calc(40 * var(--px));
+      height: calc(40 * var(--px));
+    }
+
+    .meta__who {
+      gap: calc(4 * var(--px));
+    }
+
+    .meta__name,
+    .meta__role,
+    .meta__when {
+      font-size: calc(16 * var(--px));
+      line-height: calc(16 * var(--px));
+    }
+
+    .meta__when {
+      gap: calc(16 * var(--px));
+    }
+
+    /* Meta bottom 400 → article section 490 (live); the article text starts 24 below the rail top. */
+    .article-wrap {
+      margin-top: calc(90 * var(--px));
+    }
+
+    .article__body {
+      max-width: calc(944 * var(--px));
+      font-size: calc(18 * var(--px));
+      line-height: calc(23.94 * var(--px));
+    }
+
+    .article__body :global(p) {
+      margin-bottom: calc(24 * var(--px));
+    }
+
+    .article__body :global(h2),
+    .article__body :global(h3),
+    .article__body :global(h4) {
+      margin: calc(48 * var(--px)) 0 calc(24 * var(--px));
+      scroll-margin-top: calc(var(--header-h) + 24 * var(--px));
+    }
+
+    .article__body :global(h2) {
+      font-size: calc(32 * var(--px));
+      line-height: calc(38.4 * var(--px));
+    }
+
+    .article__body :global(h3),
+    .article__body :global(h4) {
+      font-size: calc(24 * var(--px));
+      line-height: calc(28.8 * var(--px));
+    }
+
+    .article__body :global(ul),
+    .article__body :global(ol) {
+      margin-bottom: calc(24 * var(--px));
+      padding-left: calc(24 * var(--px));
+    }
+
+    .article__body :global(li) {
+      margin-bottom: calc(12 * var(--px));
+    }
+
+    .article__body :global(p:has(> img:only-child)),
+    .article__body :global(p:has(> a:only-child > img:only-child)) {
+      margin: calc(56 * var(--px)) 0;
+    }
+
+    .article__body :global(p:has(> strong:only-child):has(+ ul)) {
+      margin: calc(48 * var(--px)) 0 calc(24 * var(--px));
+      padding: calc(16 * var(--px)) calc(40 * var(--px));
+      font-size: calc(24 * var(--px));
+      line-height: calc(31.9 * var(--px));
+    }
+
+    .article__body :global(p:has(> strong:only-child):has(+ ul) + ul) {
+      margin-bottom: calc(48 * var(--px));
+    }
+
+    .article__cta {
+      margin-top: calc(48 * var(--px));
+    }
+
+    /* Share rail: right of the column, 36 wide at x 1229 (container edge − 18), top = section top. */
+    .share {
+      position: absolute;
+      top: 0;
+      right: calc(18 * var(--px) + 16px); /* + the container's 16px side padding */
+      width: calc(36 * var(--px));
+      margin-top: 0;
+    }
+
+    .share__title {
+      display: block;
+      margin: 0 0 calc(24 * var(--px));
+      font-size: calc(12 * var(--px));
+      line-height: 1;
+      text-align: center;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--color-white-60);
+    }
+
+    .share__list {
+      flex-direction: column;
+      gap: calc(40 * var(--px));
+      align-items: center;
+    }
+
+    .share__link {
+      display: grid;
+      align-items: center;
+      height: calc(35 * var(--px)); /* live icon box (font line) */
+    }
+
+    .share__link :global(svg) {
+      height: calc(32 * var(--px));
+    }
   }
 </style>

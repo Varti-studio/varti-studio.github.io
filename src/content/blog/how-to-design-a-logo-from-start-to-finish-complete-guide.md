@@ -5,7 +5,7 @@ date: 2024-12-19T08:42:41+00:00
 updated: 2025-01-29T10:23:23+00:00
 excerpt: "How to design a logo from scratch: brand research, concepts, logo types, color and typography, vector work, refinement and final export in all formats."
 category: Design
-cover: ../../assets/images/blog/how-to-design-a-logo-from-start-to-finish-complete-guide.png
+cover: ../../assets/images/blog/live/s-hero-4.png
 coverAlt: "Abstract 3D illustration of white and black discs with an orange sphere"
 topArticle: false
 seoTitle: "How to Design a Logo: Complete Guide | Varti Studio Blog"
@@ -16,14 +16,14 @@ Designing a logo is one of the most important steps in building a brand. A logo 
 
 **Table of Contents**
 
--   [Understanding the Brand](#a)
--   [Conceptualization](#s)
--   [Logo Types and Styles](#d)
--   [Choosing Colors and Typography](#f)
--   [Digital Design Process](#g)
--   [Refining the Logo](#i)
--   [Finalizing the Logo](#t)
--   [Conclusion](#m)
+-   [Understanding the Brand](#1-understanding-the-brand)
+-   [Conceptualization](#2-conceptualization)
+-   [Logo Types and Styles](#3-logo-types-and-styles)
+-   [Choosing Colors and Typography](#4-choosing-colors-and-typography)
+-   [Digital Design Process](#5-digital-design-process)
+-   [Refining the Logo](#6-refining-the-logo)
+-   [Finalizing the Logo](#7-finalizing-the-logo)
+-   [Conclusion](#conclusion)
 
 ## 1\. Understanding the Brand
 

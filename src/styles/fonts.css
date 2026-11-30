@@ -11,6 +11,15 @@
   src: url('../assets/fonts/urbanist-latin-wght-normal.woff2') format('woff2');
 }
 
+/* ExtraBold: /blog H1 + "Top articles" (live site uses ExtraBold there; Figma too). */
+@font-face {
+  font-family: 'Encode Sans Expanded';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('../assets/fonts/encode-sans-expanded-latin-800-normal.woff2') format('woff2');
+}
+
 @font-face {
   font-family: 'Encode Sans Expanded';
   font-style: normal;

@@ -1,0 +1,63 @@
+---
+/**
+ * Picture in a case study body (imported content, block P4b).
+ *
+ * - Files are 2x: shown at half their pixel width (`width` overrides), never wider than the column.
+ * - `mobile` = the live phone version (`<source media>`), its own composition.
+ * - `icon` = small decorative SVG at its natural size.
+ * - Lazy; raster files get a WebP srcset, SVG files are used as they are.
+ */
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  mobile?: ImageMetadata;
+  alt: string;
+  icon?: boolean;
+  /** Display width in design px (default: half the file width). */
+  width?: number;
+}
+
+const { src, mobile, alt, icon = false, width } = Astro.props;
+const isSvg = (image: ImageMetadata) => image.format === 'svg';
+const shown = width ?? (isSvg(src) ? src.width : Math.round(src.width / 2));
+
+const build = async (image: ImageMetadata, steps: number[]) => {
+  if (isSvg(image)) return { src: image.src, set: undefined };
+  const widths = [...new Set([...steps.filter((w) => w < image.width), Math.min(image.width, steps.at(-1)!)])];
+  const files = await Promise.all(widths.map((w) => getImage({ src: image, width: w, format: 'webp', quality: 90 })));
+  return { src: files.at(-1)!.src, set: files.map((file, i) => `${file.src} ${widths[i]}w`).join(', ') };
+};
+
+const wide = await build(src, [343, 686, 1140, 1710, 2280]);
+const phone = mobile && (await build(mobile, [343, 686, 1029]));
+/* design px → vw: / 14.4; below 1024 the column is the container. */
+const sizes = `(min-width: 1024px) ${(Math.min(shown, 1140) / 14.4).toFixed(2)}vw, (min-width: 661px) min(${shown}px, 90vw), calc(100vw - 32px)`;
+---
+
+<figure class:list={['case-figure', { 'case-figure--icon': icon }]} style={`--figure-w: ${shown}`}>
+  <picture>
+    {
+      phone && (
+        <source
+          media="(max-width: 660.98px)"
+          srcset={phone.set ?? phone.src}
+          sizes="calc(100vw - 32px)"
+          width={mobile!.width}
+          height={mobile!.height}
+        />
+      )
+    }
+    <img
+      src={wide.src}
+      srcset={wide.set}
+      sizes={wide.set ? sizes : undefined}
+      width={src.width}
+      height={src.height}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+    />
+  </picture>
+</figure>

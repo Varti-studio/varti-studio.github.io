@@ -1,0 +1,2393 @@
+{
+  "neobank-2": {
+    "sourceWords": 840,
+    "sourceImages": [
+      "https://varti-studio.com/wp-content/uploads/2025/02/carbon_arrow-up.svg",
+      "https://varti-studio.com/wp-content/uploads/2025/01/persona-1-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/persona-1-mobile.png ",
+      "https://varti-studio.com/wp-content/uploads/2025/02/mindmap.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/wf-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/wf-1-mobile.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/wf-2.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/wf-2-mobile.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/wf-3.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/wf-3-mobile.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/grid.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/grid-layout.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/fonts.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/fonts-mobile.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/scr-d-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/scr-d-1-mobile.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/scr-d-2.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/scr-d-2.png ",
+      "https://varti-studio.com/wp-content/uploads/2025/02/scr-d-3.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/scr-d-3-mobile.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/scr-d-4.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/scr-d-4.png ",
+      "https://varti-studio.com/wp-content/uploads/2025/02/scr-d-5.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/scr-d-5-mobile.png ",
+      "https://varti-studio.com/wp-content/uploads/2025/02/scr-m-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/scr-m-1-mobile.png ",
+      "https://varti-studio.com/wp-content/uploads/2025/02/scr-m-2.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/scr-m-2-mobile.png ",
+      "https://varti-studio.com/wp-content/uploads/2025/02/scr-m-3.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/scr-m-3-mobile.png ",
+      "https://varti-studio.com/wp-content/uploads/2025/02/scr-m-4.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/scr-m-4-mobile.png ",
+      "https://varti-studio.com/wp-content/uploads/2025/02/scr-m-5.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/scr-m-5-mobile.png ",
+      "https://varti-studio.com/wp-content/uploads/2025/02/thanks.svg"
+    ],
+    "importedImages": [
+      {
+        "file": "carbon_arrow-up.svg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/carbon_arrow-up.svg"
+      },
+      {
+        "file": "persona-1-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/01/persona-1-1.png"
+      },
+      {
+        "file": "persona-1-mobile.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/persona-1-mobile.png"
+      },
+      {
+        "file": "mindmap.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/mindmap.png"
+      },
+      {
+        "file": "wf-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/wf-1.png"
+      },
+      {
+        "file": "wf-1-mobile.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/wf-1-mobile.png"
+      },
+      {
+        "file": "wf-2.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/wf-2.png"
+      },
+      {
+        "file": "wf-2-mobile.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/wf-2-mobile.png"
+      },
+      {
+        "file": "wf-3.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/wf-3.png"
+      },
+      {
+        "file": "wf-3-mobile.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/wf-3-mobile.png"
+      },
+      {
+        "file": "grid.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/grid.png"
+      },
+      {
+        "file": "grid-layout.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/grid-layout.png"
+      },
+      {
+        "file": "fonts.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/fonts.png"
+      },
+      {
+        "file": "fonts-mobile.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/fonts-mobile.png"
+      },
+      {
+        "file": "scr-d-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/scr-d-1.png"
+      },
+      {
+        "file": "scr-d-1-mobile.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/scr-d-1-mobile.png"
+      },
+      {
+        "file": "scr-d-2.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/scr-d-2.png"
+      },
+      {
+        "file": "scr-d-3.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/scr-d-3.png"
+      },
+      {
+        "file": "scr-d-3-mobile.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/scr-d-3-mobile.png"
+      },
+      {
+        "file": "scr-d-4.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/scr-d-4.png"
+      },
+      {
+        "file": "scr-d-5.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/scr-d-5.png"
+      },
+      {
+        "file": "scr-d-5-mobile.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/scr-d-5-mobile.png"
+      },
+      {
+        "file": "scr-m-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/scr-m-1.png"
+      },
+      {
+        "file": "scr-m-1-mobile.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/scr-m-1-mobile.png"
+      },
+      {
+        "file": "scr-m-2.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/scr-m-2.png"
+      },
+      {
+        "file": "scr-m-2-mobile.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/scr-m-2-mobile.png"
+      },
+      {
+        "file": "scr-m-3.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/scr-m-3.png"
+      },
+      {
+        "file": "scr-m-3-mobile.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/scr-m-3-mobile.png"
+      },
+      {
+        "file": "scr-m-4.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/scr-m-4.png"
+      },
+      {
+        "file": "scr-m-4-mobile.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/scr-m-4-mobile.png"
+      },
+      {
+        "file": "scr-m-5.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/scr-m-5.png"
+      },
+      {
+        "file": "scr-m-5-mobile.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/scr-m-5-mobile.png"
+      }
+    ],
+    "posters": [],
+    "videos": [],
+    "figures": [
+      {
+        "file": "carbon_arrow-up.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "carbon_arrow-up.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "carbon_arrow-up.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "carbon_arrow-up.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "persona-1-1.png",
+        "mobile": "persona-1-mobile.png",
+        "alt": "NeoBank - persona portrait of Paul Young, a young man in glasses, in a blue duotone"
+      },
+      {
+        "file": "mindmap.png",
+        "mobile": null,
+        "alt": "NeoBank - mind map of the app: Registration and Log In branches with their screens and data fields"
+      },
+      {
+        "file": "wf-1.png",
+        "mobile": "wf-1-mobile.png",
+        "alt": "NeoBank - wireframes of the Log in and Create an account screens"
+      },
+      {
+        "file": "wf-2.png",
+        "mobile": "wf-2-mobile.png",
+        "alt": "NeoBank - wireframes of the money transfer flow on the dashboard"
+      },
+      {
+        "file": "wf-3.png",
+        "mobile": "wf-3-mobile.png",
+        "alt": "NeoBank - wireframes of the statistics and profile screens"
+      },
+      {
+        "file": "grid.png",
+        "mobile": "grid-layout.png",
+        "alt": "NeoBank - layout grid: 12 columns at 1440px for desktop and 4 columns at 375px for mobile"
+      },
+      {
+        "file": "fonts.png",
+        "mobile": "fonts-mobile.png",
+        "alt": "NeoBank - colour palette of black, royal blue, snow white and telegrey with SF Pro Text and SF Compact Rounded fonts"
+      },
+      {
+        "file": "scr-d-1.png",
+        "mobile": "scr-d-1-mobile.png",
+        "alt": "NeoBank - Log in and Create an account screens with lifestyle photos and banking quotes"
+      },
+      {
+        "file": "scr-d-2.png",
+        "mobile": "scr-d-2.png",
+        "alt": "NeoBank - main dashboard with cards, total balance, spending limit and transaction history"
+      },
+      {
+        "file": "scr-d-3.png",
+        "mobile": "scr-d-3-mobile.png",
+        "alt": "NeoBank - transfer flow: choosing a recipient, confirming the amount and the receipt"
+      },
+      {
+        "file": "scr-d-4.png",
+        "mobile": "scr-d-4.png",
+        "alt": "NeoBank - statistics screen with an activity chart, spending limits and expense categories"
+      },
+      {
+        "file": "scr-d-5.png",
+        "mobile": "scr-d-5-mobile.png",
+        "alt": "NeoBank - profile settings: General and Privacy screens with personal data and documents"
+      },
+      {
+        "file": "scr-m-1.png",
+        "mobile": "scr-m-1-mobile.png",
+        "alt": "NeoBank - three mobile onboarding screens: Make it simple, New banking and Zero fees"
+      },
+      {
+        "file": "scr-m-2.png",
+        "mobile": "scr-m-2-mobile.png",
+        "alt": "NeoBank - mobile main screen with the bank card next to a transaction details sheet"
+      },
+      {
+        "file": "scr-m-3.png",
+        "mobile": "scr-m-3-mobile.png",
+        "alt": "NeoBank - mobile transfer screens: entering the amount, confirming and the completed receipt"
+      },
+      {
+        "file": "scr-m-4.png",
+        "mobile": "scr-m-4-mobile.png",
+        "alt": "NeoBank - mobile statistics screen with a spending donut chart and categories"
+      },
+      {
+        "file": "scr-m-5.png",
+        "mobile": "scr-m-5-mobile.png",
+        "alt": "NeoBank - mobile profile screen with settings, address, history and support"
+      }
+    ],
+    "dropped": [
+      {
+        "what": "thank-you artwork thanks.svg",
+        "words": 0,
+        "images": [
+          "https://varti-studio.com/wp-content/uploads/2025/02/thanks.svg"
+        ]
+      },
+      {
+        "what": "heading \"thank you for attention\"",
+        "words": 4,
+        "images": []
+      }
+    ],
+    "headingChanges": [
+      "H4 → paragraph (a figure, not a heading): \"4\"",
+      "H4 → paragraph (a figure, not a heading): \"12\"",
+      "H4 → paragraph (a figure, not a heading): \"43\"",
+      "H4 → paragraph (a figure, not a heading): \"23%\"",
+      "H4 → paragraph (a figure, not a heading): \"18%\"",
+      "H4 → paragraph (a figure, not a heading): \"64%\"",
+      "H6 → H4: \"ABOUT\"",
+      "H6 → H4: \"GOALS\"",
+      "H6 → H4: \"FRUSTRATIONS\""
+    ],
+    "simplified": [
+      "statistics row → plain columns",
+      "arrow step columns → plain columns (arrow kept as a small icon)",
+      "persona card (photo beside text) → photo, then text",
+      "phone sideways-scrolling images → scaled to the screen width",
+      "image + text rows (side by side, alternating) → title, text, picture in one column"
+    ],
+    "missingAlt": []
+  },
+  "healhub": {
+    "sourceWords": 345,
+    "sourceImages": [
+      "https://varti-studio.com/wp-content/uploads/2025/02/research-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/research-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/wireframing-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/wireframing-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/color-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/color-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/typography-3.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/typography-mobile-3.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/uiscreen1-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/uiscreen1-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/uiscreen2-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/uiscreen2-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/uiscreen3-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/uiscreen3-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/socmedia-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/socmedia-mobile-1.png "
+    ],
+    "importedImages": [
+      {
+        "file": "research-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/research-1.png"
+      },
+      {
+        "file": "research-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/research-mobile-1.png"
+      },
+      {
+        "file": "wireframing-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/wireframing-1.png"
+      },
+      {
+        "file": "wireframing-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/wireframing-mobile-1.png"
+      },
+      {
+        "file": "color-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/color-1.png"
+      },
+      {
+        "file": "color-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/color-mobile-1.png"
+      },
+      {
+        "file": "typography-3.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/typography-3.png"
+      },
+      {
+        "file": "typography-mobile-3.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/typography-mobile-3.png"
+      },
+      {
+        "file": "uiscreen1-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/uiscreen1-1.png"
+      },
+      {
+        "file": "uiscreen1-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/uiscreen1-mobile-1.png"
+      },
+      {
+        "file": "uiscreen2-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/uiscreen2-1.png"
+      },
+      {
+        "file": "uiscreen2-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/uiscreen2-mobile-1.png"
+      },
+      {
+        "file": "uiscreen3-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/uiscreen3-1.png"
+      },
+      {
+        "file": "uiscreen3-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/uiscreen3-mobile-1.png"
+      },
+      {
+        "file": "socmedia-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/socmedia-1.png"
+      },
+      {
+        "file": "socmedia-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/socmedia-mobile-1.png"
+      }
+    ],
+    "posters": [],
+    "videos": [],
+    "figures": [
+      {
+        "file": "research-1.png",
+        "mobile": "research-mobile-1.png",
+        "alt": "Healhub - research infographic: age and gender of users, how often they buy medicine and competitor apps"
+      },
+      {
+        "file": "wireframing-1.png",
+        "mobile": "wireframing-mobile-1.png",
+        "alt": "Healhub - app wireframes of the home, menu, map search and product screens"
+      },
+      {
+        "file": "color-1.png",
+        "mobile": "color-mobile-1.png",
+        "alt": "Healhub - colour palette: white, green #399775, light grey, grey and dark #151A18"
+      },
+      {
+        "file": "typography-3.png",
+        "mobile": "typography-mobile-3.png",
+        "alt": "Healhub - DM Sans type scale and the HealHub logo"
+      },
+      {
+        "file": "uiscreen1-1.png",
+        "mobile": "uiscreen1-mobile-1.png",
+        "alt": "Healhub - home screen with search and the nearest pharmacy, next to the side menu"
+      },
+      {
+        "file": "uiscreen2-1.png",
+        "mobile": "uiscreen2-mobile-1.png",
+        "alt": "Healhub - medicine search results and a map of pharmacies with prices"
+      },
+      {
+        "file": "uiscreen3-1.png",
+        "mobile": "uiscreen3-mobile-1.png",
+        "alt": "Healhub - order, cart and checkout screens"
+      },
+      {
+        "file": "socmedia-1.png",
+        "mobile": "socmedia-mobile-1.png",
+        "alt": "Healhub - social media posts around the app home screen"
+      }
+    ],
+    "dropped": [
+      {
+        "what": "heading \"Thanks.\"",
+        "words": 1,
+        "images": []
+      }
+    ],
+    "headingChanges": [],
+    "simplified": [
+      "process tabs (6 steps) → numbered list",
+      "grey \"Social Media\" band → no background"
+    ],
+    "missingAlt": []
+  },
+  "coinex": {
+    "sourceWords": 559,
+    "sourceImages": [
+      "https://varti-studio.com/wp-content/uploads/2025/02/carbon_arrow-up.svg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/survey-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/survey-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/interview-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/interview-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/wireframes-2.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/wireframes-mobile-2.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/typography-4.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/typography-mobile-4.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/webapp-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/webapp-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/dashboard-2.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/dashboard-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/contacts-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/contacts-mobile-1-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/contacts-mobile-2.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/contacts-mobile-3.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/sales-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/sales-mobile-1-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/sales-mobile-2.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/mapp1-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/mapp1-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/mapp2-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/mapp2-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/mapp3-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/mapp3-mobile-1.png"
+    ],
+    "importedImages": [
+      {
+        "file": "carbon_arrow-up.svg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/carbon_arrow-up.svg"
+      },
+      {
+        "file": "survey-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/survey-1.png"
+      },
+      {
+        "file": "survey-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/survey-mobile-1.png"
+      },
+      {
+        "file": "interview-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/interview-1.png"
+      },
+      {
+        "file": "interview-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/interview-mobile-1.png"
+      },
+      {
+        "file": "wireframes-2.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/wireframes-2.png"
+      },
+      {
+        "file": "wireframes-mobile-2.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/wireframes-mobile-2.png"
+      },
+      {
+        "file": "typography-4.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/typography-4.png"
+      },
+      {
+        "file": "typography-mobile-4.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/typography-mobile-4.png"
+      },
+      {
+        "file": "webapp-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/webapp-1.png"
+      },
+      {
+        "file": "webapp-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/webapp-mobile-1.png"
+      },
+      {
+        "file": "dashboard-2.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/dashboard-2.png"
+      },
+      {
+        "file": "dashboard-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/dashboard-mobile-1.png"
+      },
+      {
+        "file": "contacts-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/contacts-1.png"
+      },
+      {
+        "file": "contacts-mobile-1-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/contacts-mobile-1-1.png"
+      },
+      {
+        "file": "contacts-mobile-2.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/contacts-mobile-2.png"
+      },
+      {
+        "file": "contacts-mobile-3.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/contacts-mobile-3.png"
+      },
+      {
+        "file": "sales-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/sales-1.png"
+      },
+      {
+        "file": "sales-mobile-1-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/sales-mobile-1-1.png"
+      },
+      {
+        "file": "sales-mobile-2.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/sales-mobile-2.png"
+      },
+      {
+        "file": "mapp1-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/mapp1-1.png"
+      },
+      {
+        "file": "mapp1-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/mapp1-mobile-1.png"
+      },
+      {
+        "file": "mapp2-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/mapp2-1.png"
+      },
+      {
+        "file": "mapp2-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/mapp2-mobile-1.png"
+      },
+      {
+        "file": "mapp3-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/mapp3-1.png"
+      },
+      {
+        "file": "mapp3-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/mapp3-mobile-1.png"
+      }
+    ],
+    "posters": [],
+    "videos": [],
+    "figures": [
+      {
+        "file": "carbon_arrow-up.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "carbon_arrow-up.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "carbon_arrow-up.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "survey-1.png",
+        "mobile": "survey-mobile-1.png",
+        "alt": "Coinex - survey charts about satisfaction, key features, preferred software and difficulties"
+      },
+      {
+        "file": "interview-1.png",
+        "mobile": "interview-mobile-1.png",
+        "alt": "Coinex - interview results: quotes from two users about their accounting needs and worries"
+      },
+      {
+        "file": "wireframes-2.png",
+        "mobile": "wireframes-mobile-2.png",
+        "alt": "Coinex - wireframes of the invoices, overview dashboard and customer details pages"
+      },
+      {
+        "file": "typography-4.png",
+        "mobile": "typography-mobile-4.png",
+        "alt": "Coinex - Lufga typeface and the colour palette of lilac, white, black and greys"
+      },
+      {
+        "file": "webapp-1.png",
+        "mobile": "webapp-mobile-1.png",
+        "alt": "Coinex - Create account and Log in screens of the web app"
+      },
+      {
+        "file": "dashboard-2.png",
+        "mobile": "dashboard-mobile-1.png",
+        "alt": "Coinex - overview dashboard with notes on sales overview, cash flow, recent transactions and expenses"
+      },
+      {
+        "file": "contacts-1.png",
+        "mobile": "contacts-mobile-1-1.png",
+        "alt": "Coinex - contacts list, Add new contact form and customer details screens with notes"
+      },
+      {
+        "file": "contacts-mobile-2.png",
+        "mobile": null,
+        "alt": "Coinex - Add new contact form on a tablet"
+      },
+      {
+        "file": "contacts-mobile-3.png",
+        "mobile": null,
+        "alt": "Coinex - customer details with the list of invoices on a tablet"
+      },
+      {
+        "file": "sales-1.png",
+        "mobile": "sales-mobile-1-1.png",
+        "alt": "Coinex - sales list and Add new invoice screens with notes"
+      },
+      {
+        "file": "sales-mobile-2.png",
+        "mobile": null,
+        "alt": "Coinex - Add new invoice form with items and payment options on a tablet"
+      },
+      {
+        "file": "mapp1-1.png",
+        "mobile": "mapp1-mobile-1.png",
+        "alt": "Coinex - mobile overview dashboard with cash flow, expenses and totals"
+      },
+      {
+        "file": "mapp2-1.png",
+        "mobile": "mapp2-mobile-1.png",
+        "alt": "Coinex - two steps of adding a new contact in the mobile app"
+      },
+      {
+        "file": "mapp3-1.png",
+        "mobile": "mapp3-mobile-1.png",
+        "alt": "Coinex - mobile invoice list and the first step of a new invoice"
+      }
+    ],
+    "dropped": [],
+    "headingChanges": [],
+    "simplified": [
+      "arrow step columns → plain columns (arrow kept as a small icon)",
+      "two-list \"UX / UI part\" block → plain columns",
+      "phone sideways-scrolling images → scaled to the screen width"
+    ],
+    "missingAlt": []
+  },
+  "design-system": {
+    "sourceWords": 628,
+    "sourceImages": [
+      "https://varti-studio.com/wp-content/uploads/2025/02/icon1.svg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/icon2.svg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/icon3.svg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/icon4-1.svg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/icon5.svg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/icon6-1.svg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/Design_Process-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/Design_Process-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/Typography-5.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/Typography-mobile-5.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/colors1-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/colors1-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/colors2-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/colors2-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/colors3-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/colors4-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/colors5-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/grid-2.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/grid-mobile-2.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/spacing-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/spacing-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/iconography-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/iconography-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/buttons-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/buttons-mobile.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/buttons2-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/inputs-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/inputs1-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/inputs2-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/Molecules-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/Molecules-mobile-1-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/sidebar-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/sidebar-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/other-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/other-mobile-2-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/fileupload-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/fileupload-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/calendar-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/calendar-2-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/variability-new-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/variability1-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/variability2-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/variability3-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/thanks-8.svg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/thanks-mobile.svg"
+    ],
+    "importedImages": [
+      {
+        "file": "icon1.svg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/icon1.svg"
+      },
+      {
+        "file": "icon2.svg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/icon2.svg"
+      },
+      {
+        "file": "icon3.svg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/icon3.svg"
+      },
+      {
+        "file": "icon4-1.svg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/icon4-1.svg"
+      },
+      {
+        "file": "icon5.svg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/icon5.svg"
+      },
+      {
+        "file": "icon6-1.svg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/icon6-1.svg"
+      },
+      {
+        "file": "design_process-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/Design_Process-1.png"
+      },
+      {
+        "file": "design_process-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/Design_Process-mobile-1.png"
+      },
+      {
+        "file": "typography-5.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/Typography-5.png"
+      },
+      {
+        "file": "typography-mobile-5.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/Typography-mobile-5.png"
+      },
+      {
+        "file": "colors1-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/colors1-1.png"
+      },
+      {
+        "file": "colors1-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/colors1-mobile-1.png"
+      },
+      {
+        "file": "colors2-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/colors2-1.png"
+      },
+      {
+        "file": "colors2-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/colors2-mobile-1.png"
+      },
+      {
+        "file": "colors3-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/colors3-mobile-1.png"
+      },
+      {
+        "file": "colors4-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/colors4-mobile-1.png"
+      },
+      {
+        "file": "colors5-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/colors5-mobile-1.png"
+      },
+      {
+        "file": "grid-2.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/grid-2.png"
+      },
+      {
+        "file": "grid-mobile-2.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/grid-mobile-2.png"
+      },
+      {
+        "file": "spacing-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/spacing-1.png"
+      },
+      {
+        "file": "spacing-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/spacing-mobile-1.png"
+      },
+      {
+        "file": "iconography-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/iconography-1.png"
+      },
+      {
+        "file": "iconography-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/iconography-mobile-1.png"
+      },
+      {
+        "file": "buttons-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/buttons-1.png"
+      },
+      {
+        "file": "buttons-mobile.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/buttons-mobile.png"
+      },
+      {
+        "file": "buttons2-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/buttons2-mobile-1.png"
+      },
+      {
+        "file": "inputs-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/inputs-1.png"
+      },
+      {
+        "file": "inputs1-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/inputs1-mobile-1.png"
+      },
+      {
+        "file": "inputs2-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/inputs2-mobile-1.png"
+      },
+      {
+        "file": "molecules-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/Molecules-1.png"
+      },
+      {
+        "file": "molecules-mobile-1-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/Molecules-mobile-1-1.png"
+      },
+      {
+        "file": "sidebar-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/sidebar-1.png"
+      },
+      {
+        "file": "sidebar-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/sidebar-mobile-1.png"
+      },
+      {
+        "file": "other-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/other-1.png"
+      },
+      {
+        "file": "other-mobile-2-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/other-mobile-2-1.png"
+      },
+      {
+        "file": "fileupload-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/fileupload-1.png"
+      },
+      {
+        "file": "fileupload-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/fileupload-mobile-1.png"
+      },
+      {
+        "file": "calendar-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/calendar-1.png"
+      },
+      {
+        "file": "calendar-2-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/calendar-2-1.png"
+      },
+      {
+        "file": "variability-new-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/variability-new-1.png"
+      },
+      {
+        "file": "variability1-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/variability1-mobile-1.png"
+      },
+      {
+        "file": "variability2-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/variability2-mobile-1.png"
+      },
+      {
+        "file": "variability3-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/variability3-mobile-1.png"
+      }
+    ],
+    "posters": [],
+    "videos": [],
+    "figures": [
+      {
+        "file": "icon1.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "icon2.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "icon3.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "icon4-1.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "icon5.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "icon6-1.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "design_process-1.png",
+        "mobile": "design_process-mobile-1.png",
+        "alt": "Design System - diagram of the design process from research and goals to testing and maintenance"
+      },
+      {
+        "file": "typography-5.png",
+        "mobile": "typography-mobile-5.png",
+        "alt": "Design System - typography pages with Manrope titles, subtitles and paragraph styles"
+      },
+      {
+        "file": "colors1-1.png",
+        "mobile": "colors1-mobile-1.png",
+        "alt": "Design System - colour picker bar with a hue slider and swatches"
+      },
+      {
+        "file": "colors2-1.png",
+        "mobile": "colors2-mobile-1.png",
+        "alt": "Design System - colour palette page with brand, neutral and background scales and Figma colour variables"
+      },
+      {
+        "file": "colors3-mobile-1.png",
+        "mobile": null,
+        "alt": "Design System - neutral grey scale, white, black and background colours"
+      },
+      {
+        "file": "colors4-mobile-1.png",
+        "mobile": null,
+        "alt": "Design System - tree of colour styles: Primary, Secondary, Neutral and Background"
+      },
+      {
+        "file": "colors5-mobile-1.png",
+        "mobile": null,
+        "alt": "Design System - Figma colour variables for light and dark themes"
+      },
+      {
+        "file": "grid-2.png",
+        "mobile": "grid-mobile-2.png",
+        "alt": "Design System - layout grid: 12 columns on 1440px desktop and 4 columns on 375px mobile"
+      },
+      {
+        "file": "spacing-1.png",
+        "mobile": "spacing-mobile-1.png",
+        "alt": "Design System - spacing on a card component and the spacing scale from 2 to 48px"
+      },
+      {
+        "file": "iconography-1.png",
+        "mobile": "iconography-mobile-1.png",
+        "alt": "Design System - grid of line icons from the Untitled icons library"
+      },
+      {
+        "file": "buttons-1.png",
+        "mobile": "buttons-mobile.png",
+        "alt": "Design System - button anatomy with 8 styles and 32 variants"
+      },
+      {
+        "file": "buttons2-mobile-1.png",
+        "mobile": null,
+        "alt": "Design System - full table of button styles, sizes and states"
+      },
+      {
+        "file": "inputs-1.png",
+        "mobile": "inputs1-mobile-1.png",
+        "alt": "Design System - input and dropdown components in default, focused, error and disabled states"
+      },
+      {
+        "file": "inputs2-mobile-1.png",
+        "mobile": null,
+        "alt": "Design System - dropdown states: default, filled, focused, open and disabled"
+      },
+      {
+        "file": "molecules-1.png",
+        "mobile": "molecules-mobile-1-1.png",
+        "alt": "Design System - navigation molecules: desktop and mobile header variants"
+      },
+      {
+        "file": "sidebar-1.png",
+        "mobile": "sidebar-mobile-1.png",
+        "alt": "Design System - sidebar variants: expanded, collapsed, light and dark"
+      },
+      {
+        "file": "other-1.png",
+        "mobile": "other-mobile-2-1.png",
+        "alt": "Design System - progress steps, pagination, notifications and alerts"
+      },
+      {
+        "file": "fileupload-1.png",
+        "mobile": "fileupload-mobile-1.png",
+        "alt": "Design System - file upload components for desktop and mobile with progress states"
+      },
+      {
+        "file": "calendar-1.png",
+        "mobile": "calendar-2-1.png",
+        "alt": "Design System - date picker calendars for desktop and mobile"
+      },
+      {
+        "file": "variability-new-1.png",
+        "mobile": "variability1-mobile-1.png",
+        "alt": "Design System - one blog card in the light theme, the dark theme and an empty custom theme"
+      },
+      {
+        "file": "variability2-mobile-1.png",
+        "mobile": null,
+        "alt": "Design System - blog card in the dark theme"
+      },
+      {
+        "file": "variability3-mobile-1.png",
+        "mobile": null,
+        "alt": "Design System - placeholder for adding a custom theme"
+      }
+    ],
+    "dropped": [
+      {
+        "what": "thank-you artwork thanks-8.svg",
+        "words": 0,
+        "images": [
+          "https://varti-studio.com/wp-content/uploads/2025/02/thanks-8.svg",
+          "https://varti-studio.com/wp-content/uploads/2025/02/thanks-mobile.svg",
+          "https://varti-studio.com/wp-content/uploads/2025/02/thanks-8.svg"
+        ]
+      }
+    ],
+    "headingChanges": [],
+    "simplified": [
+      "phone sideways-scrolling images → scaled to the screen width"
+    ],
+    "missingAlt": []
+  },
+  "pitch-decks": {
+    "sourceWords": 312,
+    "sourceImages": [
+      "https://varti-studio.com/wp-content/uploads/2025/02/tools-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/tools-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/case1-main-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/case1-img1-3.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/case1-img2-3.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/case1-slides-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/case1-slides-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/case2-main-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/case2-img1-3.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/case2-img2-3.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/case2-slides-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/case2-slides-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/case3-main-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/case3-img1-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/case3-img2-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/case3-slides-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/case3-slides-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/thanks-9.svg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/thanks-mobile-1.svg"
+    ],
+    "importedImages": [
+      {
+        "file": "tools-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/tools-1.png"
+      },
+      {
+        "file": "tools-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/tools-mobile-1.png"
+      },
+      {
+        "file": "case1-main-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/case1-main-1.png"
+      },
+      {
+        "file": "case1-img1-3.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/case1-img1-3.png"
+      },
+      {
+        "file": "case1-img2-3.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/case1-img2-3.png"
+      },
+      {
+        "file": "case1-slides-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/case1-slides-1.png"
+      },
+      {
+        "file": "case1-slides-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/case1-slides-mobile-1.png"
+      },
+      {
+        "file": "case2-main-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/case2-main-1.png"
+      },
+      {
+        "file": "case2-img1-3.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/case2-img1-3.png"
+      },
+      {
+        "file": "case2-img2-3.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/case2-img2-3.png"
+      },
+      {
+        "file": "case2-slides-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/case2-slides-1.png"
+      },
+      {
+        "file": "case2-slides-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/case2-slides-mobile-1.png"
+      },
+      {
+        "file": "case3-main-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/case3-main-1.png"
+      },
+      {
+        "file": "case3-img1-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/case3-img1-1.png"
+      },
+      {
+        "file": "case3-img2-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/case3-img2-1.png"
+      },
+      {
+        "file": "case3-slides-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/case3-slides-1.png"
+      },
+      {
+        "file": "case3-slides-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/case3-slides-mobile-1.png"
+      }
+    ],
+    "posters": [],
+    "videos": [],
+    "figures": [
+      {
+        "file": "tools-1.png",
+        "mobile": "tools-mobile-1.png",
+        "alt": "Pitch decks - tools used: PowerPoint, Google Slides, Figma and Canva"
+      },
+      {
+        "file": "case1-main-1.png",
+        "mobile": null,
+        "alt": "Pitch decks - title slide of the Decahedra Madrid Data Centre presentation"
+      },
+      {
+        "file": "case1-img1-3.png",
+        "mobile": null,
+        "alt": "Pitch decks - Decahedra isometric illustration of devices connected to a central tower"
+      },
+      {
+        "file": "case1-img2-3.png",
+        "mobile": null,
+        "alt": "Pitch decks - Decahedra 3D map of Spain with location pins"
+      },
+      {
+        "file": "case1-slides-1.png",
+        "mobile": "case1-slides-mobile-1.png",
+        "alt": "Pitch decks - Decahedra slides about the infrastructure, scalability, location and advisory board"
+      },
+      {
+        "file": "case2-main-1.png",
+        "mobile": null,
+        "alt": "Pitch decks - title slide of the BoarWar play-to-earn blockchain game"
+      },
+      {
+        "file": "case2-img1-3.png",
+        "mobile": null,
+        "alt": "Pitch decks - BoarWar boar character pointing at a growth chart with coins"
+      },
+      {
+        "file": "case2-img2-3.png",
+        "mobile": null,
+        "alt": "Pitch decks - BoarWar illustration of a shield with a sword and spears"
+      },
+      {
+        "file": "case2-slides-1.png",
+        "mobile": "case2-slides-mobile-1.png",
+        "alt": "Pitch decks - BoarWar slides about the problem, solution, market, strategy and team"
+      },
+      {
+        "file": "case3-main-1.png",
+        "mobile": null,
+        "alt": "Pitch decks - title slide of ANYWHR with home photos and a hand holding a phone"
+      },
+      {
+        "file": "case3-img1-1.png",
+        "mobile": null,
+        "alt": "Pitch decks - ANYWHR graphic element: three linked circles with pointer lines"
+      },
+      {
+        "file": "case3-img2-1.png",
+        "mobile": null,
+        "alt": "Pitch decks - ANYWHR graphic element: three intersecting orbit ellipses"
+      },
+      {
+        "file": "case3-slides-1.png",
+        "mobile": "case3-slides-mobile-1.png",
+        "alt": "Pitch decks - ANYWHR slides with the problem, market validation, roadmap, growth and team"
+      }
+    ],
+    "dropped": [
+      {
+        "what": "thank-you artwork thanks-9.svg",
+        "words": 0,
+        "images": [
+          "https://varti-studio.com/wp-content/uploads/2025/02/thanks-9.svg",
+          "https://varti-studio.com/wp-content/uploads/2025/02/thanks-mobile-1.svg",
+          "https://varti-studio.com/wp-content/uploads/2025/02/thanks-9.svg"
+        ]
+      }
+    ],
+    "headingChanges": [],
+    "simplified": [],
+    "missingAlt": []
+  },
+  "brandbook": {
+    "sourceWords": 294,
+    "sourceImages": [
+      "https://varti-studio.com/wp-content/uploads/2025/02/logo-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/logo-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/fonts-2.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/fonts-mobile-2.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/colors-3.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/colors-mobile-3.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/img1-2.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/img1-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/img2-1.jpg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/img2-mobile-1.jpg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/img3-2.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/img3-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/brandbook-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/brandbook-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/thanks-10.svg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/thanks-mobile-8.svg"
+    ],
+    "importedImages": [
+      {
+        "file": "logo-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/logo-1.png"
+      },
+      {
+        "file": "logo-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/logo-mobile-1.png"
+      },
+      {
+        "file": "fonts-2.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/fonts-2.png"
+      },
+      {
+        "file": "fonts-mobile-2.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/fonts-mobile-2.png"
+      },
+      {
+        "file": "colors-3.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/colors-3.png"
+      },
+      {
+        "file": "colors-mobile-3.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/colors-mobile-3.png"
+      },
+      {
+        "file": "img1-2.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/img1-2.png"
+      },
+      {
+        "file": "img1-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/img1-mobile-1.png"
+      },
+      {
+        "file": "img2-1.jpg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/img2-1.jpg"
+      },
+      {
+        "file": "img2-mobile-1.jpg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/img2-mobile-1.jpg"
+      },
+      {
+        "file": "img3-2.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/img3-2.png"
+      },
+      {
+        "file": "img3-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/img3-mobile-1.png"
+      },
+      {
+        "file": "brandbook-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/brandbook-1.png"
+      },
+      {
+        "file": "brandbook-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/brandbook-mobile-1.png"
+      }
+    ],
+    "posters": [
+      "vimeo-781598402.jpg"
+    ],
+    "videos": [
+      {
+        "source": "merch-animation.mp4",
+        "result": "<video> mp4 + poster"
+      },
+      {
+        "source": "Vimeo 781598402",
+        "result": "poster + button, iframe after click"
+      }
+    ],
+    "figures": [
+      {
+        "file": "logo-1.png",
+        "mobile": "logo-mobile-1.png",
+        "alt": "BrandBook - Varti Studio VA logo construction and clear space rules"
+      },
+      {
+        "file": "fonts-2.png",
+        "mobile": "fonts-mobile-2.png",
+        "alt": "BrandBook - primary font Encode Sans Expanded and secondary font Urbanist"
+      },
+      {
+        "file": "colors-3.png",
+        "mobile": "colors-mobile-3.png",
+        "alt": "BrandBook - brand colours: Flaming orange, Orange dawn, black, deep grey and white"
+      },
+      {
+        "file": "img1-2.png",
+        "mobile": "img1-mobile-1.png",
+        "alt": "BrandBook - website on a laptop, a roll of stickers and a branded tumbler"
+      },
+      {
+        "file": "img2-1.jpg",
+        "mobile": "img2-mobile-1.jpg",
+        "alt": "BrandBook - Varti Studio team in branded black hoodies sitting with laptops"
+      },
+      {
+        "file": "img3-2.png",
+        "mobile": "img3-mobile-1.png",
+        "alt": "BrandBook - Instagram posts and the studio profile on a phone"
+      },
+      {
+        "file": "brandbook-1.png",
+        "mobile": "brandbook-mobile-1.png",
+        "alt": "BrandBook - spread of brand guideline pages"
+      }
+    ],
+    "dropped": [
+      {
+        "what": "thank-you artwork thanks-10.svg",
+        "words": 0,
+        "images": [
+          "https://varti-studio.com/wp-content/uploads/2025/02/thanks-10.svg",
+          "https://varti-studio.com/wp-content/uploads/2025/02/thanks-mobile-8.svg",
+          "https://varti-studio.com/wp-content/uploads/2025/02/thanks-10.svg"
+        ]
+      },
+      {
+        "what": "button \"View on Behance\"",
+        "words": 3,
+        "images": []
+      },
+      {
+        "what": "contact CTA",
+        "words": 16,
+        "images": []
+      }
+    ],
+    "headingChanges": [],
+    "simplified": [],
+    "missingAlt": []
+  },
+  "logofolio-2": {
+    "sourceWords": 274,
+    "sourceImages": [
+      "https://varti-studio.com/wp-content/uploads/2025/02/01_Deep_Mirror_Presentation.gif",
+      "https://varti-studio.com/wp-content/uploads/2025/02/02_Varticle_Presentation.gif",
+      "https://varti-studio.com/wp-content/uploads/2025/02/03_Nubira_Presentation.gif",
+      "https://varti-studio.com/wp-content/uploads/2025/02/04_Quotient_Presentation.gif",
+      "https://varti-studio.com/wp-content/uploads/2025/02/05_Yummi_Presentation.gif",
+      "https://varti-studio.com/wp-content/uploads/2025/02/06_Solactivy_Presentation.gif",
+      "https://varti-studio.com/wp-content/uploads/2025/02/thanks-new-1.svg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/thanks-mobile-9.svg"
+    ],
+    "importedImages": [
+      {
+        "file": "01_deep_mirror_presentation.gif",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/01_Deep_Mirror_Presentation.gif"
+      },
+      {
+        "file": "02_varticle_presentation.gif",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/02_Varticle_Presentation.gif"
+      },
+      {
+        "file": "03_nubira_presentation.gif",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/03_Nubira_Presentation.gif"
+      },
+      {
+        "file": "04_quotient_presentation.gif",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/04_Quotient_Presentation.gif"
+      },
+      {
+        "file": "05_yummi_presentation.gif",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/05_Yummi_Presentation.gif"
+      },
+      {
+        "file": "06_solactivy_presentation.gif",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/06_Solactivy_Presentation.gif"
+      }
+    ],
+    "posters": [],
+    "videos": [
+      {
+        "source": "01_deep_mirror_presentation.gif",
+        "result": "<video> webm + mp4 + poster"
+      },
+      {
+        "source": "02_varticle_presentation.gif",
+        "result": "<video> webm + mp4 + poster"
+      },
+      {
+        "source": "03_nubira_presentation.gif",
+        "result": "<video> webm + mp4 + poster"
+      },
+      {
+        "source": "04_quotient_presentation.gif",
+        "result": "<video> webm + mp4 + poster"
+      },
+      {
+        "source": "05_yummi_presentation.gif",
+        "result": "<video> webm + mp4 + poster"
+      },
+      {
+        "source": "06_solactivy_presentation.gif",
+        "result": "<video> webm + mp4 + poster"
+      }
+    ],
+    "figures": [],
+    "dropped": [
+      {
+        "what": "thank-you artwork thanks-new-1.svg",
+        "words": 0,
+        "images": [
+          "https://varti-studio.com/wp-content/uploads/2025/02/thanks-new-1.svg",
+          "https://varti-studio.com/wp-content/uploads/2025/02/thanks-mobile-9.svg",
+          "https://varti-studio.com/wp-content/uploads/2025/02/thanks-new-1.svg"
+        ]
+      }
+    ],
+    "headingChanges": [],
+    "simplified": [],
+    "missingAlt": []
+  },
+  "bookish": {
+    "sourceWords": 746,
+    "sourceImages": [
+      "https://varti-studio.com/wp-content/uploads/2025/02/table-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/table-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/persona_1-3.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/persona_1-mobile-3.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/divider-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/persona_2-3.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/persona_2-mobile-3.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/i1.svg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/features-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/f1-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/i2.svg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/f2-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/i3.svg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/f3-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/i4.svg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/f4-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/wireframes-3.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/wireframes-mobile-3.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/colors-4.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/colors-mobile-4.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/fonts-3.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/fonts-mobile-3.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/application-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/application-mobile-1.jpg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/fi1-1.svg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/reg-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/reg-mobile-1-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/fi2-1.svg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/reg-mobile-2-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/fi3-1.svg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/reg-mobile-3-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/choosingbook-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/choosingbook-mobile-1.jpg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/choosingbook-img-mobile-1-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/fi4-1.svg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/choosingbook-img-mobile-2-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/choosingbook-img-mobile-3-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/choosingbook-img-mobile-4-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/choosingbook-img-mobile-5-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/immersion-new-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/immersion-mobile-1-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/immersion-mobile-2-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/immersion-mobile-3-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/01/bookishthanks.svg",
+      "https://varti-studio.com/wp-content/uploads/2025/01/bookishthanks-mobile.svg"
+    ],
+    "importedImages": [
+      {
+        "file": "table-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/table-1.png"
+      },
+      {
+        "file": "table-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/table-mobile-1.png"
+      },
+      {
+        "file": "persona_1-3.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/persona_1-3.png"
+      },
+      {
+        "file": "persona_1-mobile-3.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/persona_1-mobile-3.png"
+      },
+      {
+        "file": "divider-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/divider-1.png"
+      },
+      {
+        "file": "persona_2-3.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/persona_2-3.png"
+      },
+      {
+        "file": "persona_2-mobile-3.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/persona_2-mobile-3.png"
+      },
+      {
+        "file": "i1.svg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/i1.svg"
+      },
+      {
+        "file": "features-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/features-1.png"
+      },
+      {
+        "file": "f1-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/f1-1.png"
+      },
+      {
+        "file": "i2.svg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/i2.svg"
+      },
+      {
+        "file": "f2-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/f2-1.png"
+      },
+      {
+        "file": "i3.svg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/i3.svg"
+      },
+      {
+        "file": "f3-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/f3-1.png"
+      },
+      {
+        "file": "i4.svg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/i4.svg"
+      },
+      {
+        "file": "f4-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/f4-1.png"
+      },
+      {
+        "file": "wireframes-3.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/wireframes-3.png"
+      },
+      {
+        "file": "wireframes-mobile-3.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/wireframes-mobile-3.png"
+      },
+      {
+        "file": "colors-4.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/colors-4.png"
+      },
+      {
+        "file": "colors-mobile-4.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/colors-mobile-4.png"
+      },
+      {
+        "file": "fonts-3.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/fonts-3.png"
+      },
+      {
+        "file": "fonts-mobile-3.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/fonts-mobile-3.png"
+      },
+      {
+        "file": "application-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/application-1.png"
+      },
+      {
+        "file": "application-mobile-1.jpg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/application-mobile-1.jpg"
+      },
+      {
+        "file": "fi1-1.svg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/fi1-1.svg"
+      },
+      {
+        "file": "reg-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/reg-1.png"
+      },
+      {
+        "file": "reg-mobile-1-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/reg-mobile-1-1.png"
+      },
+      {
+        "file": "fi2-1.svg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/fi2-1.svg"
+      },
+      {
+        "file": "reg-mobile-2-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/reg-mobile-2-1.png"
+      },
+      {
+        "file": "fi3-1.svg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/fi3-1.svg"
+      },
+      {
+        "file": "reg-mobile-3-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/reg-mobile-3-1.png"
+      },
+      {
+        "file": "choosingbook-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/choosingbook-1.png"
+      },
+      {
+        "file": "choosingbook-mobile-1.jpg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/choosingbook-mobile-1.jpg"
+      },
+      {
+        "file": "choosingbook-img-mobile-1-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/choosingbook-img-mobile-1-1.png"
+      },
+      {
+        "file": "fi4-1.svg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/fi4-1.svg"
+      },
+      {
+        "file": "choosingbook-img-mobile-2-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/choosingbook-img-mobile-2-1.png"
+      },
+      {
+        "file": "choosingbook-img-mobile-3-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/choosingbook-img-mobile-3-1.png"
+      },
+      {
+        "file": "choosingbook-img-mobile-4-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/choosingbook-img-mobile-4-1.png"
+      },
+      {
+        "file": "choosingbook-img-mobile-5-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/choosingbook-img-mobile-5-1.png"
+      },
+      {
+        "file": "immersion-new-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/immersion-new-1.png"
+      },
+      {
+        "file": "immersion-mobile-1-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/immersion-mobile-1-1.png"
+      },
+      {
+        "file": "immersion-mobile-2-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/immersion-mobile-2-1.png"
+      },
+      {
+        "file": "immersion-mobile-3-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/immersion-mobile-3-1.png"
+      }
+    ],
+    "posters": [],
+    "videos": [],
+    "figures": [
+      {
+        "file": "table-1.png",
+        "mobile": "table-mobile-1.png",
+        "alt": "Bookish - competitor table comparing Kindle, Audible, Goodreads, Apple Books and Google Play Books"
+      },
+      {
+        "file": "persona_1-3.png",
+        "mobile": "persona_1-mobile-3.png",
+        "alt": "Bookish - Avid Reader persona with age, story, pain points and wants"
+      },
+      {
+        "file": "divider-1.png",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "persona_2-3.png",
+        "mobile": "persona_2-mobile-3.png",
+        "alt": "Bookish - Audiobook Enthusiast persona with age, story, pain points and wants"
+      },
+      {
+        "file": "i1.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "features-1.png",
+        "mobile": "f1-1.png",
+        "alt": "Bookish - key features: personalized surveys, library filters, bookmarking and sharing, reading and listening"
+      },
+      {
+        "file": "i2.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "f2-1.png",
+        "mobile": null,
+        "alt": "Bookish - a woman choosing a book in front of library shelves"
+      },
+      {
+        "file": "i3.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "f3-1.png",
+        "mobile": null,
+        "alt": "Bookish - reader screen with share, bookmark and text size buttons"
+      },
+      {
+        "file": "i4.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "f4-1.png",
+        "mobile": null,
+        "alt": "Bookish - a woman in headphones listening at her desk"
+      },
+      {
+        "file": "wireframes-3.png",
+        "mobile": "wireframes-mobile-3.png",
+        "alt": "Bookish - wireframes of the My books, home, library and reading screens"
+      },
+      {
+        "file": "colors-4.png",
+        "mobile": "colors-mobile-4.png",
+        "alt": "Bookish - colour palette: orange, dark blue, floral white background, nude, beige and grey"
+      },
+      {
+        "file": "divider-1.png",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "fonts-3.png",
+        "mobile": "fonts-mobile-3.png",
+        "alt": "Bookish - Marcellus and Montserrat typefaces"
+      },
+      {
+        "file": "application-1.png",
+        "mobile": "application-mobile-1.jpg",
+        "alt": "Bookish - a hand holding a phone with the app welcome screen"
+      },
+      {
+        "file": "fi1-1.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "reg-1.png",
+        "mobile": "reg-mobile-1-1.png",
+        "alt": "Bookish - registration, subscription plans and author survey screens with notes"
+      },
+      {
+        "file": "fi2-1.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "reg-mobile-2-1.png",
+        "mobile": null,
+        "alt": "Bookish - subscription plan screen"
+      },
+      {
+        "file": "fi3-1.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "reg-mobile-3-1.png",
+        "mobile": null,
+        "alt": "Bookish - survey step for choosing favourite authors"
+      },
+      {
+        "file": "choosingbook-1.png",
+        "mobile": "choosingbook-mobile-1.jpg",
+        "alt": "Bookish - choosing a book: home, library, my books, search filter and book pages with notes"
+      },
+      {
+        "file": "fi1-1.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "choosingbook-img-mobile-1-1.png",
+        "mobile": null,
+        "alt": "Bookish - home screen with Continue reading and Discover"
+      },
+      {
+        "file": "fi4-1.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "choosingbook-img-mobile-2-1.png",
+        "mobile": null,
+        "alt": "Bookish - library screen with categories and novels"
+      },
+      {
+        "file": "fi3-1.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "choosingbook-img-mobile-3-1.png",
+        "mobile": null,
+        "alt": "Bookish - My books screen with reading progress"
+      },
+      {
+        "file": "fi2-1.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "choosingbook-img-mobile-4-1.png",
+        "mobile": null,
+        "alt": "Bookish - search filters: sorting, type, language and author"
+      },
+      {
+        "file": "fi3-1.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "choosingbook-img-mobile-5-1.png",
+        "mobile": null,
+        "alt": "Bookish - book page with Read and Listen buttons"
+      },
+      {
+        "file": "fi4-1.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "immersion-new-1.png",
+        "mobile": "immersion-mobile-1-1.png",
+        "alt": "Bookish - reading, audiobook player and profile screens with notes"
+      },
+      {
+        "file": "fi3-1.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "immersion-mobile-2-1.png",
+        "mobile": null,
+        "alt": "Bookish - audiobook player with cover and progress bar"
+      },
+      {
+        "file": "fi4-1.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "immersion-mobile-3-1.png",
+        "mobile": null,
+        "alt": "Bookish - user profile screen"
+      }
+    ],
+    "dropped": [
+      {
+        "what": "thank-you artwork bookishthanks.svg",
+        "words": 0,
+        "images": [
+          "https://varti-studio.com/wp-content/uploads/2025/01/bookishthanks.svg",
+          "https://varti-studio.com/wp-content/uploads/2025/01/bookishthanks-mobile.svg",
+          "https://varti-studio.com/wp-content/uploads/2025/01/bookishthanks.svg"
+        ]
+      },
+      {
+        "what": "button \"View on Behance\"",
+        "words": 3,
+        "images": []
+      }
+    ],
+    "headingChanges": [
+      "H6 → H3: \"Personalized Surveys\"",
+      "H6 → H3: \"Diverse Library Categories and Filters\"",
+      "H6 → H3: \"Bookmarking, Sharing, and Customization\"",
+      "H6 → H3: \"Seamless Reading and Listening\""
+    ],
+    "simplified": [
+      "phone sideways-scrolling images → scaled to the screen width",
+      "decorative section backgrounds / floating pictures → none, pictures in the flow"
+    ],
+    "missingAlt": []
+  },
+  "watch-store-2": {
+    "sourceWords": 807,
+    "sourceImages": [
+      "https://varti-studio.com/wp-content/uploads/2025/02/carbon_arrow-up.svg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/persona-4.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/persona-mobile-1-1.jpg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/persona-mobile-2-1.jpg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/flower-300x300.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/map-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/map-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/watch-1-300x258.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/Wireframes-1-scaled.jpg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/Wireframes-mobile-1.jpg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/moodboard-1.jpg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/moodboard-mobile-1.jpg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/font-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/font-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/colors-5.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/colors-mobile-5.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/homepage-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/homepage-mobile-1.jpg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/about1-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/about-mobile-1-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/photo-1-1.jpg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/about2-1-1-scaled.jpg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/catalog-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/Catalog-mobile-1.jpg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/contact-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/Contact-mobile-1.jpg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/contact2-mobile-1.jpg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/shopping-d-1-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/shopping-1-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/shopping-d-2-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/shopping-2-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/01/watchthanks.png",
+      "https://varti-studio.com/wp-content/uploads/2025/01/watchthanks-mobile.png"
+    ],
+    "importedImages": [
+      {
+        "file": "carbon_arrow-up.svg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/carbon_arrow-up.svg"
+      },
+      {
+        "file": "persona-4.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/persona-4.png"
+      },
+      {
+        "file": "persona-mobile-1-1.jpg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/persona-mobile-1-1.jpg"
+      },
+      {
+        "file": "persona-mobile-2-1.jpg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/persona-mobile-2-1.jpg"
+      },
+      {
+        "file": "flower.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/flower.png"
+      },
+      {
+        "file": "map-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/map-1.png"
+      },
+      {
+        "file": "map-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/map-mobile-1.png"
+      },
+      {
+        "file": "watch-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/watch-1.png"
+      },
+      {
+        "file": "wireframes-1-scaled.jpg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/Wireframes-1-scaled.jpg"
+      },
+      {
+        "file": "wireframes-mobile-1.jpg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/Wireframes-mobile-1.jpg"
+      },
+      {
+        "file": "moodboard-1.jpg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/moodboard-1.jpg"
+      },
+      {
+        "file": "moodboard-mobile-1.jpg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/moodboard-mobile-1.jpg"
+      },
+      {
+        "file": "font-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/font-1.png"
+      },
+      {
+        "file": "font-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/font-mobile-1.png"
+      },
+      {
+        "file": "colors-5.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/colors-5.png"
+      },
+      {
+        "file": "colors-mobile-5.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/colors-mobile-5.png"
+      },
+      {
+        "file": "homepage-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/homepage-1.png"
+      },
+      {
+        "file": "homepage-mobile-1.jpg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/homepage-mobile-1.jpg"
+      },
+      {
+        "file": "about1-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/about1-1.png"
+      },
+      {
+        "file": "about-mobile-1-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/about-mobile-1-1.png"
+      },
+      {
+        "file": "photo-1-1.jpg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/photo-1-1.jpg"
+      },
+      {
+        "file": "about2-1-1-scaled.jpg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/about2-1-1-scaled.jpg"
+      },
+      {
+        "file": "catalog-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/catalog-1.png"
+      },
+      {
+        "file": "catalog-mobile-1.jpg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/Catalog-mobile-1.jpg"
+      },
+      {
+        "file": "contact-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/contact-1.png"
+      },
+      {
+        "file": "contact-mobile-1.jpg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/Contact-mobile-1.jpg"
+      },
+      {
+        "file": "contact2-mobile-1.jpg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/contact2-mobile-1.jpg"
+      },
+      {
+        "file": "shopping-d-1-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/shopping-d-1-1.png"
+      },
+      {
+        "file": "shopping-1-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/shopping-1-mobile-1.png"
+      },
+      {
+        "file": "shopping-d-2-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/shopping-d-2-1.png"
+      },
+      {
+        "file": "shopping-2-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/shopping-2-mobile-1.png"
+      }
+    ],
+    "posters": [],
+    "videos": [],
+    "figures": [
+      {
+        "file": "carbon_arrow-up.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "carbon_arrow-up.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "carbon_arrow-up.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "carbon_arrow-up.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "persona-4.png",
+        "mobile": null,
+        "alt": "Watch store - personas Olga and Max with their background, needs and pain points"
+      },
+      {
+        "file": "persona-mobile-1-1.jpg",
+        "mobile": null,
+        "alt": "Watch store - persona Olga: a woman in a cream jacket with a red flower"
+      },
+      {
+        "file": "persona-mobile-2-1.jpg",
+        "mobile": null,
+        "alt": "Watch store - persona Max: a young man in a dark suit and red tie"
+      },
+      {
+        "file": "flower.png",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "map-1.png",
+        "mobile": "map-mobile-1.png",
+        "alt": "Watch store - site map: home, about, catalog, contact, account and cart pages"
+      },
+      {
+        "file": "watch-1.png",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "wireframes-1-scaled.jpg",
+        "mobile": "wireframes-mobile-1.jpg",
+        "alt": "Watch store - tilted layout of the website wireframes"
+      },
+      {
+        "file": "moodboard-1.jpg",
+        "mobile": "moodboard-mobile-1.jpg",
+        "alt": "Watch store - moodboard: watches on wrists, birds, a typed letter and an English house"
+      },
+      {
+        "file": "font-1.png",
+        "mobile": "font-mobile-1.png",
+        "alt": "Watch store - Cormorant Garamond for headings and Jost for text"
+      },
+      {
+        "file": "colors-5.png",
+        "mobile": "colors-mobile-5.png",
+        "alt": "Watch store - colour palette with the photos that inspired each colour"
+      },
+      {
+        "file": "homepage-1.png",
+        "mobile": "homepage-mobile-1.jpg",
+        "alt": "Watch store - home page for desktop and mobile"
+      },
+      {
+        "file": "about1-1.png",
+        "mobile": "about-mobile-1-1.png",
+        "alt": "Watch store - about page with the brand story and stores, desktop and mobile"
+      },
+      {
+        "file": "photo-1-1.jpg",
+        "mobile": "about2-1-1-scaled.jpg",
+        "alt": "Watch store - a rose gold watch with a brown strap on a wrist"
+      },
+      {
+        "file": "catalog-1.png",
+        "mobile": "catalog-mobile-1.jpg",
+        "alt": "Watch store - catalog page for desktop and mobile"
+      },
+      {
+        "file": "contact-1.png",
+        "mobile": "contact-mobile-1.jpg",
+        "alt": "Watch store - contact page with a form and store addresses, desktop and mobile"
+      },
+      {
+        "file": "contact2-mobile-1.jpg",
+        "mobile": null,
+        "alt": "Watch store - a gold watch on a wrist next to a journal"
+      },
+      {
+        "file": "shopping-d-1-1.png",
+        "mobile": "shopping-1-mobile-1.png",
+        "alt": "Watch store - shopping cart panel for desktop and mobile"
+      },
+      {
+        "file": "shopping-d-2-1.png",
+        "mobile": "shopping-2-mobile-1.png",
+        "alt": "Watch store - two checkout steps: personal details with shipping, then payment"
+      }
+    ],
+    "dropped": [
+      {
+        "what": "thank-you artwork watchthanks.png",
+        "words": 0,
+        "images": [
+          "https://varti-studio.com/wp-content/uploads/2025/01/watchthanks.png",
+          "https://varti-studio.com/wp-content/uploads/2025/01/watchthanks-mobile.png",
+          "https://varti-studio.com/wp-content/uploads/2025/01/watchthanks.png"
+        ]
+      },
+      {
+        "what": "button \"View on Behance\"",
+        "words": 3,
+        "images": []
+      }
+    ],
+    "headingChanges": [],
+    "simplified": [
+      "arrow step columns → plain columns (arrow kept as a small icon)",
+      "phone persona cards → plain text",
+      "phone sideways-scrolling images → scaled to the screen width",
+      "decorative section backgrounds / floating pictures → none, pictures in the flow",
+      "light section bands → plain white panel (their artwork has dark text)",
+      "title + text side by side → stacked"
+    ],
+    "missingAlt": []
+  },
+  "clareo": {
+    "sourceWords": 396,
+    "sourceImages": [
+      "https://varti-studio.com/wp-content/uploads/2025/02/carbon_arrow-up.svg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/colorfont-new-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/colorfont-new-mobile-1-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/colorfont-new-mobile-2-1.svg",
+      "https://varti-studio.com/wp-content/uploads/2025/02/img1-3.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/img-mobile-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/img2-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/img3-3.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/img4-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/02/img5-1.png",
+      "https://varti-studio.com/wp-content/uploads/2025/01/clareothanks.png",
+      "https://varti-studio.com/wp-content/uploads/2025/01/clareothanks-mobile.png"
+    ],
+    "importedImages": [
+      {
+        "file": "carbon_arrow-up.svg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/carbon_arrow-up.svg"
+      },
+      {
+        "file": "colorfont-new-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/colorfont-new-1.png"
+      },
+      {
+        "file": "colorfont-new-mobile-1-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/colorfont-new-mobile-1-1.png"
+      },
+      {
+        "file": "colorfont-new-mobile-2-1.svg",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/colorfont-new-mobile-2-1.svg"
+      },
+      {
+        "file": "img1-3.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/img1-3.png"
+      },
+      {
+        "file": "img-mobile-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/img-mobile-1.png"
+      },
+      {
+        "file": "img2-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/img2-1.png"
+      },
+      {
+        "file": "img3-3.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/img3-3.png"
+      },
+      {
+        "file": "img4-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/img4-1.png"
+      },
+      {
+        "file": "img5-1.png",
+        "url": "https://varti-studio.com/wp-content/uploads/2025/02/img5-1.png"
+      }
+    ],
+    "posters": [
+      "vimeo-1035662883.jpg",
+      "vimeo-1035657789.jpg",
+      "vimeo-1035660102.jpg"
+    ],
+    "videos": [
+      {
+        "source": "Vimeo 1035662883",
+        "result": "poster + button, iframe after click"
+      },
+      {
+        "source": "Vimeo 1035657789",
+        "result": "poster + button, iframe after click"
+      },
+      {
+        "source": "Vimeo 1035660102",
+        "result": "poster + button, iframe after click"
+      }
+    ],
+    "figures": [
+      {
+        "file": "carbon_arrow-up.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "carbon_arrow-up.svg",
+        "mobile": null,
+        "alt": ""
+      },
+      {
+        "file": "colorfont-new-1.png",
+        "mobile": "colorfont-new-mobile-1-1.png",
+        "alt": "Clareo - pastel colour palette, PP Mori font and natural texture references"
+      },
+      {
+        "file": "colorfont-new-mobile-2-1.svg",
+        "mobile": null,
+        "alt": "Clareo - PP Mori typeface name"
+      },
+      {
+        "file": "img1-3.png",
+        "mobile": "img-mobile-1.png",
+        "alt": "Clareo - 3D renders of a cream jar on sand and a shower gel bottle on a green block"
+      },
+      {
+        "file": "img2-1.png",
+        "mobile": null,
+        "alt": "Clareo - brand visual: a face behind small white flowers with the Clareo logo"
+      },
+      {
+        "file": "img3-3.png",
+        "mobile": null,
+        "alt": "Clareo - website on a laptop and a hanging Clareo sign"
+      },
+      {
+        "file": "img4-1.png",
+        "mobile": null,
+        "alt": "Clareo - three social media stories for shower gel, body cream and a sale"
+      },
+      {
+        "file": "img5-1.png",
+        "mobile": null,
+        "alt": "Clareo - brand visual: a portrait with the Clareo logo"
+      }
+    ],
+    "dropped": [
+      {
+        "what": "thank-you artwork clareothanks.png",
+        "words": 0,
+        "images": [
+          "https://varti-studio.com/wp-content/uploads/2025/01/clareothanks.png",
+          "https://varti-studio.com/wp-content/uploads/2025/01/clareothanks-mobile.png",
+          "https://varti-studio.com/wp-content/uploads/2025/01/clareothanks.png"
+        ]
+      },
+      {
+        "what": "button \"View on Behance\"",
+        "words": 3,
+        "images": []
+      }
+    ],
+    "headingChanges": [],
+    "simplified": [
+      "arrow step columns → plain columns (arrow kept as a small icon)",
+      "light section bands → plain white panel (their artwork has dark text)"
+    ],
+    "missingAlt": []
+  }
+}

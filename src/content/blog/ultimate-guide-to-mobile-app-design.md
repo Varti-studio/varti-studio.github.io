@@ -5,9 +5,8 @@ date: 2025-01-29T10:46:56+00:00
 updated: 2025-02-05T12:10:30+00:00
 excerpt: "What mobile app design is, why it matters and how to get it right: UI, UX, navigation, typography, color, the design process and 2025 trends."
 category: Design
-# TODO: no 3D cover in the Figma blog list for this article — replace with its Figma illustration.
-cover: ../../assets/images/blog/ultimate-guide-to-mobile-app-design/what-is-mobile-app-design.webp
-coverAlt: "What is mobile app design"
+cover: ../../assets/images/blog/live/s-hero-1.png
+coverAlt: "Abstract 3D illustration of an orange sphere inside a white shell"
 topArticle: false
 seoTitle: "Mobile App Design: Ultimate Guide | Varti Studio Blog"
 author: Varti Studio
@@ -19,13 +18,13 @@ By delving into critical aspects like UI, UX, typography, navigation, and color 
 
 **Table of Contents**
 
--   [What is Mobile App Design?](#a)
--   [Why is Mobile App Design Important?](#s)
--   [How to Achieve the Best Mobile App Design: 5 Key Areas](#d)
--   [The Mobile App Design Process](#f)
--   [Great Mobile App Design Examples](#g)
--   [Trends in Mobile App Design (2025)](#i)
--   [Conclusion](#t)
+-   [What is Mobile App Design?](#what-is-mobile-app-design)
+-   [Why is Mobile App Design Important?](#why-is-mobile-app-design-important)
+-   [How to Achieve the Best Mobile App Design: 5 Key Areas](#how-to-achieve-the-best-mobile-app-design-5-key-areas)
+-   [The Mobile App Design Process](#the-mobile-app-design-process)
+-   [Great Mobile App Design Examples](#great-mobile-app-design-examples)
+-   [Trends in Mobile App Design (2025)](#trends-in-mobile-app-design-2025)
+-   [Conclusion](#conclusion)
 
 ## What is Mobile App Design?
 

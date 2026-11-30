@@ -5,8 +5,8 @@ date: 2024-03-06T14:10:39+00:00
 updated: 2025-01-29T10:24:16+00:00
 excerpt: "How we redesigned the Varti Studio website and identity: a new name and logo, the design process, UX decisions and what we learned along the way."
 category: Design
-cover: ../../assets/images/blog/case-study-varti-studio-identity-and-website-design.png
-coverAlt: "Abstract 3D illustration of a white sphere with glass rings on an axis with orange beads"
+cover: ../../assets/images/blog/live/s-hero-6.png
+coverAlt: "Abstract 3D illustration of a split white sphere with an orange ring and a glass cylinder"
 topArticle: false
 seoTitle: "Website Redesign Case Study: UX/UI | Varti Studio Blog"
 author: Varti Studio

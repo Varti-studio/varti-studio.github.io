@@ -1,0 +1,5 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="-0.5" y="-0.5" width="47" height="47" rx="23.5" transform="matrix(0 -1 -1 0 47 47)" stroke="#FDFBF7" stroke-opacity="0.2"/>
+<path d="M36 24C32.2581 24 25.1613 18.7826 24 12V36C25.1613 29.2174 32.2581 24 36 24Z" fill="#D76B48"/>
+<path d="M12 24C15.7419 24 22.8387 29.2174 24 36V12C22.8387 18.7826 15.7419 24 12 24Z" fill="#EDEADF"/>
+</svg>

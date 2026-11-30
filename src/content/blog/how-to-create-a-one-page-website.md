@@ -5,8 +5,8 @@ date: 2025-01-03T13:03:39+00:00
 updated: 2025-01-29T10:27:35+00:00
 excerpt: "Learn how to create a one-page website step by step: purpose, content, wireframe, platform, design, performance, testing, best practices and examples."
 category: Design
-cover: ../../assets/images/blog/how-to-create-a-one-page-website.png
-coverAlt: "Abstract 3D illustration of a split white sphere with an orange ring and a glass cylinder"
+cover: ../../assets/images/blog/live/s-hero-3.png
+coverAlt: "Abstract 3D illustration of a white sphere on a thin axis with grey discs and small orange beads"
 topArticle: false
 author: Varti Studio
 ---
@@ -15,13 +15,13 @@ One-page websites have gained significant popularity due to their simplicity, in
 
 **Table of Contents**
 
--   [What Is a One-Page Website?](#a)
--   [Why Choose a One-Page Website? Pros and Cons](#s)
--   [Step-by-Step Guide: How to Create a One-Page Website](#d)
--   [Best Practices for One-Page Websites](#f)
--   [Examples of Well-Designed One-Page Websites](#g)
--   [Conclusion](#i)
--   [FAQ about One-Page Websites](#t)
+-   [What Is a One-Page Website?](#what-is-a-one-page-website)
+-   [Why Choose a One-Page Website? Pros and Cons](#why-choose-a-one-page-website-pros-and-cons)
+-   [Step-by-Step Guide: How to Create a One-Page Website](#step-by-step-guide-how-to-create-a-one-page-website)
+-   [Best Practices for One-Page Websites](#best-practices-for-one-page-websites)
+-   [Examples of Well-Designed One-Page Websites](#examples-of-well-designed-one-page-websites)
+-   [Conclusion](#conclusion)
+-   [FAQ about One-Page Websites](#faq-about-one-page-websites)
 
 ## What Is a One-Page Website?
 

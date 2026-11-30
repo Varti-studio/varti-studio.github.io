@@ -1,0 +1,392 @@
+---
+/**
+ * Blog list (block B1; Figma qwFb1FZdeyem4FdRrPxkGT: desktop `Blog_desktop_new` 444:3001, mobile
+ * `Blog_mobile` 444:1708). Shared by `/blog` (page 1) and `/blog/page/N`.
+ *
+ * - H1 "Our blog" (the page's only H1), left on desktop, centred on mobile (Figma).
+ * - Page 1 only: the large "Recent post" card (latest article; `PostCard variant="featured"`,
+ *   eager + `fetchpriority="high"` = the LCP image) on the left, "Top articles" (H2 + 3 links with
+ *   an arrow, hairline dividers) on the right; below it the grid. Pages >= 2: the grid only.
+ * - Grid: visually hidden H2 "All articles", `<ul>` of `PostCard`s (H3 titles), 3 × 2 on desktop,
+ *   2 columns at 661–768, one 343 column on phones (`wide` cards). Pagination below.
+ * - Top articles states (Figma has none; our decision): hover / `:focus-visible` → arrow orange, title
+ *   White + underline (colour / decoration only, so the row never shifts).
+ * - Spacing (design px): H1 176 from the top (mobile 112), H1 → content 80 (mobile 40), top block →
+ *   grid 120 (mobile 112), grid → pagination 80 (mobile 48), pagination → footer 120 (ours, Figma
+ *   ≈ 124) / mobile 56. Pages >= 2 have no Figma frame: H1 → grid 80 / 40 (ours).
+ * - Glows (decorative, `aria-hidden`): desktop 444:3157 (= `fire-about-left`, −166°) + 444:3158
+ *   (= `fire-projects-head`), >= 661, design px; mobile 444:1737 (`fire-blog-mobile`), < 661.
+ *   `main` clips horizontally only.
+ */
+import PostCard from '../ui/PostCard.astro';
+import Pagination from '../ui/Pagination.astro';
+import { blogPagePath, postHref, type Post } from '../../data/blog';
+import fireLeft from '../../assets/images/fire-about-left.svg';
+import fireRight from '../../assets/images/fire-projects-head.svg';
+import fireMobile from '../../assets/images/fire-blog-mobile.svg';
+
+interface Props {
+  /** Current page, 1-based. */
+  page: number;
+  totalPages: number;
+  /** Grid posts of this page. */
+  posts: Post[];
+  /** Page 1 only: the latest article (large card). */
+  latest?: Post | undefined;
+  /** Page 1 only: the "Top articles". */
+  top?: Post[] | undefined;
+}
+
+const { page, totalPages, posts, latest, top } = Astro.props;
+const showTop = page === 1 && latest !== undefined;
+---
+
+<main class="blog-list">
+  <img class="blog-list__glow blog-list__glow--left" src={fireLeft.src} width={fireLeft.width} height={fireLeft.height} alt="" aria-hidden="true" />
+  <img class="blog-list__glow blog-list__glow--right" src={fireRight.src} width={fireRight.width} height={fireRight.height} alt="" aria-hidden="true" />
+  <img class="blog-list__glow blog-list__glow--mobile" src={fireMobile.src} width={fireMobile.width} height={fireMobile.height} alt="" aria-hidden="true" />
+
+  <div class="container blog-list__inner">
+    <h1 class="blog-list__title">Our blog</h1>
+
+    {
+      showTop && latest && (
+        <div class="blog-top">
+          <section class="blog-top__main" aria-labelledby="blog-latest-title">
+            <h2 class="visually-hidden" id="blog-latest-title">Latest article</h2>
+            <PostCard
+              variant="featured"
+              href={postHref(latest)}
+              title={latest.data.title}
+              category={latest.data.category}
+              image={latest.data.cover}
+              imageMobile={latest.data.coverMobile}
+              alt={latest.data.coverAlt}
+              badge="Recent post"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </section>
+
+          {top && top.length > 0 && (
+            <section class="blog-top__side" aria-labelledby="blog-top-title">
+              <h2 class="blog-top__title" id="blog-top-title">Top articles</h2>
+              <ul class="blog-top__list">
+                {top.map((post) => (
+                  <li class="blog-top__item">
+                    <a class="blog-top__link" href={postHref(post)}>
+                      <svg class="blog-top__arrow" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                        <path
+                          transform="rotate(180 20 20)"
+                          fill="currentColor"
+                          d="M10.3568 8.51057L8.81609 26.121L11.2992 26.3382L12.4766 12.9815L28.6829 32.2954L30.598 30.6884L14.3917 11.3745L27.75 12.5343L27.9672 10.0513L10.3568 8.51057Z"
+                        />
+                      </svg>
+                      <span class="blog-top__text">{post.data.title}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+      )
+    }
+
+    <section class:list={['blog-grid', { 'blog-grid--after-top': showTop }]} aria-labelledby="blog-grid-title">
+      <h2 class="visually-hidden" id="blog-grid-title">All articles</h2>
+      <ul class="blog-grid__list">
+        {
+          posts.map((post) => (
+            <li class="blog-grid__item">
+              <PostCard
+                wide
+                href={postHref(post)}
+                title={post.data.title}
+                category={post.data.category}
+                image={post.data.cover}
+                alt={post.data.coverAlt}
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <Pagination class="blog-list__pagination" current={page} total={totalPages} hrefFor={blogPagePath} />
+  </div>
+</main>
+
+<style>
+  /* ======================================================================
+     Base = mobile (Figma Blog_mobile 375, fixed px)
+     ====================================================================== */
+  .blog-list {
+    position: relative;
+    overflow-x: clip; /* the glows run past the viewport edge */
+    padding-top: 136px; /* H1 box top, header included (live; Figma 112) */
+    padding-bottom: 56px;
+  }
+
+  .blog-list__inner {
+    position: relative; /* above the glows */
+  }
+
+  .blog-list__glow {
+    display: none;
+    position: absolute;
+    max-width: none;
+    pointer-events: none;
+  }
+
+  /* 444:1737: ellipse 166×124 at page (304, 576), blur bleed 135.914 → SVG 437.828×395.828
+     at (168.086, 440.086); right-anchored. */
+  .blog-list__glow--mobile {
+    display: block;
+    top: 440.086px;
+    right: -230.914px; /* 375 − (168.086 + 437.828) */
+    width: 437.828px;
+    height: auto;
+  }
+
+  .blog-list__title {
+    font-family: var(--font-display);
+    font-weight: var(--fw-extrabold); /* live + Figma ExtraBold */
+    font-size: var(--text-display-s);
+    line-height: var(--lh-display); /* live 31 / 60 */
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  /* ---- Page 1: featured card + Top articles ---- */
+  .blog-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 38px; /* H1 bottom 169 → card 207 (live) */
+  }
+
+  .blog-top__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: var(--fw-extrabold);
+    font-size: 22px;
+    line-height: 1.2333; /* live 27.13 / 37 */
+    text-transform: uppercase;
+  }
+
+  .blog-top__side {
+    margin-top: 56px; /* card bottom 560 → title 616 */
+  }
+
+  .blog-top__list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 32px 0 0; /* title bottom 644 → list 676 */
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Row = arrow 32 → 8 → title; 16 to the hairline, 16 to the next row (Figma list 343 × 323). */
+  .blog-top__item {
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--color-white-20); /* (live) */
+  }
+
+  .blog-top__link {
+    display: grid;
+    gap: 8px;
+    justify-items: start;
+    color: var(--color-white-80);
+    text-decoration: none;
+    transition: color var(--duration); /* (ours) */
+  }
+
+  .blog-top__arrow {
+    width: 32px;
+    height: 32px;
+    color: var(--color-white-20); /* Figma rest arrow */
+    transition: color var(--duration);
+  }
+
+  .blog-top__text {
+    font-weight: var(--fw-regular);
+    font-size: 18px;
+    line-height: 20px;
+    text-decoration: underline transparent;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+    transition:
+      color var(--duration),
+      text-decoration-color var(--duration);
+  }
+
+  .blog-top__link:hover,
+  .blog-top__link:focus-visible {
+    color: var(--color-white);
+  }
+
+  .blog-top__link:hover .blog-top__arrow,
+  .blog-top__link:focus-visible .blog-top__arrow {
+    color: var(--color-orange); /* Figma hover frame */
+  }
+
+  .blog-top__link:hover .blog-top__text,
+  .blog-top__link:focus-visible .blog-top__text {
+    text-decoration-color: currentColor;
+  }
+
+  /* ---- Grid ---- */
+  .blog-grid {
+    margin-top: 40px; /* pages >= 2 (ours) */
+  }
+
+  .blog-grid--after-top {
+    margin-top: 56px; /* Top articles bottom 1006 → first card 1062 (live; Figma 112) */
+  }
+
+  .blog-grid__list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px; /* card step 371 = 355 + 16 */
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .blog-grid__item > :global(.post-card) {
+    height: 100%;
+  }
+
+  .blog-list :global(.blog-list__pagination) {
+    margin-top: 48px; /* last card 1153 → 1201 */
+  }
+
+  @media (max-width: 359.98px) {
+    .blog-list__title {
+      font-size: 22px; /* (live) as the other H1s */
+    }
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661px (Figma 1440, design px; tablet frozen at 1024)
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .blog-list {
+      padding-top: calc(200 * var(--px)); /* (live; Figma 176) */
+      padding-bottom: calc(120 * var(--px)); /* pagination → footer (ours; Figma ≈ 124) */
+    }
+
+    .blog-list__title {
+      font-size: var(--text-display-l);
+      text-align: left;
+    }
+
+    .blog-list__glow--mobile {
+      display: none;
+    }
+
+    /* 444:3157 = fire-about-left: 541×446 rotated −166°, centre (−113.52, 572.82) → SVG
+       812.828 wide at (−519.93, 213.91). Left-anchored. */
+    .blog-list__glow--left {
+      display: block;
+      top: calc(213.906 * var(--px));
+      left: calc(-519.934 * var(--px));
+      width: calc(812.828 * var(--px));
+      height: auto;
+      rotate: -166deg;
+    }
+
+    /* 444:3158 = fire-projects-head: ellipse 186×188 at (1299, 208), blur bleed 135.914 →
+       SVG 457.828×459.828 at (1163.086, 72.086); right-anchored. */
+    .blog-list__glow--right {
+      display: block;
+      top: calc(72.086 * var(--px));
+      right: calc(-180.914 * var(--px));
+      width: calc(457.828 * var(--px));
+      height: auto;
+    }
+
+    .blog-top {
+      grid-template-columns: minmax(0, 653fr) minmax(0, 457fr);
+      gap: calc(30 * var(--px));
+      align-items: start;
+      margin-top: calc(87 * var(--px)); /* H1 bottom 262 → card 349 (live; Figma 80) */
+    }
+
+    .blog-top__title {
+      font-size: calc(30 * var(--px));
+    }
+
+    .blog-top__side {
+      margin-top: 0;
+    }
+
+    .blog-top__list {
+      margin-top: calc(32 * var(--px)); /* title bottom 357 → list 389 */
+      gap: calc(16 * var(--px));
+    }
+
+    .blog-top__item {
+      padding-bottom: calc(16 * var(--px));
+    }
+
+    .blog-top__link {
+      gap: calc(8 * var(--px)); /* arrow 40 → text at +48 */
+    }
+
+    .blog-top__arrow {
+      width: calc(40 * var(--px));
+      height: calc(40 * var(--px));
+    }
+
+    .blog-top__text {
+      font-size: var(--text-body-xl);
+      line-height: calc(28 * var(--px));
+    }
+
+    .blog-grid,
+    .blog-grid--after-top {
+      margin-top: calc(80 * var(--px)); /* pages >= 2 (ours) */
+    }
+
+    .blog-grid--after-top {
+      margin-top: calc(110 * var(--px)); /* card bottom 813 → grid 923 (live; Figma 120) */
+    }
+
+    .blog-grid__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: calc(24 * var(--px)); /* (live) cards 364, step 517 = 493 + 24; Figma 360 / gap 30 / 32 */
+    }
+
+    .blog-list :global(.blog-list__pagination) {
+      margin-top: calc(80 * var(--px)); /* grid bottom 1914 → 1994 */
+    }
+  }
+
+  /* Small tablet 661–768: Top articles go under the featured card, 2 grid columns
+     (3 columns are too narrow for the card text — our decision, as Home recent posts). */
+  @media (min-width: 661px) and (max-width: 768px) {
+    .blog-top {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .blog-top__side {
+      margin-top: calc(56 * var(--px));
+    }
+  }
+
+  @media (min-width: 769px) {
+    .blog-grid__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blog-top__link,
+    .blog-top__arrow,
+    .blog-top__text {
+      transition: none;
+    }
+  }
+</style>

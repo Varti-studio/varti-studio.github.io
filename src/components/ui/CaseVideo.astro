@@ -1,0 +1,53 @@
+---
+/**
+ * Looping, silent animation in a case study (converted GIFs and the live .mp4): autoplay muted
+ * loop playsinline with a poster. Reduced motion → paused on the poster frame.
+ */
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  sources: { src: string; type: string }[];
+  poster: ImageMetadata;
+  width: number;
+  height: number;
+  /** Text alternative. */
+  label: string;
+}
+
+const { sources, poster, width, height, label } = Astro.props;
+const still = await getImage({ src: poster, width: Math.min(poster.width, 1710), format: 'webp', quality: 90 });
+---
+
+<figure class="case-video">
+  <video
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    poster={still.src}
+    width={width}
+    height={height}
+    aria-label={label}
+    data-case-video
+  >
+    {sources.map((source) => <source src={source.src} type={source.type} />)}
+  </video>
+</figure>
+
+<script>
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const apply = () => {
+    document.querySelectorAll<HTMLVideoElement>('[data-case-video]').forEach((video) => {
+      if (motion.matches) {
+        video.autoplay = false;
+        video.pause();
+      } else video.play().catch(() => {});
+    });
+  };
+
+  apply();
+  motion.addEventListener('change', apply);
+</script>

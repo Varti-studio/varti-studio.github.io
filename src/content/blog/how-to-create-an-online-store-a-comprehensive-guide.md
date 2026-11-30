@@ -5,9 +5,8 @@ date: 2025-01-24T09:59:34+00:00
 updated: 2025-03-06T10:38:07+00:00
 excerpt: "Plan and launch an online store: choosing a platform, structuring pages, selling design principles, speed and mobile adaptability, plus an FAQ."
 category: Design
-# TODO: no 3D cover in the Figma blog list for this article — replace with its Figma illustration.
-cover: ../../assets/images/blog/how-to-create-an-online-store-a-comprehensive-guide/webflow-platfotm-for-online-store.jpg
-coverAlt: "Webflow platform for creating an online store"
+cover: ../../assets/images/blog/live/3d.png
+coverAlt: "Abstract 3D illustration of a white disc balanced between two orange spheres"
 topArticle: false
 seoTitle: "How to Create an Online Store | Varti Studio Blog"
 author: Varti Studio
@@ -17,15 +16,15 @@ Creating an online shop offers businesses a chance to expand their reach and att
 
 **Table of Contents**
 
--   [Why Creating an Online Store is a Great Business Opportunity](#a)
--   [How does the choice of design depend on the needs of customers?](#s)
--   [Best 5 Platforms to Build an Online Store](#d)
--   [Structure elements: what should be on the website?](#f)
--   [Selling design: basic principles](#g)
--   [Technical side: speed and adaptability](#i)
-[](#i)-   [](#i)[Ways to Improve Speed](#t)
--   [Conclusion](#m)
--   [FAQ About One-Page Websites](#z)
+-   [Why Creating an Online Store is a Great Business Opportunity](#why-creating-an-online-store-is-a-great-business-opportunity)
+-   [How does the choice of design depend on the needs of customers?](#how-does-the-choice-of-design-depend-on-the-needs-of-customers)
+-   [Best 5 Platforms to Build an Online Store](#best-5-platforms-to-build-an-online-store)
+-   [Structure elements: what should be on the website?](#structure-elements-what-should-be-on-the-website)
+-   [Selling design: basic principles](#selling-design-basic-principles)
+-   [Technical side: speed and adaptability](#technical-side-speed-and-adaptability)
+-   [Ways to Improve Speed](#ways-to-improve-speed)
+-   [Conclusion](#conclusion)
+-   [FAQ About One-Page Websites](#faq-about-one-page-websites)
 
 ## Why Creating an Online Store is a Great Business Opportunity
 

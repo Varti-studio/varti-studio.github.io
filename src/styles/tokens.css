@@ -28,6 +28,7 @@
   --color-silver-02: rgb(217 217 217 / 0.02); /* #D9D9D9 at 2% (footer Place_for_animation circle) */
   --color-backdrop: rgb(24 24 24 / 0.86); /* `Dark_bg` behind the Contact us pop-up */
   --color-grey-60: rgb(43 44 45 / 0.6); /* floated field label on white (our decision: Grey at 60%, as Opasity/White_60 on dark) */
+  --color-surface-70: rgb(31 31 31 / 0.7); /* case study CTA box fill */
   --color-chip: #1f1f1f; /* filter chip fill (Projects `chips`) */
   --color-handle: #595959; /* bottom sheet handle (Projects mobile `indicator`) */
   --color-backdrop-sheet: rgb(0 0 0 / 0.7); /* page shade under the filter sheet (Projects mobile `shadow`) */

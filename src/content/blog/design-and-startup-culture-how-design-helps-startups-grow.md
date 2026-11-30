@@ -7,7 +7,8 @@ excerpt: "Why design matters for startups: design thinking, brand DNA, real case
 category: Design
 cover: ../../assets/images/blog/design-and-startup-culture-how-design-helps-startups-grow.png
 coverAlt: "Abstract 3D illustration of an orange sphere inside a white shell"
-topArticle: false
+topArticle: true
+topOrder: 2
 seoTitle: "How Design Helps Startups Grow | Varti Studio Blog"
 author: Varti Studio
 ---
@@ -18,12 +19,12 @@ Whether you are selling an actual product or a software solution, how it looks, 
 
 **Table of Contents**
 
--   [The Importance of Design for Startups](#a)
--   [Design’s Cultural Meaning](#s)
--   [The Importance Of Design Thinking](#d)
--   [Case Studies](#f)
--   [Opportunities and Threats](#g)
--   [Sealing the Impression with Brand DNA to Win Customer Minds](#h)
+-   [The Importance of Design for Startups](#the-importance-of-design-for-startups)
+-   [Design’s Cultural Meaning](#designs-cultural-meaning)
+-   [The Importance Of Design Thinking](#the-importance-of-design-thinking)
+-   [Case Studies](#case-studies)
+-   [Opportunities and Threats](#opportunities-and-threats)
+-   [Sealing the Impression with Brand DNA to Win Customer Minds](#sealing-the-impression-with-brand-dna-to-win-customer-minds)
 
 By the way, [what exactly is a startup?](https://www.forbes.com/advisor/business/what-is-a-startup/)
 

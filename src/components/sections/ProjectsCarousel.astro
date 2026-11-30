@@ -24,11 +24,14 @@
  *   moves one step (our decision; mobile has no arrows in Figma).
  * - "View all" (`Button/Primary/Border`) → `viewAllHref` (Home /projects, owner; live goes to
  *   Behance). `service`: also on desktop (live site, owner; the Figma frame has none).
+ * - A `\n` in `title` is a line break.
  * - `variant`:
  *   `home` — 100 / 100 design px, View all under the title, cards 54 above its bottom;
  *   `service` — 180 above (block rhythm) / 0 below (the next block sets its own 180), selected
  *   cover 74 below the title top (= Home), whatever the title height, View all 38 under
- *   the title (left of the small covers, which start 216 lower), spot 53 above the title.
+ *   the title (left of the small covers, which start 216 lower), spot 53 above the title;
+ *   `case` (case study "Our latest projects", block P5) — as `service`, no glows of its own (the case
+ *   shell draws them), 120 below on desktop (footer).
  * - Glows (decorative): mobile `fire` (339:1989 / 407:1966, same geometry) < 661px; desktop/tablet
  *   `fire` (Home 336:142 / service 407:1562, same ellipse) >= 661px, behind the title.
  */
@@ -46,7 +49,7 @@ interface Props {
   /** index (in `projects`) of the card selected on load; clamped to the list */
   initial?: number;
   viewAllHref?: string;
-  variant?: 'home' | 'service';
+  variant?: 'home' | 'service' | 'case';
 }
 
 const {
@@ -73,7 +76,7 @@ const initial = count + Math.min(Math.max(initialProp, 0), count - 1);
 ---
 
 <section
-  class:list={['projects', `projects--${variant}`]}
+  class:list={['projects', `projects--${variant}`, variant === 'case' && 'projects--service']}
   id={id}
   data-reveal
   aria-labelledby={titleId}
@@ -97,7 +100,9 @@ const initial = count + Math.min(Math.max(initialProp, 0), count - 1);
   />
 
   <div class="container projects__inner">
-    <h2 class="projects__title" id={titleId}>{title}</h2>
+    <h2 class="projects__title" id={titleId}>
+      {title.split('\n').map((line, i) => (i ? <Fragment>{' '}<br />{line}</Fragment> : line))}
+    </h2>
 
     <CarouselArrows
       class="projects__nav"
@@ -320,6 +325,18 @@ const initial = count + Math.min(Math.max(initialProp, 0), count - 1);
     .projects--service .projects__nav {
       position: relative;
       z-index: 1; /* above the stage box */
+    }
+  }
+
+  /* ---------- Case study (block P5): service layout, no own glows ---------- */
+  .projects--case .projects__fire,
+  .projects--case .projects__spot {
+    display: none;
+  }
+
+  @media (min-width: 661px) {
+    .projects--case.projects--service {
+      padding-block: calc(180 * var(--px)) calc(120 * var(--px)); /* CTA → title, button → footer */
     }
   }
 

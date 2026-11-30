@@ -5,9 +5,10 @@ date: 2023-11-02T11:19:08+00:00
 updated: 2025-02-03T13:16:59+00:00
 excerpt: "How color shapes user emotions and buying decisions: the basics of color psychology, trending website palettes, examples and how to pick your own scheme."
 category: Design
-cover: ../../assets/images/blog/color-in-web-design-psychology-of-color-and-its-impact-on-consumer-behavior.png
-coverAlt: "Abstract 3D illustration of a white planet with glass rings and small orange spheres"
-topArticle: false
+cover: ../../assets/images/blog/live/s-hero-7.png
+coverAlt: "Abstract 3D illustration of a cluster of white, orange and glass spheres"
+topArticle: true
+topOrder: 1
 seoTitle: "Color Psychology in Web Design | Varti Studio Blog"
 author: Varti Studio
 ---
@@ -18,12 +19,12 @@ Since our nature is based on emotions and feelings, website designers should lea
 
 **Table of Contents**
 
--   [Basics of Color Psychology](#a)
--   [Color in Website Design](#s)
--   [Trending Website Color Schemes](#d)
--   [Website Examples](#f)
--   [How to Choose a Color Scheme for a Website](#g)
--   [Final Words](#h)
+-   [Basics of Color Psychology](#basics-of-color-psychology)
+-   [Color in Website Design](#color-in-website-design)
+-   [Trending Website Color Schemes](#trending-website-color-schemes)
+-   [Website Examples](#website-examples)
+-   [How to Choose a Color Scheme for a Website](#how-to-choose-a-color-scheme-for-a-website)
+-   [Final Words](#final-words)
 
 So, let’s uncover the importance of choosing the color scheme in web design and how to thoroughly approach this procedure.
 

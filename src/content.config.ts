@@ -36,8 +36,13 @@ const blog = defineCollection({
       excerpt: z.string().min(1).max(160),
       category: z.string().min(1).default('Design'),
       cover: image(),
+      /** Phone version of the large /blog card image (live `fp-mobile.png`); falls back to `cover`. */
+      coverMobile: image().optional(),
       coverAlt: z.string().min(1),
+      /** "Top articles" on /blog (3 shown); fewer than 3 flagged → filled by date. */
       topArticle: z.boolean().default(false),
+      /** Order among the flagged ones (ascending); unset → by date, newest first. */
+      topOrder: z.number().int().positive().optional(),
       seoTitle: z.string().min(1).max(60).optional(),
       seoDescription: z.string().min(140).max(160).optional(),
       author: z.string().min(1).default('Varti Studio'),
@@ -48,15 +53,17 @@ const blog = defineCollection({
  * Projects (/projects list + /projects/<slug> case studies). Block P0.
  * - `slug` must equal the file name (checked in `generateId`, the build fails otherwise).
  * - `services` / `industries` accept only the values from `data/taxonomy.ts`.
- * - `hasCaseStudy: false` → no page of its own, the card links to `behanceUrl` (required then).
- * - Case studies need `seoTitle` + `seoDescription` (live AIOSEO values).
+ * - `hasCaseStudy: false` → no page of its own, the card links to `behanceUrl`. Case studies need it
+ *   too ("View on Behance" at the end of the page), plus `subtitle` and `tagline`.
+ * - Case studies need `seoTitle` (<= 60), `seoDescription` (140–160, unique — checked in
+ *   `pages/projects/[slug].astro`), `ogImage` and `serviceLink`.
  */
 const projects = defineCollection({
   loader: glob({
-    pattern: '**/*.md',
+    pattern: '**/*.{md,mdx}',
     base: './src/content/projects',
     generateId: ({ entry, data }) => {
-      const id = entry.replace(/\.md$/, '');
+      const id = entry.replace(/\.mdx?$/, '');
       if (data.slug !== id) {
         throw new Error(`content/projects/${entry}: slug "${String(data.slug)}" must equal the file name "${id}"`);
       }
@@ -83,11 +90,24 @@ const projects = defineCollection({
           .string()
           .regex(/^https:\/\/www\.behance\.net\/\S+$/, 'behanceUrl must be a https://www.behance.net/… URL')
           .optional(),
+        /** Case header (block P5): the short line under the H1 (live hero line). */
+        subtitle: z.string().min(1).optional(),
+        /** Case header: the tags line (service, industry). */
+        tagline: z.string().min(1).optional(),
+        /** Case header: wide cover, 2x of 945×630. */
+        coverWide: image().optional(),
+        /** Phone version of the wide cover (Figma 343×250 composition); falls back to `coverWide`. */
+        coverWideMobile: image().optional(),
         /** Shown in the Home projects carousel. */
         featured: z.boolean().default(false),
-        seoTitle: z.string().min(1).optional(),
-        seoDescription: z.string().min(1).optional(),
-        /** Live WP publish / modified dates. */
+        /** Case <title>: "<Name> — <type of work> Case Study | Varti Studio" (block P4). */
+        seoTitle: z.string().min(1).max(60).optional(),
+        seoDescription: z.string().min(140).max(160).optional(),
+        /** Case og:image, 1200×630 (`scripts/make-project-og.mjs`). */
+        ogImage: image().optional(),
+        /** Service page the case links to at its end. */
+        serviceLink: z.enum(SERVICE_SLUGS).optional(),
+        /** WP publish / modified dates = import dates: not shown, not in meta / JSON-LD (P4b). */
         pubDate: z.coerce.date(),
         updatedDate: z.coerce.date().optional(),
       })
@@ -95,8 +115,10 @@ const projects = defineCollection({
         if (!p.hasCaseStudy && !p.behanceUrl) {
           ctx.addIssue({ code: 'custom', path: ['behanceUrl'], message: 'behanceUrl is required when hasCaseStudy is false' });
         }
-        if (p.hasCaseStudy && (!p.seoTitle || !p.seoDescription)) {
-          ctx.addIssue({ code: 'custom', path: ['seoTitle'], message: 'case studies need seoTitle and seoDescription' });
+        if (p.hasCaseStudy) {
+          for (const field of ['seoTitle', 'seoDescription', 'ogImage', 'serviceLink', 'behanceUrl', 'subtitle', 'tagline'] as const) {
+            if (!p[field]) ctx.addIssue({ code: 'custom', path: [field], message: `case studies need ${field}` });
+          }
         }
       }),
 });

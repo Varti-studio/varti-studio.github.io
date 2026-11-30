@@ -1,14 +1,28 @@
 ---
-/** Case study pages: /projects/{slug} — only projects with `hasCaseStudy: true`
- *  (the others link to Behance; their old URLs 301 there, see public/_redirects). */
+/**
+ * Case study pages: /projects/{slug} — only projects with `hasCaseStudy: true` (the others link to
+ * Behance; their old URLs 301 to /projects, see public/_redirects). The shared shell, SEO and
+ * JSON-LD live in `layouts/CaseLayout.astro`; this page only fills its middle with the entry's
+ * MDX body (imported from the live site, block P4b).
+ */
 import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
-import PlaceholderLayout from '../../layouts/PlaceholderLayout.astro';
+import CaseLayout from '../../layouts/CaseLayout.astro';
 import { getCaseStudies, type Project } from '../../data/projects';
 
 export const getStaticPaths = (async () => {
-  const projects = await getCaseStudies();
-  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+  const cases = await getCaseStudies();
+
+  const seen = new Map<string, string>();
+  for (const { id, data } of cases) {
+    for (const value of [data.seoTitle!, data.seoDescription!]) {
+      const other = seen.get(value);
+      if (other) throw new Error(`content/projects: "${id}" and "${other}" share SEO meta "${value}"`);
+      seen.set(value, id);
+    }
+  }
+
+  return cases.map((project) => ({ params: { slug: project.id }, props: { project } }));
 }) satisfies GetStaticPaths;
 
 interface Props {
@@ -19,12 +33,6 @@ const { project } = Astro.props;
 const { Content } = await render(project);
 ---
 
-<PlaceholderLayout
-  title={project.data.seoTitle ?? project.data.title}
-  description={project.data.seoDescription}
-  h1={project.data.title}
-  image={project.data.cover.src}
-  imageAlt={project.data.coverAlt}
->
+<CaseLayout project={project}>
   <Content />
-</PlaceholderLayout>
+</CaseLayout>

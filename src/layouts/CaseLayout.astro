@@ -1,0 +1,192 @@
+---
+/**
+ * Case study shell (block P5) — everything the 10 case pages share: <head> SEO + JSON-LD (block
+ * P4), header block (`sections/CaseHero.astro`), glows, ending (`sections/CaseOutro.astro`),
+ * "Our latest projects" carousel and, through BaseLayout, the header / footer / Contact pop-up.
+ * The slot is the middle of the page (the entry's MDX body, styled by `sections/CaseContent`).
+ *
+ * - <title> / description / og:image come from the entry. No dates anywhere: the WP dates of all
+ *   cases are the import date (block P4b).
+ * - JSON-LD: WebPage + BreadcrumbList (Home → Projects → case) + CreativeWork.
+ * - Glows (Figma 460:50672 / 50661, mobile 460:73753 / 73762): decorative, under all content.
+ */
+import { getImage } from 'astro:assets';
+import BaseLayout from './BaseLayout.astro';
+import WebPageSchema from '../components/seo/WebPageSchema.astro';
+import CaseHero from '../components/sections/CaseHero.astro';
+import CaseOutro from '../components/sections/CaseOutro.astro';
+import CaseContent from '../components/sections/CaseContent.astro';
+import ProjectsCarousel from '../components/sections/ProjectsCarousel.astro';
+import { SITE } from '../config/site';
+import { HOME_PROJECTS_INITIAL, getLatestCarousel, projectHref, type Project } from '../data/projects';
+import { serviceLabel, servicePath } from '../data/services';
+
+import glowRight from '../assets/images/fire-service-hero.svg';
+import glowLeft from '../assets/images/fire-about-left.svg';
+import glowMobileRight from '../assets/images/fire-case-hero-mobile.svg';
+import glowMobileLeft from '../assets/images/fire-case-hero-mobile-left.svg';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { data } = project;
+
+// Required for case studies by the collection schema.
+const title = data.seoTitle!;
+const description = data.seoDescription!;
+const service = data.serviceLink!;
+
+if (!data.coverWide) console.warn(`[case] /projects/${project.id}: no coverWide yet (header without a cover).`);
+
+const path = projectHref(project);
+const url = `${SITE.url}${path}`;
+const og = await getImage({ src: data.ogImage!, width: 1200, height: 630, format: 'jpg', quality: 86 });
+const image = new URL(og.src, SITE.url).href;
+const share = { url, text: `${data.title} — Varti Studio`, media: image };
+const latest = await getLatestCarousel(project.id);
+
+const work = {
+  '@type': 'CreativeWork',
+  '@id': `${url}#work`,
+  name: data.title,
+  description,
+  url,
+  image,
+  inLanguage: SITE.lang,
+  creator: {
+    '@type': 'Organization',
+    '@id': SITE.schemaIds.organization,
+    name: SITE.name,
+    url: SITE.url,
+  },
+  about: [...data.services, ...data.industries].map((name) => ({ '@type': 'Thing', name })),
+  mainEntityOfPage: { '@id': `${url}#webpage` },
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  type="article"
+  image={og.src}
+  imageWidth={1200}
+  imageHeight={630}
+  imageAlt={data.coverAlt}
+>
+  <WebPageSchema
+    slot="head"
+    title={title}
+    description={description}
+    path={path}
+    breadcrumbs={[
+      { name: 'Home', path: '/' },
+      { name: 'Projects', path: '/projects' },
+      { name: data.title, path },
+    ]}
+    mainEntity={{ '@id': work['@id'] }}
+    extraNodes={[work]}
+  />
+  <main class="case">
+    <div class="case__fx" aria-hidden="true">
+      <img class="case__glow case__glow--right" src={glowRight.src} width={glowRight.width} height={glowRight.height} alt="" />
+      <img class="case__glow case__glow--left" src={glowLeft.src} width={glowLeft.width} height={glowLeft.height} alt="" />
+      <img class="case__glow case__glow--m-right" src={glowMobileRight.src} width={glowMobileRight.width} height={glowMobileRight.height} alt="" />
+      <img class="case__glow case__glow--m-left" src={glowMobileLeft.src} width={glowMobileLeft.width} height={glowMobileLeft.height} alt="" />
+    </div>
+
+    <article>
+      <CaseHero
+        title={data.title}
+        subtitle={data.subtitle!}
+        tagline={data.tagline!}
+        cover={data.coverWide}
+        coverMobile={data.coverWideMobile}
+        coverAlt={data.coverAlt}
+        share={share}
+      />
+      <CaseContent>
+        <slot />
+      </CaseContent>
+    </article>
+
+    <CaseOutro
+      behanceUrl={data.behanceUrl!}
+      service={{ href: servicePath(service), label: serviceLabel(service) }}
+      share={share}
+    />
+    <ProjectsCarousel
+      id="latest-projects"
+      variant="case"
+      title={'Our latest\nprojects'}
+      projects={latest}
+      initial={HOME_PROJECTS_INITIAL}
+    />
+  </main>
+</BaseLayout>
+
+<style>
+  .case {
+    position: relative;
+    isolation: isolate; /* the glows sit under all content, above the page background */
+    overflow-x: clip;
+  }
+
+  .case__fx {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .case__glow {
+    position: absolute;
+    max-width: none;
+    height: auto;
+  }
+
+  .case__glow--right,
+  .case__glow--left {
+    display: none;
+  }
+
+  /* 460:73753: centre (383, 222.5) of the 375 frame. */
+  .case__glow--m-right {
+    top: 33.09px;
+    right: -226.9px;
+    width: 437.828px;
+  }
+
+  /* 460:73762: centre (-55.9, 329.45), rotated -166°. */
+  .case__glow--m-left {
+    top: 219.3px;
+    left: -180.6px;
+    width: 249.408px;
+    rotate: -166deg;
+  }
+
+  @media (min-width: 661px) {
+    .case__glow--m-right,
+    .case__glow--m-left {
+      display: none;
+    }
+
+    /* 460:50672 (= service hero right spot): centre (1405, 263). */
+    .case__glow--right {
+      display: block;
+      top: calc(33.086 * var(--px));
+      right: calc(-193.914 * var(--vw-px));
+      width: calc(457.828 * var(--px));
+    }
+
+    /* 460:50661 (= About left spot): centre (-113.52, 582.18), rotated -166°. */
+    .case__glow--left {
+      display: block;
+      top: calc(223.27 * var(--px));
+      left: calc(-519.93 * var(--px));
+      width: calc(812.828 * var(--px));
+      rotate: -166deg;
+    }
+  }
+</style>

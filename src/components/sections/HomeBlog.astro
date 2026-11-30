@@ -22,12 +22,6 @@ import imgStartups from '../../assets/images/blog/design-and-startup-culture-how
 import imgResponsive from '../../assets/images/blog/responsive-design-vs-adaptive-design-whats-the-difference.png';
 import imgColor from '../../assets/images/blog/color-in-web-design-psychology-of-color-and-its-impact-on-consumer-behavior.png';
 
-interface Props {
-  id?: string;
-}
-
-const { id = 'blog' } = Astro.props;
-
 interface HomePost {
   slug: string;
   title: string;
@@ -35,6 +29,18 @@ interface HomePost {
   image: ImageMetadata;
   alt: string;
 }
+
+interface Props {
+  id?: string;
+  /** Heading text; default = the Home block. */
+  title?: string;
+  /** Posts to show; default = the temporary Home list below. */
+  posts?: HomePost[];
+  /** `article` = "Related posts" under an article: 120 / 56 spacing, no glow, no "View all" (live). */
+  variant?: 'home' | 'article';
+}
+
+const { id = 'blog', title = 'Recent posts', posts: given, variant = 'home' } = Astro.props;
 
 // TODO: temporary — replace with the 3 latest posts from getCollection('blog') (sorted by
 // pubDate, cover/coverAlt from the entry) once the blog collection is filled; real categories
@@ -65,30 +71,36 @@ const POSTS: HomePost[] = [
 
 // Every card must point to an existing article (articles live at the site root).
 const blogSlugs = new Set((await getCollection('blog')).map((entry) => entry.id));
-for (const post of POSTS) {
+const list = given ?? POSTS;
+for (const post of list) {
   if (!blogSlugs.has(post.slug)) {
     throw new Error(`HomeBlog: no article "${post.slug}" in content/blog`);
   }
 }
+const article = variant === 'article';
 ---
 
-<section class="blog" id={id} data-reveal aria-labelledby="home-blog-title">
-  <img
-    class="blog__fire"
-    src={fire.src}
-    width={fire.width}
-    height={fire.height}
-    alt=""
-    aria-hidden="true"
-  />
+<section class:list={['blog', { 'blog--article': article }]} id={id} data-reveal aria-labelledby={`${id}-title`}>
+  {
+    !article && (
+      <img
+        class="blog__fire"
+        src={fire.src}
+        width={fire.width}
+        height={fire.height}
+        alt=""
+        aria-hidden="true"
+      />
+    )
+  }
 
   <div class="container blog__inner">
-    <h2 class="blog__title" id="home-blog-title">Recent posts</h2>
+    <h2 class="blog__title" id={`${id}-title`}>{title}</h2>
 
     <div class="blog__track">
       <ul class="blog__list">
         {
-          POSTS.map((post) => (
+          list.map((post) => (
             <li class="blog__item">
               <PostCard
                 href={`/${post.slug}`}
@@ -103,7 +115,7 @@ for (const post of POSTS) {
       </ul>
     </div>
 
-    <Button class="blog__all" variant="primary-border" href="/blog">View all</Button>
+    {!article && <Button class="blog__all" variant="primary-border" href="/blog">View all</Button>}
   </div>
 </section>
 
@@ -178,6 +190,16 @@ for (const post of POSTS) {
     margin-top: 48px; /* cards bottom 557 → 605 */
   }
 
+  /* "Related posts" under an article (live `.section-recent_posts`): 56 / 120 spacing, 48 / 80 to
+     the cards, no button. */
+  .blog--article {
+    padding-block: 56px;
+  }
+
+  .blog--article .blog__title {
+    font-weight: var(--fw-extrabold); /* live (ExtraBold) */
+  }
+
   /* ======================================================================
      Tablet + desktop >= 661px (Figma blog 1140×739, design px)
      ====================================================================== */
@@ -185,6 +207,10 @@ for (const post of POSTS) {
     .blog {
       padding-top: calc(200 * var(--px)); /* AI banner bottom 5032 → title 5232 */
       padding-bottom: calc(140 * var(--px)); /* blog bottom 5971 → footer 6111 */
+    }
+
+    .blog.blog--article {
+      padding-block: calc(120 * var(--px));
     }
 
     .blog__title {

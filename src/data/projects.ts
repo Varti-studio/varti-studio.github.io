@@ -107,6 +107,22 @@ export async function getProjects(): Promise<Project[]> {
 export const getServiceProjects = async (service?: Service): Promise<Project[]> =>
   (await getProjects()).filter((p) => !service || p.data.services.includes(service));
 
+/** A collection entry as a carousel card. */
+const carouselItem = (p: Project): CarouselProject => ({
+  name: p.data.title,
+  alt: p.data.coverAlt,
+  href: projectHref(p),
+  external: isExternalProject(p),
+  cover: p.data.carouselCover ?? p.data.cover,
+});
+
+/** Case study "Our latest projects" (block P5): the list order (= live), without the current one. */
+export const getLatestCarousel = async (currentId: string, count = 6): Promise<CarouselProject[]> =>
+  (await getProjects())
+    .filter((p) => p.id !== currentId)
+    .slice(0, count)
+    .map(carouselItem);
+
 /** Fewer matching projects than this → the service carousel shows the `featured` ones (owner). */
 export const SERVICE_CAROUSEL_MIN = 3;
 
@@ -121,16 +137,7 @@ export async function getServiceCarousel(
   const matching = await getServiceProjects(service);
   const filtered = matching.length >= SERVICE_CAROUSEL_MIN;
   const list = filtered ? matching : (await getProjects()).filter((p) => p.data.featured);
-  return {
-    filtered,
-    projects: list.map((p) => ({
-      name: p.data.title,
-      alt: p.data.coverAlt,
-      href: projectHref(p),
-      external: isExternalProject(p),
-      cover: p.data.carouselCover ?? p.data.cover,
-    })),
-  };
+  return { filtered, projects: list.map(carouselItem) };
 }
 
 /** Projects with a case-study page of their own (`/projects/<slug>`). */

@@ -1,0 +1,148 @@
+---
+/**
+ * Case study share links (block P5): plain share URLs, no third-party scripts.
+ * - `rail`: the vertical "Share" column next to the wide cover, >= 661 (Figma `socials` 460:50675:
+ *   label 12 White 60% → 24 → icons 32, 40 apart).
+ * - `row`: the phone block after "Thanks for watching" (Figma `share` 460:74017: hairline → 40 →
+ *   text 16/24 → 24 → icons 32, 32 apart → 40), < 661.
+ * Icons: Figma glyphs; LinkedIn / X are the footer ones (same shapes), scaled to the desktop sizes.
+ */
+import Pinterest from '../../assets/images/share/pinterest.svg';
+import Facebook from '../../assets/images/share/facebook.svg';
+import Linkedin from '../../assets/images/social/linkedin.svg';
+import X from '../../assets/images/social/x.svg';
+
+interface Props {
+  variant: 'rail' | 'row';
+  /** absolute page URL */
+  url: string;
+  /** tweet text */
+  text: string;
+  /** absolute image URL (Pinterest) */
+  media: string;
+}
+
+const { variant, url, text, media } = Astro.props;
+const u = encodeURIComponent(url);
+
+const links = [
+  {
+    id: 'pinterest',
+    name: 'Pinterest',
+    Icon: Pinterest,
+    href: `https://pinterest.com/pin/create/button/?url=${u}&media=${encodeURIComponent(media)}`,
+  },
+  { id: 'facebook', name: 'Facebook', Icon: Facebook, href: `https://www.facebook.com/sharer/sharer.php?u=${u}` },
+  { id: 'linkedin', name: 'LinkedIn', Icon: Linkedin, href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}` },
+  { id: 'x', name: 'X', Icon: X, href: `https://twitter.com/intent/tweet?url=${u}&text=${encodeURIComponent(text)}` },
+];
+---
+
+<div class:list={['share', `share--${variant}`]}>
+  <p class="share__label">{variant === 'rail' ? 'Share' : 'Like this project? Share with others!'}</p>
+  <ul class="share__list" role="list">
+    {
+      links.map(({ id, name, Icon, href }) => (
+        <li>
+          <a class:list={['share__link', `share__link--${id}`]} href={href} target="_blank" rel="noopener" aria-label={`Share on ${name}`}>
+            <Icon aria-hidden="true" focusable="false" />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .share__list {
+    display: flex;
+  }
+
+  .share__link {
+    display: block;
+    width: 32px;
+    height: 32px;
+    color: var(--color-white);
+    transition: color var(--duration);
+  }
+
+  .share__link:hover,
+  .share__link:focus-visible {
+    color: var(--color-orange); /* as the footer socials (our decision) */
+  }
+
+  .share__link :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ---------- Phone row ---------- */
+  .share--row {
+    border-top: 1px solid var(--color-grey);
+    padding-block: 39px 40px;
+    text-align: center;
+  }
+
+  .share--row .share__label {
+    font-size: 16px;
+    font-weight: var(--fw-light);
+    line-height: 24px;
+  }
+
+  .share--row .share__list {
+    justify-content: center;
+    gap: 32px;
+    margin-top: 24px;
+  }
+
+  /* Phone frame: Facebook glyph 11×20 (the file holds the 13×24 desktop one). */
+  .share--row .share__link--facebook :global(svg) {
+    scale: 0.846;
+  }
+
+  @media (min-width: 661px) {
+    .share--row {
+      display: none;
+    }
+  }
+
+  /* ---------- Desktop / tablet rail ---------- */
+  .share--rail {
+    display: none;
+  }
+
+  @media (min-width: 661px) {
+    .share--rail {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: calc(24 * var(--px));
+      width: calc(37 * var(--px));
+    }
+
+    .share--rail .share__label {
+      color: var(--color-white-60);
+      font-size: var(--text-caption);
+      line-height: normal;
+      text-transform: uppercase;
+    }
+
+    .share--rail .share__list {
+      flex-direction: column;
+      align-items: center;
+      gap: calc(40 * var(--px));
+    }
+
+    .share--rail .share__link {
+      width: calc(32 * var(--px));
+      height: calc(32 * var(--px));
+    }
+
+    /* Desktop frame: LinkedIn / X glyphs 24×22 (the files hold 22×20). */
+    .share--rail .share__link--linkedin :global(svg),
+    .share--rail .share__link--x :global(svg) {
+      scale: 1.0909;
+    }
+  }
+</style>

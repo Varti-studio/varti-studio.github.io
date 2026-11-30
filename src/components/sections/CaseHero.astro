@@ -1,0 +1,234 @@
+---
+/**
+ * Case study header (block P5; Figma `Project_page_7` cover 460:50663 + `Image_Caption` 460:50709 +
+ * `socials` 460:50675, mobile `main_banner` 460:73752): breadcrumbs, H1, subtitle, tags, wide cover
+ * and the share rail.
+ *
+ * - Content column = 945 of the 1140 container, share rail at the container's right edge. Phones:
+ *   one column (cover 343×250, tags under it); the share links move to the end (`CaseOutro`).
+ * - Cover: LCP → `eager` + `fetchpriority="high"`, srcset; phones get their own Figma composition
+ *   (`coverWideMobile`) through <picture>. Text inside the cover art is part of the picture.
+ * - H1 = project name (the page's only H1); H1 weight = the site's Black (Figma phone: ExtraBold).
+ */
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import ShareLinks from '../ui/ShareLinks.astro';
+
+interface Props {
+  title: string;
+  subtitle: string;
+  tagline: string;
+  cover?: ImageMetadata | undefined;
+  coverMobile?: ImageMetadata | undefined;
+  coverAlt: string;
+  share: { url: string; text: string; media: string };
+}
+
+const { title, subtitle, tagline, cover, coverMobile, coverAlt, share } = Astro.props;
+
+const srcset = async (src: ImageMetadata, widths: number[]) => {
+  const steps = [...new Set(widths.map((w) => Math.min(w, src.width)))];
+  const images = await Promise.all(steps.map((width) => getImage({ src, width, format: 'webp', quality: 90 })));
+  return { set: images.map((img, i) => `${img.src} ${steps[i]}w`).join(', '), largest: images.at(-1)! };
+};
+
+/* 945 design px = 65.625vw from 1024; tablet = 945/1140 of the container. */
+const SIZES = '(min-width: 1024px) 65.625vw, (min-width: 768px) calc(74.6vw - 27px), (min-width: 661px) calc(82.9vw - 27px), calc(100vw - 32px)';
+const desktop = cover && (await srcset(cover, [686, 945, 1344, 1890]));
+const phone = cover && coverMobile && (await srcset(coverMobile, [343, 686, 1029]));
+---
+
+<header class="container case-hero">
+  <nav class="case-hero__crumbs" aria-label="Breadcrumb">
+    <ol role="list">
+      <li><a href="/">Home</a></li>
+      <li><a href="/projects">Projects</a></li>
+      <li><span aria-current="page">{title}</span></li>
+    </ol>
+  </nav>
+
+  <h1 class="case-hero__title">{title}</h1>
+  <p class="case-hero__subtitle">{subtitle}</p>
+
+  {
+    cover && desktop && (
+      <picture class="case-hero__cover">
+        {phone && <source media="(max-width: 660.98px)" srcset={phone.set} sizes={SIZES} width={coverMobile!.width} height={coverMobile!.height} />}
+        <img
+          src={desktop.largest.src}
+          srcset={desktop.set}
+          sizes={SIZES}
+          width={cover.width}
+          height={cover.height}
+          alt={coverAlt}
+          loading="eager"
+          fetchpriority="high"
+        />
+      </picture>
+    )
+  }
+
+  <p class="case-hero__tags">{tagline}</p>
+
+  {
+    cover && (
+      <div class="case-hero__share">
+        <ShareLinks variant="rail" {...share} />
+      </div>
+    )
+  }
+</header>
+
+<style>
+  /* ======================================================================
+     Base = mobile (Figma 460:73752, px)
+     ====================================================================== */
+  .case-hero {
+    padding-top: 68px; /* header 56 + 12 */
+  }
+
+  .case-hero__crumbs ol {
+    display: flex;
+    gap: 4px;
+    min-width: 0;
+    font-size: 14px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+
+  .case-hero__crumbs li {
+    color: var(--color-white-60);
+    font-weight: var(--fw-light);
+  }
+
+  .case-hero__crumbs li + li::before {
+    content: '/' / '';
+    margin-right: 4px;
+  }
+
+  .case-hero__crumbs li:last-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .case-hero__crumbs a {
+    color: inherit;
+    transition: color var(--duration);
+  }
+
+  .case-hero__crumbs a:hover {
+    color: var(--color-orange);
+  }
+
+  .case-hero__crumbs [aria-current] {
+    color: var(--color-white);
+    font-weight: var(--fw-regular);
+  }
+
+  .case-hero__title {
+    margin-top: 40px;
+    font-family: var(--font-display);
+    font-weight: var(--fw-black);
+    font-size: var(--text-display-s);
+    line-height: normal;
+    text-transform: uppercase;
+  }
+
+  .case-hero__subtitle {
+    margin-top: 16px;
+    font-size: 14px;
+    font-weight: var(--fw-light);
+    line-height: 20px;
+  }
+
+  .case-hero__cover {
+    display: block;
+    margin-top: 24px;
+  }
+
+  .case-hero__cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .case-hero__tags {
+    margin-top: 20px;
+    color: var(--color-white-60);
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .case-hero__share {
+    display: none;
+  }
+
+  @media (max-width: 359px) {
+    .case-hero__title {
+      font-size: 22px; /* (live), as the other page titles */
+    }
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661 (Figma 1440, design px)
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .case-hero {
+      display: grid;
+      /* content column 945 / rail zone 195 of the 1140 container */
+      grid-template-columns: minmax(0, 1fr) max-content 17.105%;
+      grid-template-areas:
+        'crumbs   crumbs crumbs'
+        'title    title  .'
+        'subtitle tags   .'
+        'cover    cover  share';
+      padding-top: calc(120 * var(--px));
+    }
+
+    .case-hero__crumbs {
+      grid-area: crumbs;
+    }
+
+    .case-hero__crumbs ol {
+      font-size: var(--text-body-s);
+      line-height: normal;
+    }
+
+    .case-hero__title {
+      grid-area: title;
+      margin-top: calc(56 * var(--px));
+      font-size: var(--text-display-l);
+    }
+
+    .case-hero__subtitle {
+      grid-area: subtitle;
+      margin-top: calc(24 * var(--px));
+      padding-right: calc(24 * var(--px));
+      font-size: var(--text-body-s);
+      line-height: var(--lh-body-s);
+    }
+
+    .case-hero__tags {
+      grid-area: tags;
+      align-self: end;
+      margin-top: 0;
+      font-size: var(--text-body-l);
+      line-height: var(--lh-body-s);
+      text-align: right;
+    }
+
+    .case-hero__cover {
+      grid-area: cover;
+      margin-top: calc(48 * var(--px));
+    }
+
+    .case-hero__share {
+      display: block;
+      grid-area: share;
+      justify-self: end;
+      align-self: start;
+      margin-top: calc(48 * var(--px));
+    }
+  }
+</style>

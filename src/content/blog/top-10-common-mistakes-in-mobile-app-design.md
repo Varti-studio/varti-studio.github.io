@@ -5,9 +5,9 @@ date: 2025-03-06T10:36:12+00:00
 updated: 2025-03-07T10:06:47+00:00
 excerpt: "Overloaded screens, weak navigation, no feedback: the 10 most common mobile app design mistakes, how they hurt retention and how to avoid them."
 category: Design
-# TODO: no 3D cover in the Figma blog list for this article — replace with its Figma illustration.
-cover: ../../assets/images/blog/top-10-common-mistakes-in-mobile-app-design/an-overloaded-interface.png
-coverAlt: "An overloaded mobile app interface"
+cover: ../../assets/images/blog/live/fp.png
+coverMobile: ../../assets/images/blog/live/fp-mobile.png
+coverAlt: "Abstract 3D illustration of a white and orange planet with dark glass rings and a small orange sphere"
 topArticle: false
 seoTitle: "Top 10 Mobile App Design Mistakes | Varti Studio Blog"
 author: Varti Studio
@@ -17,10 +17,10 @@ Mobile app design is the foundation of a successful user experience. Even great 
 
 **Table of Contents**
 
--   [How Mistakes in Mobile App Design Can Ruin the Project](#a)
--   [10 Mistakes in Mobile App Design](#s)
--   [How to Avoid Common Mistakes](#d)
--   [FAQ About Mistakes in Mobile App Design](#f)
+-   [How Mistakes in Mobile App Design Can Ruin the Project](#how-mistakes-in-mobile-app-design-can-ruin-the-project)
+-   [10 Mistakes in Mobile App Design](#10-mistakes-in-mobile-app-design)
+-   [How to Avoid Common Mistakes](#how-to-avoid-common-mistakes)
+-   [FAQ About Mistakes in Mobile App Design](#faq-about-mistakes-in-mobile-app-design)
 
 ## How Mistakes in Mobile App Design Can Ruin the Project
 

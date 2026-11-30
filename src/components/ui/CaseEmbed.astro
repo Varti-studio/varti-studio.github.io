@@ -1,0 +1,56 @@
+---
+/**
+ * Third-party video (Vimeo) as a facade: a local poster + "Play video" button; the iframe (and
+ * with it every request to Vimeo) only comes after a click. `title` names the iframe.
+ */
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Button from './Button.astro';
+
+interface Props {
+  provider: 'vimeo';
+  videoId: string;
+  poster: ImageMetadata;
+  title: string;
+  width: number;
+  height: number;
+}
+
+const { videoId, poster, title, width, height } = Astro.props;
+const widths = [...new Set([343, 686, 1140, poster.width].filter((w) => w <= poster.width))];
+const files = await Promise.all(widths.map((w) => getImage({ src: poster, width: w, format: 'webp', quality: 86 })));
+/* `dnt=1`: no tracking cookies. Controls stay on so the loop can be paused. */
+const src = `https://player.vimeo.com/video/${videoId}?autoplay=1&muted=1&loop=1&dnt=1`;
+---
+
+<figure class="case-embed" style={`aspect-ratio: ${width} / ${height}`}>
+  <img
+    src={files.at(-1)!.src}
+    srcset={files.map((file, i) => `${file.src} ${widths[i]}w`).join(', ')}
+    sizes="(min-width: 1024px) 79.17vw, calc(100vw - 32px)"
+    width={width}
+    height={height}
+    alt=""
+    loading="lazy"
+    decoding="async"
+  />
+  <Button variant="primary-border" class="case-embed__play" data-embed-src={src} data-embed-title={title} aria-label={`Play video: ${title}`}>
+    Play video
+  </Button>
+  <noscript><a href={`https://vimeo.com/${videoId}`}>Watch on Vimeo: {title}</a></noscript>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-embed-src]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.src = button.dataset.embedSrc!;
+      frame.title = button.dataset.embedTitle!;
+      frame.allow = 'autoplay; fullscreen; picture-in-picture';
+      frame.allowFullscreen = true;
+      const figure = button.closest('figure')!;
+      figure.replaceChildren(frame);
+      frame.focus();
+    });
+  });
+</script>
