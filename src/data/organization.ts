@@ -24,5 +24,5 @@ export const organizationNode = () => ({
     email: SITE.email,
     availableLanguage: [...SITE.contactPoint.availableLanguage],
   },
-  sameAs: SOCIALS.map((s) => s.url),
+  sameAs: SOCIALS.filter((s) => !s.placeholder).map((s) => s.url),
 });

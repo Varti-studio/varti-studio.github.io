@@ -10,13 +10,16 @@ export type SocialId =
   | 'trustpilot'
   | 'clutch'
   | 'ui8'
-  | 'webflow';
+  | 'webflow'
+  | 'github';
 
 export interface Social {
   id: SocialId;
   /** Platform name, used in the link label ("Varti Studio on …"). */
   name: string;
   url: string;
+  /** Temporary URL (not the studio's profile yet): shown, but left out of JSON-LD `sameAs`. */
+  placeholder?: boolean;
 }
 
 export const SOCIALS: ReadonlyArray<Social> = [
@@ -28,6 +31,9 @@ export const SOCIALS: ReadonlyArray<Social> = [
   { id: 'clutch', name: 'Clutch', url: 'https://clutch.co/profile/varti-studio' },
   { id: 'ui8', name: 'UI8', url: 'https://ui8.net/users/varti-studio' },
   { id: 'webflow', name: 'Webflow', url: 'https://webflow.com/@varti-studio' },
+  // Owner: footer only, last. TODO: the studio's GitHub profile URL (owner to send), then drop
+  // `placeholder` so it joins `sameAs`.
+  { id: 'github', name: 'GitHub', url: 'https://github.com/', placeholder: true },
 ];
 
 /** Contacts page "Social" block (Figma 439:1580 / 439:1627): Figma order, no Webflow. */

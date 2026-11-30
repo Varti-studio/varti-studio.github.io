@@ -4,8 +4,9 @@
  * Home_page_desktop_1440_new, mobile `Get_in_touch` 339:2325 + `Master/Nav/Footer/Mobile` 339:3567).
  *
  * - "Get in touch with us by" (H2), Email (mailto) / Location, socials (data/socials.ts),
- *   "Contact us" → Contact pop-up (`data-contact-modal`, href /contacts without JS), footer menu (data/navigation.ts, >= 661px only — the mobile frame
- *   has none, owner), static VA circle (animation later), copyright + legal links.
+ *   "Book a call" → Calendly (`SITE.calendlyUrl`, new tab; replaced "Contact us", owner), footer
+ *   menu (data/navigation.ts, >= 661px only — the mobile frame has none, owner), VA circle with the
+ *   live particle-sphere animation, copyright + legal links.
  * - Desktop (>= 1024) = Figma 1440 in design px (fluid); tablet frozen at the 1024 size, the menu
  *   wraps right-aligned when it doesn't fit (owner); bottom bar 14px below 1024 (live).
  * - Services dropdown (our decision): the header's white panel, opens downward on hover / click,
@@ -122,7 +123,15 @@ const vaWidths = [82, 125, 164, 250, 376, 501].filter((w) => w <= vaLogo.width);
           }
         </ul>
 
-        <Button class="site-footer__cta" variant="primary-border" href="/contacts" data-contact-modal>Contact us</Button>
+        <Button
+          class="site-footer__cta"
+          variant="primary-border"
+          href={SITE.calendlyUrl}
+          target="_blank"
+          rel="noopener"
+        >
+          Book a call<span class="visually-hidden"> (opens in a new tab)</span>
+        </Button>
       </div>
 
       <div class="site-footer__aside">
@@ -172,7 +181,8 @@ const vaWidths = [82, 125, 164, 250, 376, 501].filter((w) => w <= vaLogo.width);
           </ul>
         </nav>
 
-        <div class="site-footer__circle" aria-hidden="true">
+        <div class="site-footer__circle" aria-hidden="true" data-footer-circle>
+          <div class="site-footer__orb" data-footer-orb></div>
           <Image
             class="site-footer__va"
             src={vaLogo}
@@ -213,6 +223,41 @@ const vaWidths = [82, 125, 164, 250, 376, 501].filter((w) => w <= vaLogo.width);
 </footer>
 
 <script>
+  import { FOOTER_ORB_PARTICLES } from '../data/footer-orb';
+
+  /* ---------- VA circle particles (live `playFooterAnimation`) ----------
+     The dots are created on the first sighting (keeps 340 spans out of every page's HTML);
+     the animation runs only while the circle is on screen — leaving restarts it, as live. */
+  const circle = document.querySelector<HTMLElement>('[data-footer-circle]');
+  const orb = document.querySelector<HTMLElement>('[data-footer-orb]');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (circle && orb && 'IntersectionObserver' in window) {
+    const fill = () => {
+      if (orb.childElementCount) return;
+      const frag = document.createDocumentFragment();
+      FOOTER_ORB_PARTICLES.forEach(([z, y], i) => {
+        const dot = document.createElement('span');
+        dot.style.setProperty('--z', String(z));
+        dot.style.setProperty('--y', String(y));
+        dot.style.setProperty('--i', String(i + 1));
+        frag.append(dot);
+      });
+      orb.append(frag);
+    };
+
+    new IntersectionObserver((entries) => {
+      const visible = entries[entries.length - 1].isIntersecting && !reduceMotion.matches;
+      if (visible) fill();
+      orb.classList.toggle('is-playing', visible);
+    }).observe(circle);
+
+    reduceMotion.addEventListener('change', () => {
+      if (reduceMotion.matches) orb.classList.remove('is-playing');
+    });
+  }
+
+  /* ---------- Services dropdown ---------- */
   const dropdown = document.querySelector<HTMLElement>('[data-footer-dropdown]');
   const toggle = document.querySelector<HTMLButtonElement>('[data-footer-dropdown-toggle]');
 
@@ -381,7 +426,7 @@ const vaWidths = [82, 125, 164, 250, 376, 501].filter((w) => w <= vaLogo.width);
     color: var(--color-orange);
   }
 
-  /* ---------- Contact us (Button/Primary/Border, 140×40 — owner; Figma 142) ---------- */
+  /* ---------- Book a call (Button/Primary/Border, 140×40 — owner; Figma 142) ---------- */
   .site-footer :global(.site-footer__cta) {
     justify-self: center;
     width: var(--btn-w-contact);
@@ -395,6 +440,8 @@ const vaWidths = [82, 125, 164, 250, 376, 501].filter((w) => w <= vaLogo.width);
 
   /* ---------- VA circle (Place_for_animation 200) ---------- */
   .site-footer__circle {
+    --orb: 100px; /* (live) particle sphere radius = the circle's */
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -408,6 +455,71 @@ const vaWidths = [82, 125, 164, 250, 376, 501].filter((w) => w <= vaLogo.width);
   .site-footer__circle :global(.site-footer__va) {
     width: 81.989px;
     height: auto;
+  }
+
+  /* Particle sphere (live `.particles-animation2.pa`): 340 white 1px dots fly from the centre onto
+     the sphere (0–20%), hold (–70%), drift out to 2× and fade (–100%), 20s, particle N delayed
+     N × 0.01s; the whole sphere turns once around Y in 20s. Dots are added by the script. */
+  .site-footer__orb {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1; /* above the logo (live) */
+    width: 0;
+    height: 0;
+    transform-style: preserve-3d;
+    perspective: 4000px;
+    pointer-events: none;
+  }
+
+  .site-footer__orb.is-playing {
+    animation: footer-orb-spin 20s linear infinite;
+  }
+
+  .site-footer__orb :global(span) {
+    position: absolute;
+    display: block;
+    width: 1px;
+    height: 1px;
+    border-radius: 50%;
+    background-color: var(--color-white);
+    opacity: 0;
+  }
+
+  .site-footer__orb.is-playing :global(span) {
+    animation: footer-orb-dot 20s infinite;
+    animation-delay: calc(var(--i) * 0.01s);
+  }
+
+  @keyframes footer-orb-spin {
+    100% {
+      transform: rotateY(360deg);
+    }
+  }
+
+  @keyframes footer-orb-dot {
+    5% {
+      opacity: 1;
+    }
+    20% {
+      transform: rotateZ(calc(var(--z) * 1deg)) rotateY(calc(var(--y) * 1deg)) translateX(var(--orb))
+        rotateZ(calc(var(--z) * -1deg));
+    }
+    70% {
+      transform: rotateZ(calc(var(--z) * 1deg)) rotateY(calc(var(--y) * 1deg)) translateX(var(--orb))
+        rotateZ(calc(var(--z) * -1deg));
+      opacity: 1;
+    }
+    100% {
+      transform: rotateZ(calc(var(--z) * 1deg)) rotateY(calc(var(--y) * 1deg))
+        translateX(calc(var(--orb) * 2)) rotateZ(calc(var(--z) * -1deg));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-footer__orb {
+      display: none;
+    }
   }
 
   /* ---------- Bottom bar ---------- */
@@ -645,6 +757,7 @@ const vaWidths = [82, 125, 164, 250, 376, 501].filter((w) => w <= vaLogo.width);
 
     /* ---------- VA circle (305, 30 in from the container's right edge) ---------- */
     .site-footer__circle {
+      --orb: calc(152.5 * var(--px));
       width: calc(305 * var(--px));
       height: calc(305 * var(--px));
       margin: calc(116 * var(--px)) calc(30 * var(--px)) 0 0; /* tabs bottom 218 → 334 */

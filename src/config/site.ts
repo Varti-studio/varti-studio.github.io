@@ -16,6 +16,8 @@ export const SITE = {
   email: 'info@varti-studio.com',
   location: 'Ukraine',
   addressCountry: 'UA',
+  /** Footer "Book a call" (owner). TODO: the studio's own Calendly link — generic until then. */
+  calendlyUrl: 'https://calendly.com/',
   /** Organization `contactPoint` (owner). */
   contactPoint: {
     contactType: 'sales',

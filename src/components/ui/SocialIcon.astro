@@ -11,6 +11,7 @@ import IconTrustpilot from '../../assets/images/social/trustpilot.svg';
 import IconClutch from '../../assets/images/social/clutch.svg';
 import IconUi8 from '../../assets/images/social/ui8.svg';
 import IconWebflow from '../../assets/images/social/webflow.svg';
+import IconGithub from '../../assets/images/social/github.svg';
 import type { SocialId } from '../../data/socials';
 
 type Props = {
@@ -28,6 +29,7 @@ const ICONS: Record<SocialId, typeof IconBehance> = {
   clutch: IconClutch,
   ui8: IconUi8,
   webflow: IconWebflow,
+  github: IconGithub,
 };
 
 const { id, class: className, ...rest } = Astro.props;
