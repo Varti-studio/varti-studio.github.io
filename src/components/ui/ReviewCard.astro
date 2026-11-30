@@ -10,8 +10,10 @@
  * - The whole card opens that single review on its platform (owner), new tab: one link on the
  *   platform logo, stretched over the card. Clutch logo = Figma `Review/Logo`; Trustpilot =
  *   live logo (no Figma variant).
- * - Figma min height; a longer review grows the card. The slider stretches every card to the
- *   tallest one (live).
+ * - Height = the live card (owner), not Figma's 300 / 268: on the live site the longest review
+ *   set it (measured: 393 on a 375 phone, 407 at 768, 341 at 1280, 382 at 1440, 504 at 1920),
+ *   so it is a min height here. A longer review grows the card; the slider stretches every card
+ *   to the tallest one.
  * - Geometry unit `--u`: 1px on mobile, `--vw-px` from 661px — the card column scales with the
  *   viewport on tablet like the live slider (38.54vw); equals `--px` from 1024.
  */
@@ -92,9 +94,9 @@ const Rate = RATES[rating - 1];
     flex-direction: column;
     box-sizing: border-box;
     height: 100%;
-    min-height: calc(268 * var(--u));
+    min-height: calc(393 * var(--u)); /* (live) */
     margin: 0;
-    padding: calc(68 * var(--u)) calc(24 * var(--u)) calc(33 * var(--u)) calc(40 * var(--u));
+    padding: calc(68 * var(--u)) calc(24 * var(--u)) calc(32 * var(--u)) calc(40 * var(--u));
     background: var(--color-grey-50);
   }
 
@@ -191,8 +193,8 @@ const Rate = RATES[rating - 1];
     .review {
       --u: var(--vw-px);
 
-      min-height: calc(300 * var(--u));
-      padding: calc(76 * var(--u)) calc(64 * var(--u)) calc(50 * var(--u));
+      min-height: 390px; /* (live) tablet: 407 at 768 → 370 at 1024 */
+      padding: calc(76 * var(--u)) calc(64 * var(--u)) calc(44 * var(--u)); /* bottom (live) */
     }
 
     .review__mark {
@@ -229,6 +231,10 @@ const Rate = RATES[rating - 1];
 
   /* Desktop: Figma body-l. Tablet keeps body-m 14/18 for readability (live: 14px). */
   @media (min-width: 1024px) {
+    .review {
+      min-height: max(340px, calc(382 * var(--u))); /* (live) */
+    }
+
     .review__text p {
       font-size: var(--text-body-l);
       line-height: var(--lh-body-l);
