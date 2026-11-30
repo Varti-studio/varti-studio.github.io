@@ -121,7 +121,7 @@ import fireMobile from '../../assets/images/fire-service-hero-mobile.svg';
   .contacts {
     position: relative;
     overflow-x: clip; /* glows run past the viewport edges */
-    padding-top: 112px; /* H1 top, header included */
+    padding-top: 136px; /* (live) */
     padding-bottom: 56px; /* icons bottom → footer (Figma 312 → 368) */
   }
 
@@ -157,9 +157,9 @@ import fireMobile from '../../assets/images/fire-service-hero-mobile.svg';
 
   .contacts__title {
     font-family: var(--font-display);
-    font-weight: var(--fw-black);
+    font-weight: var(--fw-extrabold); /* live ExtraBold */
     font-size: var(--text-display-s);
-    line-height: normal; /* Figma box 33 / 63 */
+    line-height: var(--lh-display); /* live 31 / 60 */
     text-align: center;
     text-transform: uppercase;
   }
@@ -313,7 +313,7 @@ import fireMobile from '../../assets/images/fire-service-hero-mobile.svg';
       grid-template-columns: max-content minmax(0, calc(555 * var(--px)));
       justify-content: space-between;
       column-gap: calc(48 * var(--px)); /* minimum (our decision; Figma 175 at 1440) */
-      margin-top: calc(80 * var(--px));
+      margin-top: calc(55 * var(--px)); /* (live) */
     }
 
     .contacts__form {

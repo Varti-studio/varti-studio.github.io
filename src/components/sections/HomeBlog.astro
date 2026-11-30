@@ -142,9 +142,9 @@ const article = variant === 'article';
   .blog__title {
     margin: 0;
     font-family: var(--font-display);
-    font-weight: var(--fw-black);
+    font-weight: var(--fw-extrabold); /* live ExtraBold */
     font-size: var(--text-display-s);
-    line-height: normal; /* Figma */
+    line-height: var(--lh-display); /* live 31 / 60 */
     text-transform: uppercase;
     color: var(--color-white);
   }
@@ -205,8 +205,8 @@ const article = variant === 'article';
      ====================================================================== */
   @media (min-width: 661px) {
     .blog {
-      padding-top: calc(200 * var(--px)); /* AI banner bottom 5032 → title 5232 */
-      padding-bottom: calc(140 * var(--px)); /* blog bottom 5971 → footer 6111 */
+      padding-top: calc(120 * var(--px)); /* (live) */
+      padding-bottom: calc(120 * var(--px)); /* (live) */
     }
 
     .blog.blog--article {
@@ -215,6 +215,7 @@ const article = variant === 'article';
 
     .blog__title {
       font-size: var(--text-display-m);
+      line-height: var(--lh-display-m); /* live 40 / 40 */
     }
 
     .blog__track {

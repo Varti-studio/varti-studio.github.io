@@ -135,9 +135,9 @@ const panelId = (i: number) => `${id}-panel-${i + 1}`;
   .process__title {
     margin: 0;
     font-family: var(--font-display);
-    font-weight: var(--fw-black);
+    font-weight: var(--fw-extrabold); /* live ExtraBold */
     font-size: var(--text-display-s);
-    line-height: normal; /* Figma box 33 */
+    line-height: var(--lh-display); /* live 31 / 60 */
     text-transform: uppercase;
   }
 
@@ -146,7 +146,6 @@ const panelId = (i: number) => `${id}-panel-${i + 1}`;
     font-weight: var(--fw-light);
     font-size: var(--text-body-m);
     line-height: var(--lh-body-m);
-    color: var(--color-white-80);
   }
 
   /* Scroller: from the container's left edge to the viewport's right edge (as Home industries).
@@ -179,9 +178,9 @@ const panelId = (i: number) => `${id}-panel-${i + 1}`;
 
   .process__panel p {
     margin: 0;
-    font-weight: var(--fw-regular);
+    font-weight: var(--fw-light); /* (live) */
     font-size: 16px;
-    line-height: 20px;
+    line-height: 24px;
   }
 
   /* One cell for every panel: the slot is as tall as the longest description (owner). */
@@ -230,7 +229,7 @@ const panelId = (i: number) => `${id}-panel-${i + 1}`;
      ====================================================================== */
   @media (min-width: 661px) {
     .process {
-      padding-block: calc(194 * var(--px)) 0;
+      padding-block: calc(75 * var(--px)) calc(90 * var(--px)); /* (live) */
     }
 
     .process__glow--mobile {
@@ -251,7 +250,7 @@ const panelId = (i: number) => `${id}-panel-${i + 1}`;
 
     .process__title {
       font-size: var(--text-display-m);
-      line-height: var(--lh-display-m); /* 40 / 44 */
+      line-height: var(--lh-display-m); /* live 40 / 40 */
     }
 
     .process__intro {
@@ -274,7 +273,7 @@ const panelId = (i: number) => `${id}-panel-${i + 1}`;
     /* Figma note 407:3440 (1440): Regular 20 / 26, centred, box 555. */
     .process__panel p {
       font-size: var(--text-body-xl);
-      line-height: var(--lh-body-xl);
+      line-height: 1.5; /* (live) 20 / 30 */
     }
   }
 

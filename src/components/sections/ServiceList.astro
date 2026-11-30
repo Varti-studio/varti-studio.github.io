@@ -147,9 +147,9 @@ const titleId = `${id}-title`;
   .services__title {
     margin: 0;
     font-family: var(--font-display);
-    font-weight: var(--fw-black);
+    font-weight: var(--fw-extrabold); /* live ExtraBold */
     font-size: var(--text-display-s);
-    line-height: normal; /* Figma */
+    line-height: var(--lh-display); /* live 31 / 60 */
     text-transform: uppercase;
   }
 
@@ -187,7 +187,7 @@ const titleId = `${id}-title`;
      ====================================================================== */
   @media (min-width: 661px) {
     .services {
-      padding-block: calc(180 * var(--px)) 0;
+      padding-block: calc(120 * var(--px)) calc(80 * var(--px)); /* (live) */
     }
 
     .services__fx {
@@ -196,7 +196,7 @@ const titleId = `${id}-title`;
 
     .services__title {
       font-size: var(--text-display-m);
-      line-height: calc(44 * var(--px));
+      line-height: var(--lh-display-m); /* live 40 / 40 */
     }
 
     .services__lead {

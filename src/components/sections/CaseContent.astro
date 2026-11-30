@@ -17,7 +17,7 @@
   .case-body {
     padding-top: var(--space-48);
     padding-bottom: var(--space-48);
-    color: var(--color-white-80);
+    color: var(--color-white); /* (live) */
     font-weight: var(--fw-light);
     font-size: var(--text-body-m);
     line-height: var(--lh-body-m);
@@ -51,7 +51,7 @@
     font-family: var(--font-display);
     font-weight: var(--fw-black);
     font-size: var(--text-display-s);
-    line-height: normal;
+    line-height: var(--lh-display); /* (live) 26 / 31 */
     text-transform: uppercase;
   }
 
@@ -128,6 +128,19 @@
 
   .case-body .stat + p {
     margin-top: var(--space-8);
+  }
+
+  /* ---- Display phrases of the live page (Urbanist, sentence case) ---- */
+  .case-body h2.case-display {
+    font-family: var(--font-body);
+    font-weight: var(--fw-semibold);
+    font-size: 40px;
+    line-height: 1.2;
+    text-transform: none;
+  }
+
+  .case-display__accent {
+    color: #5ce7b5; /* (live) Healhub artwork mint */
   }
 
   /* ---- Pictures ---- */
@@ -221,13 +234,18 @@
     .case-body {
       padding-top: var(--space-96);
       padding-bottom: var(--space-96);
-      font-size: var(--text-body-lead);
-      line-height: var(--lh-body-lead);
+      font-size: var(--text-body-l); /* (live) 16 / 24 */
+      line-height: var(--lh-body-l);
     }
 
     /* Narrow text column; columns and bands set their own width. */
     .case-body :is(h2, h3, h4, p, ul, ol, blockquote) {
       max-width: calc(748 * var(--px));
+    }
+
+    .case-body p.case-lead {
+      font-size: var(--text-title-s); /* (live) 20 / 30 */
+      line-height: 1.5;
     }
 
     .case-body .case-columns :is(h2, h3, h4, p, ul, ol, blockquote) {
@@ -252,12 +270,21 @@
 
     .case-body h2 {
       font-size: var(--text-display-m);
-      line-height: var(--lh-display-m);
+      line-height: calc(48 * var(--px)); /* (live) */
+    }
+
+    .case-body h2.case-display {
+      font-size: var(--text-display-m);
+    }
+
+    .case-body h2.case-display--xl {
+      max-width: none;
+      font-size: calc(80 * var(--px));
     }
 
     .case-body h3 {
       font-size: var(--text-title-m);
-      line-height: var(--lh-title-m);
+      line-height: 1.2; /* (live) 24 / 29 */
     }
 
     .case-body blockquote {

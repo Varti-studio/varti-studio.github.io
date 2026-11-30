@@ -347,26 +347,30 @@ const gridExternal = grid?.external ?? false;
     margin-top: 16px;
     font-size: 20px;
     font-weight: var(--fw-semibold);
-    line-height: normal;
+    line-height: 1; /* (live) */
   }
 
   .project__tags {
     margin-top: 4px;
-    color: var(--color-white-60);
+    color: var(--color-white-20); /* (live) */
+    font-weight: var(--fw-regular);
     font-size: 14px;
-    line-height: normal;
+    line-height: 1; /* (live) */
   }
 
   @media (min-width: 661px) {
     .project__title {
       margin-top: calc(24 * var(--px));
       font-size: var(--text-title-m);
-      text-shadow: var(--text-shadow-glow); /* Shadow/Button (desktop frame only) */
+      line-height: 1; /* (live) */
+      text-shadow: var(--text-shadow-glow);
     }
 
     .project__tags {
       margin-top: calc(4 * var(--px));
       font-size: var(--text-title-m);
+      font-weight: var(--fw-light); /* (live) */
+      line-height: 1;
     }
   }
 

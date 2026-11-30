@@ -88,8 +88,8 @@ const lines = title.split('\n');
   .process-step__number {
     font-weight: var(--fw-semibold);
     font-size: 18px;
-    line-height: 22px; /* Figma box (line-height normal) */
-    color: var(--color-white-60);
+    line-height: 18px; /* (live) */
+    color: var(--color-white); /* (live) */
     transition: color var(--duration) var(--ease);
   }
 
@@ -156,7 +156,7 @@ const lines = title.split('\n');
 
     .process-step__number {
       font-size: calc(18 * var(--px));
-      line-height: calc(22 * var(--px));
+      line-height: calc(18 * var(--px)); /* (live) */
     }
 
     .process-step__title {

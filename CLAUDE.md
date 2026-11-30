@@ -3,8 +3,8 @@
 ## Project overview
 Migration of the Varti Studio design-studio website ([varti-studio.com](https://varti-studio.com)) from WordPress to a static Astro site hosted on Cloudflare Pages.
 
-- **Figma** is the source of truth for visuals, text and imagery (delivered block by block, or whole pages for similar page types).
-- **Live site** is the reference for structure, behaviour, URL paths and SEO data (titles, descriptions, slugs, dates).
+- **Figma** is the source of truth for text, imagery and composition (delivered block by block, or whole pages for similar page types).
+- **Live site** is the reference for structure, behaviour, URL paths, SEO data (titles, descriptions, slugs, dates) and — where it differs from Figma — **fonts, weights, sizes, line heights, text colours and spacing** (owner, 2026-11-30; see “Live-site priority”).
 
 Communication with the owner: **Ukrainian**, concise. Code, comments and this file: **English**.
 
@@ -90,7 +90,14 @@ src/
 - **GTM**: a valid submit pushes `dataLayer.push({ event: 'form_submit', form_location })` (`contact_modal` / `contacts_page`) — move it after a successful send once the endpoint is wired.
 
 ## Design rules
-- Figma is the source of truth. Use **exact** frame values: font family/weight/size/line-height/letter-spacing, colors, spacing, radii, shadows, dimensions.
+### Live-site priority (owner, 2026-11-30)
+Typography and spacing follow the live site; this overrides any older Figma value or “(owner)” weight note in “Block decisions” below.
+- Measurements: `docs/live-reference/` (`README.md`, `typography.md`, per page). Differences: `comparison.md`. Regenerate: `node scripts/measure-live.mjs`, `node scripts/build-live-reference.mjs`; for the local build run the preview server, then `ORIGIN=http://localhost:4330 OUT=docs/live-reference/ours node scripts/measure-live.mjs` and `node scripts/compare-live.mjs`.
+- Encode headings are **ExtraBold 800** (live registers that file as weight “normal”); 900 only where live uses it (case H1 / H2). Section titles 40 / 40 desktop, 26 / 31 mobile; page H1 50 / 60. Mobile body 14 / 21.
+- Kept despite live: Figma content and extra blocks, the tablet readability floors, features live does not have.
+
+### Figma
+- Use **exact** frame values where live has no counterpart: font family/weight/size/line-height/letter-spacing, colors, spacing, radii, shadows, dimensions.
 - Do not invent values or "improve" the design.
 - Recurring values go into `tokens.css` (colors, type scale, spacing, radii, shadows). Check for an identical/similar token before adding one. Components use tokens, not raw values.
 - Missing or contradictory info (no mobile frame, unclear hover states, etc.) → **ask** before implementing. If a mobile frame is missing, propose an adaptation and mark it clearly as our own decision.
@@ -218,6 +225,7 @@ Static routes win over `[slug].astro`; a blog slug must never equal a page slug.
 - **Scroll reveal** (owner; timing ours): `[data-reveal]` on every Home section except the hero (LCP) and on the global footer; fades up once (`opacity` + `translateY(--reveal-shift: 40px)`, `--duration-slow` 0.6s, ease-out) when its top enters the lower 90% of the viewport (`IntersectionObserver`, script in `BaseLayout`). Hidden only under `.js` (inline script in `<head>`, before paint) and `prefers-reduced-motion: no-preference`; no JS / reduced motion / print → always visible.
 
 ## TODO
+- Live match, not done: Healhub “Design Process” is a plain list (live: 6 numbered cards); the other 9 cases were not measured; live wraps the service H1 to one word per line; article / blog tablet sizes keep our floors; the Contact pop-up, menus and filter sheet were not measured. Project tags are white 20% as live — low contrast, below WCAG AA.
 - **Hero videos** (`src/assets/video`): `home-hero.mp4` is 31.7 MB (30.2 MiB) — over the Cloudflare Pages 25 MiB per-file limit, the deploy will fail with it; `about-hero.mp4` is 19.4 MB. Owner to provide re-encoded MP4s (H.264, target a few MB, ≤ 25 MiB) — drop-in, same file names. Safari / iOS do not render VP9 alpha: if they pick `home-hero.webm`, its transparent area may show as black instead of the page colour (same as live) — a HEVC-with-alpha `.mp4` / `.mov` placed first for Safari would fix it. MP4 fallbacks not visually checked (the in-app browser plays only the WebM).
 - Glow spots: visible banding rings (8-bit steps / the browser's downsampled blur) on the dark background — to be solved together with the owner; spots stay the original Figma SVGs until then.
 - Home services + header / footer Services menu: **Webflow**, **AI Visual Content**, **AI Engineering** link to `/contacts` — no pages yet; point them to their own pages once they exist (`HOME_SERVICES` in `src/data/services.ts`, `SERVICES_WITHOUT_PAGE` in `src/data/navigation.ts`).
@@ -242,6 +250,7 @@ Statuses: `done` / `in progress` / `waiting for design`.
 
 | Block / page | Status | Notes |
 |---|---|---|
+| Live-site typography + spacing pass | in progress | Home, Service, About, Projects, Contacts, header, footer, Healhub headings. Left: see TODO “Live match” |
 | Project scaffold (Astro, routes, SEO, GTM, sitemap, robots, redirects) | done | Placeholder pages via `PlaceholderLayout` |
 | Design tokens (`tokens.css`) | in progress | Colors, type scale, layout, motion from block 1; fluid desktop scaling (>= 1024); extended per block |
 | Fonts | done | Urbanist (variable) + Encode Sans Expanded 900, self-hosted |

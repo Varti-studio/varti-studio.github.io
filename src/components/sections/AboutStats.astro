@@ -83,7 +83,7 @@ const STATS = [
   .about-stats {
     position: relative;
     overflow-x: clip; /* the glow bleeds past the viewport */
-    padding-block: 64px 56px;
+    padding-block: 40px 32px; /* (live) */
   }
 
   /* 372:3320: SVG 459.853×319.853 (blur bleed) centred on (-64.5, 167.5) of this block. */
@@ -105,7 +105,7 @@ const STATS = [
   .about-stats__lead {
     margin: 0;
     text-align: center;
-    font-weight: var(--fw-semibold);
+    font-weight: var(--fw-bold); /* (live) */
     font-size: var(--text-title-s); /* 20 / 24 on mobile */
     line-height: var(--lh-title-s);
   }
@@ -134,14 +134,14 @@ const STATS = [
 
   .about-stats__value {
     font-weight: var(--fw-semibold);
-    font-size: 48px;
-    line-height: 64px;
+    font-size: 40px; /* (live) */
+    line-height: 48px;
   }
 
   .about-stats__label {
-    font-weight: var(--fw-light);
-    font-size: 16px;
-    line-height: 20px;
+    font-weight: var(--fw-regular); /* (live) */
+    font-size: 14px;
+    line-height: 16px;
     text-transform: uppercase;
   }
 
@@ -160,7 +160,7 @@ const STATS = [
   @media (min-width: 661px) {
     .about-stats {
       /* 140 from the intro text boxes; 10 frame rest + 120 to `best_fit` below the row. */
-      padding-block: calc(140 * var(--px)) calc(130 * var(--px));
+      padding-block: calc(110 * var(--px)) calc(102 * var(--px)); /* (live) */
     }
 
     .about-stats__glow {
@@ -202,8 +202,8 @@ const STATS = [
     }
 
     .about-stats__value {
-      font-size: calc(60 * var(--px));
-      line-height: calc(48 * var(--px));
+      font-size: calc(56.2 * var(--px)); /* (live) */
+      line-height: calc(73 * var(--px));
       text-align: right;
     }
 

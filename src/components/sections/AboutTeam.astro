@@ -62,7 +62,7 @@ const { id = 'team' } = Astro.props;
   .team {
     position: relative;
     overflow-x: clip; /* the glow bleeds past the viewport */
-    padding: 56px 0 66px;
+    padding: 38px 0 66px; /* (live) */
   }
 
   .team__glow {
@@ -77,9 +77,9 @@ const { id = 'team' } = Astro.props;
   .team__title {
     margin: 0;
     font-family: var(--font-display);
-    font-weight: var(--fw-black);
+    font-weight: var(--fw-extrabold); /* live ExtraBold */
     font-size: var(--text-display-s);
-    line-height: normal; /* Figma */
+    line-height: var(--lh-display); /* live 31 / 60 */
     text-transform: uppercase;
   }
 
@@ -88,7 +88,7 @@ const { id = 'team' } = Astro.props;
     font-weight: var(--fw-light);
     font-size: var(--text-body-m);
     line-height: var(--lh-body-m);
-    color: var(--color-white-80);
+    color: var(--color-white); /* (live) */
   }
 
   .team__list {
@@ -129,7 +129,7 @@ const { id = 'team' } = Astro.props;
 
     .team__title {
       font-size: var(--text-display-m);
-      line-height: calc(50 * var(--px)); /* Figma box */
+      line-height: var(--lh-display-m); /* live 40 / 40 */
     }
 
     .team__lead {

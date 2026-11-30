@@ -138,9 +138,9 @@ const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
   .service-hero__title {
     margin: 0;
     font-family: var(--font-display);
-    font-weight: var(--fw-black); /* Figma mobile Black */
+    font-weight: var(--fw-extrabold); /* live ExtraBold */
     font-size: var(--text-display-s);
-    line-height: normal; /* Figma (2 lines = 66) */
+    line-height: var(--lh-display); /* live 31 / 60 */
     text-transform: uppercase;
   }
 
@@ -178,7 +178,7 @@ const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
      ====================================================================== */
   @media (min-width: 661px) {
     .service-hero {
-      min-height: calc(696 * var(--px)); /* illustration bottom (96 + 600) */
+      min-height: calc(771 * var(--px)); /* (live) */
     }
 
     .service-hero__glow--mobile {
@@ -220,11 +220,11 @@ const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
       container-type: inline-size;
     }
 
-    /* 65 / 80 (Figma); `11.5cqi` keeps the longest word (ILLUSTRATION, ~8.5em) inside the
+    /* 50 / 60 (live); `11.5cqi` keeps the longest word (ILLUSTRATION, ~8.5em) inside the
        column on narrow tablets (our decision). */
     .service-hero__title {
-      font-size: min(calc(65 * var(--px)), 11.5cqi);
-      line-height: 1.230769; /* 80 / 65 */
+      font-size: min(var(--text-display-l), 11.5cqi);
+      line-height: 1.2;
     }
 
     .service-hero__lead {

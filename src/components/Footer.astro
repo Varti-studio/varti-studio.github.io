@@ -296,9 +296,9 @@ const vaWidths = [82, 125, 164, 250, 376, 501].filter((w) => w <= vaLogo.width);
   .site-footer__title {
     margin: 0;
     font-family: var(--font-display);
-    font-weight: var(--fw-black);
+    font-weight: var(--fw-extrabold); /* live ExtraBold */
     font-size: var(--text-display-s);
-    line-height: normal; /* Figma */
+    line-height: var(--lh-display); /* live 31 / 60 */
     text-transform: uppercase;
     color: var(--color-white);
   }
@@ -447,6 +447,7 @@ const vaWidths = [82, 125, 164, 250, 376, 501].filter((w) => w <= vaLogo.width);
   .site-footer__legal-link {
     display: block;
     padding: 6px 4px;
+    font-weight: var(--fw-light); /* (live) */
     font-size: var(--text-body-s);
     line-height: normal;
   }
@@ -484,6 +485,7 @@ const vaWidths = [82, 125, 164, 250, 376, 501].filter((w) => w <= vaLogo.width);
 
     .site-footer__title {
       font-size: var(--text-display-m);
+      line-height: var(--lh-display-m); /* live 40 / 40 */
     }
 
     .site-footer__main {

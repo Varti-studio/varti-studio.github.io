@@ -160,7 +160,7 @@ const dots = Math.min(count, 5);
   .reviews {
     position: relative;
     overflow-x: clip; /* the glows bleed past the viewport */
-    padding-block: 56px;
+    padding-block: 59px 43px; /* (live) */
   }
 
   .reviews__fire {
@@ -192,19 +192,19 @@ const dots = Math.min(count, 5);
   .reviews__title {
     margin: 0;
     font-family: var(--font-display);
-    font-weight: var(--fw-black);
+    font-weight: var(--fw-extrabold); /* live ExtraBold */
     font-size: var(--text-display-s);
-    line-height: normal; /* Figma */
+    line-height: var(--lh-display); /* live 31 / 60 */
     text-transform: uppercase;
     color: var(--color-white);
   }
 
   .reviews__lead {
-    margin: 16px 0 0;
+    margin: 24px 0 0; /* (live) */
     font-weight: var(--fw-light);
     font-size: var(--text-body-m);
     line-height: var(--lh-body-m);
-    color: var(--color-white-80);
+    color: var(--color-white); /* (live) */
   }
 
   .reviews__badge {
@@ -297,7 +297,7 @@ const dots = Math.min(count, 5);
      ====================================================================== */
   @media (min-width: 661px) {
     .reviews {
-      padding-block: calc(140 * var(--px)) calc(100 * var(--px));
+      padding-block: calc(197 * var(--px)) calc(47 * var(--px)); /* (live) */
     }
 
     .reviews__fire--mobile {
@@ -324,11 +324,12 @@ const dots = Math.min(count, 5);
 
     .reviews__title {
       font-size: var(--text-display-m);
+      line-height: var(--lh-display-m); /* live 40 / 40 */
     }
 
     .reviews__lead {
       max-width: calc(457 * var(--px));
-      margin-top: var(--space-24);
+      margin-top: var(--space-48); /* (live) */
       font-size: var(--text-body-l);
       line-height: var(--lh-body-l);
       color: var(--color-white);
@@ -359,12 +360,11 @@ const dots = Math.min(count, 5);
     /* ---------- About (Figma 372:1844) ---------- */
     .reviews--about {
       /* the gallery ends with 140; frame bottom 4748 → footer 4858 */
-      padding-block: 0 calc(110 * var(--px));
+      padding-block: calc(197 * var(--px)) calc(47 * var(--px)); /* (live) */
     }
 
     .reviews--about .reviews__lead {
       max-width: calc(494 * var(--px));
-      margin-top: calc(32 * var(--px));
     }
 
     .reviews--about .reviews__badge {
@@ -373,12 +373,11 @@ const dots = Math.min(count, 5);
 
     /* ---------- Service pages (Figma 407:1601, block S4) ---------- */
     .reviews--service {
-      padding-block: calc(180 * var(--px)) 0; /* tech stack end → title 180; progress → next block 180 */
+      padding-block: calc(197 * var(--px)) calc(47 * var(--px)); /* (live) */
     }
 
     .reviews--service .reviews__lead {
       max-width: calc(458 * var(--px));
-      margin-top: calc(32 * var(--px));
     }
 
     /* Figma fire 372:1843: 535.63×290.69 ellipse at (-250, 4239) of the page, the section starts

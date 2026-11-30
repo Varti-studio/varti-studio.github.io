@@ -50,8 +50,8 @@ const lines = title.split('\n');
     margin: 0;
     font-family: var(--font-body);
     font-weight: var(--fw-semibold);
-    font-size: 22px;
-    line-height: normal;
+    font-size: var(--text-display-s); /* (live) 26 / 31 */
+    line-height: var(--lh-display);
     text-align: center;
   }
 
@@ -71,14 +71,14 @@ const lines = title.split('\n');
     }
 
     .tools {
-      padding-block: calc(180 * var(--px)) 0;
+      padding-block: calc(90 * var(--px)) 0; /* (live) */
     }
 
     .tools__title {
       max-width: calc(750 * var(--px));
       margin-inline: auto;
       font-size: var(--text-display-m);
-      line-height: var(--lh-phrase);
+      line-height: var(--lh-display-m); /* (live) 40 / 40 */
     }
 
     .tools__list {

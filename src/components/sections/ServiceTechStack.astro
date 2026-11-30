@@ -65,9 +65,9 @@ for (let i = 0; i < items.length; i += ROW) rows.push(items.slice(i, i + ROW));
   .stack__title {
     margin: 0;
     font-family: var(--font-display);
-    font-weight: var(--fw-black);
+    font-weight: var(--fw-extrabold); /* live ExtraBold */
     font-size: var(--text-display-s);
-    line-height: normal;
+    line-height: var(--lh-display); /* live 31 / 60 */
     text-transform: uppercase;
   }
 
@@ -156,12 +156,13 @@ for (let i = 0; i < items.length; i += ROW) rows.push(items.slice(i, i + ROW));
   @media (min-width: 661px) {
     .stack {
       overflow-x: visible;
-      padding-block: calc(180 * var(--px)) 0;
+      padding-block: calc(80 * var(--px)) 0; /* (live) */
     }
 
     .stack__title {
       font-size: var(--text-display-m);
       text-align: center;
+      line-height: var(--lh-display-m); /* live 40 / 40 */
     }
 
     .stack__rows {

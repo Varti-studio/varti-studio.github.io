@@ -74,15 +74,15 @@ const widths = [...new Set([...wanted.filter((w) => w < photo.width), photo.widt
     margin: 12px 0 0;
     font-weight: var(--fw-semibold);
     font-size: 14px;
-    line-height: 20px;
+    line-height: 1.12; /* (live) */
   }
 
   .team-card__role {
     margin: 4px 0 0;
     font-weight: var(--fw-light);
     font-size: 12px;
-    line-height: 16px;
-    color: var(--color-white-80);
+    line-height: 18px; /* (live) */
+    color: var(--color-white); /* (live) */
   }
 
   /* ======================================================================
@@ -96,7 +96,7 @@ const widths = [...new Set([...wanted.filter((w) => w < photo.width), photo.widt
     .team-card__name {
       margin-top: var(--space-24); /* photo 0–280, name at 304 */
       font-size: var(--text-title-m);
-      line-height: var(--lh-title-m);
+      line-height: 1.12; /* (live) 24 / 26.8 */
     }
 
     .team-card__role {

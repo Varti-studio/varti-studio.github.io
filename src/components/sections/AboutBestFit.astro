@@ -5,7 +5,7 @@
  * `FeatureColumns.astro` (`variant="about"`; layout notes there) + this block's copy and glow.
  *
  * - Copy = Figma desktop (= live); the mobile frame's 3rd text ("…your product.") is not used
- *   (owner); apostrophes curly. H3 line breaks as Figma, the same in both frames (`breaks="all"`).
+ *   (owner); apostrophes curly. H3 line breaks as Figma, the same in both frames (live: from 661px only, `breaks="desktop"`).
  * - No hover (owner): the Figma `service_hover` layers are plain frames without a hover variant,
  *   the live site has none, the columns are not links.
  * - Mobile glow `fire` 372:3322 (< 661, decorative) = the Home reviews mobile asset (identical
@@ -38,7 +38,7 @@ const ITEMS = [
 ];
 ---
 
-<FeatureColumns id={id} variant="about" title="When Varti Studio is the best fit" items={ITEMS}>
+<FeatureColumns id={id} variant="about" breaks="desktop" title="When Varti Studio is the best fit" items={ITEMS}>
   <img
     slot="fx"
     class="best-fit__glow"

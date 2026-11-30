@@ -58,7 +58,7 @@ const { id = 'services' } = Astro.props;
      ====================================================================== */
   .services {
     position: relative; /* paints above the hero glow that spills into this section */
-    padding-block: 56px;
+    padding-block: 50px 40px; /* (live) */
     text-align: center;
   }
 
@@ -68,7 +68,7 @@ const { id = 'services' } = Astro.props;
     font-weight: var(--fw-light);
     font-size: var(--text-body-m);
     line-height: var(--lh-body-m);
-    color: var(--color-white-80);
+    color: var(--color-white); /* (live) */
   }
 
   .services__list {
@@ -90,9 +90,9 @@ const { id = 'services' } = Astro.props;
   .services__link {
     display: inline-block;
     font-family: var(--font-display);
-    font-weight: var(--fw-black);
+    font-weight: var(--fw-extrabold); /* live ExtraBold */
     font-size: var(--text-display-s);
-    line-height: normal; /* Figma */
+    line-height: var(--lh-display); /* live 31 / 60 */
     text-transform: uppercase;
     white-space: nowrap;
     color: var(--color-white);
@@ -123,13 +123,13 @@ const { id = 'services' } = Astro.props;
      ====================================================================== */
   @media (min-width: 661px) {
     .services {
-      padding-top: calc(80 * var(--px));
-      padding-bottom: calc(40 * var(--px));
+      padding-top: calc(126 * var(--px)); /* (live) */
+      padding-bottom: calc(170 * var(--px)); /* (live) */
     }
 
     .services__title {
       font-size: var(--text-body-l);
-      line-height: calc(20 * var(--px));
+      line-height: var(--lh-body-l); /* (live) */
       color: var(--color-white);
     }
 
@@ -152,7 +152,7 @@ const { id = 'services' } = Astro.props;
 
     .services__link {
       font-size: calc(36 * var(--vw-px));
-      line-height: calc(40 * var(--vw-px));
+      line-height: calc(36 * var(--vw-px)); /* (live) */
     }
 
     .services__break {

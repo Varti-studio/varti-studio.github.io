@@ -318,12 +318,7 @@ const servicesCurrent = services.some((s) => s.hasPage && isCurrentPath(path, s.
     font-weight: var(--fw-regular);
     font-size: var(--text-nav-sub);
     line-height: var(--lh-nav-sub);
-    color: var(--color-white-60);
-    transition: color var(--duration);
-  }
-
-  .site-nav__link:hover .site-nav__sub {
-    color: var(--color-white);
+    color: var(--color-white); /* (live) */
   }
 
   /* Current page / section: sub-label replaced by an orange glowing bar 2px under the label,
@@ -503,7 +498,7 @@ const servicesCurrent = services.some((s) => s.hasPage && isCurrentPath(path, s.
 
     .site-nav__list {
       display: flex;
-      gap: calc(104 * var(--px)); /* tab pitch 172 - tab width 68 */
+      gap: calc(104 * var(--px)); /* (live) between items of their own width */
     }
 
     .site-nav__item {
@@ -511,7 +506,6 @@ const servicesCurrent = services.some((s) => s.hasPage && isCurrentPath(path, s.
     }
 
     .site-nav__link {
-      width: calc(68 * var(--px));
       align-items: flex-end;
       text-align: right;
     }

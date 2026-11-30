@@ -147,7 +147,7 @@ const initial = count + Math.min(Math.max(initialProp, 0), count - 1);
   .projects {
     position: relative;
     overflow-x: clip; /* the track and the glow bleed past the viewport */
-    padding-block: 56px;
+    padding-block: 40px 56px; /* (live) */
   }
 
   /* Figma: 223×121 ellipse at (-146, 2); blur bleed → 336.418×234.418 SVG at (-202.709, -54.709). */
@@ -174,9 +174,9 @@ const initial = count + Math.min(Math.max(initialProp, 0), count - 1);
   .projects__title {
     margin: 0;
     font-family: var(--font-display);
-    font-weight: var(--fw-black);
+    font-weight: var(--fw-extrabold); /* live ExtraBold */
     font-size: var(--text-display-s);
-    line-height: normal; /* Figma */
+    line-height: var(--lh-display); /* live 31 / 60 */
     text-transform: uppercase;
     color: var(--color-white);
   }
@@ -237,7 +237,7 @@ const initial = count + Math.min(Math.max(initialProp, 0), count - 1);
      ====================================================================== */
   @media (min-width: 661px) {
     .projects {
-      padding-block: calc(100 * var(--px));
+      padding-block: calc(170 * var(--px)) calc(100 * var(--px)); /* (live) */
     }
 
     .projects__fire {
@@ -265,6 +265,7 @@ const initial = count + Math.min(Math.max(initialProp, 0), count - 1);
       grid-area: 1 / 1;
       max-width: calc(660 * var(--px)); /* container − selected cover (Figma service title box) */
       font-size: var(--text-display-m);
+      line-height: var(--lh-display-m); /* live 40 / 40 */
     }
 
     .projects__nav {
@@ -300,7 +301,7 @@ const initial = count + Math.min(Math.max(initialProp, 0), count - 1);
 
     /* ---------- Service pages (Figma 407:1370, block S4) ---------- */
     .projects--service {
-      padding-block: calc(180 * var(--px)) 0; /* tools / work process end → title 180 */
+      padding-block: calc(170 * var(--px)) calc(100 * var(--px)); /* (live) */
     }
 
     /* Figma 407:1562: the Home ellipse 53 above the title (section top = title − 180);
@@ -335,6 +336,12 @@ const initial = count + Math.min(Math.max(initialProp, 0), count - 1);
   }
 
   @media (min-width: 661px) {
+    /* (live) the Home title is the larger one: 50 / 60 */
+    .projects--home .projects__title {
+      font-size: var(--text-display-l);
+      line-height: 1.2;
+    }
+
     .projects--case.projects--service {
       padding-block: calc(180 * var(--px)) calc(120 * var(--px)); /* CTA → title, button → footer */
     }

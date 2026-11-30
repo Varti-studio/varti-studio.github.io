@@ -3,7 +3,6 @@
  * /blog — page 1 of the article list (block B1): the latest article (large card), "Top articles",
  * then the grid. Pages >= 2 live in `blog/page/[page].astro` (grid only). Meta + JSON-LD from B0.
  */
-import extraBoldWoff2 from '../assets/fonts/encode-sans-expanded-latin-800-normal.woff2?url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BlogSchema from '../components/seo/BlogSchema.astro';
 import BlogList from '../components/sections/BlogList.astro';
@@ -32,7 +31,6 @@ const title = `${BLOG_TITLE} | Varti Studio`;
   description={BLOG_DESCRIPTION}
   nextPath={totalPages > 1 ? blogPagePath(2) : undefined}
 >
-  <link slot="head" rel="preload" href={extraBoldWoff2} as="font" type="font/woff2" crossorigin />
   <BlogSchema
     slot="head"
     path="/blog"

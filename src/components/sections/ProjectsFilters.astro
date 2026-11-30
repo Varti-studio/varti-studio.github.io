@@ -245,7 +245,7 @@ const GROUPS = [
   .projects-head {
     position: relative;
     overflow-x: clip; /* the glow runs past the right edge */
-    padding-top: 112px;
+    padding-top: 136px; /* (live) */
     padding-bottom: 40px;
   }
 
@@ -264,9 +264,9 @@ const GROUPS = [
 
   .projects-head__title {
     font-family: var(--font-display);
-    font-weight: var(--fw-black);
+    font-weight: var(--fw-extrabold); /* live ExtraBold */
     font-size: var(--text-display-s);
-    line-height: normal; /* Figma box 33 / 63 */
+    line-height: var(--lh-display); /* live 31 / 60 */
     text-align: center;
     text-transform: uppercase;
   }

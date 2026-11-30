@@ -102,9 +102,9 @@ const { id = 'advantages' } = Astro.props;
   .advantages__title {
     margin: 0;
     font-family: var(--font-display);
-    font-weight: var(--fw-black);
+    font-weight: var(--fw-extrabold); /* live ExtraBold */
     font-size: var(--text-display-s);
-    line-height: normal; /* Figma */
+    line-height: var(--lh-display); /* live 31 / 60 */
     text-transform: uppercase;
     color: var(--color-white);
   }
@@ -135,13 +135,14 @@ const { id = 'advantages' } = Astro.props;
 
   .advantages__value {
     font-size: 40px;
-    line-height: normal;
+    line-height: 1; /* (live) */
   }
 
   .advantages__label {
     margin-top: 8px;
+    font-weight: var(--fw-semibold); /* (live) */
     font-size: var(--text-body-l);
-    line-height: 22px;
+    line-height: 1;
   }
 
   .advantages__text {
@@ -195,7 +196,7 @@ const { id = 'advantages' } = Astro.props;
 
     .advantages__title {
       font-size: var(--text-display-m);
-      line-height: calc(55 * var(--px));
+      line-height: var(--lh-display-m); /* live 40 / 40 */
     }
 
     .advantages__list {
@@ -219,7 +220,7 @@ const { id = 'advantages' } = Astro.props;
 
     .advantages__label {
       font-weight: var(--fw-medium);
-      line-height: calc(20 * var(--px));
+      line-height: 1; /* (live) */
     }
 
     .advantages__text {

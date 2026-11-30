@@ -76,7 +76,7 @@ const { nextId = 'next' } = Astro.props;
      ====================================================================== */
   .hero {
     position: relative;
-    height: 661px;
+    height: 637px; /* (live) */
     /* Horizontal clip only: the `fire-left` glow may run on below the hero (owner). */
     overflow-x: clip;
     background-color: var(--color-black);
@@ -123,7 +123,7 @@ const { nextId = 'next' } = Astro.props;
   /* ---------- Content ---------- */
   .hero__content {
     position: relative;
-    padding-top: 112px;
+    padding-top: 88px; /* (live) */
   }
 
   .hero__title {
@@ -138,7 +138,7 @@ const { nextId = 'next' } = Astro.props;
   .hero__eyebrow {
     display: block;
     font-family: var(--font-body);
-    font-weight: var(--fw-regular); /* Figma */
+    font-weight: var(--fw-medium); /* (live) */
     font-size: var(--text-eyebrow);
     line-height: var(--lh-eyebrow);
     letter-spacing: var(--ls-eyebrow);
@@ -148,9 +148,9 @@ const { nextId = 'next' } = Astro.props;
 
   .hero__heading {
     display: block;
-    margin-top: 16px;
+    margin-top: 8px; /* (live) */
     font-family: var(--font-display);
-    font-weight: var(--fw-black);
+    font-weight: var(--fw-extrabold); /* live ExtraBold */
     font-size: var(--text-display-s);
     line-height: var(--lh-display);
     text-transform: uppercase;
@@ -183,7 +183,7 @@ const { nextId = 'next' } = Astro.props;
   .hero__scroll {
     position: absolute;
     left: 50%;
-    top: 517px;
+    top: 493px;
     width: calc(75 * var(--px));
     height: calc(88 * var(--px));
     translate: -50% 0;
@@ -270,7 +270,7 @@ const { nextId = 'next' } = Astro.props;
      ====================================================================== */
   @media (min-width: 661px) {
     .hero {
-      height: calc(800 * var(--px));
+      height: calc(902 * var(--px)); /* (live) */
     }
 
     .hero__content {
@@ -282,7 +282,7 @@ const { nextId = 'next' } = Astro.props;
     }
 
     .hero__heading {
-      margin-top: calc(16 * var(--px)); /* Figma: 188 → 204 */
+      margin-top: calc(28 * var(--px)); /* (live) */
       max-width: calc(750 * var(--px));
       font-size: var(--text-display-l);
     }
@@ -302,7 +302,7 @@ const { nextId = 'next' } = Astro.props;
     }
 
     .hero__scroll {
-      top: calc(583 * var(--px));
+      top: calc(699 * var(--px)); /* (live) */
     }
   }
 

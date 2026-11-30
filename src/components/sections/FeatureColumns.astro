@@ -99,7 +99,7 @@ const titleId = `${id}-title`;
   .features {
     position: relative;
     overflow-x: clip; /* the glows bleed past the viewport */
-    padding-block: 56px;
+    padding-block: 48px 74px; /* (live) */
   }
 
   .features__inner {
@@ -110,9 +110,9 @@ const titleId = `${id}-title`;
   .features__title {
     margin: 0;
     font-family: var(--font-display);
-    font-weight: var(--fw-black);
+    font-weight: var(--fw-extrabold); /* live ExtraBold */
     font-size: var(--text-display-s);
-    line-height: normal; /* Figma */
+    line-height: var(--lh-display); /* live 31 / 60 */
     text-transform: uppercase;
   }
 
@@ -121,7 +121,7 @@ const titleId = `${id}-title`;
     font-weight: var(--fw-light);
     font-size: var(--text-body-m);
     line-height: var(--lh-body-m);
-    color: var(--color-white-80);
+    color: var(--color-white); /* (live) */
   }
 
   .features__list {
@@ -142,13 +142,13 @@ const titleId = `${id}-title`;
 
   .features__name {
     margin: 8px 0 0;
-    font-weight: var(--fw-semibold);
+    font-weight: var(--fw-bold); /* (live) */
     font-size: var(--text-title-s); /* 20 / 24 */
-    line-height: var(--lh-title-s);
+    line-height: 1.17; /* (live) 20 / 23.4 */
   }
 
   .features--service .features__name {
-    line-height: 22px; /* Figma mobile */
+    line-height: 1.17; /* (live) */
   }
 
   .features--breaks-desktop .features__br {
@@ -160,7 +160,7 @@ const titleId = `${id}-title`;
     font-weight: var(--fw-light);
     font-size: var(--text-body-m);
     line-height: var(--lh-body-m);
-    color: var(--color-white-80);
+    color: var(--color-white); /* (live) */
   }
 
   /* <= 359: smaller H2, as every section title (live `.title-3`). */
@@ -187,16 +187,16 @@ const titleId = `${id}-title`;
     }
 
     .features--service {
-      padding-block: calc(180 * var(--px)) 0;
+      padding-block: calc(100 * var(--px)); /* (live) */
     }
 
     .features__title {
       font-size: var(--text-display-m);
-      line-height: calc(50 * var(--px)); /* About: Figma box */
+      line-height: var(--lh-display-m); /* live 40 / 40 */
     }
 
     .features--service .features__title {
-      line-height: calc(44 * var(--px));
+      line-height: var(--lh-display-m); /* (live) */
     }
 
     .features__lead {
@@ -235,12 +235,13 @@ const titleId = `${id}-title`;
     .features__name {
       margin-top: calc(16 * var(--px)); /* arrow 0–40, title at 56 */
       font-size: var(--text-title-m);
+      font-weight: var(--fw-semibold);
       line-height: var(--lh-title-m);
     }
 
     .features--service .features__name {
       max-width: calc(223 * var(--px));
-      line-height: normal; /* Figma */
+      line-height: 1.17; /* (live) 24 / 28 */
     }
 
     .features--breaks-desktop .features__br {

@@ -71,7 +71,7 @@ const { id = 'industries' } = Astro.props;
   .industries {
     position: relative;
     overflow-x: clip; /* the track and the glow bleed past the right edge */
-    padding-block: 56px;
+    padding-block: 48px 56px; /* (live) */
   }
 
   .industries__inner {
@@ -81,9 +81,9 @@ const { id = 'industries' } = Astro.props;
   .industries__title {
     margin: 0;
     font-family: var(--font-display);
-    font-weight: var(--fw-black);
+    font-weight: var(--fw-extrabold); /* live ExtraBold */
     font-size: var(--text-display-s);
-    line-height: normal; /* Figma */
+    line-height: var(--lh-display); /* live 31 / 60 */
     text-transform: uppercase;
     color: var(--color-white);
   }
@@ -94,7 +94,6 @@ const { id = 'industries' } = Astro.props;
     font-weight: var(--fw-light);
     font-size: var(--text-body-m);
     line-height: var(--lh-body-m);
-    color: var(--color-white-80);
   }
 
   .industries__nav,
@@ -136,14 +135,21 @@ const { id = 'industries' } = Astro.props;
       padding-block: calc(100 * var(--px));
     }
 
+    /* (live) full-width block with 6.56vw side padding instead of the container */
+    .industries__inner {
+      width: 100%;
+      max-width: none;
+      padding-inline: 6.56vw;
+    }
+
     .industries__title {
-      max-width: calc(815 * var(--px));
+      max-width: calc(700 * var(--px));
       font-size: var(--text-display-m);
-      line-height: var(--lh-display-m);
+      line-height: var(--lh-display-m); /* live 40 / 40 */
     }
 
     .industries__lead {
-      max-width: calc(888 * var(--px));
+      max-width: calc(942 * var(--px));
       margin-top: var(--space-40);
       font-size: var(--text-body-l);
       line-height: var(--lh-body-l);
@@ -162,7 +168,7 @@ const { id = 'industries' } = Astro.props;
     }
 
     .industries__list {
-      gap: var(--space-40);
+      gap: var(--space-32); /* (live) */
       align-items: flex-start;
     }
 

@@ -4,7 +4,6 @@
  * only (no large card / Top articles). Self-referencing canonical (SEO.astro derives it from the
  * path), prev / next from the page numbers.
  */
-import extraBoldWoff2 from '../../../assets/fonts/encode-sans-expanded-latin-800-normal.woff2?url';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import BlogSchema from '../../../components/seo/BlogSchema.astro';
 import BlogList from '../../../components/sections/BlogList.astro';
@@ -38,7 +37,6 @@ const title = `${BLOG_TITLE} — Page ${page} | Varti Studio`;
   prevPath={blogPagePath(page - 1)}
   nextPath={page < total ? blogPagePath(page + 1) : undefined}
 >
-  <link slot="head" rel="preload" href={extraBoldWoff2} as="font" type="font/woff2" crossorigin />
   <BlogSchema
     slot="head"
     path={path}

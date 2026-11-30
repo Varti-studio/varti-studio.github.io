@@ -26,3 +26,7 @@ pnpm-debug.log*
 Thumbs.db
 desktop.ini
 .idea/
+
+# Raw measurements (regenerate with scripts/measure-live.mjs)
+docs/live-reference/data/
+docs/live-reference/ours/

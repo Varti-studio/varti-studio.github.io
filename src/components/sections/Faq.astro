@@ -123,16 +123,16 @@ const minusIcon = icon(minus, 'faq__icon--minus');
      Base = mobile (Figma 407:2187, fixed px)
      ====================================================================== */
   .faq {
-    padding-block: 56px;
+    padding-block: 40px 56px; /* (live) */
     color: var(--color-white);
   }
 
   .faq__title {
     margin: 0;
     font-family: var(--font-display);
-    font-weight: var(--fw-black);
+    font-weight: var(--fw-extrabold); /* live ExtraBold */
     font-size: var(--text-display-s); /* 26 */
-    line-height: normal; /* Figma */
+    line-height: var(--lh-display); /* live 31 / 60 */
     text-align: center;
     text-transform: uppercase;
   }
@@ -178,8 +178,8 @@ const minusIcon = icon(minus, 'faq__icon--minus');
   .faq__question {
     margin: 0;
     font-weight: var(--fw-semibold);
-    font-size: 18px;
-    line-height: 20px;
+    font-size: 20px; /* (live) */
+    line-height: 22px;
   }
 
   .faq__summary :global(.faq__icon) {
@@ -211,8 +211,8 @@ const minusIcon = icon(minus, 'faq__icon--minus');
   .faq__answer {
     margin: -4px 0 0; /* question → answer 20 (summary keeps its 24 bottom padding) */
     font-weight: var(--fw-light);
-    font-size: var(--text-body-m); /* 14 / 18 */
-    line-height: var(--lh-body-m);
+    font-size: 16px; /* (live) 16 / 24 */
+    line-height: 24px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -240,11 +240,12 @@ const minusIcon = icon(minus, 'faq__icon--minus');
      ====================================================================== */
   @media (min-width: 661px) {
     .faq {
-      padding-block: calc(180 * var(--px)) calc(120 * var(--px));
+      padding-block: calc(100 * var(--px)); /* (live) */
     }
 
     .faq__title {
       font-size: var(--text-display-m); /* 40 */
+      line-height: var(--lh-display-m); /* live 40 / 40 */
     }
 
     .faq__list {
@@ -259,7 +260,7 @@ const minusIcon = icon(minus, 'faq__icon--minus');
 
     .faq__question {
       font-size: var(--text-title-m); /* 24 / 32 */
-      line-height: var(--lh-question);
+      line-height: 1.1; /* (live) 24 / 26.4 */
     }
 
     .faq__summary :global(.faq__icon) {
@@ -275,7 +276,7 @@ const minusIcon = icon(minus, 'faq__icon--minus');
       max-width: calc(812 * var(--px));
       margin-top: 0;
       font-size: var(--text-body-lead); /* 18 / 24 */
-      line-height: var(--lh-body-lead);
+      line-height: 1.5; /* (live) 18 / 27 */
     }
   }
 </style>

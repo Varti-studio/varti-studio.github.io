@@ -65,7 +65,7 @@ const { id = 'intro' } = Astro.props;
   .about-intro {
     position: relative;
     overflow-x: clip; /* the glow bleeds past the viewport; vertical spill allowed */
-    padding-top: 32px;
+    padding-block: 32px 40px; /* (live) */
   }
 
   .about-intro__glow {
@@ -106,7 +106,7 @@ const { id = 'intro' } = Astro.props;
      ====================================================================== */
   @media (min-width: 661px) {
     .about-intro {
-      padding-top: calc(80 * var(--px)); /* hero ends 860, text at 940 */
+      padding-block: calc(104 * var(--px)) calc(110 * var(--px)); /* (live) */
     }
 
     /* 372:1861: SVG 1084.42×719.369 (blur bleed) centred on (1377.82, 1278.77) →

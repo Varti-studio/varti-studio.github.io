@@ -57,9 +57,9 @@ const textId = `industry-${id}-text`;
   }
 
   .industry__num {
-    font-weight: var(--fw-semibold);
+    font-weight: var(--fw-regular); /* (live) */
     font-size: var(--text-title-s);
-    line-height: var(--lh-title-s);
+    line-height: 1;
     color: var(--color-orange);
   }
 
@@ -71,7 +71,7 @@ const textId = `industry-${id}-text`;
     margin: 0;
     font-weight: var(--fw-semibold);
     font-size: 18px;
-    line-height: 20px;
+    line-height: 1; /* (live) */
   }
 
   .industry__text {
@@ -113,7 +113,7 @@ const textId = `industry-${id}-text`;
 
     .industry__name {
       font-size: var(--text-title-s);
-      line-height: var(--lh-title-s);
+      line-height: 1; /* (live) */
     }
 
     .industry__text {
@@ -148,7 +148,7 @@ const textId = `industry-${id}-text`;
     /* ---------- Open ---------- */
     .industry[data-open] {
       width: calc(392 * var(--px));
-      height: calc(380 * var(--px));
+      height: calc(352 * var(--px)); /* (live) */
       cursor: default;
     }
 
@@ -157,12 +157,12 @@ const textId = `industry-${id}-text`;
     }
 
     .industry[data-open] .industry__body {
-      margin-top: calc(56 * var(--px));
+      margin-top: var(--space-32); /* (live) */
     }
 
     .industry[data-open] .industry__text {
       height: auto;
-      margin-top: calc(20 * var(--px));
+      margin-top: calc(18 * var(--px)); /* (live) */
       opacity: 1;
       visibility: visible;
       transition:
@@ -179,7 +179,7 @@ const textId = `industry-${id}-text`;
   @media (min-width: 661px) and (max-width: 1023.98px) {
     .industry[data-open] {
       height: auto;
-      min-height: calc(380 * var(--px));
+      min-height: calc(352 * var(--px));
     }
   }
 
