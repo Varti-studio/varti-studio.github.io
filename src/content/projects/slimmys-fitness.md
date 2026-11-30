@@ -4,7 +4,7 @@ slug: "slimmys-fitness"
 order: 11
 cover: ../../assets/images/projects/list/slimmys-fitness.jpg
 coverAlt: "Slimmy’s fitness — mobile app and product design"
-services: ["Mobile App", "Product Design"]
+services: ["Mobile App Design"]
 industries: ["Healthcare"]
 hasCaseStudy: false
 behanceUrl: "https://www.behance.net/gallery/127804787/Slimmys-fitness-app"

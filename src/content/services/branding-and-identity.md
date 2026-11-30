@@ -25,7 +25,7 @@ workProcess:
       title: "Client’s\nsupport"
       description: "We continue to cooperate with the client after the transfer of the source files. Our team also provides support if new elements need to be added."
 projectsTitle: "Our latest projects"
-projectsService: "Branding & Identity"
+projectsService: "Branding and Identity"
 techStack:
   - "Figma"
   - "Photoshop"

@@ -4,7 +4,7 @@ slug: "gallery-of-art"
 order: 12
 cover: ../../assets/images/projects/list/gallery-of-art.jpg
 coverAlt: "Gallery of art — website & landings and Webflow"
-services: ["Website & Landings", "Webflow"]
+services: ["Website Design", "Webflow"]
 industries: ["Entertainment"]
 hasCaseStudy: false
 behanceUrl: "https://www.behance.net/gallery/130896977/Museum-Gallery-of-Art"

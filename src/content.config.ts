@@ -80,7 +80,7 @@ const projects = defineCollection({
         /** Position in the /projects list (ascending, unique — checked in `getProjects`). */
         order: z.number().int().positive(),
         cover: image(),
-        /** Optional higher-quality cover for the service page carousels (S4); defaults to `cover`. */
+        /** Optional higher-resolution cover (/projects grid + carousels); defaults to `cover`. */
         carouselCover: image().optional(),
         coverAlt: z.string().min(1),
         services: z.array(z.enum(SERVICES)).min(1),

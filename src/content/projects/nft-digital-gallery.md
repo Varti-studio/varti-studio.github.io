@@ -4,7 +4,7 @@ slug: "nft-digital-gallery"
 order: 16
 cover: ../../assets/images/projects/list/nft-digital-gallery.jpg
 coverAlt: "NFT digital gallery — website & landings and Webflow"
-services: ["Website & Landings", "Webflow"]
+services: ["Website Design", "Webflow"]
 industries: ["Crypto"]
 hasCaseStudy: false
 behanceUrl: "https://www.behance.net/gallery/144007445/NFT-Digital-Gallery"

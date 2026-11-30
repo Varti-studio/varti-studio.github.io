@@ -4,7 +4,7 @@ slug: "easy-way"
 order: 14
 cover: ../../assets/images/projects/list/easy-way.png
 coverAlt: "Easy Way — mobile app and product design"
-services: ["Mobile App", "Product Design"]
+services: ["Mobile App Design"]
 industries: ["Travel"]
 hasCaseStudy: false
 behanceUrl: "https://www.behance.net/gallery/145566321/Easy-Way-App"

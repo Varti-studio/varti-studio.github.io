@@ -4,6 +4,8 @@
  * collection schema turns them into enums, so a typo fails the build.
  * Order = filter dropdown order.
  */
+import { NAV_SERVICES } from './navigation';
+
 export const INDUSTRIES = [
   'E-commerce',
   'Crypto',
@@ -18,21 +20,23 @@ export const INDUSTRIES = [
   'Education',
 ] as const;
 
+/** = the header "Services" menu (`NAV_SERVICES`), same labels and order (owner); checked below. */
 export const SERVICES = [
-  'Website & Landings',
-  'Mobile App',
-  'Web App',
-  'Pitch Deck',
-  'UX Expertise',
-  'Graphics & Illustration',
-  '2D & 3D Motion',
-  'Design System',
-  'Branding & Identity',
+  'Website Design',
+  'Mobile App Design',
+  'Web App Design',
+  'Graphics & Motion',
+  'White Label',
+  'AI Design',
+  'Branding and Identity',
   'Webflow',
-  'Product Design',
-  'Social Media',
-  'AI Visual Content',
+  'UX Expertise',
 ] as const;
+
+// Build check: the filter list and the navigation menu never drift apart.
+if (SERVICES.join('|') !== NAV_SERVICES.map((s) => s.label).join('|')) {
+  throw new Error('taxonomy: SERVICES must match NAV_SERVICES (data/navigation.ts)');
+}
 
 export type Industry = (typeof INDUSTRIES)[number];
 export type Service = (typeof SERVICES)[number];

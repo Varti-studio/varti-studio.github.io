@@ -25,7 +25,7 @@ workProcess:
       title: "Assets.\nSupport"
       description: "At the final stage, our team prepares and transfers the source files. We continue to cooperate with the client to provide support if new elements need to be added."
 projectsTitle: "Our latest 2D & 3D animation projects"
-projectsService: "2D & 3D Motion"
+projectsService: "Graphics & Motion"
 techStack:
   - "Figma"
   - "After Effects"

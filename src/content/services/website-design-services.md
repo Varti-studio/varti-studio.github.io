@@ -34,7 +34,7 @@ tools:
     - "Squarespace"
     - "Google sites"
 projectsTitle: "Our latest website design projects"
-projectsService: "Website & Landings"
+projectsService: "Website Design"
 techStack:
   - "Figma"
   - "Photoshop"

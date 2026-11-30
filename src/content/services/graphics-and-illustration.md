@@ -25,7 +25,7 @@ workProcess:
       title: "Design review.\nSupport"
       description: "We continue to cooperate with the client after the transfer of the source files. Our team also provides support if new elements need to be added."
 projectsTitle: "Our latest graphics & illustrations projects"
-projectsService: "Graphics & Illustration"
+projectsService: "Graphics & Motion"
 techStack:
   - "Figma"
   - "Photoshop"

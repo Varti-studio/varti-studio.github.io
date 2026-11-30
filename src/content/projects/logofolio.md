@@ -4,7 +4,7 @@ slug: "logofolio"
 order: 15
 cover: ../../assets/images/projects/list/logofolio.png
 coverAlt: "Logofolio — branding & identity and 2D & 3D motion"
-services: ["Branding & Identity", "2D & 3D Motion"]
+services: ["Branding and Identity", "Graphics & Motion"]
 industries: []
 hasCaseStudy: false
 behanceUrl: "https://www.behance.net/gallery/143340157/LOGOFOLIO-ANIMATION-SET"

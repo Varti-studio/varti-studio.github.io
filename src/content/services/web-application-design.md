@@ -25,7 +25,7 @@ workProcess:
       title: "Design review.\nSupport"
       description: "Our team evaluates the results after implementation. We also continue cooperating with you after the web app launch and offer support if you want to add new features."
 projectsTitle: "Our latest web app design projects"
-projectsService: "Web App"
+projectsService: "Web App Design"
 techStack:
   - "Figma"
   - "Photoshop"

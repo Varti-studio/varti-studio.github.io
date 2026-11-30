@@ -4,7 +4,7 @@ slug: "10-food-app"
 order: 13
 cover: ../../assets/images/projects/list/10-food-app.png
 coverAlt: "10 Food App — mobile app and product design"
-services: ["Mobile App", "Product Design"]
+services: ["Mobile App Design"]
 industries: ["Delivery"]
 hasCaseStudy: false
 behanceUrl: "https://www.behance.net/gallery/152564443/Food-Order-App"
