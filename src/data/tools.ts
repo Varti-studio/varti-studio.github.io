@@ -28,6 +28,9 @@ import handSketching from '../assets/images/tools/hand-sketching.svg?raw';
 import keynote from '../assets/images/tools/keynote.svg?raw';
 import googleSlides from '../assets/images/tools/google-slides.svg?raw';
 import powerpoint from '../assets/images/tools/powerpoint.svg?raw';
+import notion from '../assets/images/tools/notion.svg?raw';
+import dropboxPaper from '../assets/images/tools/dropbox-paper.svg?raw';
+import creativeCloud from '../assets/images/tools/creative-cloud.svg?raw';
 
 export type ToolIcon =
   /** Inline SVG markup (ids prefixed, decorative attributes added). */
@@ -68,6 +71,9 @@ const ICONS: Record<string, ToolIcon> = {
   Keynote: inline(keynote, 'keynote'),
   'Google Slides': inline(googleSlides, 'google-slides'),
   PowerPoint: inline(powerpoint, 'powerpoint'),
+  Notion: inline(notion, 'notion'),
+  'Dropbox Paper': inline(dropboxPaper, 'dropbox-paper'),
+  'Creative Cloud': inline(creativeCloud, 'creative-cloud'),
 };
 
 const warned = new Set<string>();
