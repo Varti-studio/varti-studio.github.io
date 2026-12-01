@@ -23,6 +23,11 @@ import miro from '../assets/images/tools/miro.svg?raw';
 import invision from '../assets/images/tools/invision.svg?raw';
 import afterEffects from '../assets/images/tools/after-effects.svg?raw';
 import accessibility from '../assets/images/tools/accessibility.svg?raw';
+import illustrator from '../assets/images/tools/illustrator.svg?raw';
+import handSketching from '../assets/images/tools/hand-sketching.svg?raw';
+import keynote from '../assets/images/tools/keynote.svg?raw';
+import googleSlides from '../assets/images/tools/google-slides.svg?raw';
+import powerpoint from '../assets/images/tools/powerpoint.svg?raw';
 
 export type ToolIcon =
   /** Inline SVG markup (ids prefixed, decorative attributes added). */
@@ -57,6 +62,12 @@ const ICONS: Record<string, ToolIcon> = {
   InVision: inline(invision, 'invision'),
   'After Effects': inline(afterEffects, 'after-effects'),
   'Accessibility tools': inline(accessibility, 'accessibility'),
+  // Owner's files (64×64 box, as the live ones)
+  Illustrator: inline(illustrator, 'illustrator'),
+  'Hand sketching': inline(handSketching, 'hand-sketching'),
+  Keynote: inline(keynote, 'keynote'),
+  'Google Slides': inline(googleSlides, 'google-slides'),
+  PowerPoint: inline(powerpoint, 'powerpoint'),
 };
 
 const warned = new Set<string>();
