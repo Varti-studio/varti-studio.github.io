@@ -1,0 +1,521 @@
+---
+/**
+ * Design System case study body, built block by block after the live page
+ * varti-studio.com/projects/design-system (measured at 1440 / 375). Texts verbatim from the import;
+ * images = the live originals, alts as in `scripts/import-cases.alts.json`. Same method as
+ * `CaseNeoBank`: every direct child states its own space above (`--d` desktop design px, `--m`
+ * phones px). `ph` = live phone-only blocks (on desktop that text is inside the artwork).
+ */
+import Button from '../ui/Button.astro';
+import CaseShot from '../ui/CaseShot.astro';
+import thanks from '../../assets/images/cases/design-system/thanks-8.svg';
+import thanksM from '../../assets/images/cases/design-system/thanks-mobile.svg';
+import icon1 from '../../assets/images/cases/design-system/icon1.svg';
+import icon2 from '../../assets/images/cases/design-system/icon2.svg';
+import icon3 from '../../assets/images/cases/design-system/icon3.svg';
+import icon4 from '../../assets/images/cases/design-system/icon4-1.svg';
+import icon5 from '../../assets/images/cases/design-system/icon5.svg';
+import icon6 from '../../assets/images/cases/design-system/icon6-1.svg';
+import process from '../../assets/images/cases/design-system/design_process-1.png';
+import processM from '../../assets/images/cases/design-system/design_process-mobile-1.png';
+import typography from '../../assets/images/cases/design-system/typography-5.png';
+import typographyM from '../../assets/images/cases/design-system/typography-mobile-5.png';
+import colors1 from '../../assets/images/cases/design-system/colors1-1.png';
+import colors1M from '../../assets/images/cases/design-system/colors1-mobile-1.png';
+import colors2 from '../../assets/images/cases/design-system/colors2-1.png';
+import colors2M from '../../assets/images/cases/design-system/colors2-mobile-1.png';
+import colors3 from '../../assets/images/cases/design-system/colors3-mobile-1.png';
+import colors4 from '../../assets/images/cases/design-system/colors4-mobile-1.png';
+import colors5 from '../../assets/images/cases/design-system/colors5-mobile-1.png';
+import grid from '../../assets/images/cases/design-system/grid-2.png';
+import gridM from '../../assets/images/cases/design-system/grid-mobile-2.png';
+import spacing from '../../assets/images/cases/design-system/spacing-1.png';
+import spacingM from '../../assets/images/cases/design-system/spacing-mobile-1.png';
+import iconography from '../../assets/images/cases/design-system/iconography-1.png';
+import iconographyM from '../../assets/images/cases/design-system/iconography-mobile-1.png';
+import buttons from '../../assets/images/cases/design-system/buttons-1.png';
+import buttonsM from '../../assets/images/cases/design-system/buttons-mobile.png';
+import buttons2 from '../../assets/images/cases/design-system/buttons2-mobile-1.png';
+import inputs from '../../assets/images/cases/design-system/inputs-1.png';
+import inputsM from '../../assets/images/cases/design-system/inputs1-mobile-1.png';
+import dropdowns from '../../assets/images/cases/design-system/inputs2-mobile-1.png';
+import molecules from '../../assets/images/cases/design-system/molecules-1.png';
+import moleculesM from '../../assets/images/cases/design-system/molecules-mobile-1-1.png';
+import sidebar from '../../assets/images/cases/design-system/sidebar-1.png';
+import sidebarM from '../../assets/images/cases/design-system/sidebar-mobile-1.png';
+import other from '../../assets/images/cases/design-system/other-1.png';
+import otherM from '../../assets/images/cases/design-system/other-mobile-2-1.png';
+import upload from '../../assets/images/cases/design-system/fileupload-1.png';
+import uploadM from '../../assets/images/cases/design-system/fileupload-mobile-1.png';
+import calendar from '../../assets/images/cases/design-system/calendar-1.png';
+import calendarM from '../../assets/images/cases/design-system/calendar-2-1.png';
+import variability from '../../assets/images/cases/design-system/variability-new-1.png';
+import variabilityM from '../../assets/images/cases/design-system/variability1-mobile-1.png';
+import darkTheme from '../../assets/images/cases/design-system/variability2-mobile-1.png';
+import customTheme from '../../assets/images/cases/design-system/variability3-mobile-1.png';
+import glow1 from '../../assets/images/fire-ds-1.svg';
+import glow2 from '../../assets/images/fire-ds-2.svg';
+import glow3 from '../../assets/images/fire-ds-3.svg';
+import glow4 from '../../assets/images/fire-ds-4.svg';
+import glow5 from '../../assets/images/fire-ds-5.svg';
+import glow6 from '../../assets/images/fire-ds-6.svg';
+import glow7 from '../../assets/images/fire-ds-7.svg';
+import glow8 from '../../assets/images/fire-ds-8.svg';
+import glowM1 from '../../assets/images/fire-ds-m1.svg';
+import glowM2 from '../../assets/images/fire-ds-m2.svg';
+import glowM3 from '../../assets/images/fire-ds-m3.svg';
+import glowM4 from '../../assets/images/fire-ds-m4.svg';
+import glowM5 from '../../assets/images/fire-ds-m5.svg';
+import glowM6 from '../../assets/images/fire-ds-m6.svg';
+import glowM7 from '../../assets/images/fire-ds-m7.svg';
+
+interface Props {
+  /** The project's Behance gallery (frontmatter). */
+  behanceUrl: string;
+}
+
+const { behanceUrl } = Astro.props;
+
+/** Space above: desktop design px, phone px. */
+const gap = (d: number, m: number) => `--d:${d};--m:${m}`;
+
+/* The live page's own glow spots (`.main-wrapper` background layers; the two beside the header are
+   drawn by `CaseLayout`). [file, left, top on the live canvas, width]. */
+const DESKTOP = { width: 1440, origin: 973 }; // live y where this body starts
+const PHONE = { width: 375, origin: 488 };
+const spots = (canvas: typeof DESKTOP, list: [ImageMetadata, number, number, number][]) =>
+  list.map(([src, x, y, w]) => ({
+    src,
+    style: `--y:${(y - canvas.origin).toFixed(2)};left:${((x / canvas.width) * 100).toFixed(2)}%;width:${((w / canvas.width) * 100).toFixed(2)}%`,
+  }));
+
+const desktopGlows = spots(DESKTOP, [
+  [glow1, 1146.11, 1010.44, 751.74],
+  [glow2, -538.59, 3101.8, 1025.74],
+  [glow3, 1125.91, 5428.91, 667.17],
+  [glow4, 1112.06, 13466.06, 627.89],
+  [glow5, -248, 13973, 668],
+  [glow6, -675.74, 8655.26, 1171.21],
+  [glow7, 1057.45, 9525.82, 719.75],
+  [glow8, -530.92, 11636.94, 774.87],
+]);
+const phoneGlows = spots(PHONE, [
+  [glowM1, 297.92, 719.99, 256.91],
+  [glowM2, 199, 6841.5, 373],
+  [glowM3, 240, 8956.5, 327.73],
+  [glowM4, 249.3, 9861.28, 288.68],
+  [glowM5, 235.7, 12947.01, 325.84],
+  [glowM6, 184.06, 16335.06, 373.88],
+  [glowM7, 269, 15856, 242],
+]);
+
+const levels = [
+  [
+    { icon: icon1, title: 'Tokens', text: 'The smallest functional units of matter at the sub-atomic level, consistent with raw values. Represented by context-agnostic names or names with a shared semantic meaning to a majority group of items within a component.' },
+    { icon: icon2, title: 'Atoms', text: 'These are the smallest units that cannot be broken down into parts without losing their meaning.' },
+    { icon: icon3, title: 'Molecules', text: 'Molecules are combinations of atoms that work together to form more complex UI elements, such as form fields, buttons with icons, navigation bars, or dropdown menus.' },
+  ],
+  [
+    { icon: icon4, title: 'Organisms', text: 'Organisms refer to complex UI components made up of groups of molecules and/or atoms and possibly other organisms. These are relatively complex sections of a user interface that form distinct parts of a system.' },
+    { icon: icon5, title: 'Templates', text: 'Templates in atomic design are the equivalent of wireframes containing grayscale placeholders before real content is available, serving as foundational structures for page layouts and content organization.' },
+    { icon: icon6, title: 'Pages', text: 'In the atomic design, pages are instances of templates populated with real content, presenting the final output for user interaction and experience.' },
+  ],
+];
+---
+
+<div class="ds">
+  <div class="ds__fx" aria-hidden="true">
+    {desktopGlows.map(({ src, style }) => <img class="glow glow--d" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
+    {phoneGlows.map(({ src, style }) => <img class="glow glow--m" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
+  </div>
+
+  <h2 class="col" style={gap(0, 0)}>About Project</h2>
+  <h3 class="col" style={gap(56, 48)}>What is an Atomic Design?</h3>
+  <p class="text-80" style={gap(24, 16)}>Atomic design is a product design methodology that’s based on a hierarchy of varyingly complex components. Its creator Brad Frost classified it into six stages: tokens, atoms, molecules, organisms, templates, and pages. According to this theory, a change at any stage will affect all stages that come after it.</p>
+
+  {
+    levels.map((row, i) => (
+      <ul class="col levels" role="list" style={gap(80, 40)}>
+        {row.map(({ icon, title, text }) => (
+          <li>
+            <img src={icon.src} width="80" height="80" alt="" />
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ul>
+    ))
+  }
+
+  {/* Live `.scroll_sidebar_stop` (a spacer, so margins can't collapse). */}
+  <div class="stop" style={gap(79, 0)} data-share-stop></div>
+
+  <div class="band band--light band--wide" style={gap(0, 56)}>
+    <div class="ph band__text">
+      <h2>design process</h2>
+      <p>Creating a design system is a strategic process that requires careful planning and execution. Here’s the step-by-step process we use to create design systems for our clients:</p>
+    </div>
+    <CaseShot class="band__shot" src={process} mobile={processM} shown={1320} alt="Design System - diagram of the design process from research and goals to testing and maintenance" />
+  </div>
+
+  <h2 class="col" style={gap(120, 48)}>Fonts and Colors</h2>
+  <h3 class="col" style={gap(80, 40)}>Typography</h3>
+  <p class="text-72" style={gap(24, 16)}>Before you dig into details, you have to settle on basics: font(or fonts). Through exploration, comparison, research, and often — for large companies — making a font themselves, every display cascades from and depends on this choice. Most design systems demonstrate a typography scale in documentation as a vertical stack.</p>
+  <CaseShot class="wrap" style={gap(56, 32)} src={typography} mobile={typographyM} shown={1140} alt="Design System - typography pages with Manrope titles, subtitles and paragraph styles" />
+
+  <h3 class="col" style={gap(120, 56)}>Colors</h3>
+  <p class="text-53" style={gap(24, 16)}>We start by understanding the brand’s identity, values, and objectives. Colors should align with the brand’s personality and message.</p>
+  <CaseShot class="wrap" style={gap(56, 32)} src={colors1} mobile={colors1M} shown={1140} alt="Design System - colour picker bar with a hue slider and swatches" />
+  <CaseShot class="wrap strip" style={gap(80, 40)} src={colors2} mobile={colors2M} shown={1140} scroll strip={600} alt="Design System - colour palette page with brand, neutral and background scales and Figma colour variables" />
+  <CaseShot class="ph" style={gap(0, 24)} src={colors3} shown={343} alt="Design System - neutral grey scale, white, black and background colours" />
+  <CaseShot class="ph" style={gap(0, 48)} src={colors4} shown={343} alt="Design System - tree of colour styles: Primary, Secondary, Neutral and Background" />
+  <CaseShot class="ph strip" style={gap(0, 32)} src={colors5} mobile={colors5} shown={343} scroll strip={370} alt="Design System - Figma colour variables for light and dark themes" />
+
+  <h2 class="col" style={gap(120, 112)}>Tokens</h2>
+  <h3 class="col" style={gap(56, 40)}>Grid system</h3>
+  <p class="text-72" style={gap(24, 16)}>The grid is the structural foundation of all visual elements, from typography to columns, boxes, icons, and illustrations. It provides guidance for all creative decision-making, supporting content, and creating a consistent, repeatable, and responsive framework for design.</p>
+  <CaseShot class="wrap" style={gap(80, 32)} src={grid} mobile={gridM} shown={1140} alt="Design System - layout grid: 12 columns on 1440px desktop and 4 columns on 375px mobile" />
+
+  <h3 class="col" style={gap(120, 56)}>Spacing</h3>
+  <p class="text-72" style={gap(24, 16)}>The consistent and intentional use of a spacing system creates a more harmonious experience for the end user. A spacing system also lays a foundation for responsive design and customisable UI density in the future, which will enhance the overall quality and accessibility of our products.</p>
+  <CaseShot class="wrap" style={gap(80, 32)} src={spacing} mobile={spacingM} shown={1140} alt="Design System - spacing on a card component and the spacing scale from 2 to 48px" />
+
+  <div class="band band--black" style={gap(120, 56)}>
+    <div class="ph band__text band__text--left">
+      <h3>Iconography</h3>
+      <p>Icons should be used to maximize comprehension and reduce cognitive load when you need to call attention to a particular action, command, or section. We decided to use the Untitled icons library.</p>
+    </div>
+    <CaseShot class="band__shot band__shot--tuck" src={iconography} mobile={iconographyM} shown={1440} alt="Design System - grid of line icons from the Untitled icons library" />
+  </div>
+
+  <h3 class="ph" style={gap(0, 56)}>Buttons</h3>
+  <p class="ph" style={gap(0, 16)}>Buttons are clickable elements that are used to trigger actions. They communicate calls to action to the user and allow users to interact with pages in a variety of ways. Button labels express what action will occur when the user interacts with it.</p>
+  <CaseShot class="full" style={gap(120, 32)} src={buttons} mobile={buttonsM} shown={1440} alt="Design System - button anatomy with 8 styles and 32 variants" />
+  <CaseShot class="ph strip" style={gap(0, 40)} src={buttons2} mobile={buttons2} shown={343} scroll strip={600} alt="Design System - full table of button styles, sizes and states" />
+
+  <h2 class="col" style={gap(120, 112)}>Atoms</h2>
+  <h3 class="col" style={gap(56, 48)}>Inputs and Dropdowns</h3>
+  <p class="text-72" style={gap(24, 16)}>Text input is an interactive field that allows users to enter text and data. It’s commonly used in form patterns.You can find the default text input, the text input with a button, and the password input. Password inputs include a hide/show control and can’t contain a button.</p>
+  <CaseShot class="wrap strip" style={gap(56, 32)} src={inputs} mobile={inputsM} shown={1140} scroll strip={500} alt="Design System - input and dropdown components in default, focused, error and disabled states" />
+  <h3 class="ph" style={gap(0, 40)}>Dropdowns</h3>
+  <CaseShot class="ph" style={gap(0, 32)} src={dropdowns} shown={343} alt="Design System - dropdown states: default, filled, focused, open and disabled" />
+
+  <div class="band band--light band--wide" style={gap(120, 56)}>
+    <div class="ph band__text band__text--tall">
+      <h2>Molecules</h2>
+      <h3>Navigation</h3>
+      <p>Navigation is the act of moving between screens of an app to complete tasks. It’s enabled through several means: dedicated navigation components, embedding navigation behaviour into content, and platform affordances.</p>
+      <h3>Header</h3>
+    </div>
+    <CaseShot class="band__shot band__shot--edge" src={molecules} mobile={moleculesM} shown={1320} alt="Design System - navigation molecules: desktop and mobile header variants" />
+  </div>
+
+  <h3 class="col" style={gap(120, 56)}>Sidebar</h3>
+  <CaseShot class="wrap" style={gap(56, 32)} src={sidebar} mobile={sidebarM} shown={1140} alt="Design System - sidebar variants: expanded, collapsed, light and dark" />
+  <div class="band band--dark band--wide" style={gap(120, 56)}>
+    <CaseShot class="band__shot band__shot--edge" src={other} mobile={otherM} shown={1320} alt="Design System - progress steps, pagination, notifications and alerts" />
+  </div>
+
+  <h3 class="col" style={gap(120, 48)}>File upload</h3>
+  <CaseShot class="wrap" style={gap(56, 32)} src={upload} mobile={uploadM} shown={1140} alt="Design System - file upload components for desktop and mobile with progress states" />
+  <h3 class="col" style={gap(80, 48)}>Calendar</h3>
+  <CaseShot class="wrap" style={gap(56, 24)} src={calendar} mobile={calendarM} shown={1140} alt="Design System - date picker calendars for desktop and mobile" />
+
+  <h3 class="ph" style={gap(0, 112)}>All elements are prepared for variability</h3>
+  <p class="ph" style={gap(0, 16)}>We prepared variables of the colors for the light and dark themes, so you can adjust each of them or create a new one. This method gives you an easy way to design a new theme quickly.</p>
+  <p class="ph" style={gap(0, 40)}><strong>Light theme</strong></p>
+  <CaseShot class="wide" style={gap(119, 24)} src={variability} mobile={variabilityM} shown={1320} alt="Design System - one blog card in the light theme, the dark theme and an empty custom theme" />
+  <p class="ph" style={gap(0, 48)}><strong>Dark theme</strong></p>
+  <CaseShot class="ph" style={gap(0, 24)} src={darkTheme} shown={343} alt="Design System - blog card in the dark theme" />
+  <p class="ph" style={gap(0, 48)}><strong>Your custom theme</strong></p>
+  <CaseShot class="ph" style={gap(0, 24)} src={customTheme} shown={343} alt="Design System - placeholder for adding a custom theme" />
+
+  {/* The live ending of this case (owner): lettering artwork + Behance. */}
+  <picture class="wrap thanks" style={gap(120, 56)}>
+    <source media="(max-width: 660.98px)" srcset={thanksM.src} width={thanksM.width} height={thanksM.height} />
+    <img src={thanks.src} width={thanks.width} height={thanks.height} alt="Thank you for your attention. Let’s get in touch" loading="lazy" />
+  </picture>
+  <div class="wrap behance" style={gap(48, 40)}>
+    <Button variant="primary-border" class="behance__link" href={behanceUrl} target="_blank" rel="noopener">View on Behance</Button>
+  </div>
+</div>
+
+<style>
+  /* ======================================================================
+     Base = phones (live 375, px)
+     ====================================================================== */
+  :global(.case-body:has(> .ds)) {
+    padding-block: 0;
+  }
+
+  .ds {
+    position: relative;
+    z-index: 0; /* the glows stay under the content, over the page */
+    padding-block: 56px 0; /* + CaseOutro's 64 */
+  }
+
+  /* Neutralise the generic rhythm of `CaseContent`. */
+  .ds :where(h2, h3, p, ul, li) {
+    max-width: none;
+    margin: 0;
+  }
+
+  .ds > * {
+    max-width: none;
+    margin: calc(var(--m, 0) * 1px) 0 0;
+  }
+
+  /* ---- Glow spots: a viewport-wide layer behind the content ---- */
+  .ds > .ds__fx {
+    position: absolute;
+    inset: 0 auto 0 calc(50% - 50vw);
+    z-index: -1;
+    width: 100vw;
+    margin: 0;
+    overflow-x: clip;
+    pointer-events: none;
+  }
+
+  .glow {
+    position: absolute;
+    max-width: none;
+    height: auto;
+  }
+
+  .glow--d {
+    display: none;
+  }
+
+  .glow--m {
+    top: calc(var(--y) * 1px);
+  }
+
+  /* ---- Six levels: phones put the title beside the icon ---- */
+  .ds > .levels {
+    display: grid;
+    gap: 32px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .levels li {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    column-gap: 8px;
+    align-content: start;
+  }
+
+  .levels img {
+    width: 64px;
+    height: 64px;
+  }
+
+  .levels h3 {
+    align-self: center;
+  }
+
+  .levels p {
+    grid-column: 1 / -1;
+    margin-top: 16px;
+  }
+
+  /* Sideways-scrolling art runs to the right edge. */
+  .ds > .strip {
+    width: calc(100% + var(--gutter));
+  }
+
+  /* ---- Ending ---- */
+  .thanks img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .behance {
+    display: flex;
+    justify-content: center;
+  }
+
+  .behance :global(.behance__link) {
+    height: var(--btn-h);
+    padding-inline: var(--btn-pad-x);
+    font-weight: var(--fw-semibold); /* (live) */
+  }
+
+  /* ---- Full-width bands (phones: coloured, with their own text) ---- */
+  .ds > .band {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
+
+  .band__text {
+    padding: 40px var(--gutter) 0;
+  }
+
+  .band__text--tall {
+    padding-top: 56px;
+  }
+
+  .band__text h2 {
+    text-align: center;
+  }
+
+  .band__text h2 + p {
+    margin-top: 24px;
+  }
+
+  .band__text h2 + h3 {
+    margin-top: 33px;
+  }
+
+  .band__text h3 + p {
+    margin-top: 16px;
+  }
+
+  .band__text p + h3 {
+    margin-top: 40px;
+  }
+
+  .band :global(.band__shot) {
+    margin: 16px var(--gutter) 0;
+  }
+
+  .band--light {
+    background-color: rgb(243 244 250); /* (live) */
+    color: var(--color-grey);
+  }
+
+  .ds .band--light :is(h2, h3) {
+    color: var(--color-grey);
+  }
+
+  .band--light {
+    padding-bottom: 56px;
+  }
+
+  .band--black {
+    padding-block: 16px 56px;
+    background-color: #000; /* (live) */
+  }
+
+  .band--black :global(.band__shot) {
+    margin-inline: 0;
+  }
+
+  .band--black :global(.band__shot--tuck) {
+    margin-top: -24px; /* (live) the art starts under the text */
+  }
+
+  .band--dark {
+    background-color: rgb(31 31 31); /* (live) */
+  }
+
+  .band--dark :global(.band__shot) {
+    margin-top: 0;
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661 (design px; shares of the 1140 container)
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .ds {
+      padding-block: calc(120 * var(--px)) calc(64 * var(--px)); /* + CaseOutro's 56 */
+    }
+
+    .ds > * {
+      margin-top: calc(var(--d, 0) * var(--px));
+    }
+
+    .ds > .ds__fx {
+      margin: 0;
+    }
+
+    .ds > .ph,
+    .band .ph,
+    .glow--m {
+      display: none;
+    }
+
+    .glow--d {
+      display: block;
+      top: calc(var(--y) * var(--vw-px));
+    }
+
+    .ds > .col {
+      width: 82.807%; /* 944 */
+    }
+
+    .ds > .wrap {
+      width: 100%;
+    }
+
+    .ds > .full {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+    }
+
+    /* 1320 of the 1440 frame, centred on the container. */
+    .ds > .wide,
+    .ds > .band--wide {
+      width: min(115.79%, 100vw);
+      margin-left: calc((100% - min(115.79%, 100vw)) / 2);
+    }
+
+    .ds > .text-80 {
+      width: 66.228%; /* 755 */
+    }
+
+    .ds > .text-72 {
+      width: 60%; /* 684 */
+    }
+
+    .ds > .text-53 {
+      width: 43.86%; /* 500 */
+    }
+
+    .ds > .stop {
+      height: calc(40 * var(--px));
+    }
+
+    .ds > .levels {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+      gap: var(--space-40);
+    }
+
+    .levels li {
+      display: block;
+    }
+
+    .levels img {
+      display: block;
+      width: calc(80 * var(--px));
+      height: calc(80 * var(--px));
+    }
+
+    .levels h3 {
+      margin-top: var(--space-24);
+    }
+
+    .levels p {
+      margin-top: var(--space-24);
+    }
+
+    /* The art carries its own backgrounds from 661. */
+    .band--light,
+    .band--black,
+    .band--dark {
+      padding: 0;
+      background: none;
+    }
+
+    .band :global(.band__shot),
+    .band :global(.band__shot--tuck) {
+      margin: 0;
+    }
+
+    .ds > .strip {
+      width: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,78 @@
+---
+/**
+ * A self-playing Vimeo background film of a hand-built case, as live (owner; the exception to the
+ * click-to-load `CaseEmbed`). The poster stays until the script adds the frame near the screen;
+ * reduced motion → poster only, no request to Vimeo. Fills the box its parent gives it: set
+ * `--film-ratio` there.
+ */
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  videoId: string;
+  poster: ImageMetadata;
+  /** Names the frame and describes the poster. */
+  title: string;
+}
+
+const { videoId, poster, title } = Astro.props;
+const widths = [...new Set([686, 1140, poster.width].filter((w) => w <= poster.width))];
+const files = await Promise.all(widths.map((width) => getImage({ src: poster, width, format: 'webp', quality: 86 })));
+const film = `https://player.vimeo.com/video/${videoId}?background=1&autoplay=1&muted=1&loop=1&dnt=1`;
+---
+
+<div class="film" data-film={film} data-film-title={title}>
+  <img
+    src={files.at(-1)!.src}
+    srcset={files.map((file, i) => `${file.src} ${widths[i]}w`).join(', ')}
+    sizes="(min-width: 661px) 80vw, 100vw"
+    width={poster.width}
+    height={poster.height}
+    alt={title}
+    loading="lazy"
+    decoding="async"
+  />
+</div>
+
+<script>
+  const films = document.querySelectorAll<HTMLElement>('[data-film]');
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const near = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(({ isIntersecting, target }) => {
+          if (!isIntersecting) return;
+          near.unobserve(target);
+          const box = target as HTMLElement;
+          const frame = document.createElement('iframe');
+          frame.src = box.dataset.film!;
+          frame.title = box.dataset.filmTitle!;
+          frame.allow = 'autoplay';
+          frame.tabIndex = -1;
+          box.append(frame);
+        });
+      },
+      { rootMargin: '400px' },
+    );
+    films.forEach((film) => near.observe(film));
+  }
+</script>
+
+<style>
+  .film {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: var(--film-ratio, 16 / 9);
+  }
+
+  .film img,
+  .film :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: cover;
+    pointer-events: none;
+  }
+</style>

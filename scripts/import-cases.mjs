@@ -31,6 +31,8 @@ const SLUGS = [
   'neobank-2', 'healhub', 'coinex', 'design-system', 'pitch-decks',
   'brandbook', 'logofolio-2', 'bookish', 'watch-store-2', 'clareo',
 ];
+/** Bodies built by hand after the live layout: media and report only, the MDX is left alone. */
+const HAND_BUILT = new Set(['neobank-2', 'healhub', 'coinex', 'design-system', 'pitch-decks', 'brandbook', 'logofolio-2', 'bookish', 'watch-store-2', 'clareo']);
 const ALTS_FILE = path.join(ROOT, 'scripts/import-cases.alts.json');
 const REPORT_FILE = path.join(ROOT, 'scripts/import-cases.report.json');
 const REFRESH = process.argv.includes('--refresh');
@@ -456,7 +458,7 @@ for (const slug of SLUGS) {
     ...[...c.imports].map(([target, id]) => `import ${id} from '${target}';`),
   ];
   const note = '{/* Imported by scripts/import-cases.mjs (block P4b) — a re-run overwrites the body. */}';
-  await writeFile(mdxFile, `${frontmatter}\n\n${imports.join('\n')}\n\n${note}\n\n${body}\n`);
+  if (!HAND_BUILT.has(slug)) await writeFile(mdxFile, `${frontmatter}\n\n${imports.join('\n')}\n\n${note}\n\n${body}\n`);
   if (existsSync(mdFile)) await rm(mdFile);
 
   const sourceImages = new Set(

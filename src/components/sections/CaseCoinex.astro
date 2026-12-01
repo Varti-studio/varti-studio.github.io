@@ -1,0 +1,590 @@
+---
+/**
+ * Coinex case study body, built block by block after the live page varti-studio.com/projects/coinex
+ * (measured at 1440 / 375). Texts verbatim; images = the live originals imported by
+ * `scripts/import-cases.mjs`, alts as in its JSON. Same method as `CaseNeoBank`: every direct child
+ * states its own space above (`--d` desktop design px, `--m` phones px). Blocks with class `ph` are
+ * the live phone-only ones (on desktop that text is inside the artwork).
+ */
+import CaseShot from '../ui/CaseShot.astro';
+import arrow from '../../assets/images/cases/coinex/carbon_arrow-up.svg';
+import survey from '../../assets/images/cases/coinex/survey-1.png';
+import surveyM from '../../assets/images/cases/coinex/survey-mobile-1.png';
+import interview from '../../assets/images/cases/coinex/interview-1.png';
+import interviewM from '../../assets/images/cases/coinex/interview-mobile-1.png';
+import wireframes from '../../assets/images/cases/coinex/wireframes-2.png';
+import wireframesM from '../../assets/images/cases/coinex/wireframes-mobile-2.png';
+import typography from '../../assets/images/cases/coinex/typography-4.png';
+import typographyM from '../../assets/images/cases/coinex/typography-mobile-4.png';
+import webapp from '../../assets/images/cases/coinex/webapp-1.png';
+import webappM from '../../assets/images/cases/coinex/webapp-mobile-1.png';
+import dashboard from '../../assets/images/cases/coinex/dashboard-2.png';
+import dashboardM from '../../assets/images/cases/coinex/dashboard-mobile-1.png';
+import contacts from '../../assets/images/cases/coinex/contacts-1.png';
+import contactsM from '../../assets/images/cases/coinex/contacts-mobile-1-1.png';
+import contactsNew from '../../assets/images/cases/coinex/contacts-mobile-2.png';
+import contactsDetails from '../../assets/images/cases/coinex/contacts-mobile-3.png';
+import sales from '../../assets/images/cases/coinex/sales-1.png';
+import salesM from '../../assets/images/cases/coinex/sales-mobile-1-1.png';
+import salesNew from '../../assets/images/cases/coinex/sales-mobile-2.png';
+import mapp1 from '../../assets/images/cases/coinex/mapp1-1.png';
+import mapp1M from '../../assets/images/cases/coinex/mapp1-mobile-1.png';
+import mapp2 from '../../assets/images/cases/coinex/mapp2-1.png';
+import mapp2M from '../../assets/images/cases/coinex/mapp2-mobile-1.png';
+import mapp3 from '../../assets/images/cases/coinex/mapp3-1.png';
+import mapp3M from '../../assets/images/cases/coinex/mapp3-mobile-1.png';
+import glow1 from '../../assets/images/fire-coinex-1.svg';
+import glow2 from '../../assets/images/fire-coinex-2.svg';
+import glow3 from '../../assets/images/fire-coinex-3.svg';
+import glow4 from '../../assets/images/fire-coinex-4.svg';
+import glow5 from '../../assets/images/fire-coinex-5.svg';
+import glowM1 from '../../assets/images/fire-coinex-m1.svg';
+import glowM2 from '../../assets/images/fire-coinex-m2.svg';
+import glowM3 from '../../assets/images/fire-coinex-m3.svg';
+import glowM4 from '../../assets/images/fire-coinex-m4.svg';
+
+/** Space above: desktop design px, phone px. */
+const gap = (d: number, m: number) => `--d:${d};--m:${m}`;
+
+/* The live page's own glow spots (`.main-wrapper` background layers; the two beside the header are
+   drawn by `CaseLayout`). [file, left, top on the live canvas, width]. */
+const DESKTOP = { width: 1440, origin: 973 }; // live y where this body starts
+const PHONE = { width: 375, origin: 488 };
+const spots = (canvas: typeof DESKTOP, list: [ImageMetadata, number, number, number][]) =>
+  list.map(([src, x, y, w]) => ({
+    src,
+    style: `--y:${(y - canvas.origin).toFixed(2)};left:${((x / canvas.width) * 100).toFixed(2)}%;width:${((w / canvas.width) * 100).toFixed(2)}%`,
+  }));
+
+const desktopGlows = spots(DESKTOP, [
+  [glow1, 1095.53, 1576.89, 1026.87],
+  [glow2, 1137.48, 8523.62, 730.05],
+  [glow3, -267.54, 10550.19, 696.77],
+  [glow4, 1105.91, 11405.91, 667.17],
+  [glow5, -366, 12435, 668],
+]);
+const phoneGlows = spots(PHONE, [
+  [glowM1, 276.25, 1804.66, 306.96],
+  [glowM2, 309.67, 8831.42, 231.71],
+  [glowM3, -172.55, 10333.16, 289.43],
+  [glowM4, 294, 11042, 272],
+]);
+
+const stats = [
+  { value: '180', unit: 'hours', lines: ['Were spent on', 'research and design'] },
+  { value: '50+', unit: 'screens', lines: ['Were designed', 'for web and mobile'] },
+  { value: '20+', unit: 'users', lines: ['Took part in', 'usability testing'] },
+];
+
+const parts = [
+  { title: 'UX Part', time: '(8 weeks)', items: ['Problem Research', 'Competitor Analysis', 'User Research', 'Mind Map', 'Wireframes', 'Testing'] },
+  { title: 'UI Part', time: '(12 weeks)', items: ['Search References', 'Moodboard', 'Visual Concept', 'Design System'] },
+];
+
+const notes = [
+  { title: 'Sales overview', text: 'It visualizes fluctuations in sales data over a specific period, empowering users to track revenue growth, identify patterns, and make informed business decisions.' },
+  { title: 'Recent Transactions', text: 'This feature provides a detailed list of recent transactions, including dates, amounts, and transaction types, offering users a complete review of their financial operations.' },
+  { title: 'Cash Flow', text: 'This visualization depicts the total amount of income and expenses, providing a detailed summary of cash inflows and outflows to facilitate effective financial management and decision-making.' },
+  { title: 'Expenses', text: 'This graphical representation categorizes expenses into various spending categories, offering a clear insight into where funds are allocated and facilitating financial planning.' },
+];
+---
+
+<div class="cx">
+  <div class="cx__fx" aria-hidden="true">
+    {desktopGlows.map(({ src, style }) => <img class="glow glow--d" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
+    {phoneGlows.map(({ src, style }) => <img class="glow glow--m" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
+  </div>
+
+  <h2 class="col" style={gap(0, 0)}>Project overview</h2>
+  <p class="text-65" style={gap(56, 16)}>Coinex is a platform that provides a comprehensive financial management solution, offering you the tools to streamline, analyze, and collaborate on your financial data.</p>
+
+  <ul class="col stats" role="list" style={gap(80, 40)}>
+    {
+      stats.map(({ value, unit, lines }) => (
+        <li>
+          <img src={arrow.src} width="40" height="40" alt="" />
+          <h3>
+            {value} <span>{unit}</span>
+          </h3>
+          <p>
+            {lines[0]} <br class="wide-break" />
+            {lines[1]}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2 class="col" style={gap(120, 112)}>Design Process</h2>
+  <p class="text-65" style={gap(24, 48)}>The design journey comprises various stages. Here, we offer a brief glimpse into the phases of our design process.</p>
+
+  <div class="col parts" style={gap(56, 40)}>
+    {
+      parts.map(({ title, time, items }) => (
+        <div>
+          <div class="parts__title">
+            <h3>{title}</h3> <span>{time}</span>
+          </div>
+          <ul>
+            {items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+
+  {/* Live `.scroll_sidebar_stop`: the share rail lets go here (a 64 spacer, so margins can't collapse). */}
+  <div class="stop" style={gap(56, 0)} data-share-stop></div>
+
+  <h2 class="col" style={gap(0, 112)}>Survey</h2>
+  <p class="text-65" style={gap(24, 32)}>We conducted user surveys to gain a deeper understanding of their preferences, needs, and challenges, aiming to enhance our application’s usability and effectiveness</p>
+  <CaseShot class="wrap" style={gap(56, 40)} src={survey} mobile={surveyM} shown={1140} alt="Coinex - survey charts about satisfaction, key features, preferred software and difficulties" />
+  <p class="col more" style={gap(24, 20)}>+15 questions</p>
+
+  <h2 class="col" style={gap(120, 112)}>User research</h2>
+  <p class="text-65" style={gap(24, 40)}>During this stage, we conducted surveys and interviews with potential users, identifying their goals, pain points, and motivations.</p>
+  <CaseShot class="wrap" style={gap(56, 40)} src={interview} mobile={interviewM} shown={1140} alt="Coinex - interview results: quotes from two users about their accounting needs and worries" />
+
+  <h2 class="col" style={gap(120, 112)}>Wireframes</h2>
+  <p class="text-65" style={gap(24, 32)}>The Wireframes stage involves creating simplified, schematic representations of <br class="wide-break" />a product layout and functionality.</p>
+  <CaseShot class="full strip" style={gap(80, 40)} src={wireframes} mobile={wireframesM} shown={1440} scroll alt="Coinex - wireframes of the invoices, overview dashboard and customer details pages" />
+
+  <h2 class="col" style={gap(120, 112)}>Typography &amp; Colors</h2>
+  <p class="text-65" style={gap(24, 32)}>Choosing the right color scheme and typography is essential in UI/UX design, shaping overall look and feel of the interface and brand perception.</p>
+  <CaseShot class="wrap bleed" style={gap(56, 40)} src={typography} mobile={typographyM} shown={1140} alt="Coinex - Lufga typeface and the colour palette of lilac, white, black and greys" />
+
+  <blockquote class="quote" style={gap(120, 112)}>
+    <p>As a result, we have designed a user-friendly web and mobile app, Coinex, with <strong>extensive functionality</strong> for financial management and control.</p>
+  </blockquote>
+
+  <h2 class="col" style={gap(120, 112)}>Web app</h2>
+  <h3 class="col" style={gap(56, 48)}>Log in &amp; Sign up</h3>
+  <p class="text-49" style={gap(24, 16)}>The Log In and Sign Up screens provide users with seamless access to the Coinex Accounting Software platform.</p>
+  <CaseShot class="wrap" style={gap(56, 32)} src={webapp} mobile={webappM} shown={1140} alt="Coinex - Create account and Log in screens of the web app" />
+
+  <h3 class="col" style={gap(80, 48)}>Overview Dashboard</h3>
+  <p class="text-49" style={gap(24, 16)}>The Overview Dashboard serves as a centralized hub within Coinex Accounting Software, offering users a comprehensive overview of their financial status.</p>
+  <CaseShot class="wrap" style={gap(56, 32)} src={dashboard} mobile={dashboardM} shown={1140} alt="Coinex - overview dashboard with notes on sales overview, cash flow, recent transactions and expenses" />
+  <dl class="ph notes" style={gap(0, 32)}>
+    {
+      notes.map(({ title, text }) => (
+        <div>
+          <dt>{title}</dt>
+          <dd>{text}</dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <h3 class="col" style={gap(120, 48)}>Contacts</h3>
+  <p class="text-49" style={gap(24, 16)}>Users can efficiently manage their contacts, including customers, suppliers, and other business associates, allowing for streamlined communication and effective relationship management</p>
+  <CaseShot class="wrap" style={gap(56, 24)} src={contacts} mobile={contactsM} shown={1140} alt="Coinex - contacts list, Add new contact form and customer details screens with notes" />
+
+  <h3 class="ph" style={gap(0, 48)}>Add new contact</h3>
+  <p class="ph" style={gap(0, 16)}>This feature simplifies the process of adding customers, suppliers or other business contacts, providing accurate and organized contact management</p>
+  <CaseShot class="ph" style={gap(0, 32)} src={contactsNew} shown={343} alt="Coinex - Add new contact form on a tablet" />
+  <h3 class="ph" style={gap(0, 48)}>Customer Details</h3>
+  <p class="ph" style={gap(0, 16)}>Here, users can access and manage specific details such as contact information, transaction history, and payment preferences</p>
+  <CaseShot class="ph" style={gap(0, 32)} src={contactsDetails} shown={343} alt="Coinex - customer details with the list of invoices on a tablet" />
+
+  <h3 class="ph" style={gap(0, 48)}>Sales</h3>
+  <p class="ph" style={gap(0, 16)}>This feature allows users to track and manage sales transactions, view sales reports, and monitor revenue performance effectively, empowering informed decision-making and optimized sales strategies.</p>
+  <CaseShot class="wrap" style={gap(120, 32)} src={sales} mobile={salesM} shown={1140} alt="Coinex - sales list and Add new invoice screens with notes" />
+  <h3 class="ph" style={gap(0, 48)}>Add new invoice</h3>
+  <p class="ph" style={gap(0, 16)}>This function enables users to effortlessly generate and customize invoices. With this feature, users can streamlining the invoicing process and ensuring accurate and professional documentation of transactions.</p>
+  <CaseShot class="ph" style={gap(0, 32)} src={salesNew} shown={343} alt="Coinex - Add new invoice form with items and payment options on a tablet" />
+
+  <blockquote class="quote" style={gap(120, 112)}>
+    <p>Coinex also provides a <strong>mobile application</strong>, allowing you to monitor your finances anytime <br class="wide-break" />and anywhere.</p>
+  </blockquote>
+
+  <h2 class="col" style={gap(120, 112)}>Mobile app</h2>
+  <h3 class="col over" style={gap(56, 48)}>Overview Dashboard</h3>
+  <p class="text-49 over" style={gap(24, 16)}>With the full functionality of the web application preserved, users can conveniently monitor their finances directly from their phones.</p>
+  <CaseShot class="wrap" style={gap(-100, 32)} src={mapp1} mobile={mapp1M} shown={1140} alt="Coinex - mobile overview dashboard with cash flow, expenses and totals" />
+
+  <h3 class="col" style={gap(120, 48)}>Contacts</h3>
+  <p class="text-49" style={gap(24, 16)}>The mobile interface fully supports the feature of adding new contacts and makes it as intuitive as in the web application.</p>
+  <CaseShot class="wrap" style={gap(80, 32)} src={mapp2} mobile={mapp2M} shown={1140} alt="Coinex - two steps of adding a new contact in the mobile app" />
+
+  <h3 class="col over" style={gap(120, 48)}>Sales</h3>
+  <p class="text-49 over" style={gap(24, 16)}>A full range of financial instruments is also available in the <br class="wide-break" />mobile application.</p>
+  <CaseShot class="wrap" style={gap(-96, 32)} src={mapp3} mobile={mapp3M} shown={1140} alt="Coinex - mobile invoice list and the first step of a new invoice" />
+
+  <h2 class="wrap closing" style={gap(200, 112)}>Reliable, swift, and <br />seamlessly connected.</h2>
+  <p class="wrap closing__text" style={gap(16, 8)}>Thanks for scrolling, don`’t miss our new project!</p>
+</div>
+
+<style>
+  /* ======================================================================
+     Base = phones (live 375, px)
+     ====================================================================== */
+  :global(.case-body:has(> .cx)) {
+    padding-block: 0;
+  }
+
+  .cx {
+    position: relative;
+    z-index: 0; /* the glows stay under the content, over the page */
+    padding-block: 56px 0; /* + CaseOutro's 64 */
+  }
+
+  /* Neutralise the generic rhythm of `CaseContent`. */
+  .cx :where(h2, h3, p, ul, dl, dd, blockquote, li) {
+    max-width: none;
+    margin: 0;
+  }
+
+  .cx > * {
+    max-width: none;
+    margin: calc(var(--m, 0) * 1px) 0 0;
+  }
+
+  /* ---- Glow spots: a viewport-wide layer behind the content ---- */
+  .cx > .cx__fx {
+    position: absolute;
+    inset: 0 auto 0 calc(50% - 50vw);
+    z-index: -1;
+    width: 100vw;
+    margin: 0;
+    overflow-x: clip;
+    pointer-events: none;
+  }
+
+  .glow {
+    position: absolute;
+    max-width: none;
+    height: auto;
+  }
+
+  .glow--d {
+    display: none;
+  }
+
+  .glow--m {
+    top: calc(var(--y) * 1px);
+  }
+
+  .wide-break {
+    display: none;
+  }
+
+  /* ---- Figures ---- */
+  .cx > .stats {
+    display: grid;
+    gap: 16px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .stats li {
+    position: relative;
+    padding: 12px 24px 16px;
+    border: 1px solid var(--color-grey);
+  }
+
+  .stats img {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .stats h3 {
+    font-weight: var(--fw-bold);
+    font-size: 40px;
+    line-height: 48px;
+  }
+
+  .stats h3 span {
+    color: var(--color-white-60);
+    font-weight: var(--fw-regular);
+    font-size: 16px;
+    line-height: 1; /* keeps the 48 line box */
+  }
+
+  .stats p {
+    margin-top: 12px;
+    font-weight: var(--fw-medium);
+    font-size: 16px;
+    line-height: 19.2px;
+  }
+
+  /* ---- UX / UI parts ---- */
+  .parts {
+    display: grid;
+    gap: 48px;
+  }
+
+  .parts__title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    border-left: 2px solid var(--color-orange);
+    background-color: var(--color-white-03);
+  }
+
+  .parts__title h3 {
+    font-size: 18px;
+    line-height: 21.6px;
+  }
+
+  .parts__title span {
+    color: var(--color-white-80);
+    font-weight: var(--fw-regular);
+    font-size: 14px;
+    line-height: 14px;
+  }
+
+  .parts ul {
+    display: grid;
+    gap: 12px;
+    margin-top: 16px;
+    padding-left: 16px;
+    color: var(--color-white-80);
+    font-size: 16px;
+    line-height: 19.2px;
+    list-style: disc;
+  }
+
+  .more {
+    font-size: 18px;
+    line-height: 27px;
+    opacity: 0.8;
+  }
+
+  /* Edge-to-edge art on phones; the wireframes scroll sideways to the right edge. */
+  .cx > .bleed {
+    margin-inline: calc(-1 * var(--gutter));
+  }
+
+  .cx > .strip {
+    width: calc(100% + var(--gutter));
+  }
+
+  /* ---- Quotes ---- */
+  .quote {
+    text-align: center;
+  }
+
+  .cx > .quote {
+    padding: 0;
+    border: 0;
+  }
+
+  .quote p {
+    font-weight: var(--fw-semibold);
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .quote strong,
+  .cx > .closing__text {
+    color: #a99ef4; /* (live) Coinex lilac */
+  }
+
+  .quote strong {
+    font-weight: inherit;
+  }
+
+  /* ---- Phone-only notes under the dashboard ---- */
+  .notes {
+    padding-left: 12px;
+  }
+
+  .notes > div + div {
+    margin-top: 20px;
+  }
+
+  .notes dt {
+    position: relative;
+    font-weight: var(--fw-medium);
+  }
+
+  .notes dt::before {
+    content: '';
+    position: absolute;
+    top: 7px;
+    left: -12px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #a99ef4;
+  }
+
+  .notes dd {
+    margin-top: 8px;
+    opacity: 0.8;
+  }
+
+  /* ---- Closing line ---- */
+  .cx > .closing {
+    font-family: var(--font-body);
+    font-weight: var(--fw-medium);
+    font-size: 32px;
+    line-height: 38.4px;
+    text-align: center;
+    text-transform: none;
+  }
+
+  .cx > .closing__text {
+    font-size: 20px;
+    line-height: 30px;
+    text-align: center;
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661 (design px; shares of the 1140 container)
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .cx {
+      padding-block: calc(120 * var(--px)) calc(64 * var(--px)); /* + CaseOutro's 56 */
+    }
+
+    .cx > * {
+      margin-top: calc(var(--d, 0) * var(--px));
+    }
+
+    .cx > .stop {
+      height: calc(64 * var(--px));
+    }
+
+    .cx > .cx__fx {
+      margin: 0;
+    }
+
+    .cx > .ph,
+    .glow--m {
+      display: none;
+    }
+
+    .glow--d {
+      display: block;
+      top: calc(var(--y) * var(--vw-px));
+    }
+
+    .wide-break {
+      display: inline;
+    }
+
+    .cx > .col {
+      width: 82.807%; /* 944 */
+    }
+
+    .cx > .wrap {
+      width: 100%;
+    }
+
+    .cx > .bleed {
+      margin-inline: 0;
+    }
+
+    .cx > .full {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+    }
+
+    .cx > .text-65 {
+      width: 54.386%; /* 620 */
+    }
+
+    .cx > .text-49 {
+      width: 40.614%; /* 463 */
+    }
+
+    /* The phone art of "Mobile app" rises beside its text: text stays on top. */
+    .cx > .over {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cx > .stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-32);
+    }
+
+    .stats li {
+      padding: var(--space-32);
+    }
+
+    .stats img {
+      position: static;
+      width: var(--space-40);
+      height: var(--space-40);
+    }
+
+    .stats h3 {
+      margin-top: calc(20 * var(--px));
+      font-size: calc(48 * var(--px));
+      line-height: 1.2;
+    }
+
+    .stats h3 span {
+      font-size: var(--text-title-s);
+    }
+
+    .stats p {
+      margin-top: calc(20 * var(--px));
+      font-size: var(--text-title-s);
+      line-height: 1.2;
+    }
+
+    .parts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: calc(56 * var(--px));
+    }
+
+    .parts__title {
+      padding: var(--space-24) var(--space-32);
+    }
+
+    .parts__title h3 {
+      font-size: var(--text-title-s);
+      line-height: 1.2;
+    }
+
+    .parts__title span {
+      font-size: var(--text-body-lead);
+      line-height: 1;
+    }
+
+    .parts ul {
+      gap: calc(16 * var(--px));
+      margin-top: var(--space-24);
+      padding-left: var(--space-24);
+      font-size: var(--text-title-s);
+      line-height: 1.2;
+    }
+
+    .more {
+      font-size: var(--space-32);
+      line-height: 1.5;
+    }
+
+    /* 945 centred in the container. */
+    .cx > .quote {
+      width: 82.895%;
+      margin-inline: auto;
+    }
+
+    .quote p {
+      font-size: var(--text-display-m);
+      line-height: var(--lh-phrase);
+    }
+
+    .cx > .closing {
+      font-size: calc(64 * var(--px));
+      line-height: 1.2;
+    }
+
+    .cx > .closing__text {
+      font-size: var(--space-32);
+      line-height: 1.5;
+    }
+  }
+</style>

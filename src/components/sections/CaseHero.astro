@@ -4,7 +4,10 @@
  * `socials` 460:50675, mobile `main_banner` 460:73752): breadcrumbs, H1, subtitle, tags, wide cover
  * and the share rail.
  *
- * - Content column = 945 of the 1140 container, share rail at the container's right edge. Phones:
+ * - Content column = 945 of the 1140 container, share rail at the container's right edge. The rail
+ *   is sticky (live: 120 from the top) from the cover down to the first block of the body that
+ *   reaches into its column; the script gives its box that height (no JS → it stays put).
+ * - Phones:
  *   one column (cover 343×250, tags under it); the share links move to the end (`CaseOutro`).
  * - Cover: LCP → `eager` + `fetchpriority="high"`, srcset; phones get their own Figma composition
  *   (`coverWideMobile`) through <picture>. Text inside the cover art is part of the picture.
@@ -72,12 +75,42 @@ const phone = cover && coverMobile && (await srcset(coverMobile, [343, 686, 1029
 
   {
     cover && (
-      <div class="case-hero__share">
+      <div class="case-hero__share" data-share-rail>
         <ShareLinks variant="rail" {...share} />
       </div>
     )
   }
 </header>
+
+<script>
+  /* The rail's box runs from the cover to the first body block that would sit under it (live
+     `.scroll_sidebar_stop`); `position: sticky` does the rest. */
+  const box = document.querySelector<HTMLElement>('[data-share-rail]');
+  const body = document.querySelector<HTMLElement>('.case-body');
+
+  if (box && body) {
+    const fit = () => {
+      if (!box.offsetParent) return; // phones: no rail
+      const { top, left } = box.getBoundingClientRect();
+      let stop = body.getBoundingClientRect().bottom;
+      /* A hand-built case may mark where its live page stops the rail. */
+      const marker = body.querySelector('[data-share-stop]');
+      if (marker) {
+        box.style.height = `${Math.max(0, Math.round(marker.getBoundingClientRect().top - top))}px`;
+        return;
+      }
+      for (const el of body.querySelectorAll('img, video, iframe, h2, h3, p, ul, ol, .light-band')) {
+        if (el.closest('[aria-hidden="true"]')) continue; // glow spots
+        const rect = el.getBoundingClientRect();
+        if (rect.width && rect.right > left - 8) stop = Math.min(stop, rect.top);
+      }
+      box.style.height = `${Math.max(0, Math.round(stop - top - 24))}px`;
+    };
+    // Body height changes (lazy pictures, resize, fonts) move the stop.
+    new ResizeObserver(fit).observe(body);
+    fit();
+  }
+</script>
 
 <style>
   /* ======================================================================
@@ -175,6 +208,8 @@ const phone = cover && coverMobile && (await srcset(coverMobile, [343, 686, 1029
      ====================================================================== */
   @media (min-width: 661px) {
     .case-hero {
+      position: relative;
+      z-index: 2; /* the rail hangs below the header, over the body */
       display: grid;
       /* content column 945 / rail zone 195 of the 1140 container */
       grid-template-columns: minmax(0, 1fr) max-content 17.105%;
@@ -203,15 +238,16 @@ const phone = cover && coverMobile && (await srcset(coverMobile, [343, 686, 1029
 
     .case-hero__subtitle {
       grid-area: subtitle;
+      align-self: last baseline;
+      max-width: calc(519 * var(--px)); /* (live) 55% of the column: same line breaks */
       margin-top: calc(24 * var(--px));
-      padding-right: calc(24 * var(--px));
       font-size: var(--text-body-s);
       line-height: var(--lh-body-s);
     }
 
     .case-hero__tags {
       grid-area: tags;
-      align-self: end;
+      align-self: last baseline; /* bottom edge = the subtitle's last line (owner) */
       margin-top: 0;
       font-size: var(--text-body-l);
       line-height: var(--lh-body-s);
@@ -223,12 +259,20 @@ const phone = cover && coverMobile && (await srcset(coverMobile, [343, 686, 1029
       margin-top: calc(48 * var(--px));
     }
 
+    /* Out of flow, so its (scripted) height can run past the header without pushing anything. */
     .case-hero__share {
       display: block;
+      position: absolute;
       grid-area: share;
-      justify-self: end;
-      align-self: start;
-      margin-top: calc(48 * var(--px));
+      top: calc(48 * var(--px));
+      right: 0;
+      pointer-events: none;
+    }
+
+    .case-hero__share :global(.share) {
+      position: sticky;
+      top: calc(120 * var(--px)); /* (live) */
+      pointer-events: auto;
     }
   }
 </style>

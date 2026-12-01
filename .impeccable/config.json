@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/components/sections/CasePitchDecks.astro"
+        ],
+        "createdAt": "2026-12-01T10:49:03.110Z",
+        "reason": "agent: replicates the live site's mint gradient on the [Decahedra] tag (computed style on varti-studio.com/projects/pitch-decks); the user asked to replicate that page"
+      }
+    ]
+  }
+}

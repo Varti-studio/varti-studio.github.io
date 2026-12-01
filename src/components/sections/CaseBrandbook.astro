@@ -1,0 +1,306 @@
+---
+/**
+ * BrandBook case study body, built block by block after the live page
+ * varti-studio.com/projects/brandbook (measured at 1440 / 375). Texts verbatim from the import;
+ * images = the live originals, alts as in `scripts/import-cases.alts.json`. Same method as
+ * `CaseNeoBank`: every direct child states its own space above (`--d` desktop design px, `--m`
+ * phones px). `ph` = live phone-only blocks (on desktop that text is inside the artwork).
+ */
+import Button from '../ui/Button.astro';
+import CaseFilm from '../ui/CaseFilm.astro';
+import CaseShot from '../ui/CaseShot.astro';
+import CaseVideo from '../ui/CaseVideo.astro';
+import thanks from '../../assets/images/cases/brandbook/thanks-10.svg';
+import thanksM from '../../assets/images/cases/brandbook/thanks-mobile.svg';
+import img1 from '../../assets/images/cases/brandbook/logo-1.png';
+import img2 from '../../assets/images/cases/brandbook/logo-mobile-1.png';
+import img3 from '../../assets/images/cases/brandbook/fonts-2.png';
+import img4 from '../../assets/images/cases/brandbook/fonts-mobile-2.png';
+import img5 from '../../assets/images/cases/brandbook/colors-3.png';
+import img6 from '../../assets/images/cases/brandbook/colors-mobile-3.png';
+import img7 from '../../assets/images/cases/brandbook/img1-2.png';
+import img8 from '../../assets/images/cases/brandbook/img1-mobile-1.png';
+import img9 from '../../assets/images/cases/brandbook/img2-1.jpg';
+import img10 from '../../assets/images/cases/brandbook/img2-mobile-1.jpg';
+import video11 from '../../assets/video/cases/brandbook/merch-animation.mp4?url';
+import img12 from '../../assets/images/cases/brandbook/merch-animation-poster.jpg';
+import img13 from '../../assets/images/cases/brandbook/img3-2.png';
+import img14 from '../../assets/images/cases/brandbook/img3-mobile-1.png';
+import img15 from '../../assets/images/cases/brandbook/brandbook-1.png';
+import img16 from '../../assets/images/cases/brandbook/brandbook-mobile-1.png';
+import img17 from '../../assets/images/cases/brandbook/vimeo-781598402.jpg';
+import glow1 from '../../assets/images/fire-bb-1.svg';
+import glow2 from '../../assets/images/fire-bb-2.svg';
+import glow3 from '../../assets/images/fire-bb-3.svg';
+import glowM1 from '../../assets/images/fire-bb-m1.svg';
+import glowM2 from '../../assets/images/fire-bb-m2.svg';
+
+interface Props {
+  /** The project's Behance gallery (frontmatter). */
+  behanceUrl: string;
+}
+
+const { behanceUrl } = Astro.props;
+
+/** Space above: desktop design px, phone px. */
+const gap = (d: number, m: number) => `--d:${d};--m:${m}`;
+
+/* The live page's own glow spots (`.main-wrapper` background layers; the two beside the header are
+   drawn by `CaseLayout`). [file, left, top on the live canvas, width]. */
+const DESKTOP = { width: 1440, origin: 973 }; // live y where this body starts
+const PHONE = { width: 375, origin: 488 };
+const spots = (canvas: typeof DESKTOP, list: [ImageMetadata, number, number, number][]) =>
+  list.map(([src, x, y, w]) => ({
+    src,
+    style: `--y:${(y - canvas.origin).toFixed(2)};left:${((x / canvas.width) * 100).toFixed(2)}%;width:${((w / canvas.width) * 100).toFixed(2)}%`,
+  }));
+
+const desktopGlows = spots(DESKTOP, [
+  [glow1, 1127.17, 2006.26, 778.13],
+  [glow2, -416.31, 5377.93, 668.41],
+  [glow3, 1184, 6759.8, 551],
+]);
+const phoneGlows = spots(PHONE, [
+  [glowM1, -181.53, 3472.91, 239.43],
+  [glowM2, 288, 4252.5, 233],
+]);
+---
+
+<div class="bb">
+  <div class="bb__fx" aria-hidden="true">
+    {desktopGlows.map(({ src, style }) => <img class="glow glow--d" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
+    {phoneGlows.map(({ src, style }) => <img class="glow glow--m" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
+  </div>
+
+  <h2 class="col" style={gap(0, 0)}>About Project</h2>
+  <p class="text-60" style={gap(24, 24)}>Over time, as new trends emerged and our professional skills developed, we decided to redesign our website varti-studio.com. To make our design work simpler and consistent, we’ve created a brand book. This comprehensive guide serves as a strategic tool that reflects our design principles and provides a standardized framework for our redesign work.</p>
+  <CaseShot class="col" style={gap(80, 48)} src={img1} mobile={img2} shown={944} alt={"BrandBook - Varti Studio VA logo construction and clear space rules"} />
+
+  <h2 class="col" style={gap(120, 112)}>Fonts and Colors</h2>
+  <CaseShot class="col" style={gap(56, 40)} src={img3} mobile={img4} shown={944} alt={"BrandBook - primary font Encode Sans Expanded and secondary font Urbanist"} />
+
+  {/* Live `.scroll_sidebar_stop` sits on this heading. */}
+  <h3 class="col" style={gap(120, 56)} data-share-stop>Colors</h3>
+  <p class="ph" style={gap(0, 16)}>Our main palette includes the next classic colors: white, black and dark grey. For the contrast and accents we use bright vivid colors that are harmoniously combined with the classic color palette.</p>
+  <p class="ph" style={gap(0, 24)}>Two shades of orange are used for accents: Flaming orange and Orange down. These shades of orange are bright, energetic and warm, they are best suited for creative projects and artworks. Flaming orange and Orange down should be used on essential elements that should attract users’ attention.</p>
+  <CaseShot class="wrap" style={gap(56, 32)} src={img5} mobile={img6} shown={1140} alt={"BrandBook - brand colours: Flaming orange, Orange dawn, black, deep grey and white"} />
+  <CaseShot class="wrap" style={gap(80, 56)} src={img7} mobile={img8} shown={1140} alt={"BrandBook - website on a laptop, a roll of stickers and a branded tumbler"} />
+
+  <p class="lead" style={gap(120, 100)}>Merch is an important aspect of modern marketing and branding. That’s why we have our own merch. Now two items are available: hoodies and T-shirts in black color. To make items unique, each member of the team chose his/her prominent phrase.</p>
+  <p class="lead" style={gap(24, 24)}>A unifying elements is our text logo in colors of the Ukrainian flag on the upper left of an item and a unique under the logo. The phrase should be white.</p>
+  <CaseShot class="wrap" style={gap(56, 48)} src={img9} mobile={img10} shown={1140} alt={"BrandBook - Varti Studio team in branded black hoodies sitting with laptops"} />
+  <div class="wrap" style={gap(24, 16)}>
+    <CaseVideo sources={[{ src: video11, type: 'video/mp4' }]} poster={img12} width={1400} height={648} label="BrandBook - animated 3D merch: T-shirt, hoodie and tumbler" />
+  </div>
+
+  <p class="lead" style={gap(120, 55)}>Social media platforms provide web design agencies with a powerful tool to promote their services and showcase their portfolio of work. That’s why we created a separate style guide for posts on Instagram.</p>
+  <p class="lead" style={gap(24, 24)}>It is very important to rotate different types of posts (reviews, team members’ stories, showcases etc) and consistently use selected colors. Both posts and stories should be in the same style.</p>
+  <CaseShot class="wrap" style={gap(56, 56)} src={img13} mobile={img14} shown={1140} alt={"BrandBook - Instagram posts and the studio profile on a phone"} />
+  <CaseShot class="full" style={gap(0, 0)} src={img15} mobile={img16} shown={1440} alt={"BrandBook - spread of brand guideline pages"} />
+
+  {/* The live ending of this case on its black ground: lettering artwork, Behance, the planet film. */}
+  <div class="full end" style={gap(0, 0)}>
+    <picture class="thanks">
+      <source media="(max-width: 660.98px)" srcset={thanksM.src} width={thanksM.width} height={thanksM.height} />
+      <img src={thanks.src} width={thanks.width} height={thanks.height} alt="Thanks for watching" loading="lazy" />
+    </picture>
+    <div class="behance">
+      <Button variant="primary-border" class="behance__link" href={behanceUrl} target="_blank" rel="noopener">View on Behance</Button>
+    </div>
+    <div class="planet">
+      <CaseFilm videoId="781598402" poster={img17} title="BrandBook - animation of a planet with an orange orbit" />
+    </div>
+  </div>
+</div>
+
+<style>
+  /* ======================================================================
+     Base = phones (live 375, px)
+     ====================================================================== */
+  :global(.case-body:has(> .bb)) {
+    padding-block: 0;
+  }
+
+  .bb {
+    position: relative;
+    z-index: 0; /* the glows stay under the content, over the page */
+    padding-block: 56px 0;
+  }
+
+  /* Neutralise the generic rhythm of `CaseContent`. */
+  .bb :where(h2, h3, p),
+  .bb :global(figure) {
+    max-width: none;
+    margin: 0;
+  }
+
+  .bb > * {
+    max-width: none;
+    margin: calc(var(--m, 0) * 1px) 0 0;
+  }
+
+  /* ---- Glow spots: a viewport-wide layer behind the content ---- */
+  .bb > .bb__fx {
+    position: absolute;
+    inset: 0 auto 0 calc(50% - 50vw);
+    z-index: -1;
+    width: 100vw;
+    margin: 0;
+    overflow-x: clip;
+    pointer-events: none;
+  }
+
+  .glow {
+    position: absolute;
+    max-width: none;
+    height: auto;
+  }
+
+  .glow--d {
+    display: none;
+  }
+
+  .glow--m {
+    top: calc(var(--y) * 1px);
+  }
+
+  .bb > .lead {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .bb > .full {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
+
+  /* ---- Ending (live): black from the spread to below the CTA box, then a fade to the page ---- */
+  .bb > .end {
+    padding-inline: calc(50vw - 50%);
+    background-color: rgb(0 1 1);
+  }
+
+  .planet {
+    --film-ratio: 375 / 131; /* (live) phone box */
+
+    width: 100vw;
+    margin: 56px calc(50% - 50vw) 0;
+  }
+
+  .thanks img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .behance {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .behance :global(.behance__link) {
+    height: var(--btn-h);
+    padding-inline: var(--btn-pad-x);
+    font-weight: var(--fw-semibold); /* (live) */
+  }
+
+  /* The shared ending continues the black ground; no reveal fade (it would show a hole). */
+  :global(main:has(.bb) .outro) {
+    position: relative;
+    margin-top: 0;
+    padding-top: 40px;
+    background: rgb(0 1 1);
+    opacity: 1;
+    transform: none;
+  }
+
+  :global(main:has(.bb) .outro::after) {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    z-index: -1;
+    height: 138px;
+    background: linear-gradient(rgb(0 1 1) 6%, var(--color-black) 93.5%);
+    pointer-events: none;
+  }
+
+  :global(main:has(.bb) .outro__glow) {
+    display: none;
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661 (design px; shares of the 1140 container)
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .bb {
+      padding-block: calc(120 * var(--px)) 0;
+    }
+
+    .bb > * {
+      margin-top: calc(var(--d, 0) * var(--px));
+    }
+
+    .bb > .bb__fx {
+      margin: 0;
+    }
+
+    .bb > .ph,
+    .glow--m {
+      display: none;
+    }
+
+    .glow--d {
+      display: block;
+      top: calc(var(--y) * var(--vw-px));
+    }
+
+    .bb > .col {
+      width: 82.807%; /* 944 */
+    }
+
+    .bb > .wrap {
+      width: 100%;
+    }
+
+    .bb > .full {
+      margin-left: calc(50% - 50vw);
+    }
+
+    .bb > .text-60 {
+      width: 60%; /* 684 */
+    }
+
+    .bb > .lead {
+      width: 66.228%; /* 755 */
+      font-size: max(14px, calc(20 * var(--px)));
+      line-height: 1.5;
+    }
+
+    .bb > .end {
+      padding-top: calc(120 * var(--px));
+    }
+
+    .behance {
+      margin-top: calc(48 * var(--px));
+    }
+
+    .planet {
+      --film-ratio: 1920 / 623;
+
+      margin-top: 0;
+    }
+
+    /* (live) the CTA box overlaps the film by 65; black ends 100 under the box, fading over 300. */
+    :global(main:has(.bb) .outro) {
+      margin-top: calc(-65 * var(--px));
+      padding-top: 0;
+      background: linear-gradient(transparent calc(65 * var(--px)), rgb(0 1 1) 0);
+    }
+
+    :global(main:has(.bb) .outro::after) {
+      height: calc(400 * var(--vw-px));
+      background: linear-gradient(rgb(0 1 1) 29.5%, var(--color-black) 95%);
+    }
+  }
+</style>

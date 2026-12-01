@@ -1,0 +1,718 @@
+---
+/**
+ * Watch store case study body, built block by block after the live page
+ * varti-studio.com/projects/watch-store-2 (measured at 1440 / 375). Texts verbatim from the
+ * import; images = the live originals. Same method as `CaseNeoBank`: every direct child states its
+ * own space above (`--d` desktop design px, `--m` phones px). `ph` = live phone-only blocks.
+ */
+import { getImage } from 'astro:assets';
+import Button from '../ui/Button.astro';
+import CaseShot from '../ui/CaseShot.astro';
+import thanks from '../../assets/images/cases/watch-store-2/watchthanks.png';
+import thanksM from '../../assets/images/cases/watch-store-2/watchthanks-mobile.png';
+import aboutBg from '../../assets/images/cases/watch-store-2/about-bg-desk.png';
+import img1 from '../../assets/images/cases/watch-store-2/carbon_arrow-up.svg';
+import img2 from '../../assets/images/cases/watch-store-2/persona-4.png';
+import img3 from '../../assets/images/cases/watch-store-2/persona-mobile-1-1.jpg';
+import img4 from '../../assets/images/cases/watch-store-2/persona-mobile-2-1.jpg';
+import img5 from '../../assets/images/cases/watch-store-2/flower.png';
+import img6 from '../../assets/images/cases/watch-store-2/map-1.png';
+import img7 from '../../assets/images/cases/watch-store-2/map-mobile-1.png';
+import img8 from '../../assets/images/cases/watch-store-2/watch-1.png';
+import img9 from '../../assets/images/cases/watch-store-2/wireframes-1-scaled.jpg';
+import img10 from '../../assets/images/cases/watch-store-2/wireframes-mobile-1.jpg';
+import img11 from '../../assets/images/cases/watch-store-2/moodboard-1.jpg';
+import img12 from '../../assets/images/cases/watch-store-2/moodboard-mobile-1.jpg';
+import img13 from '../../assets/images/cases/watch-store-2/font-1.png';
+import img14 from '../../assets/images/cases/watch-store-2/font-mobile-1.png';
+import img15 from '../../assets/images/cases/watch-store-2/colors-5.png';
+import img16 from '../../assets/images/cases/watch-store-2/colors-mobile-5.png';
+import img17 from '../../assets/images/cases/watch-store-2/homepage-1.png';
+import img18 from '../../assets/images/cases/watch-store-2/homepage-mobile-1.jpg';
+import img19 from '../../assets/images/cases/watch-store-2/about1-1.png';
+import img20 from '../../assets/images/cases/watch-store-2/about-mobile-1-1.png';
+import img21 from '../../assets/images/cases/watch-store-2/photo-1-1.jpg';
+import img22 from '../../assets/images/cases/watch-store-2/about2-1-1-scaled.jpg';
+import img23 from '../../assets/images/cases/watch-store-2/catalog-1.png';
+import img24 from '../../assets/images/cases/watch-store-2/catalog-mobile-1.jpg';
+import img25 from '../../assets/images/cases/watch-store-2/contact-1.png';
+import img26 from '../../assets/images/cases/watch-store-2/contact-mobile-1.jpg';
+import img27 from '../../assets/images/cases/watch-store-2/contact2-mobile-1.jpg';
+import img28 from '../../assets/images/cases/watch-store-2/shopping-d-1-1.png';
+import img29 from '../../assets/images/cases/watch-store-2/shopping-1-mobile-1.png';
+import img30 from '../../assets/images/cases/watch-store-2/shopping-d-2-1.png';
+import img31 from '../../assets/images/cases/watch-store-2/shopping-2-mobile-1.png';
+import glow1 from '../../assets/images/fire-ws-1.svg';
+import glow2 from '../../assets/images/fire-ws-2.svg';
+import glow3 from '../../assets/images/fire-ws-3.svg';
+import glow4 from '../../assets/images/fire-ws-4.svg';
+import glow5 from '../../assets/images/fire-ws-5.svg';
+import glowM1 from '../../assets/images/fire-ws-m1.svg';
+import glowM2 from '../../assets/images/fire-ws-m2.svg';
+import glowM3 from '../../assets/images/fire-ws-m3.svg';
+import glowM4 from '../../assets/images/fire-ws-m4.svg';
+
+interface Props {
+  /** The project's Behance gallery (frontmatter). */
+  behanceUrl: string;
+}
+
+const { behanceUrl } = Astro.props;
+
+/** Space above: desktop design px, phone px. */
+const gap = (d: number, m: number) => `--d:${d};--m:${m}`;
+
+/* The live page's own glow spots (`.main-wrapper` background layers; the two beside the header are
+   drawn by `CaseLayout`). [file, left, top on the live canvas, width]. */
+const DESKTOP = { width: 1440, origin: 973 }; // live y where this body starts
+const PHONE = { width: 375, origin: 488 };
+const spots = (canvas: typeof DESKTOP, list: [ImageMetadata, number, number, number][]) =>
+  list.map(([src, x, y, w]) => ({
+    src,
+    style: `--y:${(y - canvas.origin).toFixed(2)};left:${((x / canvas.width) * 100).toFixed(2)}%;width:${((w / canvas.width) * 100).toFixed(2)}%`,
+  }));
+
+const desktopGlows = spots(DESKTOP, [
+  [glow1, 1095.53, 1498.89, 1026.86],
+  [glow2, 1175.54, 3155.33, 751.73],
+  [glow3, 1175.54, 4190.4, 751.73],
+  [glow4, -416.31, 4674.53, 668.41],
+  [glow5, -673.74, 14816.46, 1171.21],
+]);
+const phoneGlows = spots(PHONE, [
+  [glowM1, 296.46, 1090.46, 323.51],
+  [glowM2, 295.82, 4199.56, 283.82],
+  [glowM3, -242.91, 4825.84, 370.74],
+  [glowM4, -195.41, 10883.59, 367.82],
+]);
+
+const pattern = await getImage({ src: aboutBg, width: aboutBg.width, format: 'webp', quality: 90 });
+
+const intro = [
+  { title: 'The task', text: "To create a user-friendly and aesthetic website for a store of classic English handmade watches, revealing the uniqueness and aesthetics of the brand’s products." },
+  { title: 'The solution', text: "To reach these goals, we carefully analyze the needs of each client, conduct research and develop an individualized approach." },
+];
+const process = [
+  { title: 'Research', text: "The research allows you to collect important information about the target audience and competitors, as well as the strengths and weaknesses of existing websites." },
+  { title: 'Mind map', text: "Mind maps are used in web design to visually organize ideas, and plan the overall layout and user experience" },
+  { title: 'Wireframes', text: "Wireframes are used to outline the basic structure and placement of elements on pages. Define the key functions and logic of the interface." },
+  { title: 'UI Design', text: "Working on UI design includes defining the structure, selecting colors, fonts, and other crucial aspects to create an aesthetically appealing and functional interface." },
+];
+const personas = [
+  {
+    art: img3,
+    alt: "Watch store - persona Olga: a woman in a cream jacket with a red flower",
+    about: "Olga is 35 years old and she is the marketing director. Olga is a dynamic and sophisticated professional who values self-expression and individuality. She seeks out experiences that enrich her life and enjoys surrounding herself with beauty and luxury.",
+    needs: ["Expert Advice: She appreciates professional guidance and advice from knowledgeable jewelers to help her make informed decisions when choosing jewelry.","Jewelry Selection: Olga seeks a wide range of high-quality jewelry pieces from various designers and brands, with a focus on unique and statement pieces."],
+    pains: ["Olga feels frustrated when she encounters a lack of availability of unique and statement jewelry pieces, especially when she’s looking for something specific to complement her style.","Inadequate Customer Service: She becomes frustrated when she receives poor customer service from jewelers, whether it’s inattentive assistance, lack of product knowledge, or unresponsive communication."],
+  },
+  {
+    art: img4,
+    alt: "Watch store - persona Max: a young man in a dark suit and red tie",
+    about: "Max is 28 years old and he was born in Milan. He is a successful and influential businessman who always strives for the best in his career and personal life. He values quality, elegance, and prestige, and is willing to invest in high-quality products that reflect his style and status.",
+    needs: ["Exclusivity: He’s interested in rare models, limited editions, and watches with unique designs or histories.","Service and support: Max values high levels of service, quality assurance, and professional consultation when choosing a watch.","Purchase security: It’s important for him to have a guarantee of the watch’s authenticity and the option for convenient and secure payment and delivery."],
+    pains: ["Limited Selection: Max feels frustrated when encountering a limited assortment of elite watches, especially when he’s seeking rare models or limited editions.","Doubtful Authenticity: He’s outraged by the possibility of purchasing a non-authentic watch due to insufficient authenticity guarantees or seller negligence."],
+  },
+];
+---
+
+<div class="ws">
+  <div class="ws__fx" aria-hidden="true">
+    {desktopGlows.map(({ src, style }) => <img class="glow glow--d" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
+    {phoneGlows.map(({ src, style }) => <img class="glow glow--m" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
+  </div>
+
+  <h2 class="col" style={gap(0, 0)}>About Project</h2>
+  <p class="text-66" style={gap(24, 24)}>five o’clock tea – English brand of classic handmade watches inspired by the nature of the English land. The team of craftsmen works with unique movements characterized by precision and durability. Every watch they create is an art, made with attention to detail and the best materials.</p>
+  <div class="col cards" style={gap(56, 40)}>
+    {
+      intro.map((card) => (
+        <div class="card">
+          <h3>{card.title}</h3>
+          <p>{card.text}</p>
+        </div>
+      ))
+    }
+  </div>
+
+  <h2 class="col" style={gap(120, 112)}>Design process</h2>
+  <ul class="col process" role="list" style={gap(56, 40)}>
+    {
+      process.map((step) => (
+        <li>
+          <img src={img1.src} width="40" height="40" alt="" />
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2 class="col" style={gap(120, 100)}>Persona</h2>
+  <p class="text-72" style={gap(32, 32)}>The persona method in interface design is used to create specific user profiles to understand better their needs and ensure a more convenient and tailored product.</p>
+  {/* Live `.scroll_sidebar_stop` (a spacer with a height, so margins can't collapse). */}
+  <div class="stop" style={gap(0, 0)} data-share-stop></div>
+  <CaseShot class="wrap wd" style={gap(32, 0)} src={img2} shown={1140} alt={"Watch store - personas Olga and Max with their background, needs and pain points"} />
+  {
+    personas.map((persona, i) => (
+      <div class="ph persona" style={gap(0, i === 0 ? 24 : 32)}>
+        <CaseShot src={persona.art} shown={309} alt={persona.alt} />
+        <h3>About</h3>
+        <p>{persona.about}</p>
+        <h3>Needs & Goals</h3>
+        <ul>
+          {persona.needs.map((text) => (
+            <li>{text}</li>
+          ))}
+        </ul>
+        <h3>Pain points</h3>
+        <ul>
+          {persona.pains.map((text) => (
+            <li>{text}</li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+  <div class="deco deco--flower" style={gap(0, 0)}>
+    <img src={img5.src} width="150" height="150" alt="" loading="lazy" />
+  </div>
+
+  <h2 class="col" style={gap(121, 100)}>Mind map</h2>
+  <p class="text-56" style={gap(32, 24)}>Mind maps are used in web design to visually organize ideas, and plan the overall layout and user experience of a website.</p>
+  <CaseShot class="col strip" style={gap(56, 32)} src={img6} mobile={img7} shown={944} scroll strip={370} alt={"Watch store - site map: home, about, catalog, contact, account and cart pages"} />
+  <div class="deco deco--clock" style={gap(0, 0)}>
+    <img src={img8.src} width="200" height="172" alt="" loading="lazy" />
+  </div>
+
+  <h2 class="col" style={gap(121, 100)}>Wireframes</h2>
+  <p class="text-56" style={gap(32, 24)}>Creating wireframes in web design is essential for outlining the structural layout and placement of elements, facilitating early conceptualization, refining user experience, and fostering effective collaboration between designers and stakeholders.</p>
+  <CaseShot class="full strip-full" style={gap(56, 32)} src={img9} mobile={img10} shown={1440} scroll strip={370} alt={"Watch store - tilted layout of the website wireframes"} />
+
+  <h2 class="col" style={gap(120, 100)}>Moodboard</h2>
+  <p class="text-58" style={gap(32, 25)}>We use moodboards to define the visual direction and atmosphere of a website, giving designers and stakeholders a reference point to agree on aesthetics and color schemes.</p>
+  <CaseShot class="wrap" style={gap(56, 40)} src={img11} mobile={img12} shown={1140} alt={"Watch store - moodboard: watches on wrists, birds, a typed letter and an English house"} />
+
+  <h2 class="col" style={gap(120, 100)}>Typography</h2>
+  <p class="text-54" style={gap(32, 24)}>Choosing font pairs and fonts in web design is crucial to enhance readability, convey brand identity, evoke the desired atmosphere, maintain visual consistency, and improve overall user experience.</p>
+  <CaseShot class="wrap" style={gap(56, 40)} src={img13} mobile={img14} shown={1140} alt={"Watch store - Cormorant Garamond for headings and Jost for text"} />
+
+  {/* Phones: a faintly filled band, as live. */}
+  <div class="full colors" style={gap(120, 56)}>
+    <h2 class="col">Colors</h2>
+    <CaseShot class="colors__art" src={img15} mobile={img16} shown={1246} alt={"Watch store - colour palette with the photos that inspired each colour"} />
+  </div>
+
+  <h2 class="col" style={gap(120, 40)}>Home page</h2>
+  <p class="ph" style={gap(0, 24)}>On the home page, users see the most popular products, new arrivals, collections, can select the desired category, and get acquainted with the history of the brand.</p>
+  <CaseShot class="wrap" style={gap(56, 40)} src={img17} mobile={img18} shown={1140} alt={"Watch store - home page for desktop and mobile"} />
+
+  {/* The live light bands (the brand's own cream background). */}
+  <div class="full light light--pattern" style={`${gap(120, 56)};--pattern:url(${pattern.src})`}>
+    <h2>About page</h2>
+    <p class="ph">On the about page, users can learn more about the history of the brand, their values and mission, as well as see the addresses of their showrooms</p>
+    <CaseShot class="light__about" src={img19} mobile={img20} shown={1440} alt={"Watch store - about page with the brand story and stores, desktop and mobile"} />
+    <CaseShot class="light__photo" src={img21} mobile={img22} shown={1440} alt={"Watch store - a rose gold watch with a brown strap on a wrist"} />
+  </div>
+
+  <div class="wrap split" style={gap(119, 56)}>
+    <h2>Catalog page</h2>
+    <p>In the catalog, people see a list of products and their prices, can use filters, go to the page of the selected product</p>
+  </div>
+  <CaseShot class="wrap" style={gap(80, 32)} src={img23} mobile={img24} shown={1140} alt={"Watch store - catalog page for desktop and mobile"} />
+
+  <h2 class="col" style={gap(120, 100)}>Contact page</h2>
+  <p class="ph" style={gap(0, 16)}>In the catalog, people see a list of products and their prices, can use filters, go to the page of the selected product</p>
+  <CaseShot class="full gutters" style={gap(80, 40)} src={img25} mobile={img26} shown={1440} alt={"Watch store - contact page with a form and store addresses, desktop and mobile"} />
+  <CaseShot class="ph bleed" style={gap(0, 56)} src={img27} shown={375} alt={"Watch store - a gold watch on a wrist next to a journal"} />
+
+  <div class="full light light--cart" style={gap(0, 0)}>
+    <h2>Shopping cart</h2>
+    <p class="ph">On the shopping cart, users see the products they have selected with the ability to adjust the quantity or delete the product altogether. They also see data on price formation and the total price.</p>
+    <CaseShot class="light__cart" src={img28} mobile={img29} shown={1440} alt={"Watch store - shopping cart panel for desktop and mobile"} />
+    <div class="split split--dark">
+      <h2>Checkout process</h2>
+      <p>The checkout process is divided into two stages: filling in general information about yourself, including delivery, and filling in payment information. During the checkout process, the user always sees their order sumary.</p>
+    </div>
+    <CaseShot class="light__checkout" src={img30} mobile={img31} shown={1440} alt={"Watch store - two checkout steps: personal details with shipping, then payment"} />
+  </div>
+
+  {/* The live ending of this case: teal block with the lettering and "View on Behance". */}
+  <div class="full thanks" style={gap(0, 0)}>
+    <picture>
+      <source media="(max-width: 660.98px)" srcset={thanksM.src} width={thanksM.width} height={thanksM.height} />
+      <img src={thanks.src} width={thanks.width} height={thanks.height} alt="Thank you for watching!" loading="lazy" />
+    </picture>
+    <Button variant="primary-border" class="behance__link" href={behanceUrl} target="_blank" rel="noopener">View on Behance</Button>
+  </div>
+</div>
+
+<style>
+  /* ======================================================================
+     Base = phones (live 375, px)
+     ====================================================================== */
+  :global(.case-body:has(> .ws)) {
+    padding-block: 0;
+  }
+
+  .ws {
+    position: relative;
+    z-index: 0; /* the glows stay under the content, over the page */
+    padding-block: 56px 0; /* + CaseOutro's 64 */
+  }
+
+  /* Neutralise the generic rhythm of `CaseContent`. */
+  .ws :where(h2, h3, p, ul, li),
+  .ws :global(figure) {
+    max-width: none;
+    margin: 0;
+  }
+
+  .ws > * {
+    max-width: none;
+    margin: calc(var(--m, 0) * 1px) 0 0;
+  }
+
+  /* ---- Glow spots: a viewport-wide layer behind the content ---- */
+  .ws > .ws__fx {
+    position: absolute;
+    inset: 0 auto 0 calc(50% - 50vw);
+    z-index: -1;
+    width: 100vw;
+    margin: 0;
+    overflow-x: clip;
+    pointer-events: none;
+  }
+
+  .glow {
+    position: absolute;
+    max-width: none;
+    height: auto;
+  }
+
+  .glow--d {
+    display: none;
+  }
+
+  .glow--m {
+    top: calc(var(--y) * 1px);
+  }
+
+  .ws > .wd {
+    display: none;
+  }
+
+  .ws > .full,
+  .ws > .bleed {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
+
+  .ws > .strip,
+  .ws > .strip-full {
+    width: calc(100% + var(--gutter));
+    margin-left: 0;
+  }
+
+  .ws > .gutters {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  /* ---- Task / solution cards ---- */
+  .cards {
+    display: grid;
+    gap: 24px;
+  }
+
+  .card {
+    padding: 24px;
+    border: 1px solid rgb(43 44 45); /* (live) */
+    border-left: 2px solid var(--color-orange);
+    background-color: rgb(255 255 255 / 0.03);
+  }
+
+  .ws .card h3 {
+    font-size: 18px;
+    line-height: 22px;
+  }
+
+  .ws .card p {
+    margin-top: 11px;
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  /* ---- Design process ---- */
+  .ws > .process {
+    display: grid;
+    gap: 32px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .process img {
+    display: block;
+    width: 32px;
+    height: 32px;
+  }
+
+  .process h3 {
+    margin-top: 8px;
+  }
+
+  .process h3 + p {
+    margin-top: 16px;
+  }
+
+  /* ---- Persona cards (phones; on desktop they are one artwork) ---- */
+  .persona {
+    padding: 16px 16px 32px;
+    border: 1px solid rgb(43 44 45); /* (live) */
+    background-color: rgb(255 255 255 / 0.03);
+  }
+
+  .ws .persona h3 {
+    margin-top: 24px;
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .ws .persona h3 ~ ul,
+  .ws .persona h3 + p {
+    margin-top: 12px;
+  }
+
+  .ws .persona :is(p, li) {
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .ws .persona ul {
+    padding-left: 16px;
+  }
+
+  .ws .persona li + li {
+    margin-top: 10px;
+  }
+
+  /* ---- The flower and the pocket watch: drawn over the spacing, taking none ---- */
+  .ws > .deco {
+    position: relative;
+    height: 1px; /* not 0: the margins around must not collapse through it */
+    margin-bottom: -1px;
+    pointer-events: none;
+  }
+
+  .deco img {
+    position: absolute;
+    display: block;
+    max-width: none;
+  }
+
+  .deco--flower img {
+    top: 26px;
+    right: -16px;
+    width: 120px;
+    height: 120px;
+  }
+
+  .deco--clock img {
+    top: -41px;
+    left: 32px;
+    width: 132px;
+    height: 114px;
+  }
+
+  /* ---- Colours: phone band ---- */
+  .colors {
+    padding: 40px calc(50vw - 50%) 24px;
+    border-top: 1px solid rgb(43 44 45);
+    background-color: rgb(255 255 255 / 0.03);
+  }
+
+  .colors :global(.colors__art) {
+    margin-top: 32px;
+  }
+
+  /* ---- Light bands ---- */
+  .light {
+    padding-top: 56px;
+    background-color: rgb(240 236 230); /* (live) */
+    color: rgb(43 44 45);
+  }
+
+  .light--pattern {
+    background-image: var(--pattern);
+    background-position: top center;
+    background-repeat: no-repeat;
+    background-size: 100% auto;
+  }
+
+  .ws .light :is(h2, p) {
+    color: rgb(43 44 45);
+  }
+
+  .light h2,
+  .light > p,
+  .split--dark p {
+    padding-inline: var(--gutter);
+  }
+
+  .light h2 + p {
+    margin-top: 16px;
+  }
+
+  .light :global(.light__about) {
+    margin-top: 32px;
+  }
+
+  .light :global(.light__photo) {
+    margin: 56px -16px 0;
+  }
+
+  .light--cart {
+    padding-bottom: 56px;
+  }
+
+  .light :global(.light__cart) {
+    margin-top: 32px;
+  }
+
+  .split--dark {
+    margin-top: 48px;
+  }
+
+  .light :global(.light__checkout) {
+    margin-top: 32px;
+  }
+
+  .light--cart {
+    padding-bottom: 56px;
+  }
+
+  .split h2 + p {
+    margin-top: 17px;
+  }
+
+  /* ---- Ending ---- */
+  .thanks {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 0 40px;
+    background-color: rgb(49 89 89); /* (live) */
+  }
+
+  .thanks picture,
+  .thanks img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .thanks :global(.behance__link) {
+    height: var(--btn-h);
+    margin-top: 48px;
+    padding-inline: var(--btn-pad-x);
+    font-weight: var(--fw-semibold); /* (live) */
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661 (design px; shares of the 1140 container)
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .ws {
+      padding-block: calc(120 * var(--px)) calc(94 * var(--px)); /* + CaseOutro's 56 = the live 150 */
+    }
+
+    .ws > * {
+      margin-top: calc(var(--d, 0) * var(--px));
+    }
+
+    .ws > .ws__fx {
+      margin: 0;
+    }
+
+    .ws > .ph,
+    .light > .ph,
+    .glow--m {
+      display: none;
+    }
+
+    .glow--d {
+      display: block;
+      top: calc(var(--y) * var(--vw-px));
+    }
+
+    .ws > .wd {
+      display: block;
+    }
+
+    .ws > .col {
+      width: 82.807%; /* 944 */
+    }
+
+    .ws > .wrap {
+      width: 100%;
+    }
+
+    .ws > .full,
+    .ws > .strip-full {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+    }
+
+    .ws > .strip {
+      width: 82.807%;
+    }
+
+    .ws > .text-66 {
+      width: 66.228%; /* 755 */
+    }
+
+    .ws > .text-72 {
+      width: 60%; /* 684 */
+    }
+
+    .ws > .text-58 {
+      width: 57.98%; /* 661 */
+    }
+
+    .ws > .text-56 {
+      width: 56.32%; /* 642 */
+    }
+
+    .ws > .text-54 {
+      width: 54.39%; /* 620 */
+    }
+
+    .ws > .stop {
+      height: calc(24 * var(--px));
+    }
+
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: calc(60 * var(--px));
+    }
+
+    .card {
+      padding: calc(32 * var(--px));
+    }
+
+    .ws .card h3 {
+      font-size: var(--text-title-m);
+      line-height: calc(29 * var(--px));
+    }
+
+    .ws .card p {
+      margin-top: calc(20 * var(--px));
+      font-size: max(14px, calc(16 * var(--px)));
+      line-height: 1.5;
+    }
+
+    .ws > .process {
+      grid-template-columns: repeat(2, calc(404 * var(--px)));
+      column-gap: calc(79 * var(--px));
+      row-gap: calc(56 * var(--px));
+      align-items: start;
+    }
+
+    .process img {
+      width: calc(40 * var(--px));
+      height: calc(40 * var(--px));
+    }
+
+    .process h3 {
+      margin-top: calc(48 * var(--px));
+    }
+
+    .deco--flower img {
+      top: calc(113 * var(--px));
+      right: calc(-32 * var(--px));
+      width: calc(150 * var(--px));
+      height: calc(150 * var(--px));
+    }
+
+    .deco--clock img {
+      top: 0;
+      right: calc(72 * var(--px));
+      left: auto;
+      width: calc(200 * var(--px));
+      height: calc(172 * var(--px));
+    }
+
+    .colors {
+      padding-block: 0;
+      border: 0;
+      background: none;
+    }
+
+    .colors > h2 {
+      width: 82.807%;
+    }
+
+    .colors :global(.colors__art) {
+      width: 109.3%; /* 1246 */
+      margin: calc(56 * var(--px)) -4.65% 0;
+    }
+
+    .light {
+      padding-top: calc(80 * var(--px));
+    }
+
+    .light h2 {
+      width: calc(1172 * var(--px));
+      margin-inline: auto;
+      padding: 0;
+    }
+
+    .light :global(.light__about),
+    .light :global(.light__cart),
+    .light :global(.light__checkout) {
+      margin-top: calc(80 * var(--px));
+    }
+
+    .light :global(.light__photo) {
+      margin: calc(80 * var(--px)) 0 0;
+    }
+
+    .light--cart {
+      padding-bottom: calc(32 * var(--px));
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) calc(472 * var(--px));
+      align-items: start;
+    }
+
+    .ws .split p {
+      padding: 0;
+      font-size: max(14px, calc(18 * var(--px)));
+      line-height: 1.5;
+    }
+
+    .split h2 + p {
+      margin-top: 0;
+    }
+
+    .split--dark {
+      width: calc(1140 * var(--px));
+      margin: calc(100 * var(--px)) auto 0;
+    }
+
+    .split--dark h2 {
+      width: auto;
+      margin: 0;
+    }
+
+    .thanks {
+      padding: calc(80 * var(--px)) 0 calc(56 * var(--px));
+    }
+
+    .thanks :global(.behance__link) {
+      margin-top: calc(36 * var(--px));
+    }
+  }
+</style>

@@ -1,41 +1,27 @@
 ---
 /**
- * End of a case study (block P5; Figma divider 460:51084, "Thanks for watching" 460:51066, logo
- * 460:50739, button 460:51128, `CTA` 460:51093; mobile `text` 460:74006 (lower part), `share`
- * 460:74017, `CTA` 460:74031). The carousel that follows is `ProjectsCarousel variant="case"`.
+ * End of a case study (block P5; Figma `share` 460:74017, `CTA` 460:51093 / 460:74031): the phone
+ * share row and the CTA box. The carousel that follows is `ProjectsCarousel variant="case"`.
  *
- * - "View on Behance" → the project's `behanceUrl` (new tab).
- * - The service link under it is not in the design: kept from block P4 for internal linking
- *   (our decision).
+ * - The divider, "Thanks for watching", logo and "View on Behance" were removed (owner,
+ *   2026-12-01).
  * - "Contact us" opens the Contact pop-up (`/contacts` without JS).
- * - "Thanks for watching": Figma SemiBold; only the 800 / 900 display fonts are self-hosted → 800.
  */
 import Button from '../ui/Button.astro';
 import ShareLinks from '../ui/ShareLinks.astro';
-import logo from '../../assets/images/logo-wordmark-studio.svg';
 import arrow from '../../assets/images/cta-arrow.svg';
 import glow from '../../assets/images/fire-case-end.svg';
 import glowMobile from '../../assets/images/fire-case-cta-mobile.svg';
 
 interface Props {
-  behanceUrl: string;
-  service: { href: string; label: string };
   share: { url: string; text: string; media: string };
 }
 
-const { behanceUrl, service, share } = Astro.props;
+const { share } = Astro.props;
 ---
 
 <div class="outro" data-reveal>
   <div class="container">
-    <div class="outro__divider" aria-hidden="true"></div>
-    <h2 class="outro__thanks">Thanks for watching</h2>
-    <img class="outro__logo" src={logo.src} width={logo.width} height={logo.height} alt="" loading="lazy" />
-    <Button class="outro__behance" variant="primary-border" href={behanceUrl} target="_blank" rel="noopener">
-      View on Behance
-    </Button>
-    <p class="outro__service"><a href={service.href}>Our {service.label} service</a></p>
-
     <div class="outro__share">
       <ShareLinks variant="row" {...share} />
     </div>
@@ -57,80 +43,11 @@ const { behanceUrl, service, share } = Astro.props;
 
 <style>
   /* ======================================================================
-     Base = mobile (Figma 460:74006 / 74017 / 74031, px)
+     Base = mobile (Figma 460:74017 / 74031, px)
      ====================================================================== */
   .outro {
     margin-top: 64px;
     text-align: center;
-  }
-
-  /* 1px White 20% line with a square at each end (3px phones, 6px desktop). */
-  .outro__divider {
-    --square: 3px;
-    position: relative;
-    height: var(--square);
-  }
-
-  .outro__divider::before {
-    content: '';
-    position: absolute;
-    top: 1px;
-    inset-inline: 0;
-    height: 1px;
-    background-color: var(--color-white-20);
-  }
-
-  .outro__divider::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(var(--color-white) 0 0) left / var(--square) var(--square) no-repeat,
-      linear-gradient(var(--color-white) 0 0) right / var(--square) var(--square) no-repeat;
-  }
-
-  .outro__thanks {
-    margin-top: 48px;
-    font-family: var(--font-display);
-    font-weight: var(--fw-extrabold);
-    font-size: 22px;
-    line-height: normal;
-    text-transform: uppercase;
-  }
-
-  /* The file includes the glow: 177.4×72 around the 161.7×56 lettering; phones 115×40. */
-  .outro__logo {
-    display: block;
-    width: 126.15px;
-    height: auto;
-    margin: 32px auto -11.4px;
-    translate: 5.57px 0; /* the glow bleeds right only: keep the lettering centred */
-  }
-
-  .outro :global(.outro__behance) {
-    margin-top: 40px;
-    width: 175px;
-  }
-
-  .outro__service {
-    margin-top: 24px; /* our block */
-    font-size: 14px;
-    line-height: 20px;
-  }
-
-  .outro__service a {
-    color: var(--color-white-60);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    transition: color var(--duration);
-  }
-
-  .outro__service a:hover {
-    color: var(--color-orange);
-  }
-
-  .outro__share {
-    margin-top: 40px;
   }
 
   .outro__cta {
@@ -205,47 +122,13 @@ const { behanceUrl, service, share } = Astro.props;
       margin-top: calc(56 * var(--px));
     }
 
-    .outro__divider {
-      --square: calc(6 * var(--px));
-      width: calc(842 * var(--px));
-      max-width: 100%;
-      margin-inline: auto;
-    }
-
-    .outro__divider::before {
-      top: calc(2 * var(--px));
-      height: calc(2 * var(--px));
-    }
-
-    .outro__thanks {
-      margin-top: calc(56 * var(--px));
-      font-size: calc(28 * var(--px));
-    }
-
-    .outro__logo {
-      width: calc(177.387 * var(--px));
-      margin: calc(41 * var(--px)) auto calc(-16 * var(--px));
-      translate: calc(7.82 * var(--px)) 0;
-    }
-
-    .outro :global(.outro__behance) {
-      margin-top: calc(48 * var(--px));
-      width: calc(200 * var(--px));
-    }
-
-    .outro__service {
-      margin-top: calc(24 * var(--px));
-      font-size: var(--text-body-s);
-      line-height: var(--lh-body-s);
-    }
-
     .outro__share {
       display: none;
     }
 
-    /* Button bottom → CTA 100 in the frame, the service link included. */
+    /* The body's bottom space + the outro's 56 stand above the box. */
     .outro__cta {
-      margin-top: calc(56 * var(--px));
+      margin-top: 0;
       padding-bottom: 0; /* the carousel brings its own 180 */
     }
 

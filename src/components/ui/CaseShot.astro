@@ -1,0 +1,68 @@
+---
+/**
+ * Artwork of a hand-built case study: fills the box its parent gives it (`class`), unlike
+ * `CaseFigure`, which sizes itself from the file.
+ *
+ * - `mobile` = the live phone composition (< 661px).
+ * - `scroll` = live phones show a wide strip that scrolls sideways, 220px high (`strip` for others).
+ */
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  mobile?: ImageMetadata;
+  alt: string;
+  /** Desktop display width in design px of the 1440 frame. */
+  shown: number;
+  scroll?: boolean;
+  /** Height of the phone strip in px. */
+  strip?: number;
+  class?: string;
+  style?: string;
+  [attribute: `data-${string}`]: unknown;
+}
+
+const { src, mobile, alt, shown, scroll = false, strip: stripHeight = 220, class: className, style, ...rest } = Astro.props; // rest = the parent's scope attribute
+
+const build = async (image: ImageMetadata, steps: number[]) => {
+  const widths = [...new Set(steps.map((w) => Math.min(w, image.width)))];
+  const files = await Promise.all(widths.map((width) => getImage({ src: image, width, format: 'webp', quality: 90 })));
+  return { src: files.at(-1)!.src, set: files.map((file, i) => `${file.src} ${widths[i]}w`).join(', ') };
+};
+
+const wide = await build(src, [686, 1140, 1710, 2280, 2880]);
+const phone = mobile && (await build(mobile, [686, 1029, 1868]));
+const sizes = `(min-width: 661px) ${(shown / 14.4).toFixed(2)}vw, 100vw`;
+/* A scrolling strip is as wide as its 220px height makes it. */
+const phoneSizes = scroll && mobile ? `${Math.round((stripHeight * mobile.width) / mobile.height)}px` : '100vw';
+const region = scroll ? { tabindex: '0', role: 'region', 'aria-label': 'Scrollable image' } : {};
+---
+
+<figure class:list={['shot', { 'shot--scroll': scroll }, className]} style={style ? `${style};--strip-h:${stripHeight}px` : `--strip-h:${stripHeight}px`} {...region} {...rest}>
+  <picture>
+    {phone && <source media="(max-width: 660.98px)" srcset={phone.set} sizes={phoneSizes} width={mobile!.width} height={mobile!.height} />}
+    <img src={wide.src} srcset={wide.set} sizes={sizes} width={src.width} height={src.height} alt={alt} loading="lazy" decoding="async" />
+  </picture>
+</figure>
+
+<style>
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 660.98px) {
+    .shot--scroll {
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .shot--scroll img {
+      width: auto;
+      max-width: none;
+      height: var(--strip-h, 220px);
+    }
+  }
+</style>

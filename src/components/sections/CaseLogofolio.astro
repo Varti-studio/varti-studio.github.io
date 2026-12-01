@@ -1,0 +1,379 @@
+---
+/**
+ * Logofolio 2 case study body, built block by block after the live page
+ * varti-studio.com/projects/logofolio-2 (measured at 1440 / 375). Texts verbatim from the import;
+ * the six animations are the live GIFs as converted video (`CaseVideo`). Same method as
+ * `CaseNeoBank`: every direct child states its own space above (`--d` desktop design px, `--m`
+ * phones px).
+ */
+import Button from '../ui/Button.astro';
+import CaseVideo from '../ui/CaseVideo.astro';
+import thanks from '../../assets/images/cases/logofolio-2/thanks-new-1.svg';
+import thanksM from '../../assets/images/cases/logofolio-2/thanks-mobile.svg';
+import video1 from '../../assets/video/cases/logofolio-2/01_deep_mirror_presentation.webm?url';
+import video2 from '../../assets/video/cases/logofolio-2/01_deep_mirror_presentation.mp4?url';
+import img3 from '../../assets/images/cases/logofolio-2/01_deep_mirror_presentation-poster.jpg';
+import video4 from '../../assets/video/cases/logofolio-2/02_varticle_presentation.webm?url';
+import video5 from '../../assets/video/cases/logofolio-2/02_varticle_presentation.mp4?url';
+import img6 from '../../assets/images/cases/logofolio-2/02_varticle_presentation-poster.jpg';
+import video7 from '../../assets/video/cases/logofolio-2/03_nubira_presentation.webm?url';
+import video8 from '../../assets/video/cases/logofolio-2/03_nubira_presentation.mp4?url';
+import img9 from '../../assets/images/cases/logofolio-2/03_nubira_presentation-poster.jpg';
+import video10 from '../../assets/video/cases/logofolio-2/04_quotient_presentation.webm?url';
+import video11 from '../../assets/video/cases/logofolio-2/04_quotient_presentation.mp4?url';
+import img12 from '../../assets/images/cases/logofolio-2/04_quotient_presentation-poster.jpg';
+import video13 from '../../assets/video/cases/logofolio-2/05_yummi_presentation.webm?url';
+import video14 from '../../assets/video/cases/logofolio-2/05_yummi_presentation.mp4?url';
+import img15 from '../../assets/images/cases/logofolio-2/05_yummi_presentation-poster.jpg';
+import video16 from '../../assets/video/cases/logofolio-2/06_solactivy_presentation.webm?url';
+import video17 from '../../assets/video/cases/logofolio-2/06_solactivy_presentation.mp4?url';
+import img18 from '../../assets/images/cases/logofolio-2/06_solactivy_presentation-poster.jpg';
+import glow1 from '../../assets/images/fire-lf-1.svg';
+import glow2 from '../../assets/images/fire-lf-2.svg';
+import glow3 from '../../assets/images/fire-lf-3.svg';
+import glowM1 from '../../assets/images/fire-lf-m1.svg';
+import glowM2 from '../../assets/images/fire-lf-m2.svg';
+
+interface Props {
+  /** The project's Behance gallery (frontmatter). */
+  behanceUrl: string;
+}
+
+const { behanceUrl } = Astro.props;
+
+/** Space above: desktop design px, phone px. */
+const gap = (d: number, m: number) => `--d:${d};--m:${m}`;
+
+/* The live page's own glow spots (`.main-wrapper` background layers; the two beside the header are
+   drawn by `CaseLayout`). [file, left, top on the live canvas, width]. */
+const DESKTOP = { width: 1440, origin: 973 }; // live y where this body starts
+const PHONE = { width: 375, origin: 488 };
+const spots = (canvas: typeof DESKTOP, list: [ImageMetadata, number, number, number][]) =>
+  list.map(([src, x, y, w]) => ({
+    src,
+    style: `--y:${(y - canvas.origin).toFixed(2)};left:${((x / canvas.width) * 100).toFixed(2)}%;width:${((w / canvas.width) * 100).toFixed(2)}%`,
+  }));
+
+const desktopGlows = spots(DESKTOP, [
+  [glow1, 1095.53, 1657.89, 1026.87],
+  [glow2, -361.09, 3223.11, 667.17],
+  [glow3, 1146.11, 4951.53, 751.74],
+]);
+const phoneGlows = spots(PHONE, [
+  [glowM1, 327.37, 986.72, 256.73],
+  [glowM2, 329.8, 2563.31, 179.71],
+]);
+
+/* `measure` = live paragraph width of the 944 column. */
+const logos = [
+  {
+    measure: 642,
+    text: "The Deep Mirror logo shows reflection and innovation, with two connected shapes representing mirrored components, reflecting their mission of creating Digital Twins for biopharma.",
+    sources: [{ src: video1, type: 'video/webm' }, { src: video2, type: 'video/mp4' }],
+    poster: img3,
+    label: "Logofolio 2 - Deep Mirror logo animation",
+  },
+  {
+    measure: 661,
+    text: "The Vaticle logo features a robot standing for intelligence and simplicity, highlighting the company’s mission to empower software engineers with modern tools to build data applications faster and more efficiently.",
+    sources: [{ src: video4, type: 'video/webm' }, { src: video5, type: 'video/mp4' }],
+    poster: img6,
+    label: "Logofolio 2 - Vaticle logo animation",
+  },
+  {
+    measure: 661,
+    text: "The Nubira logo features a sleek square design with the letter ‘N,’ representing the digital gallery’s modern and dynamic essence. Its minimalistic style emphasizes the focus on showcasing NFTs in a contemporary digital space.",
+    sources: [{ src: video7, type: 'video/webm' }, { src: video8, type: 'video/mp4' }],
+    poster: img9,
+    label: "Logofolio 2 - Nubira logo animation",
+  },
+  {
+    measure: 661,
+    text: "This logo for Quotient features overlapping circular shapes with bold colors—blue, pink, and yellow—symbolizing a journey of improvement and teamwork. The design forms a “Q” shape, representing the company’s name and its emphasis on growth",
+    sources: [{ src: video10, type: 'video/webm' }, { src: video11, type: 'video/mp4' }],
+    poster: img12,
+    label: "Logofolio 2 - Quotient logo animation",
+  },
+  {
+    measure: 684,
+    text: "The Yammy logo features a bold and playful letter ‘Y,’ reflecting the app’s modern and clean design. It highlights the app’s purpose of making food ordering from restaurants simple and enjoyable.",
+    sources: [{ src: video13, type: 'video/webm' }, { src: video14, type: 'video/mp4' }],
+    poster: img15,
+    label: "Logofolio 2 - Yammy logo animation",
+  },
+  {
+    measure: 684,
+    text: "Solactivy Energy is the next-gen energy management suite for system installers. The logo is presented in the form of a sun, which reflects the company’s work with solar energy. Also, the logo symbol resembles a gear, which emphasizes the technical focus of the company.",
+    sources: [{ src: video16, type: 'video/webm' }, { src: video17, type: 'video/mp4' }],
+    poster: img18,
+    label: "Logofolio 2 - Solactivy logo animation",
+  },
+];
+---
+
+<div class="lf">
+  <div class="lf__fx" aria-hidden="true">
+    {desktopGlows.map(({ src, style }) => <img class="glow glow--d" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
+    {phoneGlows.map(({ src, style }) => <img class="glow glow--m" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
+  </div>
+
+  {
+    logos.map((logo, i) => (
+      <Fragment>
+        <hr class="col" style={i === 0 ? gap(0, 0) : gap(120, 56)} />
+        <h2 class="col bar" style={gap(120, 56)}>
+          Logofolio{' '}<span>/</span>{' '}Vol 02{' '}<span>/</span>{' '}Logo {i + 1}
+          <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <path d="M29.6432 31.4899L31.1839 13.8795L28.7008 13.6623L27.5234 27.019L11.3171 7.70511L9.40201 9.31208L25.6083 28.626L12.25 27.4661L12.0328 29.9492L29.6432 31.4899Z" fill="currentColor" />
+          </svg>
+        </h2>
+        <p class="col about" style={`${gap(56, 24)};--measure:${logo.measure}`}>{logo.text}</p>
+        <div class="col art" style={gap(56, 32)}>
+          <CaseVideo sources={logo.sources} poster={logo.poster} width={2800} height={1672} label={logo.label} />
+        </div>
+      </Fragment>
+    ))
+  }
+
+  {/* Live `.scroll_sidebar_stop` (a spacer, so margins can't collapse). */}
+  <div class="stop" style={gap(56, 56)} data-share-stop></div>
+
+  <p class="wrap closing" style={gap(0, 0)}>Meet Varti Studio’s selected collection of animated logos we’ve been working on for the last year. Animation <br />helps revive a static image, that can become a part of a storytelling process. Animated logos attract more <br />attention of the users and make businesses more memorable.</p>
+
+  {/* The live ending of this case: short divider, lettering artwork, Behance. */}
+  <hr class="short" style={gap(56, 64)} />
+  <picture class="wrap thanks" style={gap(56, 48)}>
+    <source media="(max-width: 660.98px)" srcset={thanksM.src} width={thanksM.width} height={thanksM.height} />
+    <img src={thanks.src} width={thanks.width} height={thanks.height} alt="Thanks for watching" loading="lazy" />
+  </picture>
+  <div class="wrap behance" style={gap(48, 40)}>
+    <Button variant="primary-border" class="behance__link" href={behanceUrl} target="_blank" rel="noopener">View on Behance</Button>
+  </div>
+</div>
+
+<style>
+  /* ======================================================================
+     Base = phones (live 375, px)
+     ====================================================================== */
+  :global(.case-body:has(> .lf)) {
+    padding-block: 0;
+  }
+
+  .lf {
+    position: relative;
+    z-index: 0; /* the glows stay under the content, over the page */
+    padding-block: 56px 0; /* + CaseOutro's 64 */
+  }
+
+  /* Neutralise the generic rhythm of `CaseContent`. */
+  .lf :where(h2, p),
+  .lf :global(figure) {
+    max-width: none;
+    margin: 0;
+  }
+
+  .lf > * {
+    max-width: none;
+    margin: calc(var(--m, 0) * 1px) 0 0;
+  }
+
+  /* ---- Glow spots: a viewport-wide layer behind the content ---- */
+  .lf > .lf__fx {
+    position: absolute;
+    inset: 0 auto 0 calc(50% - 50vw);
+    z-index: -1;
+    width: 100vw;
+    margin: 0;
+    overflow-x: clip;
+    pointer-events: none;
+  }
+
+  .glow {
+    position: absolute;
+    max-width: none;
+    height: auto;
+  }
+
+  .glow--d {
+    display: none;
+  }
+
+  .glow--m {
+    top: calc(var(--y) * 1px);
+  }
+
+  /* ---- Divider with a small white square at each end ---- */
+  .lf > hr {
+    position: relative;
+    width: 100%;
+    height: 2px;
+    border: 0;
+    background-color: rgb(255 255 255 / 0.2); /* (live) */
+    overflow: visible;
+  }
+
+  .lf > hr::before,
+  .lf > hr::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 5px;
+    height: 5px;
+    background-color: var(--color-white);
+  }
+
+  .lf > hr::after {
+    right: 0;
+    left: auto;
+  }
+
+  /* ---- "Logofolio / Vol 02 / Logo N" bar ---- */
+  .lf > .bar {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 10px;
+    padding: 12px 40px 12px 12px;
+    border: 1px solid rgb(43 44 45); /* (live) */
+    background-color: rgb(255 255 255 / 0.03);
+    font-family: 'Urbanist', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .bar svg {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    width: 20px;
+    height: 20px;
+    color: var(--color-orange);
+    translate: 0 -50%;
+  }
+
+  .about {
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  /* Phones: the animations run edge to edge. */
+  .lf > .art {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
+
+  .art :global(video) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Phones: 100 between the last animation and the closing text. */
+  .lf > .stop {
+    height: 44px;
+  }
+
+  .closing {
+    text-align: center;
+  }
+
+  .closing br {
+    display: none;
+  }
+
+  /* ---- Ending ---- */
+  .thanks img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .behance {
+    display: flex;
+    justify-content: center;
+  }
+
+  .behance :global(.behance__link) {
+    height: var(--btn-h);
+    padding-inline: var(--btn-pad-x);
+    font-weight: var(--fw-semibold); /* (live) */
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661 (design px; shares of the 1140 container)
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .lf {
+      padding-block: calc(120 * var(--px)) calc(94 * var(--px)); /* + CaseOutro's 56 = the live 150 */
+    }
+
+    .lf > * {
+      margin-top: calc(var(--d, 0) * var(--px));
+    }
+
+    .lf > .lf__fx {
+      margin: 0;
+    }
+
+    .glow--m {
+      display: none;
+    }
+
+    .glow--d {
+      display: block;
+      top: calc(var(--y) * var(--vw-px));
+    }
+
+    .lf > .col {
+      width: 82.807%; /* 944 */
+    }
+
+    .lf > .wrap {
+      width: 100%;
+    }
+
+    .lf > .bar {
+      column-gap: calc(24 * var(--px));
+      padding: calc(24 * var(--px)) calc(100 * var(--px)) calc(24 * var(--px)) calc(48 * var(--px));
+      font-size: max(14px, calc(20 * var(--px)));
+    }
+
+    .bar svg {
+      right: calc(48 * var(--px));
+      width: calc(40 * var(--px));
+      height: calc(40 * var(--px));
+    }
+
+    .lf > .about {
+      width: calc(var(--measure) / 1140 * 100%);
+      font-size: max(14px, calc(18 * var(--px)));
+      line-height: 1.5;
+    }
+
+    .lf > .art {
+      width: 82.807%;
+      margin-left: 0;
+    }
+
+    .closing br {
+      display: inline;
+    }
+
+    .lf > .stop {
+      height: calc(64 * var(--px));
+    }
+
+    .lf > .short {
+      width: 68%;
+      margin-inline: auto;
+    }
+
+    .lf > .thanks {
+      margin-inline: 0;
+    }
+  }
+</style>

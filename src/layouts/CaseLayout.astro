@@ -19,7 +19,6 @@ import CaseContent from '../components/sections/CaseContent.astro';
 import ProjectsCarousel from '../components/sections/ProjectsCarousel.astro';
 import { SITE } from '../config/site';
 import { CAROUSEL_INITIAL, getLatestCarousel, projectHref, type Project } from '../data/projects';
-import { serviceLabel, servicePath } from '../data/services';
 
 import glowRight from '../assets/images/fire-service-hero.svg';
 import glowLeft from '../assets/images/fire-about-left.svg';
@@ -36,7 +35,6 @@ const { data } = project;
 // Required for case studies by the collection schema.
 const title = data.seoTitle!;
 const description = data.seoDescription!;
-const service = data.serviceLink!;
 
 if (!data.coverWide) console.warn(`[case] /projects/${project.id}: no coverWide yet (header without a cover).`);
 
@@ -112,8 +110,6 @@ const work = {
     </article>
 
     <CaseOutro
-      behanceUrl={data.behanceUrl!}
-      service={{ href: servicePath(service), label: serviceLabel(service) }}
       share={share}
     />
     <ProjectsCarousel

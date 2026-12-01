@@ -1,0 +1,895 @@
+---
+/**
+ * NeoBank case study body, built block by block after the live page
+ * varti-studio.com/projects/neobank-2 (measured at 1440 / 375, 2026-12-01). Texts verbatim;
+ * images = the live originals imported by `scripts/import-cases.mjs`, alts as in its JSON.
+ *
+ * Every direct child states its own space above: `--d` desktop (design px), `--m` phones (px).
+ * Widths are shares of the 1140 container: column 944, narrow text 755; `full` = the viewport.
+ * The live ending ("thank you for attention") is not repeated: `CaseOutro` follows.
+ */
+import CaseShot from '../ui/CaseShot.astro';
+import glow1 from '../../assets/images/fire-neobank-1.svg';
+import glow2 from '../../assets/images/fire-neobank-2.svg';
+import glow3 from '../../assets/images/fire-neobank-3.svg';
+import glowM1 from '../../assets/images/fire-neobank-m1.svg';
+import glowM2 from '../../assets/images/fire-neobank-m2.svg';
+import glowM3 from '../../assets/images/fire-neobank-m3.svg';
+import quoteMark from '../../assets/images/quote-mark.svg';
+import arrow from '../../assets/images/cases/neobank-2/carbon_arrow-up.svg';
+import persona from '../../assets/images/cases/neobank-2/persona-1-1.png';
+import personaM from '../../assets/images/cases/neobank-2/persona-1-mobile.png';
+import mindmap from '../../assets/images/cases/neobank-2/mindmap.png';
+import wf1 from '../../assets/images/cases/neobank-2/wf-1.png';
+import wf1M from '../../assets/images/cases/neobank-2/wf-1-mobile.png';
+import wf2 from '../../assets/images/cases/neobank-2/wf-2.png';
+import wf2M from '../../assets/images/cases/neobank-2/wf-2-mobile.png';
+import wf3 from '../../assets/images/cases/neobank-2/wf-3.png';
+import wf3M from '../../assets/images/cases/neobank-2/wf-3-mobile.png';
+import grid from '../../assets/images/cases/neobank-2/grid.png';
+import gridM from '../../assets/images/cases/neobank-2/grid-layout.png';
+import fonts from '../../assets/images/cases/neobank-2/fonts.png';
+import fontsM from '../../assets/images/cases/neobank-2/fonts-mobile.png';
+import login from '../../assets/images/cases/neobank-2/scr-d-1.png';
+import loginM from '../../assets/images/cases/neobank-2/scr-d-1-mobile.png';
+import main from '../../assets/images/cases/neobank-2/scr-d-2.png';
+import transfer from '../../assets/images/cases/neobank-2/scr-d-3.png';
+import transferM from '../../assets/images/cases/neobank-2/scr-d-3-mobile.png';
+import stats from '../../assets/images/cases/neobank-2/scr-d-4.png';
+import profile from '../../assets/images/cases/neobank-2/scr-d-5.png';
+import profileM from '../../assets/images/cases/neobank-2/scr-d-5-mobile.png';
+import onboarding from '../../assets/images/cases/neobank-2/scr-m-1.png';
+import onboardingM from '../../assets/images/cases/neobank-2/scr-m-1-mobile.png';
+import mMain from '../../assets/images/cases/neobank-2/scr-m-2.png';
+import mMainM from '../../assets/images/cases/neobank-2/scr-m-2-mobile.png';
+import mTransfer from '../../assets/images/cases/neobank-2/scr-m-3.png';
+import mTransferM from '../../assets/images/cases/neobank-2/scr-m-3-mobile.png';
+import mStats from '../../assets/images/cases/neobank-2/scr-m-4.png';
+import mStatsM from '../../assets/images/cases/neobank-2/scr-m-4-mobile.png';
+import mProfile from '../../assets/images/cases/neobank-2/scr-m-5.png';
+import mProfileM from '../../assets/images/cases/neobank-2/scr-m-5-mobile.png';
+
+/* The live page's own glow spots (its `.main-wrapper` background layers, one file per spot; the
+   two beside the header are drawn by `CaseLayout`). Nowhere else — the live page has none below. */
+const glows = [
+  { src: glow1, name: 'glow--1' },
+  { src: glow2, name: 'glow--2' },
+  { src: glow3, name: 'glow--3' },
+  { src: glowM1, name: 'glow--m glow--m1' },
+  { src: glowM2, name: 'glow--m glow--m2' },
+  { src: glowM3, name: 'glow--m glow--m3' },
+];
+
+/** Space above: desktop design px, phone px. */
+const gap = (d: number, m: number) => `--d:${d};--m:${m}`;
+
+const facts = [
+  { value: '4', label: ['Months of', 'work'] },
+  { value: '12', label: ['Designers and', 'developers'] },
+  { value: '43', label: ['Screens of', 'application'] },
+];
+
+/* Title lines = the live desktop breaks. */
+const stages = [
+  {
+    title: ['Research and', 'User Analysis'],
+    text: 'Understand the target audience, their needs, preferences, and pain points. Conduct surveys, interviews, and usability testing to gather insights. Competitive Analysis: Analyze the UI/UX of existing banking apps to identify trends, strengths, and weaknesses.',
+  },
+  {
+    title: ['Search references and Wireframing'],
+    text: 'Create low-fidelity wireframes to outline the basic structure and layout of the app. Focus on key functionalities, navigation paths, and the overall flow of the user interface.',
+  },
+  {
+    title: ['Prototyping and', 'Test'],
+    text: 'Build interactive prototypes based on the wireframes. Prototypes allow for user testing, feedback collection, and refinement before moving to high-fidelity design. Conduct usability testing with real users to gather feedback on the prototype. Identify any usability issues.',
+  },
+  {
+    title: ['UI', 'Design'],
+    text: 'Prepare the final design assets and documentation for development. Include style guides, component libraries, and any other resources needed for a smooth transition to the development phase.',
+  },
+];
+
+const shares = [
+  { value: '23%', text: 'users don’t understand navigation on the another banking apps' },
+  { value: '18%', text: 'users have some troubles with transfering' },
+  { value: '64%', text: 'users have some problems with registration on the mobile banking' },
+];
+---
+
+<div class="nb">
+  <div class="nb__fx" aria-hidden="true">
+    {glows.map(({ src, name }) => <img class={`glow ${name}`} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
+  </div>
+
+  <h2 class="col" style={gap(0, 0)}>Project overview</h2>
+
+  <div class="col duo" style={gap(56, 40)}>
+    <div>
+      <h3>Problem</h3>
+      <p>Users often encounter frustration when navigating through a banking app that has a complex and confusing user interface. This problem can lead to difficulties in finding essential features, understanding the app’s functionalities, and may even deter users from using the app.</p>
+    </div>
+    <div>
+      <h3>Solution</h3>
+      <p>Use clear, concise, and user-friendly labels for menus and buttons. Create a guided onboarding process that introduces users to key features and functionalities step by step. Include tooltips, walkthroughs, or tutorials to help users understand how to use the app effectively.</p>
+    </div>
+  </div>
+
+  <ul class="col facts" role="list" style={gap(80, 56)}>
+    {
+      facts.map(({ value, label }) => (
+        <li>
+          <span class="facts__value">{value}</span>{' '}
+          <span class="facts__label">
+            {label[0]} <br />
+            {label[1]}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2 class="col" style={gap(120, 112)}>Stages</h2>
+
+  <ol class="col stages" role="list" style={gap(56, 56)}>
+    {
+      stages.map(({ title, text }) => (
+        <li>
+          <img src={arrow.src} width="40" height="40" alt="" />
+          <h3>
+            {title.map((line, i) => (
+              <Fragment>
+                {i > 0 && ' '}
+                {i > 0 && <br class="wide-break" />}
+                {line}
+              </Fragment>
+            ))}
+          </h3>
+          <p>{text}</p>
+        </li>
+      ))
+    }
+  </ol>
+
+  <figure class="col quote" style={gap(120, 56)}>
+    <img class="quote__mark" src={quoteMark.src} width="46" height="35" alt="" />
+    <blockquote>
+      <p>“Banks have a <strong>new image</strong>. Now you have ‘<strong>a friend</strong>,’ your friendly banker. If the banks are so friendly, how come they <strong>chain down</strong> the pens?”</p>
+    </blockquote>
+    <figcaption>Alan King</figcaption>
+  </figure>
+
+  <h2 class="col" style={gap(120, 112)}>UX Research</h2>
+  <p class="mid" style={gap(24, 16)}>User Experience research is a crucial phase in creating the UI/UX design for a banking app. This research helps us understand the needs, preferences, and pain points of users, ensuring that the final product meets user expectations. Below are short statistics that we obtained during UX Research:</p>
+  <h3 class="col" style={gap(56, 40)}>On average, only 20% of users trust banking apps</h3>
+
+  <ul class="col shares" role="list" style={gap(32, 40)}>
+    {
+      shares.map(({ value, text }) => (
+        <li>
+          <span class="shares__value">{value}</span>{' '}
+          <span class="shares__text">{text}</span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h3 class="col" style={gap(120, 56)}>Persona</h3>
+
+  <div class="col persona" style={gap(56, 16)}>
+    <CaseShot class="persona__photo" src={persona} mobile={personaM} shown={360} alt="NeoBank - persona portrait of Paul Young, a young man in glasses, in a blue duotone" />
+    <div class="persona__text">
+      <h4>ABOUT</h4>
+      <p class="persona__about">Paul is 23 years old and he was born in Seoul. He is a 3rd year student at an IT engineering university. He likes technological innovation and creating mobile applications.</p>
+      <h4>GOALS</h4>
+      <ul>
+        <li>Needs an app for online payments and transfers between other people and different cards.</li>
+        <li>To be able to make quick transfers for saving time</li>
+        <li>To be able to make deposits without visiting the bank office</li>
+      </ul>
+      <h4>FRUSTRATIONS</h4>
+      <ul>
+        <li>Not to be able to set a weekly or monthly limits</li>
+        <li>Comission of payments/transfers</li>
+        <li>Difficult to find ATM</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="col" style={gap(120, 56)}>Mind map</h3>
+  <p class="mid" style={gap(24, 16)}>The mind map provides a visual overview of the interconnected elements involved in the process of creating a UI/UX design for a banking app.</p>
+  <CaseShot class="col" style={gap(56, 32)} src={mindmap} shown={944} alt="NeoBank - mind map of the app: Registration and Log In branches with their screens and data fields" />
+
+  <figure class="col quote" style={gap(120, 56)}>
+    <img class="quote__mark" src={quoteMark.src} width="46" height="35" alt="" />
+    <blockquote>
+      <p>“The banking industry is <strong>much more</strong> than just holding, transferring, and lending money; it’s the backbone of any <strong>modern society</strong>.”</p>
+    </blockquote>
+    <figcaption>Nout Wellink</figcaption>
+  </figure>
+
+  <h3 class="col" style={gap(120, 56)}>Wireframes</h3>
+  <p class="mid" style={gap(24, 16)}>Wireframes are skeletal, low-fidelity representations of a mobile app’s user interface. They serve as a visual guide that outlines the basic structure and layout of the app without getting into design details.</p>
+
+  <CaseShot class="wrap strip" style={gap(56, 32)} src={wf1} mobile={wf1M} shown={1140} scroll alt="NeoBank - wireframes of the Log in and Create an account screens" />
+  <CaseShot class="full strip" style={gap(56, 48)} src={wf2} mobile={wf2M} shown={1440} scroll alt="NeoBank - wireframes of the money transfer flow on the dashboard" />
+  <CaseShot class="full strip" style={gap(56, 48)} src={wf3} mobile={wf3M} shown={1440} scroll alt="NeoBank - wireframes of the statistics and profile screens" />
+
+  <p class="col more" style={gap(24, 24)}>…<br />+32 screens</p>
+
+  <h2 class="col" style={gap(120, 112)}>Visual Design</h2>
+  <p class="mid" style={gap(24, 16)}>Defined or adhered to existing brand guidelines. Selected a color scheme that aligns with the brand and promotes a sense of trust and security. For a banking app a clean and professional color palette is preferred. Chose legible fonts for different text elements, considering readability on various screen sizes.</p>
+
+  <h3 class="col" style={gap(48, 40)}>Grid System</h3>
+  <p class="mid" style={gap(24, 16)}>Design the grid system to be responsive, ensuring that it can adapt to different screen sizes and orientations. This involves creating breakpoints and adjusting the grid layout accordingly.</p>
+  <CaseShot class="grid-shot" style={gap(56, 32)} src={grid} mobile={gridM} shown={842} alt="NeoBank - layout grid: 12 columns at 1440px for desktop and 4 columns at 375px for mobile" />
+
+  <h3 class="col" style={gap(120, 56)}>Colors and Typography</h3>
+  <CaseShot class="wrap" style={gap(56, 32)} src={fonts} mobile={fontsM} shown={1140} alt="NeoBank - colour palette of black, royal blue, snow white and telegrey with SF Pro Text and SF Compact Rounded fonts" />
+
+  <h2 class="col" style={gap(120, 112)}>Desktop UI Screens</h2>
+  <h3 class="col" style={gap(56, 48)}>Log In/Registration</h3>
+  <p class="mid" style={gap(24, 16)}>The login and registration processes are critical components that directly impact user experience. We created a clean and concise registration form that is presented with fields for essential information such as full name, email address, phone number, and password.</p>
+  <CaseShot class="wrap strip" style={gap(56, 32)} src={login} mobile={loginM} shown={1140} scroll alt="NeoBank - Log in and Create an account screens with lifestyle photos and banking quotes" />
+
+  <div class="wrap row row--right" style={gap(80, 48)}>
+    <div class="row__text">
+      <h3>Main page</h3>
+      <p>The main page (Cards) or dashboard as the central hub where users access key financial information and perform various actions.</p>
+    </div>
+    <CaseShot class="row__shot" src={main} shown={550} alt="NeoBank - main dashboard with cards, total balance, spending limit and transaction history" />
+  </div>
+
+  <h3 class="col" style={gap(120, 48)}>Transfer</h3>
+  <p class="col" style={gap(24, 16)}>We conducted a big research and created a clean and simple transfering process.</p>
+  <CaseShot class="full strip" style={gap(56, 32)} src={transfer} mobile={transferM} shown={1440} scroll alt="NeoBank - transfer flow: choosing a recipient, confirming the amount and the receipt" />
+
+  <div class="wrap row row--left" style={gap(180, 56)}>
+    <div class="row__text">
+      <h3>Statistics</h3>
+      <p>Statistics refer to visual representations of financial data and trends that provide users with insights into their spending habits, account balances, and overall financial health.</p>
+    </div>
+    <CaseShot class="row__shot" src={stats} shown={550} alt="NeoBank - statistics screen with an activity chart, spending limits and expense categories" />
+  </div>
+
+  <div class="full row row--bleed-right" style={gap(180, 56)}>
+    <div class="row__text">
+      <h3>Profile</h3>
+      <p>The users can manage their personal information, account settings, security preferences, and access additional features.</p>
+    </div>
+    <CaseShot class="row__shot strip" src={profile} mobile={profileM} shown={740} scroll alt="NeoBank - profile settings: General and Privacy screens with personal data and documents" />
+  </div>
+
+  <h2 class="col" style={gap(180, 112)}>Mobile UI Screens</h2>
+
+  <div class="full row row--bleed-right" style={gap(56, 48)}>
+    <div class="row__text">
+      <h3>Onboarding</h3>
+      <p>The purpose of these screens is to introduce users to the app’s features, set expectations, and guide them through the initial setup.</p>
+    </div>
+    <CaseShot class="row__shot edge" src={onboarding} mobile={onboardingM} shown={740} alt="NeoBank - three mobile onboarding screens: Make it simple, New banking and Zero fees" />
+  </div>
+
+  <div class="full row row--bleed-left" style={gap(120, 56)}>
+    <div class="row__text">
+      <h3>Main screen</h3>
+      <p>The main screen displays the simplified functionality of the main page of the web version. All main functions have been preserved and compactly placed on the screen.</p>
+    </div>
+    <CaseShot class="row__shot edge" src={mMain} mobile={mMainM} shown={720} alt="NeoBank - mobile main screen with the bank card next to a transaction details sheet" />
+  </div>
+
+  <div class="full row row--bleed-right" style={gap(120, 56)}>
+    <div class="row__text">
+      <h3>Transfer</h3>
+      <p>We conducted a big research and created a clean and simple transfering process.</p>
+    </div>
+    <CaseShot class="row__shot edge" src={mTransfer} mobile={mTransferM} shown={740} alt="NeoBank - mobile transfer screens: entering the amount, confirming and the completed receipt" />
+  </div>
+
+  <div class="wrap row row--phone-left" style={gap(0, 16)}>
+    <div class="row__text">
+      <h3>Statistics</h3>
+      <p>The statistics screen helps track expenses and income into your accounts.</p>
+    </div>
+    <CaseShot class="row__shot" src={mStats} mobile={mStatsM} shown={246} alt="NeoBank - mobile statistics screen with a spending donut chart and categories" />
+  </div>
+
+  <div class="wrap row row--phone-right" style={gap(-180, 48)}>
+    <div class="row__text">
+      <h3>Profile</h3>
+      <p>The Profile screen has the same functions as in the web version. Convenient and simple tab navigation will bring pleasure from use.</p>
+    </div>
+    <CaseShot class="row__shot" src={mProfile} mobile={mProfileM} shown={246} alt="NeoBank - mobile profile screen with settings, address, history and support" />
+  </div>
+</div>
+
+<style>
+  /* ======================================================================
+     Base = phones (live 375, px)
+     ====================================================================== */
+  :global(.case-body:has(> .nb)) {
+    padding-block: 0;
+  }
+
+  .nb {
+    position: relative;
+    z-index: 0; /* the glows stay under the content, over the page */
+    container-type: inline-size; /* `cqw` = the 1140 container inside full-width rows */
+    padding-block: 56px 48px; /* + CaseOutro's 64 = live 112 */
+  }
+
+  /* Neutralise the generic rhythm of `CaseContent`. */
+  .nb :where(h2, h3, h4, p, ul, ol, figure, blockquote) {
+    max-width: none;
+    margin: 0;
+  }
+
+  .nb :where(li) {
+    margin: 0;
+  }
+
+  .nb > * {
+    max-width: none;
+    margin: calc(var(--m, 0) * 1px) 0 0;
+  }
+
+  /* ---- Glow spots: a viewport-wide layer behind the content ---- */
+  .nb > .nb__fx {
+    position: absolute;
+    inset: 0 auto 0 calc(50% - 50vw);
+    z-index: -1;
+    width: 100vw;
+    margin: 0;
+    overflow-x: clip;
+    pointer-events: none;
+  }
+
+  /* Positions = the live background canvas (1440 wide from 661, 375 on phones), measured from the
+     top of this body (live y 976 / 508). Left and width are shares of the viewport, as live. */
+  .glow {
+    display: none;
+    position: absolute;
+    max-width: none;
+    height: auto;
+  }
+
+  .glow--m {
+    display: block;
+  }
+
+  .glow--m1 {
+    top: 653.57px;
+    left: 41.49%;
+    width: 122.63%;
+  }
+
+  .glow--m2 {
+    top: 3629.15px;
+    left: -55%;
+    width: 78.16%;
+  }
+
+  .glow--m3 {
+    top: 5636.56px;
+    left: 57.07%;
+    width: 83.78%;
+  }
+
+  .full {
+    width: 100vw;
+    margin-left: calc(50% - 50vw) !important;
+  }
+
+  /* Sideways strips and edge-to-edge phone art. */
+  .nb > .strip {
+    width: calc(100% + var(--gutter));
+    margin-left: 0 !important;
+  }
+
+  .duo {
+    display: grid;
+    gap: 48px;
+  }
+
+  .duo h3 + p,
+  .stages h3 + p {
+    margin-top: 16px;
+  }
+
+  /* ---- "4 months / 12 people / 43 screens" ---- */
+  .nb .facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .facts li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 6px;
+    border: 1px solid var(--color-grey);
+    text-align: center;
+  }
+
+  .facts__value {
+    font-weight: var(--fw-semibold);
+    font-size: 40px;
+    line-height: 1;
+  }
+
+  .facts__label {
+    font-weight: var(--fw-regular);
+    font-size: 12px;
+    line-height: 15px;
+    text-transform: uppercase;
+  }
+
+  /* ---- Stages ---- */
+  .nb .stages {
+    display: grid;
+    gap: 32px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .stages img {
+    display: block;
+    width: 32px;
+    height: 32px;
+  }
+
+  .stages h3 {
+    margin-top: 40px;
+  }
+
+  .wide-break {
+    display: none;
+  }
+
+  /* ---- Quotes ---- */
+  .quote {
+    position: relative;
+    text-align: center;
+  }
+
+  /* (live) a faint quote mark in the top left corner, not on phones. */
+  .quote__mark {
+    display: none;
+    position: absolute;
+    top: var(--space-24);
+    left: var(--space-24);
+    width: calc(46 * var(--px));
+    height: auto;
+  }
+
+  .quote strong {
+    color: var(--color-white-60); /* (live) the highlighted words */
+  }
+
+  .nb .quote blockquote {
+    padding: 0;
+    border: 0;
+  }
+
+  .quote blockquote p {
+    font-weight: var(--fw-semibold);
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .quote figcaption {
+    margin-top: 16px;
+    color: var(--color-white-60);
+    font-weight: var(--fw-regular);
+    font-size: 14px;
+    line-height: 24px;
+  }
+
+  /* ---- Percentages ---- */
+  .nb .shares {
+    display: grid;
+    gap: 24px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .shares span {
+    display: block;
+  }
+
+  .shares__value {
+    font-weight: var(--fw-semibold);
+    font-size: 40px;
+    line-height: 48px;
+  }
+
+  .shares__text {
+    margin-top: 8px;
+    color: var(--color-white-80);
+  }
+
+  /* ---- Persona: photo top right, "About" in its cut-out ---- */
+  .persona {
+    position: relative;
+  }
+
+  .persona :global(.persona__photo) {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 213px;
+    margin: 0;
+  }
+
+  .persona__text {
+    position: relative;
+    padding-top: 90px;
+  }
+
+  .persona h4 {
+    font-size: var(--text-body-m);
+    line-height: 1;
+  }
+
+  .persona h4 ~ h4 {
+    margin-top: 24px;
+  }
+
+  .persona h4 + p,
+  .persona h4 + ul {
+    margin-top: 12px;
+  }
+
+  .persona__about {
+    max-width: 235px !important;
+  }
+
+  .nb .persona ul {
+    padding-left: 16px;
+  }
+
+  .more {
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  /* ---- Text + screen rows: phones stack them ---- */
+  .row {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .row__text h3 + p {
+    margin-top: 16px;
+  }
+
+  .row :global(.row__shot) {
+    margin: 0;
+  }
+
+  /* Full-width rows keep the gutter for text; the art decides for itself. */
+  .nb > .row.full {
+    padding-inline: var(--gutter);
+  }
+
+  .row :global(.edge) {
+    margin-inline: calc(-1 * var(--gutter));
+  }
+
+  .row :global(.strip) {
+    margin-right: calc(-1 * var(--gutter));
+  }
+
+  /* The frozen tablet scale leaves the long labels no room inside the live padding (ours). */
+  @media (min-width: 661px) and (max-width: 1023.98px) {
+    .nb .facts {
+      gap: 12px;
+    }
+
+    .nb .facts li {
+      gap: 8px;
+      padding-inline: 8px;
+    }
+
+    .nb .facts__value {
+      font-size: 36px;
+    }
+
+    .nb .facts__label {
+      font-size: 12px;
+    }
+  }
+
+  @media (max-width: 359px) {
+    .nb .facts {
+      gap: 8px;
+    }
+
+    .facts__value {
+      font-size: 32px;
+    }
+
+    .facts__label {
+      font-size: 9px;
+    }
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661 (design px; shares of the 1140 container)
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .nb {
+      padding-block: calc(120 * var(--px)) calc(64 * var(--px)); /* + CaseOutro's 56 = live 120 */
+    }
+
+    .nb > * {
+      margin-top: calc(var(--d, 0) * var(--px));
+    }
+
+    .nb > .nb__fx {
+      margin: 0;
+    }
+
+    .glow {
+      display: block;
+    }
+
+    .glow--m {
+      display: none;
+    }
+
+    .glow--1 {
+      top: calc(269.09 * var(--vw-px));
+      left: 73.9%;
+      width: 75.27%;
+    }
+
+    .glow--2 {
+      top: calc(3459.53 * var(--vw-px));
+      left: -28.91%;
+      width: 46.42%;
+    }
+
+    .glow--3 {
+      top: calc(6187.02 * var(--vw-px));
+      left: 78.64%;
+      width: 57.69%;
+    }
+
+    .nb > .col {
+      width: 82.807%; /* 944 */
+    }
+
+    .nb > .mid {
+      width: 66.228%; /* 755 */
+    }
+
+    .nb > .wrap,
+    .nb > .strip.wrap {
+      width: 100%;
+    }
+
+    .nb > .full,
+    .nb > .strip.full {
+      width: 100vw;
+      margin-left: calc(50% - 50vw) !important;
+    }
+
+    .nb > .grid-shot {
+      width: 73.86%; /* 842 */
+    }
+
+    .duo {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: calc(48 * var(--px));
+    }
+
+    .duo h3 + p,
+    .stages h3 + p,
+    .row__text h3 + p {
+      margin-top: var(--space-24);
+    }
+
+    .nb .facts {
+      gap: calc(52 * var(--px));
+    }
+
+    .facts li {
+      flex-direction: row;
+      gap: var(--space-24);
+      padding: calc(30 * var(--px)) calc(36 * var(--px));
+      text-align: left;
+    }
+
+    .facts__value {
+      font-size: calc(60 * var(--px));
+    }
+
+    .facts__label {
+      font-size: var(--text-body-l);
+      line-height: 1.25;
+    }
+
+    .nb .stages {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: calc(30 * var(--px));
+    }
+
+    .stages img {
+      width: var(--space-40);
+      height: var(--space-40);
+    }
+
+    .stages h3 {
+      margin-top: var(--space-48);
+    }
+
+    .wide-break {
+      display: inline;
+    }
+
+    .quote__mark {
+      display: block;
+    }
+
+    .quote blockquote p {
+      font-size: var(--text-display-m);
+      line-height: var(--lh-phrase);
+    }
+
+    .quote figcaption {
+      margin-top: var(--space-24);
+      font-size: var(--text-body-lead);
+      line-height: 1.71;
+    }
+
+    .nb .shares {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-40);
+    }
+
+    .shares__value {
+      font-size: calc(48 * var(--px));
+      line-height: 1.2;
+    }
+
+    .shares__text {
+      margin-top: calc(16 * var(--px));
+    }
+
+    .persona {
+      display: grid;
+      grid-template-columns: 38.136% minmax(0, 1fr); /* 360 of 944 */
+      column-gap: calc(30 * var(--px));
+      align-items: start;
+    }
+
+    .persona :global(.persona__photo) {
+      position: static;
+      width: 100%;
+    }
+
+    .persona__text {
+      padding-top: calc(163 * var(--px));
+    }
+
+    .persona h4 {
+      font-size: var(--text-body-l);
+    }
+
+    .persona h4 ~ h4 {
+      margin-top: var(--space-40);
+    }
+
+    .persona h4 + p,
+    .persona h4 + ul {
+      margin-top: calc(16 * var(--px));
+    }
+
+    .persona__about {
+      max-width: none !important;
+    }
+
+    .nb .persona ul {
+      padding-left: var(--space-24);
+    }
+
+    .more {
+      font-size: var(--text-title-m);
+      line-height: 1.5;
+    }
+
+    /* ---- Rows ---- */
+    .row {
+      display: grid;
+      gap: 0;
+      align-items: center;
+    }
+
+    .nb > .row.full {
+      padding-inline: 0;
+    }
+
+    .row :global(.edge),
+    .row :global(.strip) {
+      margin: 0;
+    }
+
+    /* Screen on the right (550), text vertically centred (458). */
+    .row--right {
+      grid-template-columns: 40.175% 48.246%;
+      justify-content: space-between;
+    }
+
+    /* Screen on the left. */
+    .row--left {
+      grid-template-columns: 48.246% 40.175%;
+      justify-content: space-between;
+    }
+
+    .row--left .row__text,
+    .row--bleed-left .row__text,
+    .row--phone-left .row__text {
+      grid-area: 1 / 2;
+    }
+
+    .row--left :global(.row__shot),
+    .row--bleed-left :global(.row__shot),
+    .row--phone-left :global(.row__shot) {
+      grid-area: 1 / 1;
+    }
+
+    /* Screen runs to the viewport edge, text on the container line, 80 from the top. */
+    .row--bleed-right {
+      grid-template-columns: calc(50vw - 1.754cqw) minmax(0, 1fr); /* image from 550 of 1140 */
+      align-items: start;
+    }
+
+    .row--bleed-right .row__text {
+      width: 40.175cqw;
+      margin-left: calc(50vw - 50cqw);
+      padding-top: calc(80 * var(--px));
+    }
+
+    .row--bleed-left {
+      grid-template-columns: 50vw minmax(0, 1fr);
+    }
+
+    .row--bleed-left .row__text {
+      width: 40.175cqw;
+      margin-left: 9.912cqw; /* 113 past the centre */
+    }
+
+    /* Single phones (246) with 360 of text beside them. */
+    .row--phone-left {
+      grid-template-columns: 21.579% 31.579%;
+      column-gap: 4.123%;
+      align-items: start;
+    }
+
+    .row--phone-right {
+      grid-template-columns: 31.579% 21.579%;
+      column-gap: 4.211%;
+      justify-content: end;
+      align-items: start;
+    }
+
+    .row--phone-left .row__text,
+    .row--phone-right .row__text {
+      padding-top: calc(80 * var(--px));
+    }
+
+    .row--phone-right {
+      position: relative; /* pulled up beside the row above */
+      pointer-events: none;
+    }
+
+    .row--phone-right > :global(*) {
+      pointer-events: auto;
+    }
+  }
+</style>

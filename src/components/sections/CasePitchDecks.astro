@@ -1,0 +1,370 @@
+---
+/**
+ * Pitch decks case study body, built block by block after the live page
+ * varti-studio.com/projects/pitch-decks (measured at 1440 / 375). Texts verbatim from the import;
+ * images = the live originals, alts as in `scripts/import-cases.alts.json`. Same method as
+ * `CaseNeoBank`: every direct child states its own space above (`--d` desktop design px, `--m`
+ * phones px).
+ */
+import Button from '../ui/Button.astro';
+import CaseShot from '../ui/CaseShot.astro';
+import thanks from '../../assets/images/cases/pitch-decks/thanks-9.svg';
+import thanksM from '../../assets/images/cases/pitch-decks/thanks-mobile.svg';
+import img1 from '../../assets/images/cases/pitch-decks/tools-1.png';
+import img2 from '../../assets/images/cases/pitch-decks/tools-mobile-1.png';
+import img3 from '../../assets/images/cases/pitch-decks/case1-main-1.png';
+import img4 from '../../assets/images/cases/pitch-decks/case1-img1-3.png';
+import img5 from '../../assets/images/cases/pitch-decks/case1-img2-3.png';
+import img6 from '../../assets/images/cases/pitch-decks/case1-slides-1.png';
+import img7 from '../../assets/images/cases/pitch-decks/case1-slides-mobile-1.png';
+import img8 from '../../assets/images/cases/pitch-decks/case2-main-1.png';
+import img9 from '../../assets/images/cases/pitch-decks/case2-img1-3.png';
+import img10 from '../../assets/images/cases/pitch-decks/case2-img2-3.png';
+import img11 from '../../assets/images/cases/pitch-decks/case2-slides-1.png';
+import img12 from '../../assets/images/cases/pitch-decks/case2-slides-mobile-1.png';
+import img13 from '../../assets/images/cases/pitch-decks/case3-main-1.png';
+import img14 from '../../assets/images/cases/pitch-decks/case3-img1-1.png';
+import img15 from '../../assets/images/cases/pitch-decks/case3-img2-1.png';
+import img16 from '../../assets/images/cases/pitch-decks/case3-slides-1.png';
+import img17 from '../../assets/images/cases/pitch-decks/case3-slides-mobile-1.png';
+import glow1 from '../../assets/images/fire-pd-1.svg';
+import glow2 from '../../assets/images/fire-pd-2.svg';
+import glow3 from '../../assets/images/fire-pd-3.svg';
+import glowM1 from '../../assets/images/fire-pd-m1.svg';
+import glowM2 from '../../assets/images/fire-pd-m2.svg';
+import glowM3 from '../../assets/images/fire-pd-m3.svg';
+
+interface Props {
+  /** The project's Behance gallery (frontmatter). */
+  behanceUrl: string;
+}
+
+const { behanceUrl } = Astro.props;
+
+/** Space above: desktop design px, phone px. */
+const gap = (d: number, m: number) => `--d:${d};--m:${m}`;
+
+/* The live page's own glow spots (`.main-wrapper` background layers; the two beside the header are
+   drawn by `CaseLayout`). [file, left, top on the live canvas, width]. */
+const DESKTOP = { width: 1440, origin: 973 }; // live y where this body starts
+const PHONE = { width: 375, origin: 488 };
+const spots = (canvas: typeof DESKTOP, list: [ImageMetadata, number, number, number][]) =>
+  list.map(([src, x, y, w]) => ({
+    src,
+    style: `--y:${(y - canvas.origin).toFixed(2)};left:${((x / canvas.width) * 100).toFixed(2)}%;width:${((w / canvas.width) * 100).toFixed(2)}%`,
+  }));
+
+const desktopGlows = spots(DESKTOP, [
+  [glow1, 1156.78, 874.65, 851.74],
+  [glow2, -346, 4485.2, 571],
+  [glow3, 1125.91, 10360.51, 667.17],
+]);
+const phoneGlows = spots(PHONE, [
+  [glowM1, 291.42, 869.6, 180.53],
+  [glowM2, -136, 3653, 204],
+  [glowM3, 296.32, 8738.32, 213.35],
+]);
+
+const cases = [
+  {
+    n: 1,
+    name: 'Decahedra',
+    tone: 'mint',
+    count: 19,
+    task: "Decahedra is a Madrid data center. The main task was to create a presentation about the company for partners and potential clients, which would highlight the company’s brand style.",
+    result: "A dynamic presentation showcasing Decahedra’s features, benefits and vision. We also created illustrations especially for the company that were integrated into the presentation to increase visual appeal and brand awareness.",
+    main: { src: img3, alt: "Pitch decks - title slide of the Decahedra Madrid Data Centre presentation" },
+    taskArt: { src: img4, alt: "Pitch decks - Decahedra isometric illustration of devices connected to a central tower" },
+    resultArt: { src: img5, alt: "Pitch decks - Decahedra 3D map of Spain with location pins" },
+    slides: { src: img6, mobile: img7, alt: "Pitch decks - Decahedra slides about the infrastructure, scalability, location and advisory board" },
+    space: { task: gap(80, 48), result: gap(55, 40) },
+  },
+  {
+    n: 2,
+    name: 'BoarWar',
+    tone: 'yellow',
+    count: 15,
+    task: "BoarWar is a turn-based card play-to-earn game. The task was to create an effective presentation that will tell about all aspects of the BoarWar game and help attract new partners and investors.",
+    result: "A dynamic presentation showcasing Decahedra’s features, benefits and vision. We also created illustrations especially for the company that were integrated into the presentation to increase visual appeal and brand awareness.",
+    main: { src: img8, alt: "Pitch decks - title slide of the BoarWar play-to-earn blockchain game" },
+    taskArt: { src: img9, alt: "Pitch decks - BoarWar boar character pointing at a growth chart with coins" },
+    resultArt: { src: img10, alt: "Pitch decks - BoarWar illustration of a shield with a sword and spears" },
+    slides: { src: img11, mobile: img12, alt: "Pitch decks - BoarWar slides about the problem, solution, market, strategy and team" },
+    space: { task: gap(80, 47), result: gap(80, 48) },
+  },
+  {
+    n: 3,
+    name: 'ANYWHR',
+    tone: 'white',
+    count: 15,
+    task: "ANYWHR is a community of artists, creators, and entrepreneurs that come together to share ideas, interactions, and experiences with each other in their home cities or as they travel. The main task was to create a presentation that would describe the main idea of the company, as well as the development plan and prospects",
+    result: "In the outcome, we’ve designed a presentation that encapsulates the core business idea of the company. Graphics are strategically employed throughout the presentation, offering a visual roadmap to easily grasp the future prospects and growth opportunities.",
+    main: { src: img13, alt: "Pitch decks - title slide of ANYWHR with home photos and a hand holding a phone" },
+    taskArt: { src: img14, alt: "Pitch decks - ANYWHR graphic element: three linked circles with pointer lines" },
+    resultArt: { src: img15, alt: "Pitch decks - ANYWHR graphic element: three intersecting orbit ellipses" },
+    slides: { src: img16, mobile: img17, alt: "Pitch decks - ANYWHR slides with the problem, market validation, roadmap, growth and team" },
+    space: { task: gap(56, 48), result: gap(80, 48) },
+  },
+];
+---
+
+<div class="pd">
+  <div class="pd__fx" aria-hidden="true">
+    {desktopGlows.map(({ src, style }) => <img class="glow glow--d" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
+    {phoneGlows.map(({ src, style }) => <img class="glow glow--m" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
+  </div>
+
+  <h2 class="col" style={gap(0, 0)}>Project overview</h2>
+  <div class="col intro" style={gap(56, 32)}>
+    <p>A pitch deck is a powerful visual presentation that provides a concise overview of your business idea, product, strategy, and potential. It serves as a compelling tool to communicate your vision, showcase key milestones, and attract potential</p>
+    <p>A well-crafted pitch deck is essential for conveying the essence of your project, generating interest, and securing support for your venture. Our team considers your vision, preferences, and business objectives to curate a presentation that goes beyond the ordinary.</p>
+  </div>
+
+  <h3 class="col" style={gap(80, 56)}>Our tools</h3>
+  <CaseShot class="col" style={gap(56, 32)} src={img1} mobile={img2} shown={944} alt="Pitch decks - tools used: PowerPoint, Google Slides, Figma and Canva" />
+
+  {/* Live `.scroll_sidebar_stop` (a spacer, so margins can't collapse). */}
+  <div class="stop" style={gap(56, 48)} data-share-stop></div>
+
+  {
+    cases.map((c, i) => (
+      <Fragment>
+        <hr style={i === 0 ? gap(0, 0) : gap(120, 56)} />
+        <h2 class={`head head--${c.tone}`} style={gap(120, 56)}>
+          <span>Case {c.n}</span> <span class="head__tag">[{c.name}]</span>
+        </h2>
+        <CaseShot class="wrap" style={gap(56, 32)} src={c.main.src} shown={1140} alt={c.main.alt} />
+        <div class="wrap row" style={c.space.task}>
+          <div>
+            <h3>Task</h3>
+            <p>{c.task}</p>
+          </div>
+          <CaseShot class="row__art" src={c.taskArt.src} shown={453} alt={c.taskArt.alt} />
+        </div>
+        <div class="wrap row row--flip" style={c.space.result}>
+          <div>
+            <h3>Result</h3>
+            <p>{c.result}</p>
+          </div>
+          <CaseShot class="row__art" src={c.resultArt.src} shown={453} alt={c.resultArt.alt} />
+        </div>
+        <h3 class={`head head--${c.tone}`} style={gap(120, 48)}>
+          <span>Slides</span> <span class="head__tag">[{c.count}]</span>
+        </h3>
+        <CaseShot class="full" style={gap(56, 32)} src={c.slides.src} mobile={c.slides.mobile} shown={1440} alt={c.slides.alt} />
+      </Fragment>
+    ))
+  }
+
+  {/* The live ending of this case: divider, lettering artwork + Behance. */}
+  <hr style={gap(120, 56)} />
+  <picture class="wrap thanks" style={gap(120, 56)}>
+    <source media="(max-width: 660.98px)" srcset={thanksM.src} width={thanksM.width} height={thanksM.height} />
+    <img src={thanks.src} width={thanks.width} height={thanks.height} alt="Thanks for watching" loading="lazy" />
+  </picture>
+  <div class="wrap behance" style={gap(48, 40)}>
+    <Button variant="primary-border" class="behance__link" href={behanceUrl} target="_blank" rel="noopener">View on Behance</Button>
+  </div>
+</div>
+
+<style>
+  /* ======================================================================
+     Base = phones (live 375, px)
+     ====================================================================== */
+  :global(.case-body:has(> .pd)) {
+    padding-block: 0;
+  }
+
+  .pd {
+    position: relative;
+    z-index: 0; /* the glows stay under the content, over the page */
+    padding-block: 56px 0; /* + CaseOutro's 64 */
+  }
+
+  /* Neutralise the generic rhythm of `CaseContent`. */
+  .pd :where(h2, h3, p) {
+    max-width: none;
+    margin: 0;
+  }
+
+  .pd > * {
+    max-width: none;
+    margin: calc(var(--m, 0) * 1px) 0 0;
+  }
+
+  /* ---- Glow spots: a viewport-wide layer behind the content ---- */
+  .pd > .pd__fx {
+    position: absolute;
+    inset: 0 auto 0 calc(50% - 50vw);
+    z-index: -1;
+    width: 100vw;
+    margin: 0;
+    overflow-x: clip;
+    pointer-events: none;
+  }
+
+  .glow {
+    position: absolute;
+    max-width: none;
+    height: auto;
+  }
+
+  .glow--d {
+    display: none;
+  }
+
+  .glow--m {
+    top: calc(var(--y) * 1px);
+  }
+
+  .intro p + p {
+    margin-top: 12px;
+  }
+
+  .pd > .stop {
+    height: 8px;
+  }
+
+  .pd > hr {
+    width: 100%;
+    height: 2px;
+    border: 0;
+    background-color: rgb(255 255 255 / 0.2); /* (live) */
+  }
+
+  /* ---- "Case 1 [Name]" / "Slides [N]": the tag at the right edge, on the bottom line ---- */
+  .pd > .head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .head__tag {
+    font-family: 'Urbanist', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-transform: none;
+  }
+
+  /* (live) tag colours per case */
+  .head--mint .head__tag {
+    background: linear-gradient(90deg, rgb(107 220 129), rgb(60 224 182) 101%);
+    background-clip: text;
+    color: transparent;
+  }
+
+  .head--yellow .head__tag {
+    color: rgb(248 200 85);
+  }
+
+  /* ---- Task / Result: text, then its art ---- */
+  .row h3 + p {
+    margin-top: 16px;
+  }
+
+  .row :global(.row__art) {
+    margin-top: 24px;
+  }
+
+  .pd > .full {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
+
+  /* ---- Ending ---- */
+  .thanks img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .behance {
+    display: flex;
+    justify-content: center;
+  }
+
+  .behance :global(.behance__link) {
+    height: var(--btn-h);
+    padding-inline: var(--btn-pad-x);
+    font-weight: var(--fw-semibold); /* (live) */
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661 (design px; shares of the 1140 container)
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .pd {
+      padding-block: calc(120 * var(--px)) calc(64 * var(--px)); /* + CaseOutro's 56 */
+    }
+
+    .pd > * {
+      margin-top: calc(var(--d, 0) * var(--px));
+    }
+
+    .pd > .pd__fx {
+      margin: 0;
+    }
+
+    .glow--m {
+      display: none;
+    }
+
+    .glow--d {
+      display: block;
+      top: calc(var(--y) * var(--vw-px));
+    }
+
+    .pd > .col {
+      width: 82.807%; /* 944 */
+    }
+
+    .pd > .wrap {
+      width: 100%;
+    }
+
+    .pd > .full {
+      margin-left: calc(50% - 50vw);
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      column-gap: calc(48 * var(--px));
+    }
+
+    .intro p + p {
+      margin-top: 0;
+    }
+
+    .pd > .stop {
+      height: calc(64 * var(--px));
+    }
+
+    .head__tag {
+      font-size: calc(24 * var(--px));
+    }
+
+    /* Columns 453 of 1140, vertically centred. */
+    .row {
+      display: grid;
+      grid-template-columns: repeat(2, 39.737%);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .row :global(.row__art) {
+      margin-top: 0;
+    }
+
+    .row--flip > div {
+      grid-area: 1 / 2;
+    }
+
+    .row--flip :global(.row__art) {
+      grid-area: 1 / 1;
+    }
+  }
+</style>

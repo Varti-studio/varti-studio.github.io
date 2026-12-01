@@ -1,0 +1,454 @@
+---
+/**
+ * Bookish case study body, built block by block after the live page
+ * varti-studio.com/projects/bookish (measured at 1440 / 375). Texts verbatim from the import;
+ * images = the live originals. Same method as `CaseNeoBank`: every direct child states its own
+ * space above (`--d` desktop design px, `--m` phones px). Live shows two layouts: on desktop the
+ * notes are inside the artwork (`wd`), on phones they are text with single screens (`ph`).
+ */
+import Button from '../ui/Button.astro';
+import CaseShot from '../ui/CaseShot.astro';
+import thanks from '../../assets/images/cases/bookish/bookishthanks.svg';
+import thanksM from '../../assets/images/cases/bookish/bookishthanks-mobile.svg';
+import choosingBg from '../../assets/images/cases/bookish/choosing-bg.svg';
+import img1 from '../../assets/images/cases/bookish/table-1.png';
+import img2 from '../../assets/images/cases/bookish/table-mobile-1.png';
+import img3 from '../../assets/images/cases/bookish/persona_1-3.png';
+import img4 from '../../assets/images/cases/bookish/persona_1-mobile-3.png';
+import img5 from '../../assets/images/cases/bookish/divider-1.png';
+import img6 from '../../assets/images/cases/bookish/persona_2-3.png';
+import img7 from '../../assets/images/cases/bookish/persona_2-mobile-3.png';
+import img8 from '../../assets/images/cases/bookish/i1.svg';
+import img9 from '../../assets/images/cases/bookish/features-1.png';
+import img10 from '../../assets/images/cases/bookish/f1-1.png';
+import img11 from '../../assets/images/cases/bookish/i2.svg';
+import img12 from '../../assets/images/cases/bookish/f2-1.png';
+import img13 from '../../assets/images/cases/bookish/i3.svg';
+import img14 from '../../assets/images/cases/bookish/f3-1.png';
+import img15 from '../../assets/images/cases/bookish/i4.svg';
+import img16 from '../../assets/images/cases/bookish/f4-1.png';
+import img17 from '../../assets/images/cases/bookish/wireframes-3.png';
+import img18 from '../../assets/images/cases/bookish/wireframes-mobile-3.png';
+import img19 from '../../assets/images/cases/bookish/colors-4.png';
+import img20 from '../../assets/images/cases/bookish/colors-mobile-4.png';
+import img21 from '../../assets/images/cases/bookish/fonts-3.png';
+import img22 from '../../assets/images/cases/bookish/fonts-mobile-3.png';
+import img23 from '../../assets/images/cases/bookish/application-1.png';
+import img24 from '../../assets/images/cases/bookish/application-mobile-1.jpg';
+import img25 from '../../assets/images/cases/bookish/fi1-1.svg';
+import img26 from '../../assets/images/cases/bookish/reg-1.png';
+import img27 from '../../assets/images/cases/bookish/reg-mobile-1-1.png';
+import img28 from '../../assets/images/cases/bookish/fi2-1.svg';
+import img29 from '../../assets/images/cases/bookish/reg-mobile-2-1.png';
+import img30 from '../../assets/images/cases/bookish/fi3-1.svg';
+import img31 from '../../assets/images/cases/bookish/reg-mobile-3-1.png';
+import img32 from '../../assets/images/cases/bookish/choosingbook-1.png';
+import img33 from '../../assets/images/cases/bookish/choosingbook-mobile-1.jpg';
+import img34 from '../../assets/images/cases/bookish/choosingbook-img-mobile-1-1.png';
+import img35 from '../../assets/images/cases/bookish/fi4-1.svg';
+import img36 from '../../assets/images/cases/bookish/choosingbook-img-mobile-2-1.png';
+import img37 from '../../assets/images/cases/bookish/choosingbook-img-mobile-3-1.png';
+import img38 from '../../assets/images/cases/bookish/choosingbook-img-mobile-4-1.png';
+import img39 from '../../assets/images/cases/bookish/choosingbook-img-mobile-5-1.png';
+import img40 from '../../assets/images/cases/bookish/immersion-new-1.png';
+import img41 from '../../assets/images/cases/bookish/immersion-mobile-1-1.png';
+import img42 from '../../assets/images/cases/bookish/immersion-mobile-2-1.png';
+import img43 from '../../assets/images/cases/bookish/immersion-mobile-3-1.png';
+import glow1 from '../../assets/images/fire-bk-1.svg';
+import glow2 from '../../assets/images/fire-bk-2.svg';
+import glow3 from '../../assets/images/fire-bk-3.svg';
+import glowM1 from '../../assets/images/fire-bk-m1.svg';
+import glowM2 from '../../assets/images/fire-bk-m2.svg';
+import glowM3 from '../../assets/images/fire-bk-m3.svg';
+
+interface Props {
+  /** The project's Behance gallery (frontmatter). */
+  behanceUrl: string;
+}
+
+const { behanceUrl } = Astro.props;
+
+/** Space above: desktop design px, phone px. */
+const gap = (d: number, m: number) => `--d:${d};--m:${m}`;
+
+/* The live page's own glow spots (`.main-wrapper` background layers; the two beside the header are
+   drawn by `CaseLayout`). [file, left, top on the live canvas, width]. */
+const DESKTOP = { width: 1440, origin: 973 }; // live y where this body starts
+const PHONE = { width: 375, origin: 488 };
+const spots = (canvas: typeof DESKTOP, list: [ImageMetadata, number, number, number][]) =>
+  list.map(([src, x, y, w]) => ({
+    src,
+    style: `--y:${(y - canvas.origin).toFixed(2)};left:${((x / canvas.width) * 100).toFixed(2)}%;width:${((w / canvas.width) * 100).toFixed(2)}%`,
+  }));
+
+const desktopGlows = spots(DESKTOP, [
+  [glow1, 1156.78, 1056.65, 851.74],
+  [glow2, 1186.51, 4575.43, 730.05],
+  [glow3, 1071.34, 9245.16, 734.54],
+]);
+const phoneGlows = spots(PHONE, [
+  [glowM1, 296.13, 678.55, 263.26],
+  [glowM2, 297.52, 4865.58, 353.09],
+  [glowM3, 260.02, 7560.69, 319.61],
+]);
+
+/* Phone-only blocks: [icon, title, paragraphs, screen, alt, space above the screen]. */
+type Note = { icon: ImageMetadata; title: string; text: string[]; art: ImageMetadata; alt: string };
+
+const features: Note[] = [
+  { icon: img8, title: 'Personalized Surveys', text: ["Tailored surveys delve into user preferences, offering personalized book suggestions for a delightful reading experience."], art: img10, alt: 'Bookish - author survey screen on an orange pattern' },
+  { icon: img11, title: 'Diverse Library Categories and Filters', text: ["Easy navigation through varied categories and filters empowers users to find books matching their interests swiftly."], art: img12, alt: "Bookish - a woman choosing a book in front of library shelves" },
+  { icon: img13, title: 'Bookmarking, Sharing, and Customization', text: ["Empower users with bookmarking, sharing, and customization options, ensuring a personalized and interactive reading experience."], art: img14, alt: "Bookish - reader screen with share, bookmark and text size buttons" },
+  { icon: img15, title: 'Seamless Reading and Listening', text: ["Effortlessly switch between reading and listening modes, accommodating different reading preferences and scenarios."], art: img16, alt: "Bookish - a woman in headphones listening at her desk" },
+];
+
+const registration: Note[] = [
+  { icon: img25, title: 'Effortless registration', text: ["Quick, intuitive steps guide users through creating accounts, ensuring an easy start to their literary journey."], art: img27, alt: 'Bookish - sign up screen with email, name and password' },
+  { icon: img28, title: 'Subscription Options', text: ["Users can discover a range of customized subscription plans on this page.", "Or skip for now and explore the service at their own pace, returning later to select the perfect plan for their needs."], art: img29, alt: "Bookish - subscription plan screen" },
+  { icon: img30, title: 'Survey', text: ["Efficiently uncover personalized book suggestions by engaging with our quick 5-minute survey.", "This streamlined approach tailors recommendations to individual preferences, ensuring a smooth and gratifying experience.", "The survey is entirely optional, allowing users to curate their reading selections seamlessly."], art: img31, alt: "Bookish - survey step for choosing favourite authors" },
+];
+
+const choosing: Note[] = [
+  { icon: img25, title: 'Home page', text: ["Homepage perks include a “Continue Reading” feature for uninterrupted enjoyment, a personalised “Discover” block for individual book recommendations, and an “Authors” block to stay updated on your favourite writers."], art: img34, alt: "Bookish - home screen with Continue reading and Discover" },
+  { icon: img35, title: 'Library', text: ["Navigate the Library easily with categorized sections for diverse reading options.", "The cool search feature with filters empowers precise exploration, helping you find the perfect book based on your preferences.", "It’s a user-friendly approach to discovering customized reads in a snap."], art: img36, alt: "Bookish - library screen with categories and novels" },
+  { icon: img30, title: 'My book', text: ["“My Books” page simplifies your reading experience with tabs for “In Progress,” “Favorites,” and “Finished.”", "Easily identify books with essential details, a visual progress bar, and a fluid “Continue” button—streamlining your book management for a hassle-free experience."], art: img37, alt: "Bookish - My books screen with reading progress" },
+  { icon: img28, title: 'Search filter', text: ["Discover your next read seamlessly with our search feature.", "Easily sort by newest, popularity, or user ratings for quick insights.", "You can precisely filter by book type, language, author, or publisher, ensuring a unique and efficient exploration tailored to your preferences."], art: img38, alt: "Bookish - search filters: sorting, type, language and author" },
+  { icon: img30, title: 'Book info pager', text: ["The book page streamlines your reading experience with a recognisable cover, key details (name, author, type, rating, pages), and concise descriptions with tags for effective exploration and informed choices."], art: img39, alt: "Bookish - book page with Read and Listen buttons" },
+];
+
+const immersion: Note[] = [
+  { icon: img35, title: 'Reading', text: ["The reading page offers a trouble-free experience with bookmarking for easy continuation, a share feature for accurate recommendations, and customization options for personalized comfort."], art: img41, alt: 'Bookish - reading screen with a book page' },
+  { icon: img30, title: 'Listening', text: ["Easily navigate your audiobook with visual cues like the cover and progress bar.", "Essential details, including chapter count and names, streamline your experience, while user-friendly action buttons provide full control for an enjoyable listening session."], art: img42, alt: "Bookish - audiobook player with cover and progress bar" },
+  { icon: img35, title: 'User Hub', text: ["The Profile Page offers unique access, quick insights into literary engagement, and customizable preferences for an enriched user experience.", "It serves as a central hub for managing personal information, subscriptions, reviews, and settings, ensuring a user-friendly and tailored journey."], art: img43, alt: "Bookish - user profile screen" },
+];
+---
+
+<div class="bk">
+  <div class="bk__fx" aria-hidden="true">
+    {desktopGlows.map(({ src, style }) => <img class="glow glow--d" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
+    {phoneGlows.map(({ src, style }) => <img class="glow glow--m" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
+  </div>
+
+  <h2 class="col" style={gap(0, 0)}>About Project</h2>
+  <p class="text-66" style={gap(24, 32)}>“Bookish” is a reader app that offers personalized book recommendations, easy genre and author selection, and access to a vast library, all aimed at creating an engaging and enjoyable reading experience.</p>
+
+  <h2 class="col" style={gap(120, 90)}>Competitive Research</h2>
+  <p class="text-66" style={gap(32, 24)}>We conducted competitive research to gain insights into market trends, user expectations, and industry gaps. This research guides the development of our book app, ensuring it delivers a superior user experience and remains competitive.</p>
+  <CaseShot class="col strip" style={gap(56, 32)} src={img1} mobile={img2} shown={944} scroll strip={390} alt={"Bookish - competitor table comparing Kindle, Audible, Goodreads, Apple Books and Google Play Books"} />
+
+  <h2 class="col" style={gap(120, 90)}>Persona Development</h2>
+  <p class="text-66" style={gap(32, 32)}>Based on thorough research into our competitors, our user personas represent what users typically expect. These profiles are the cornerstone of our app’s design, ensuring it precisely meets user needs.</p>
+  {/* Live `.scroll_sidebar_stop` (a spacer, so margins can't collapse). */}
+  <div class="stop" style={gap(0, 0)} data-share-stop></div>
+  <CaseShot class="wrap" style={gap(32, 32)} src={img3} mobile={img4} shown={1140} alt={"Bookish - Avid Reader persona with age, story, pain points and wants"} />
+  <CaseShot class="wrap" style={gap(80, 48)} src={img5} shown={1140} alt="" />
+  <CaseShot class="wrap" style={gap(80, 48)} src={img6} mobile={img7} shown={1140} alt={"Bookish - Audiobook Enthusiast persona with age, story, pain points and wants"} />
+
+  <h2 class="col" style={gap(120, 100)}>Key Features</h2>
+  <p class="text-58" style={gap(32, 32)}>After conducting extensive research and understanding our users through personas we have tailored our features to directly address the pain points and desires of our users, ensuring a seamless and satisfying experience.</p>
+  <CaseShot class="wrap wd" style={gap(56, 0)} src={img9} shown={1140} alt={"Bookish - key features: personalized surveys, library filters, bookmarking and sharing, reading and listening"} />
+  {
+    features.map((note, i) => (
+      <Fragment>
+        <img class="ph icon" style={gap(0, i === 0 ? 40 : 48)} src={note.icon.src} width="40" height="40" alt="" />
+        <h3 class="ph small" style={gap(0, 12)}>{note.title}</h3>
+        <p class="ph" style={gap(0, 8)}>{note.text[0]}</p>
+        <CaseShot class="ph" style={gap(0, 32)} src={note.art} shown={343} alt={note.alt} />
+      </Fragment>
+    ))
+  }
+
+  <h2 class="col" style={gap(120, 100)}>Wireframes</h2>
+  <p class="text-44" style={gap(32, 32)}>Crafted with precision and vision, our wireframes lay the foundation for our app’s design.</p>
+  <CaseShot class="wrap bleed" style={gap(56, 32)} src={img17} mobile={img18} shown={1140} alt={"Bookish - wireframes of the My books, home, library and reading screens"} />
+
+  <h2 class="col" style={gap(120, 100)}>Color palette &amp; Typography</h2>
+  <h3 class="col" style={gap(56, 48)}>Colors</h3>
+  <p class="text-56" style={gap(24, 16)}>We chose a floral white background color, reminiscent of classic book pages. It forms our app’s canvas, providing a clean, familiar backdrop for readers. Paired with vibrant oranges representing enthusiasm and calming blues evoking trust, the design encourages exploration, reliability, and creativity.</p>
+  <CaseShot class="wrap" style={gap(56, 32)} src={img19} mobile={img20} shown={1140} alt={"Bookish - colour palette: orange, dark blue, floral white background, nude, beige and grey"} />
+  <CaseShot class="wrap" style={gap(80, 40)} src={img5} shown={1140} alt="" />
+  <h3 class="col" style={gap(80, 40)}>Typography</h3>
+  <p class="text-56" style={gap(24, 16)}>In our book app, Marcellus font lends a touch of classic charm to headers, evoking literary quality. Meanwhile, Montserrat’s modern sans-serif style ensures effortless readability in body text. Together, they create a visually appealing and seamless reading experience for our users.</p>
+  <CaseShot class="wrap" style={gap(56, 32)} src={img21} mobile={img22} shown={1140} alt={"Bookish - Marcellus and Montserrat typefaces"} />
+
+  <h2 class="col" style={gap(120, 100)}>Application</h2>
+  <p class="text-56" style={gap(32, 32)}>Crafted for book enthusiasts, that app offers a perfect blend of classic charm and modern functionality. Explore a vast library with intuitive personalized features, seamlessly switch between reading and listening, and enjoy an elegant interface designed for immersive literary experiences.</p>
+  <CaseShot class="wide bleed" style={gap(56, 24)} src={img23} mobile={img24} shown={1320} alt={"Bookish - a hand holding a phone with the app welcome screen"} />
+
+  <h2 class="part" style={gap(120, 56)}>Registration</h2>
+  {
+    registration.map((note, i) => (
+      <Fragment>
+        <img class="ph icon icon--l" style={gap(0, i === 0 ? 40 : 48)} src={note.icon.src} width="48" height="48" alt="" />
+        <h3 class="ph" style={gap(0, 16)}>{note.title}</h3>
+        {note.text.map((text, j) => (
+          <p class="ph" style={gap(0, j === 0 ? 12 : 8)}>{text}</p>
+        ))}
+        <CaseShot class="ph" style={gap(0, 32)} src={note.art} shown={343} alt={note.alt} />
+      </Fragment>
+    ))
+  }
+  <CaseShot class="wrap wd" style={gap(80, 0)} src={img26} shown={1140} alt={"Bookish - registration, subscription plans and author survey screens with notes"} />
+
+  <CaseShot class="wide wd" style={gap(120, 0)} src={img32} shown={1320} alt={"Bookish - choosing a book: home, library, my books, search filter and book pages with notes"} />
+  <CaseShot class="ph bleed" style={gap(0, 112)} src={img33} shown={375} alt="Bookish - survey and genre screens on two phones" />
+
+  {/* Phones: the live patterned band with the five screens. */}
+  <div class="ph band" style={`${gap(0, 0)};background-image:url(${choosingBg.src})`}>
+    <h2 class="part">Choosing book</h2>
+    {
+      choosing.map((note, i) => (
+        <Fragment>
+          <img class="icon icon--l" style={`margin-top:${i === 0 ? 40 : 48}px`} src={note.icon.src} width="48" height="48" alt="" />
+          <h3>{note.title}</h3>
+          {note.text.map((text) => (
+            <p>{text}</p>
+          ))}
+          <CaseShot class="screen" src={note.art} shown={343} alt={note.alt} />
+        </Fragment>
+      ))
+    }
+  </div>
+
+  <h2 class="part" style={gap(200, 56)}>Book Immersion &amp; Profile</h2>
+  {
+    immersion.map((note, i) => (
+      <Fragment>
+        <img class="ph icon icon--l" style={gap(0, i === 0 ? 40 : 48)} src={note.icon.src} width="48" height="48" alt="" />
+        <h3 class="ph" style={gap(0, 16)}>{note.title}</h3>
+        {note.text.map((text, j) => (
+          <p class="ph" style={gap(0, j === 0 ? 12 : 8)}>{text}</p>
+        ))}
+        <CaseShot class="ph" style={gap(0, 40)} src={note.art} shown={343} alt={note.alt} />
+      </Fragment>
+    ))
+  }
+  <CaseShot class="wrap wd" style={gap(100, 0)} src={img40} shown={1140} alt={"Bookish - reading, audiobook player and profile screens with notes"} />
+
+  {/* The live ending of this case: "Thank you" artwork with "View on Behance" on it. */}
+  <div class="full thanks" style={gap(180, 80)}>
+    <picture>
+      <source media="(max-width: 660.98px)" srcset={thanksM.src} width={thanksM.width} height={thanksM.height} />
+      <img src={thanks.src} width={thanks.width} height={thanks.height} alt="Thank you for attention" loading="lazy" />
+    </picture>
+    <Button variant="primary-border" class="behance__link" href={behanceUrl} target="_blank" rel="noopener">View on Behance</Button>
+  </div>
+</div>
+
+<style>
+  /* ======================================================================
+     Base = phones (live 375, px)
+     ====================================================================== */
+  :global(.case-body:has(> .bk)) {
+    padding-block: 0;
+  }
+
+  .bk {
+    position: relative;
+    z-index: 0; /* the glows stay under the content, over the page */
+    padding-block: 56px 0; /* + CaseOutro's 64 */
+  }
+
+  /* Neutralise the generic rhythm of `CaseContent`. */
+  .bk :where(h2, h3, p),
+  .bk :global(figure) {
+    max-width: none;
+    margin: 0;
+  }
+
+  .bk > * {
+    max-width: none;
+    margin: calc(var(--m, 0) * 1px) 0 0;
+  }
+
+  /* ---- Glow spots: a viewport-wide layer behind the content ---- */
+  .bk > .bk__fx {
+    position: absolute;
+    inset: 0 auto 0 calc(50% - 50vw);
+    z-index: -1;
+    width: 100vw;
+    margin: 0;
+    overflow-x: clip;
+    pointer-events: none;
+  }
+
+  .glow {
+    position: absolute;
+    max-width: none;
+    height: auto;
+  }
+
+  .glow--d {
+    display: none;
+  }
+
+  .glow--m {
+    top: calc(var(--y) * 1px);
+  }
+
+  .bk > .wd {
+    display: none;
+  }
+
+  .bk > .strip {
+    width: calc(100% + var(--gutter));
+  }
+
+  .bk > .bleed,
+  .bk > .full,
+  .bk > .band {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
+
+  .icon {
+    display: block;
+    width: 40px;
+    height: 40px;
+  }
+
+  .icon--l {
+    width: 48px;
+    height: 48px;
+  }
+
+  /* (live) the feature titles are small */
+  .bk > h3.small {
+    font-size: 16px;
+    line-height: 16px;
+  }
+
+  /* "Registration", "Choosing book", "Book Immersion": live sets these in Urbanist, as typed. */
+  .bk .part {
+    font-family: 'Urbanist', sans-serif;
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-transform: none;
+  }
+
+  .band {
+    padding: 56px var(--gutter);
+    background-position: 0 0;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  .band h3 {
+    margin-top: 16px;
+  }
+
+  .band h3 + p {
+    margin-top: 12px;
+  }
+
+  .band p + p {
+    margin-top: 8px;
+  }
+
+  .band :global(.screen) {
+    margin-top: 40px;
+  }
+
+  /* ---- Ending: the button sits on the artwork (live) ---- */
+  .thanks {
+    position: relative;
+  }
+
+  .thanks img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .thanks :global(.behance__link) {
+    position: absolute;
+    bottom: 20.33%;
+    left: 50%;
+    height: var(--btn-h);
+    padding-inline: var(--btn-pad-x);
+    font-weight: var(--fw-semibold); /* (live) */
+    white-space: nowrap;
+    translate: -50% 0;
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661 (design px; shares of the 1140 container)
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .bk {
+      padding-block: calc(120 * var(--px)) calc(94 * var(--px)); /* + CaseOutro's 56 = the live 150 */
+    }
+
+    .bk > * {
+      margin-top: calc(var(--d, 0) * var(--px));
+    }
+
+    .bk > .bk__fx {
+      margin: 0;
+    }
+
+    .bk > .ph,
+    .glow--m {
+      display: none;
+    }
+
+    .glow--d {
+      display: block;
+      top: calc(var(--y) * var(--vw-px));
+    }
+
+    .bk > .wd {
+      display: block;
+    }
+
+    .bk > .col,
+    .bk > .strip {
+      width: 82.807%; /* 944 */
+    }
+
+    .bk > .wrap {
+      width: 100%;
+      margin-left: 0;
+    }
+
+    /* 1320 of the 1440 frame, centred on the container. */
+    .bk > .wide {
+      width: min(115.79%, 100vw);
+      margin-left: calc((100% - min(115.79%, 100vw)) / 2);
+    }
+
+    .bk > .full {
+      margin-left: calc(50% - 50vw);
+    }
+
+    .bk > .text-66 {
+      width: 66.228%; /* 755 */
+    }
+
+    .bk > .text-58 {
+      width: 57.98%; /* 661 */
+    }
+
+    .bk > .text-56 {
+      width: 56.32%; /* 642 */
+    }
+
+    .bk > .text-44 {
+      width: 43.86%; /* 500 */
+    }
+
+    .bk > .stop {
+      height: calc(24 * var(--px)); /* a height, so the margins around cannot collapse */
+    }
+
+    .bk .part {
+      font-size: calc(48 * var(--px));
+      text-align: center;
+    }
+
+    .thanks :global(.behance__link) {
+      bottom: 5.09%;
+    }
+  }
+</style>

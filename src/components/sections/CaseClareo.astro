@@ -1,0 +1,397 @@
+---
+/**
+ * Clareo case study body, built block by block after the live page
+ * varti-studio.com/projects/clareo (measured at 1440 / 375). Texts verbatim from the import;
+ * images = the live originals. Same method as `CaseNeoBank`: every direct child states its own
+ * space above (`--d` desktop design px, `--m` phones px). `ph` = live phone-only blocks.
+ */
+import Button from '../ui/Button.astro';
+import CaseFilm from '../ui/CaseFilm.astro';
+import CaseShot from '../ui/CaseShot.astro';
+import thanks from '../../assets/images/cases/clareo/clareothanks.png';
+import thanksM from '../../assets/images/cases/clareo/clareothanks-mobile.png';
+import img1 from '../../assets/images/cases/clareo/vimeo-1035662883.jpg';
+import img2 from '../../assets/images/cases/clareo/carbon_arrow-up.svg';
+import img3 from '../../assets/images/cases/clareo/vimeo-1035657789.jpg';
+import img4 from '../../assets/images/cases/clareo/colorfont-new-1.png';
+import img5 from '../../assets/images/cases/clareo/colorfont-new-mobile-1-1.png';
+import img6 from '../../assets/images/cases/clareo/colorfont-new-mobile-2-1.svg';
+import img7 from '../../assets/images/cases/clareo/img1-3.png';
+import img8 from '../../assets/images/cases/clareo/img-mobile-1.png';
+import img9 from '../../assets/images/cases/clareo/img2-1.png';
+import img10 from '../../assets/images/cases/clareo/img3-3.png';
+import img11 from '../../assets/images/cases/clareo/img4-1.png';
+import img12 from '../../assets/images/cases/clareo/img5-1.png';
+import img13 from '../../assets/images/cases/clareo/vimeo-1035660102.jpg';
+import glow1 from '../../assets/images/fire-cl-1.svg';
+import glow2 from '../../assets/images/fire-cl-2.svg';
+import glowM1 from '../../assets/images/fire-cl-m1.svg';
+import glowM2 from '../../assets/images/fire-cl-m2.svg';
+
+interface Props {
+  /** The project's Behance gallery (frontmatter). */
+  behanceUrl: string;
+}
+
+const { behanceUrl } = Astro.props;
+
+/** Space above: desktop design px, phone px. */
+const gap = (d: number, m: number) => `--d:${d};--m:${m}`;
+
+/* The live page's own glow spots (`.main-wrapper` background layers; the two beside the header are
+   drawn by `CaseLayout`). [file, left, top on the live canvas, width]. */
+const DESKTOP = { width: 1440, origin: 973 }; // live y where this body starts
+const PHONE = { width: 375, origin: 488 };
+const spots = (canvas: typeof DESKTOP, list: [ImageMetadata, number, number, number][]) =>
+  list.map(([src, x, y, w]) => ({
+    src,
+    style: `--y:${(y - canvas.origin).toFixed(2)};left:${((x / canvas.width) * 100).toFixed(2)}%;width:${((w / canvas.width) * 100).toFixed(2)}%`,
+  }));
+
+const desktopGlows = spots(DESKTOP, [
+  [glow1, 1146.11, 941.33, 751.73],
+  [glow2, 1090, 7573.4, 668],
+]);
+const phoneGlows = spots(PHONE, [
+  [glowM1, 304.99, 662.52, 280.59],
+  [glowM2, 246, 4519.5, 318],
+]);
+
+const traits = [
+  { title: 'Materials and Textures', text: "The design features elements that mimic natural materials such as stone, sand, and wood, adding a sense of organic quality and durability. These textures emphasize the brand’s sustainability and eco-friendliness, creating a harmonious blend with the overall visual concept." },
+  { title: 'Shapes and Composition', text: "The minimalist packaging shapes emphasize simplicity and modernity. The compositions incorporate natural elements such as flowers and stones to create a harmonious and aesthetically pleasing visual language. Each element of the visualization was carefully designed to establish a unified style that reflects the brand’s philosophy." },
+];
+const boards = [
+  { src: img9, alt: "Clareo - brand visual: a face behind small white flowers with the Clareo logo" },
+  { src: img10, alt: "Clareo - website on a laptop and a hanging Clareo sign" },
+  { src: img11, alt: "Clareo - three social media stories for shower gel, body cream and a sale" },
+  { src: img12, alt: "Clareo - brand visual: a portrait with the Clareo logo" },
+];
+---
+
+<div class="cl">
+  <div class="cl__fx" aria-hidden="true">
+    {desktopGlows.map(({ src, style }) => <img class="glow glow--d" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
+    {phoneGlows.map(({ src, style }) => <img class="glow glow--m" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
+  </div>
+
+  <h2 class="col" style={gap(0, 0)}>About Project</h2>
+  <p class="text-66" style={gap(56, 16)}>Clareo develops skincare products crafted from natural ingredients, prioritizing sustainability and a deep respect for the environment. Each product reflects a commitment to ecological balance, offering effective care while minimizing the impact on nature.</p>
+  <h3 class="col" style={gap(80, 48)}>Our goal</h3>
+  <div class="col two" style={gap(24, 16)}>
+    <p>Our task was to create realistic 3D product models that highlight the brand’s natural and eco-friendly essence while emphasizing the aesthetic appeal of the packaging.</p>
+    <p>Particular attention was given to developing a visualization that accurately reflects the brand’s values and captures the target audience’s interest.</p>
+  </div>
+  {/* Live `.scroll_sidebar_stop` (a spacer with a height, so margins can't collapse). */}
+  <div class="stop" style={gap(80, 0)} data-share-stop></div>
+  <div class="wrap film-box" style={gap(0, 56)}>
+    <CaseFilm videoId="1035662883" poster={img1} title={"Clareo - 3D video of skincare bottles and jars on stone shapes"} />
+  </div>
+
+  <h2 class="col" style={gap(120, 55)}>Visual Design</h2>
+  <div class="col two" style={gap(32, 17)}>
+    <p>Natural textures, muted pastel shades, and minimalist forms were chosen for the visual design to create a harmonious and organic look. The main goal was to reflect the brand’s strong connection to nature and its commitment to sustainability.</p>
+    <p>A soft color palette and a clean design emphasized simplicity, purity, and sophistication, effectively conveying the brand’s values and drawing attention to its unique style.</p>
+  </div>
+  <ul class="col traits" role="list" style={gap(80, 40)}>
+    {
+      traits.map((trait) => (
+        <li>
+          <img src={img2.src} width="40" height="40" alt="" />
+          <h3>{trait.title}</h3>
+          <p>{trait.text}</p>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="wrap film-box" style={gap(120, 55)}>
+    <CaseFilm videoId="1035657789" poster={img3} title={"Clareo - 3D video of floating Clareo packaging"} />
+  </div>
+
+  {/* The live cream band. */}
+  <div class="full light" style={gap(119, 54)}>
+    <h2>Color Palette & typography</h2>
+    <h3 class="ph">Color Palette</h3>
+    <p class="ph">For this project, we used muted pastel shades that not only highlight the connection to nature but also create a sense of calm and lightness. Sand and terracotta tones symbolize the warmth of the earth, while green accents evoke naturalness and freshness. This approach helped create a visual balance between organic elements and modernity, perfectly aligning with the brand’s philosophy.</p>
+    <CaseShot class="light__art" src={img4} mobile={img5} shown={1140} alt={"Clareo - pastel colour palette, PP Mori font and natural texture references"} />
+    <h3 class="ph light__font">Font</h3>
+    <p class="ph">For typography, PP Mori was chosen – a modern, minimalist font that complements the overall aesthetic of the project. Its elegant lines emphasize purity and sophistication, while its versatility allows it to be used for both the logo and informational elements</p>
+    <img class="ph light__name" src={img6.src} width={img6.width} height={img6.height} alt={"Clareo - PP Mori typeface name"} loading="lazy" />
+  </div>
+
+  <CaseShot class="wrap bleed" style={gap(120, 56)} src={img7} mobile={img8} shown={1140} alt={"Clareo - 3D renders of a cream jar on sand and a shower gel bottle on a green block"} />
+  {boards.map((board) => <CaseShot class="wrap wd" style={gap(12, 0)} src={board.src} shown={1140} alt={board.alt} />)}
+
+  <h2 class="col" style={gap(163, 112)}>Conclusion</h2>
+  <div class="col two" style={gap(32, 32)}>
+    <p>Our project successfully translated the brand’s philosophy into a visual form by creating harmonious and aesthetically refined 3D models of the skincare products.</p>
+    <p>These visualizations showcase the brand’s versatility, demonstrating its ability to adapt naturally to various formats, whether it be a website, social media, or outdoor advertising.</p>
+  </div>
+  <div class="wrap film-box" style={gap(120, 55)}>
+    <CaseFilm videoId="1035660102" poster={img13} title={"Clareo - 3D video of the body cream bottle among rocks on sand"} />
+  </div>
+
+  {/* The live ending of this case: cream block with the lettering and "View on Behance". */}
+  <div class="full thanks" style={gap(120, 54)}>
+    <picture>
+      <source media="(max-width: 660.98px)" srcset={thanksM.src} width={thanksM.width} height={thanksM.height} />
+      <img src={thanks.src} width={thanks.width} height={thanks.height} alt="Thanks for watching! From Varti studio with love" loading="lazy" />
+    </picture>
+    <Button variant="primary-border" class="behance__link" href={behanceUrl} target="_blank" rel="noopener">View on Behance</Button>
+  </div>
+</div>
+
+<style>
+  /* ======================================================================
+     Base = phones (live 375, px)
+     ====================================================================== */
+  :global(.case-body:has(> .cl)) {
+    padding-block: 0;
+  }
+
+  .cl {
+    position: relative;
+    z-index: 0; /* the glows stay under the content, over the page */
+    padding-block: 56px 0; /* + CaseOutro's 64 */
+  }
+
+  /* Neutralise the generic rhythm of `CaseContent`. */
+  .cl :where(h2, h3, p, ul, li),
+  .cl :global(figure) {
+    max-width: none;
+    margin: 0;
+  }
+
+  .cl > * {
+    max-width: none;
+    margin: calc(var(--m, 0) * 1px) 0 0;
+  }
+
+  /* ---- Glow spots: a viewport-wide layer behind the content ---- */
+  .cl > .cl__fx {
+    position: absolute;
+    inset: 0 auto 0 calc(50% - 50vw);
+    z-index: -1;
+    width: 100vw;
+    margin: 0;
+    overflow-x: clip;
+    pointer-events: none;
+  }
+
+  .glow {
+    position: absolute;
+    max-width: none;
+    height: auto;
+  }
+
+  .glow--d {
+    display: none;
+  }
+
+  .glow--m {
+    top: calc(var(--y) * 1px);
+  }
+
+  .cl > .wd {
+    display: none;
+  }
+
+  .cl > .full,
+  .cl > .bleed,
+  .cl > .film-box {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
+
+  .film-box {
+    --film-ratio: 375 / 208; /* (live) */
+  }
+
+  .two p + p {
+    margin-top: 12px;
+  }
+
+  .cl > .traits {
+    display: grid;
+    gap: 32px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .traits img {
+    display: block;
+    width: 32px;
+    height: 32px;
+  }
+
+  .traits h3 {
+    margin-top: 8px;
+  }
+
+  .traits h3 + p {
+    margin-top: 16px;
+  }
+
+  /* ---- Cream band ---- */
+  .light {
+    padding: 56px calc(50vw - 50%) 47px;
+    background-color: rgb(246 244 241); /* (live) */
+  }
+
+  .cl .light :is(h2, h3, p) {
+    color: rgb(43 44 45);
+  }
+
+  .light h2 + h3 {
+    margin-top: 33px;
+  }
+
+  .light h3 + p {
+    margin-top: 16px;
+  }
+
+  .light :global(.light__art) {
+    margin-top: 32px;
+  }
+
+  .light .light__font {
+    margin-top: 48px;
+  }
+
+  .light .light__name {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 32px;
+  }
+
+  /* ---- Ending ---- */
+  .thanks {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 0 40px;
+    background-color: rgb(246 244 241); /* (live) */
+  }
+
+  .thanks picture,
+  .thanks img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .thanks :global(.behance__link) {
+    --btn-line: rgb(43 44 45);
+
+    height: var(--btn-h);
+    margin-top: 40px;
+    padding-inline: var(--btn-pad-x);
+    color: rgb(43 44 45);
+    font-weight: var(--fw-semibold); /* (live) */
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661 (design px; shares of the 1140 container)
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .cl {
+      padding-block: calc(120 * var(--px)) calc(94 * var(--px)); /* + CaseOutro's 56 = the live 150 */
+    }
+
+    .cl > * {
+      margin-top: calc(var(--d, 0) * var(--px));
+    }
+
+    .cl > .cl__fx {
+      margin: 0;
+    }
+
+    .cl .ph,
+    .glow--m {
+      display: none;
+    }
+
+    .glow--d {
+      display: block;
+      top: calc(var(--y) * var(--vw-px));
+    }
+
+    .cl > .wd {
+      display: block;
+    }
+
+    .cl > .col {
+      width: 82.807%; /* 944 */
+    }
+
+    .cl > .wrap {
+      width: 100%;
+      margin-left: 0;
+    }
+
+    .cl > .full {
+      margin-left: calc(50% - 50vw);
+    }
+
+    .cl > .text-66 {
+      width: 66.228%; /* 755 */
+    }
+
+    .two {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      column-gap: calc(48 * var(--px));
+    }
+
+    .two p + p {
+      margin-top: 0;
+    }
+
+    .cl > .stop {
+      height: calc(40 * var(--px));
+    }
+
+    .film-box {
+      --film-ratio: 1140 / 644;
+    }
+
+    /* Two 520 columns, 99 apart: wider than the 944 text column, as live. */
+    .cl > .traits {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      column-gap: calc(99 * var(--px));
+      width: 100%;
+    }
+
+    .traits img {
+      width: calc(40 * var(--px));
+      height: calc(40 * var(--px));
+    }
+
+    .traits h3 {
+      margin-top: calc(48 * var(--px));
+    }
+
+    .traits h3 + p {
+      margin-top: calc(24 * var(--px));
+    }
+
+    .light {
+      padding-block: calc(80 * var(--px));
+    }
+
+    .light :global(.light__art) {
+      margin-top: calc(56 * var(--px));
+    }
+
+    .thanks {
+      padding: calc(80 * var(--px)) 0;
+    }
+
+    .thanks :global(.behance__link) {
+      margin-top: calc(48 * var(--px));
+    }
+  }
+</style>

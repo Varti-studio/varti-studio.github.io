@@ -1,0 +1,295 @@
+---
+/**
+ * Healhub case study body, built block by block after the live page varti-studio.com/projects/healhub
+ * (measured at 1440 / 375). Texts verbatim; images = the live originals imported by
+ * `scripts/import-cases.mjs`, alts as in its JSON. Same method as `CaseNeoBank`: every direct child
+ * states its own space above (`--d` desktop design px, `--m` phones px).
+ * The live ending ("Thanks.") is not repeated: `CaseOutro` follows.
+ */
+import CaseShot from '../ui/CaseShot.astro';
+import CaseProcess from '../ui/CaseProcess.astro';
+import research from '../../assets/images/cases/healhub/research-1.png';
+import researchM from '../../assets/images/cases/healhub/research-mobile-1.png';
+import wireframing from '../../assets/images/cases/healhub/wireframing-1.png';
+import wireframingM from '../../assets/images/cases/healhub/wireframing-mobile-1.png';
+import color from '../../assets/images/cases/healhub/color-1.png';
+import colorM from '../../assets/images/cases/healhub/color-mobile-1.png';
+import typography from '../../assets/images/cases/healhub/typography-3.png';
+import typographyM from '../../assets/images/cases/healhub/typography-mobile-3.png';
+import navigation from '../../assets/images/cases/healhub/uiscreen1-1.png';
+import navigationM from '../../assets/images/cases/healhub/uiscreen1-mobile-1.png';
+import search from '../../assets/images/cases/healhub/uiscreen2-1.png';
+import searchM from '../../assets/images/cases/healhub/uiscreen2-mobile-1.png';
+import checkout from '../../assets/images/cases/healhub/uiscreen3-1.png';
+import checkoutM from '../../assets/images/cases/healhub/uiscreen3-mobile-1.png';
+import social from '../../assets/images/cases/healhub/socmedia-1.png';
+import socialM from '../../assets/images/cases/healhub/socmedia-mobile-1.png';
+import glow1 from '../../assets/images/fire-healhub-1.svg';
+import glow2 from '../../assets/images/fire-healhub-2.svg';
+import glow3 from '../../assets/images/fire-healhub-3.svg';
+import glow4 from '../../assets/images/fire-healhub-4.svg';
+import glow5 from '../../assets/images/fire-healhub-5.svg';
+import glow6 from '../../assets/images/fire-healhub-6.svg';
+import glowM1 from '../../assets/images/fire-healhub-m1.svg';
+import glowM2 from '../../assets/images/fire-healhub-m2.svg';
+import glowM3 from '../../assets/images/fire-healhub-m3.svg';
+import glowM4 from '../../assets/images/fire-healhub-m4.svg';
+import glowM5 from '../../assets/images/fire-healhub-m5.svg';
+
+/** Space above: desktop design px, phone px. */
+const gap = (d: number, m: number) => `--d:${d};--m:${m}`;
+
+/* The live page's own glow spots (`.main-wrapper` background layers; the two beside the header are
+   drawn by `CaseLayout`). [file, left, top on the live canvas, width]; 3 + 4 are one spot cut by a
+   layer edge, as live. */
+const DESKTOP = { width: 1440, origin: 993 }; // live y where this body starts
+const PHONE = { width: 375, origin: 528 };
+const spots = (canvas: typeof DESKTOP, list: [ImageMetadata, number, number, number][]) =>
+  list.map(([src, x, y, w]) => ({
+    src,
+    style: `--y:${(y - canvas.origin).toFixed(2)};left:${((x / canvas.width) * 100).toFixed(2)}%;width:${((w / canvas.width) * 100).toFixed(2)}%`,
+  }));
+
+const desktopGlows = spots(DESKTOP, [
+  [glow1, 1139.06, 1539.87, 774.87],
+  [glow2, -361.09, 2998.11, 667.17],
+  [glow3, 1153.91, 4950.11, 667.17],
+  [glow4, 1153.91, 4982.4, 667.17],
+  [glow5, 1153.91, 9229.51, 667.17],
+  [glow6, -530.92, 7693.54, 774.87],
+]);
+const phoneGlows = spots(PHONE, [
+  [glowM1, 308.11, 1407.82, 374.74],
+  [glowM2, -144.35, 2397.39, 260.54],
+  [glowM3, 274.33, 3135.08, 296.33],
+  [glowM4, -290.99, 5544.36, 379.13],
+  [glowM5, 249.04, 5709.54, 361.91],
+]);
+
+const steps = ['Scoping &\nGoals', 'Data', 'Research', 'Structure\n& Info\nArchitecture', 'Design\nConcept', 'Implementation'];
+---
+
+<div class="hh">
+  <div class="hh__fx" aria-hidden="true">
+    {desktopGlows.map(({ src, style }) => <img class="glow glow--d" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
+    {phoneGlows.map(({ src, style }) => <img class="glow glow--m" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
+  </div>
+
+  <h2 class="col" style={gap(0, 0)}>About Project</h2>
+  <div class="col duo" style={gap(56, 16)}>
+    <p>Confronted with the looming threat of the coronavirus epidemic, people globally were compelled to adjust to a new lifestyle characterized by social distancing and heightened hygiene precautions. The disease spread rapidly through communities, prompting people to acknowledge their vulnerability and prioritize safety as a principal concern.</p>
+    <p>As the virus raged on, people found solace in virtual connections, replacing physical gatherings with video calls to maintain their social bonds. That why a lot of people preferred to make some orders in virtual life (internet).</p>
+  </div>
+
+  <h2 class="col" style={gap(120, 112)}>Research</h2>
+  <p class="text-72" style={gap(32, 16)}>Design research is a critical part of creating a successful mobile app. It involves understanding user needs, preferences, and behavior to shape the app’s user interface (UI) and overall design. Here’s an overview of the design research process for creating a mobile app: User Research, Competitor Analysis, User Personas, User Journey Mapping, Information Architecture, Wireframing, etc.</p>
+  <CaseShot class="col" style={gap(56, 32)} src={research} mobile={researchM} shown={944} alt="Healhub - research infographic: age and gender of users, how often they buy medicine and competitor apps" />
+
+  <h2 class="col" style={gap(120, 112)} data-share-stop>Design Process</h2>
+  <div class="wrap" style={gap(0, 0)}>
+    <CaseProcess steps={steps} />
+  </div>
+
+  <h2 class="wrap case-display case-display--xl" style={gap(140, 112)}>Make your search <span class="case-display__accent">comfortable</span></h2>
+  <p class="text-72 case-lead" style={gap(140, 112)}>Wireframing is a crucial step in the mobile app design process. It involves creating a visual representation of the app’s layout and functionality in a simplified, low-fidelity format.</p>
+  <CaseShot class="wrap" style={gap(56, 32)} src={wireframing} mobile={wireframingM} shown={1140} alt="Healhub - app wireframes of the home, menu, map search and product screens" />
+
+  <h2 class="col" style={gap(120, 112)}>UI Stage</h2>
+  <p class="text-80" style={gap(32, 16)}>Establish a design system and style guide that includes the app’s color scheme, typography, iconography, and UI element styles. Consistency is key for a polished UI. Using design software, create high-fidelity mockups for each screen based on the wireframes are created.</p>
+  <h3 class="col" style={gap(80, 40)}>Color</h3>
+  <CaseShot class="wrap" style={gap(56, 24)} src={color} mobile={colorM} shown={1140} alt="Healhub - colour palette: white, green #399775, light grey, grey and dark #151A18" />
+  <h3 class="col" style={gap(100, 40)}>Typography</h3>
+  <CaseShot class="wrap" style={gap(56, 24)} src={typography} mobile={typographyM} shown={1140} alt="Healhub - DM Sans type scale and the HealHub logo" />
+
+  <h2 class="col" style={gap(120, 112)}>UI Screens</h2>
+  <h3 class="col" style={gap(80, 48)}>Navigation</h3>
+  <p class="text-49" style={gap(24, 16)}>Creating an app with effectve navigation is a meticulous process that requires a deep understanding of user behavior and a focus on user-centered design.</p>
+  <CaseShot class="wrap" style={gap(56, 32)} src={navigation} mobile={navigationM} shown={1140} alt="Healhub - home screen with search and the nearest pharmacy, next to the side menu" />
+
+  <h3 class="col" style={gap(120, 48)}>Search</h3>
+  <p class="text-49" style={gap(24, 16)}>We thoroughly considered the entire medication search process and, after evaluating various options, selected the most convenient approach.</p>
+  <CaseShot class="wrap" style={gap(56, 32)} src={search} mobile={searchM} shown={1140} alt="Healhub - medicine search results and a map of pharmacies with prices" />
+
+  <h3 class="col" style={gap(120, 48)}>Checkout</h3>
+  <p class="text-49" style={gap(24, 16)}>We have expanded the settings for adding medications to the cart. This modification ensures a seamless and more comfortable process for users without any issues.</p>
+  <CaseShot class="wrap bleed" style={gap(56, 32)} src={checkout} mobile={checkoutM} shown={1140} alt="Healhub - order, cart and checkout screens" />
+
+  <div class="band" style={gap(120, 56)}>
+    <div class="band__box">
+      <div class="band__text">
+        <h2 class="case-display">Social Media</h2>
+        <p>Social media provides a direct channel to engage with your audience. By creating regular posts, you can initiate conversations, respond to comments, and build a sense of community around your brand or cause.</p>
+      </div>
+      <CaseShot class="band__shot" src={social} mobile={socialM} shown={1138} alt="Healhub - social media posts around the app home screen" />
+    </div>
+  </div>
+</div>
+
+<style>
+  /* ======================================================================
+     Base = phones (live 375, px)
+     ====================================================================== */
+  :global(.case-body:has(> .hh)) {
+    padding-block: 0;
+  }
+
+  .hh {
+    position: relative;
+    z-index: 0; /* the glows stay under the content, over the page */
+    padding-block: 56px 0; /* + CaseOutro's 64 */
+  }
+
+  /* Neutralise the generic rhythm of `CaseContent`. */
+  .hh :where(h2, h3, p) {
+    max-width: none;
+    margin: 0;
+  }
+
+  .hh > * {
+    max-width: none;
+    margin: calc(var(--m, 0) * 1px) 0 0;
+  }
+
+  /* ---- Glow spots: a viewport-wide layer behind the content ---- */
+  .hh > .hh__fx {
+    position: absolute;
+    inset: 0 auto 0 calc(50% - 50vw);
+    z-index: -1;
+    width: 100vw;
+    margin: 0;
+    overflow-x: clip;
+    pointer-events: none;
+  }
+
+  .glow {
+    position: absolute;
+    max-width: none;
+    height: auto;
+  }
+
+  .glow--d {
+    display: none;
+  }
+
+  .glow--m {
+    top: calc(var(--y) * 1px);
+  }
+
+  .duo {
+    display: grid;
+    gap: 12px;
+  }
+
+  /* Checkout art runs edge to edge on phones. */
+  .hh > .bleed {
+    margin-inline: calc(-1 * var(--gutter));
+  }
+
+  /* ---- "Social Media" band ---- */
+  .hh > .band {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
+
+  .band__box {
+    padding: 24px 16px;
+    border-block: 1px solid var(--color-grey);
+    background-color: var(--color-white-03);
+  }
+
+  .band__text {
+    text-align: center;
+  }
+
+  .band__text h2 + p {
+    margin-top: 16px;
+  }
+
+  .band__box :global(.band__shot) {
+    margin-top: 40px;
+  }
+
+  @media (max-width: 359px) {
+    .hh > .case-display {
+      font-size: 32px; /* "comfortable" must fit (ours) */
+    }
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661 (design px; shares of the 1140 container)
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .hh {
+      padding-block: calc(120 * var(--px)) calc(64 * var(--px)); /* + CaseOutro's 56 = live 120 */
+    }
+
+    .hh > * {
+      margin-top: calc(var(--d, 0) * var(--px));
+    }
+
+    .hh > .hh__fx {
+      margin: 0;
+    }
+
+    .glow--m {
+      display: none;
+    }
+
+    .glow--d {
+      display: block;
+      top: calc(var(--y) * var(--vw-px));
+    }
+
+    .hh > .col {
+      width: 82.807%; /* 944 */
+    }
+
+    .hh > .wrap {
+      width: 100%;
+    }
+
+    .hh > .bleed {
+      margin-inline: 0;
+    }
+
+    .hh > .text-72 {
+      width: 60%; /* 684 */
+    }
+
+    .hh > .text-80 {
+      width: 66.228%; /* 755 */
+    }
+
+    .hh > .text-49 {
+      width: 40.614%; /* 463 */
+    }
+
+    .duo {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: calc(48 * var(--px));
+    }
+
+    /* Band 1320 of 1440, text 586 centred, art across the box. */
+    .band__box {
+      width: 91.667%;
+      margin-inline: auto;
+      padding: calc(72 * var(--px)) 0 calc(64 * var(--px));
+      border: 1px solid var(--color-grey);
+    }
+
+    .band__text {
+      width: 44.394%; /* 586 of 1320 */
+      margin-inline: auto;
+    }
+
+    .band__text h2 + p {
+      margin-top: var(--space-32);
+    }
+
+    .band__box :global(.band__shot) {
+      width: 86.364%; /* 1140 of 1320 */
+      margin: calc(120 * var(--px)) auto 0;
+    }
+  }
+</style>
