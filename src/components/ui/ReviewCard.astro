@@ -109,8 +109,15 @@ const Rate = RATES[rating - 1];
   }
 
   .review__text {
-    max-width: 520px; /* line length on large phones (our decision; no effect at 375) */
     margin: 0;
+  }
+
+  /* Line length on large phones only (our decision; no effect at 375). A fixed cap must not
+     reach the fluid layouts: from ~1750px it would squeeze the text inside the card. */
+  @media (max-width: 660.98px) {
+    .review__text {
+      max-width: 520px;
+    }
   }
 
   .review__text p {

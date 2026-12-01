@@ -127,6 +127,9 @@ const { id = 'services' } = Astro.props;
     .services {
       padding-top: calc(126 * var(--px)); /* (live) */
       padding-bottom: calc(170 * var(--px)); /* (live) */
+      /* The list box reaches into the side margins; at ~850–1150px with a classic scrollbar it
+         passed the viewport edge and the whole page scrolled sideways. Vertical stays visible. */
+      overflow-x: clip;
     }
 
     .services__title {
