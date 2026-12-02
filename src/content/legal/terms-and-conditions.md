@@ -4,9 +4,8 @@ slug: terms-and-conditions
 seoTitle: "Terms and Conditions | Varti Studio"
 description: "Terms and conditions for using the Varti Studio website and services: acknowledgment, liability, governing law and your rights."
 updated: 2025-02-03
+lead: "Please read these terms and conditions carefully before using Our Service."
 ---
-Please read these terms and conditions carefully before using Our Service.
-
 ## Interpretation
 
 The words of which the initial letter is capitalized have meanings defined under the following conditions. The following definitions shall have the same meaning regardless of whether they appear in singular or in plural.

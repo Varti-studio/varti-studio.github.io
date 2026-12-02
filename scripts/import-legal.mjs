@@ -94,7 +94,8 @@ if (process.argv.includes('--check')) {
   for (const p of pages) {
     const src = source(p).replaceAll(OLD_EMAIL, SITE_LEGAL_EMAIL);
     const built = readFileSync(`dist/${p.slug}.html`, 'utf8');
-    const body = built.match(/<div class="legal__body"[^>]*>([\s\S]*?)<\/div>\s*<\/article>/)?.[1] ?? '';
+    const lead = built.match(/<p class="legal__lead"[^>]*>[\s\S]*?<\/p>/)?.[0] ?? '';
+    const body = lead + built.match(/<div class="legal__body"[^>]*>([\s\S]*?)<\/div>\s*<\/article>/)?.[1] ?? '';
     const a = words(src);
     const b = words(body);
     const diff = [];
@@ -120,9 +121,10 @@ for (const p of pages) {
     `seoTitle: ${JSON.stringify(meta.seoTitle)}`,
     `description: ${JSON.stringify(meta.description)}`,
     `updated: ${p.modified.slice(0, 10)}`,
+    ...(LEADS[p.slug] ? [`lead: ${JSON.stringify(words(LEADS[p.slug]).join(' '))}`] : []),
     '---',
     '',
   ].join('\n');
-  writeFileSync(`${OUT}/${p.slug}.md`, fm + toMarkdown(source(p)));
+  writeFileSync(`${OUT}/${p.slug}.md`, fm + toMarkdown(p.content.rendered));
   console.log(`${p.slug}: ${words(source(p)).length} words, ${headings(source(p)).length} H2, email ×${source(p).split(OLD_EMAIL).length - 1}`);
 }

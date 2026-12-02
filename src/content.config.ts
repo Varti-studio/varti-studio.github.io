@@ -219,6 +219,8 @@ const legal = defineCollection({
     seoTitle: z.string().min(1).max(60),
     description: z.string().min(1).max(160),
     updated: z.coerce.date(),
+    /** Live `.subtitle` line under the date (Terms only; not in the WP API content). */
+    lead: nonEmpty.optional(),
   }),
 });
 

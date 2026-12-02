@@ -1,7 +1,7 @@
 ---
 /**
  * Legal page template (block L1; no Figma — our layout in the site's style, tokens only).
- * Header + full footer (BaseLayout), H1 + "Last updated", contents (long documents), body.
+ * Header + full footer (BaseLayout), H1 + "Last updated" (+ the live lead line on Terms), body.
  * Layout = live `.section-textpage` (owner, measured at 1440 / 375): centred title, 944 design px
  * text column, live type and spacing; spots fire2 + fire5 (section) and fire7 (page), as live.
  * Body = the collection entry's rendered Markdown, post-processed here only:
@@ -18,7 +18,7 @@ export interface Props {
 }
 
 const { entry } = Astro.props;
-const { title, seoTitle, description, updated, slug } = entry.data;
+const { title, seoTitle, description, updated, slug, lead } = entry.data;
 const path = `/${slug}`;
 
 const TOKEN = 'LEGAL_EMAIL';
@@ -30,11 +30,6 @@ if (source.includes('@gmail.com') || source.includes(SITE.legalEmail)) {
 const html = source
   .replaceAll(TOKEN, SITE.legalEmail)
   .replace(/<a href="(https?:\/\/[^"]+)"/g, '<a href="$1" target="_blank" rel="noopener"');
-
-/** Contents on long documents only (Privacy 17 / Terms 16 sections; Cookies 6 → none). */
-const TOC_MIN = 8;
-const sections = (entry.rendered?.metadata?.headings ?? []).filter((h) => h.depth === 2);
-const showToc = sections.length >= TOC_MIN;
 
 const updatedLabel = updated.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const updatedIso = updated.toISOString().slice(0, 10);
@@ -60,45 +55,13 @@ const updatedIso = updated.toISOString().slice(0, 10);
       <header class="legal__head">
         <h1 class="legal__title">{title}</h1>
         <p class="legal__updated">Last updated: <time datetime={updatedIso}>{updatedLabel}</time></p>
+        {lead && <p class="legal__lead">{lead}</p>}
       </header>
-
-      {
-        showToc && (
-          <nav class="toc" aria-label="Contents">
-            <details class="toc__details" data-legal-toc>
-              <summary class="toc__summary">Contents</summary>
-              <ol class="toc__list">
-                {sections.map((h) => (
-                  <li>
-                    <a href={`#${h.slug}`}>{h.text}</a>
-                  </li>
-                ))}
-              </ol>
-            </details>
-          </nav>
-        )
-      }
 
       <div class="legal__body" set:html={html} />
     </article>
   </main>
 </BaseLayout>
-
-{
-  showToc && (
-    <script>
-      // From 661px the contents are always expanded (summary hidden); phones keep them collapsed.
-      const mq = window.matchMedia('(min-width: 661px)');
-      const sync = () => {
-        document.querySelectorAll<HTMLDetailsElement>('[data-legal-toc]').forEach((d) => {
-          d.open = mq.matches;
-        });
-      };
-      sync();
-      mq.addEventListener('change', sync);
-    </script>
-  )
-}
 
 <style>
   /* Values = live `.section-textpage` at 375 (phones) and 1440 (design px from 661). */
@@ -113,7 +76,6 @@ const updatedIso = updated.toISOString().slice(0, 10);
   }
 
   .legal__head,
-  .toc,
   .legal__body {
     max-width: 944px;
     margin-inline: auto;
@@ -129,6 +91,7 @@ const updatedIso = updated.toISOString().slice(0, 10);
     font-weight: var(--fw-extrabold);
     font-size: var(--text-display-s);
     line-height: var(--lh-display);
+    text-transform: uppercase; /* (live) */
     color: var(--color-white);
   }
 
@@ -139,43 +102,12 @@ const updatedIso = updated.toISOString().slice(0, 10);
     color: var(--color-white);
   }
 
-  /* ---- Contents (ours; live has none) ---- */
-  .toc {
-    margin-top: 32px;
-    background-color: var(--color-grey);
-  }
-
-  .toc__summary {
-    padding: 14px 16px;
-    font-weight: var(--fw-semibold);
-    font-size: 16px;
-    line-height: 24px;
+  /* Live `.subtitle` under the date (Terms): same type, no gap. */
+  .legal__lead {
+    margin: 12px 0 0; /* (live) */
+    font-size: 14.222px;
+    line-height: 1;
     color: var(--color-white);
-    cursor: pointer;
-  }
-
-  .toc__list {
-    margin: 0;
-    padding: 0 16px 16px 36px;
-    font-size: var(--text-body-m);
-    line-height: var(--lh-body-m);
-    color: var(--color-white-80);
-  }
-
-  .toc__list li + li {
-    margin-top: 4px;
-  }
-
-  .toc__list a {
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    transition: color var(--duration);
-  }
-
-  .toc__list a:hover,
-  .toc__list a:focus-visible {
-    color: var(--color-orange);
   }
 
   /* ---- Body ---- */
@@ -227,7 +159,6 @@ const updatedIso = updated.toISOString().slice(0, 10);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .toc__list a,
     .legal__body :global(a) {
       transition: none;
     }
@@ -240,7 +171,6 @@ const updatedIso = updated.toISOString().slice(0, 10);
     }
 
     .legal__head,
-    .toc,
     .legal__body {
       max-width: calc(944 * var(--px));
     }
@@ -255,25 +185,9 @@ const updatedIso = updated.toISOString().slice(0, 10);
       font-size: var(--text-title-s);
     }
 
-    .toc {
-      margin-top: calc(80 * var(--px));
-      padding: var(--space-24) var(--space-32);
-    }
-
-    .toc__summary {
-      display: none;
-    }
-
-    .toc__list {
-      columns: 2;
-      column-gap: var(--space-32);
-      padding: 0 0 0 calc(20 * var(--px));
-      font-size: var(--text-body-l);
-      line-height: var(--lh-body-l);
-    }
-
-    .toc__list li {
-      break-inside: avoid;
+    .legal__lead {
+      margin-top: calc(16 * var(--px)); /* live: next line 36 below the date */
+      font-size: var(--text-title-s);
     }
 
     .legal__body {
