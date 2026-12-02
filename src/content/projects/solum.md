@@ -7,6 +7,6 @@ coverAlt: "Solum — website design and AI design"
 services: ["Website Design", "AI Design"]
 industries: ["Real Estate"]
 hasCaseStudy: false
-featured: false
+featured: true
 pubDate: 2026-12-02T09:00:00+00:00
 ---
