@@ -1,7 +1,7 @@
 ---
 title: "Logofolio"
 slug: "logofolio"
-order: 15
+order: 18
 cover: ../../assets/images/projects/list/logofolio.png
 coverAlt: "Logofolio — branding & identity and 2D & 3D motion"
 services: ["Branding and Identity", "Graphics & Motion"]

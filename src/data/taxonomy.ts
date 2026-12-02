@@ -18,6 +18,8 @@ export const INDUSTRIES = [
   'Entertainment',
   'Corporate Website',
   'Education',
+  'Real Estate',
+  'Agent Studio',
 ] as const;
 
 /** = the header "Services" menu (`NAV_SERVICES`), same labels and order (owner); checked below. */

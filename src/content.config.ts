@@ -117,9 +117,6 @@ const projects = defineCollection({
         updatedDate: z.coerce.date().optional(),
       })
       .superRefine((p, ctx) => {
-        if (!p.hasCaseStudy && !p.behanceUrl) {
-          ctx.addIssue({ code: 'custom', path: ['behanceUrl'], message: 'behanceUrl is required when hasCaseStudy is false' });
-        }
         if (p.hasCaseStudy) {
           for (const field of ['seoTitle', 'seoDescription', 'ogImage', 'serviceLink', 'behanceUrl', 'subtitle', 'tagline'] as const) {
             if (!p[field]) ctx.addIssue({ code: 'custom', path: [field], message: `case studies need ${field}` });
