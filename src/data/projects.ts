@@ -102,6 +102,7 @@ export const projectHref = (p: Project): string | undefined =>
  * ("Web App, Finance, Product Design") — the order most Figma cards use.
  */
 export const projectTags = (p: Project): string => {
+  if (p.data.tags) return p.data.tags;
   const [first, ...more] = p.data.services;
   return [first, ...p.data.industries, ...more].join(', ');
 };

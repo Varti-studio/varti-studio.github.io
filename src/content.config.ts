@@ -91,6 +91,8 @@ const projects = defineCollection({
         services: z.array(z.enum(SERVICES)).min(1),
         industries: z.array(z.enum(INDUSTRIES)).default([]),
         hasCaseStudy: z.boolean(),
+        /** Card tag line override (/projects); filters still use `services` / `industries`. */
+        tags: z.string().min(1).optional(),
         behanceUrl: z
           .string()
           .regex(/^https:\/\/www\.behance\.net\/\S+$/, 'behanceUrl must be a https://www.behance.net/… URL')

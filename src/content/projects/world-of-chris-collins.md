@@ -7,6 +7,7 @@ coverAlt: "World of Chris Collins — graphics & motion and AI design"
 services: ["Graphics & Motion", "AI Design"]
 industries: []
 hasCaseStudy: false
+tags: "AI Design, AI-assisted visuals and video"
 featured: true
 pubDate: 2026-12-02T09:00:00+00:00
 ---
