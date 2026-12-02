@@ -60,6 +60,7 @@ src/
   content/blog/         articles (*.md, file name = slug = live slug; body images in assets/images/blog/<slug>/, Figma 3D covers in assets/images/blog/<slug>.png)
   content/projects/     projects (file name = live slug): case studies *.mdx (imported, P4b), the rest *.md
   content/services/     the 8 service pages (*.md, frontmatter only, file name = slug)
+  content/legal/        the 3 legal texts (*.md, live WP text unchanged, `scripts/import-legal.mjs`)
   content.config.ts     collection schemas
   scripts/count-up.ts   count-up for numeric values (`[data-counter]`; About statistics)
   scripts/scroll-lock.ts  page scroll lock under modal layers (`html.is-modal-open`; Contact pop-up, filter sheet)
@@ -77,7 +78,7 @@ src/
   data/advantages.ts    Home advantages ("Partner with Varti Studio today")
   data/team.ts          About team cards (`TEAM`) + team gallery photos with Figma crops (`TEAM_PHOTOS`)
   layouts/              BaseLayout (head + body; props `footer` full | compact, `contactModal`),
-                        PlaceholderLayout (TEMPORARY, until a page's design lands)
+                        LegalLayout (legal pages), PlaceholderLayout (TEMPORARY, 404 only)
   pages/                routes (see URL map)
   styles/               tokens.css, reset.css, global.css
 ```
@@ -135,7 +136,8 @@ All paths have **no trailing slash**.
 | `/blog` | `pages/blog/index.astro` | Article list |
 | `/blog/page/N` (N >= 2) | `pages/blog/page/[page].astro` | `getStaticPaths` from the grid size (6 per page); `/blog` (`pages/blog.astro`) is page 1, `/blog/page/1` is never generated |
 | `/[slug]` | `pages/[slug].astro` | Articles at root, `content/blog` |
-| `/about-us`, `/contacts`, `/cookies-policy`, `/privacy-policy`, `/terms-and-conditions` | `pages/<slug>.astro` | |
+| `/about-us`, `/contacts` | `pages/<slug>.astro` | |
+| `/cookies-policy`, `/privacy-policy`, `/terms-and-conditions` | `pages/<slug>.astro` + `content/legal/<slug>.md` | `LegalLayout` (block L1) |
 | 404 | `pages/404.astro` | `noindex`, excluded from sitemap |
 
 Static routes win over `[slug].astro`; a blog slug must never equal a page slug. `[service].astro` and `[slug].astro` share the root: a blog slug equal to a service slug fails the build (`getStaticPaths` of `[service].astro`).
@@ -244,6 +246,8 @@ Static routes win over `[slug].astro`; a blog slug must never equal a page slug.
 
 - **Article page** (block B2, owner: "make it like the website"; no Figma frame — reference = varti-studio.com article pages measured at 1440 / 375): `pages/[slug].astro`. Header (`.container` = live `.wrap`): breadcrumb "Blog / <title>" (`<nav aria-label="Breadcrumb">`, 14px, Blog White 60%, title cut with "…"), H1 (the page's only one; Encode **ExtraBold** 50/60, mobile 26/31), meta row = avatar (`assets/images/article/author-avatar.svg`, the live file) + author name SemiBold + "Design agency" on the left, "27 October · 6 min read" on the right (mobile: date row above the author, column-reverse like live). Date = `en-GB` day + month (year only in `<time datetime>`), read time = `round(words / 225)` min (≈ the live plugin; 6 for the startups article). **No cover image on the page** (live has none; the cover still feeds og:image / JSON-LD / cards). Body column 944 design px (`--px` from 1024), Urbanist Light 18/23.94 `--color-white-80`, paragraphs 24 apart; H2 SemiBold 32/38.4, H3/H4 24/28.8 (48 above / 24 below; mobile 24 / 20, 22 / 11); lists disc / decimal, 24 indent (mobile 16), items 12 apart (mobile 10); links underlined, orange on hover; images full column with 56 around (mobile 26 / 48). **Table of contents**: the migrated "**Table of Contents**" paragraph + list are styled with `:has()` (grey `--color-grey` bar, SemiBold 24 / 31.9, list Medium 18 white underlined, 48 below) — no classes in the Markdown. TOC anchors (`#a`, `#s`, …) were relinked to the real heading ids (Astro's github-slugger; one malformed line in the online-store article fixed), so every in-page link resolves. **Share**: desktop rail (x 1229, 36 wide, top = article top: "SHARE" 12px White 60%, 4 icons 32 high 40 apart) — phones: icons in a row at the end of the article (title hidden); Pinterest / Facebook / LinkedIn / Twitter links as live (`target=_blank rel="noopener noreferrer"`, `aria-label="Share to …"`), glyphs extracted from the live icon font (`share-*.svg`, `currentColor`, orange hover — ours). Tablet 661–1023: the phone column with readable floors (body 16/22, H2 28, H3 22; ours). End-of-article service link kept (SEO, B0). **Related posts** = `sections/HomeBlog.astro` reused (`variant="article"`, `title`, `posts` props; the Home block keeps its defaults): the newest three other articles (live shows the latest three), 120 / 56 spacing, no glow, no "View all". Title H2 ExtraBold. Not done (live has it, not asked): sticky share rail, figure captions (the Markdown has none).
 
+- **Legal pages** (block L1, no Figma — our template in the site's style; owner): `layouts/LegalLayout.astro`, 3 static pages `pages/<slug>.astro` (`getEntry('legal', slug)`), collection `legal` (`title`, `slug`, `seoTitle`, `description` = owner's meta, `updated` = live WP `modified` 2025-02-03). **Text = live WP unchanged**: `node scripts/import-legal.mjs` (API → Markdown, no deps; a re-run overwrites the bodies) plus the one line the live theme prints under the Terms H1 ("Please read these terms…", not in the API, `LEADS` in the script); check after a build: `node scripts/import-legal.mjs --check` (word-by-word + H2 list). All headings are H2 in the source (Privacy's "Personal Data" / "Usage Data" / "Tracking…" too) → no level changes. Only changes: `&nbsp;` → space, 2 zero-width spaces dropped, every external link `target="_blank" rel="noopener"` (added in `LegalLayout`). **Email** = token `LEGAL_EMAIL` in the Markdown (Contact Us: link text + mailto, 2× per page) → `SITE.legalEmail` (`config/site.ts`); a hard-coded address in a legal .md fails the build. "Last updated: <updated>" under the H1 (live shows the theme's hard-coded "September 08, 2021"). Layout: column 800 design px (fluid from 1024; tablet 720 + 16/24 floor), phones 16px gutters; H1 Encode 800 50 / 26; body Light 18/24 desktop (`--text-body-lead`), 16/24 phones, White 80%; H2 SemiBold 24/28 (`--text-title-m`) / 20/24, white; links underlined → orange. **Contents** only with ≥ 8 H2 (Privacy, Terms; not Cookies): `<nav><details>` on `--color-grey`, 2 columns, always open from 661 (summary hidden by script), collapsed "Contents" on phones; H2 `scroll-margin-top` = header + 24. No spots, no reveal, no cookie banner (owner decides later). JSON-LD WebPage + BreadcrumbList Home → document; indexed, self canonical.
+
 - **Scroll reveal** (owner; timing ours): `[data-reveal]` on every Home section except the hero (LCP) and on the global footer; fades up once (`opacity` + `translateY(--reveal-shift: 40px)`, `--duration-slow` 0.6s, ease-out) when its top enters the lower 90% of the viewport (`IntersectionObserver`, script in `BaseLayout`). Hidden only under `.js` (inline script in `<head>`, before paint) and `prefers-reduced-motion: no-preference`; no JS / reduced motion / print → always visible.
 
 ## TODO
@@ -301,6 +305,6 @@ Statuses: `done` / `in progress` / `waiting for design`.
 | Article `/[slug]` (9) | in progress | B0 done: 9 articles migrated (Markdown + images), SEO, Article JSON-LD, related + service links, slug check; article design pending |
 | About us | done | A0 setup done: page, meta, AboutPage + BreadcrumbList JSON-LD, empty sections, header current state from the URL; A1 hero done (`AboutHero.astro`; planet = live banner video `ui/HeroVideo.astro`); A2 intro + statistics done (`AboutIntro.astro`, `AboutStats.astro`, shared `scripts/count-up.ts`); A3 best fit done (`AboutBestFit.astro`); A4 team done (`AboutTeam.astro`, `ui/TeamCard.astro`, `data/team.ts`); A5 gallery done (`AboutGallery.astro`, og:image from its first photo); A6 reviews done (shared `Reviews.astro` `variant="about"`, `ui/ClutchBadge.astro`); SEO checklist passed |
 | Contacts | done | C1: `pages/contacts.astro`, `ContactsMain.astro`, dark page form, compact footer, `ui/SocialIcon.astro`, ContactPage + BreadcrumbList + Organization `contactPoint` JSON-LD; SEO checklist passed |
-| Cookies / Privacy / Terms | waiting for design | |
+| Cookies / Privacy / Terms | done | L1: `LegalLayout`, `content/legal` (live text, `scripts/import-legal.mjs` + `--check`), `SITE.legalEmail`, WebPage + BreadcrumbList JSON-LD |
 | 404 | waiting for design | |
 | Cloudflare Pages setup | waiting for design | Later |

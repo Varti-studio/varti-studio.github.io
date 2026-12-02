@@ -36,9 +36,13 @@ const blog = defineCollection({
       excerpt: z.string().min(1).max(160),
       category: z.string().min(1).default('Design'),
       cover: image(),
+      /** Wide art for the large /blog card (live `fp.png`, cropped planet); falls back to `cover`. */
+      coverFeatured: image().optional(),
       /** Phone version of the large /blog card image (live `fp-mobile.png`); falls back to `cover`. */
       coverMobile: image().optional(),
       coverAlt: z.string().min(1),
+      /** Live reading time in minutes, when the word-count estimate differs from the site. */
+      readingMinutes: z.number().int().positive().optional(),
       /** "Top articles" on /blog (3 shown); fewer than 3 flagged → filled by date. */
       topArticle: z.boolean().default(false),
       /** Order among the flagged ones (ascending); unset → by date, newest first. */
@@ -191,4 +195,31 @@ const services = defineCollection({
       }),
 });
 
-export const collections = { blog, projects, services };
+/**
+ * Legal pages (/cookies-policy, /privacy-policy, /terms-and-conditions). Block L1.
+ * - Body = the live WP text unchanged (`scripts/import-legal.mjs`); the studio email is the token
+ *   `LEGAL_EMAIL`, replaced from `SITE.legalEmail` in `LegalLayout`.
+ * - `updated` = live WP `modified` ("Last updated" under the H1).
+ */
+const legal = defineCollection({
+  loader: glob({
+    pattern: '**/*.md',
+    base: './src/content/legal',
+    generateId: ({ entry, data }) => {
+      const id = entry.replace(/\.md$/, '');
+      if (data.slug !== id) {
+        throw new Error(`content/legal/${entry}: slug "${String(data.slug)}" must equal the file name "${id}"`);
+      }
+      return id;
+    },
+  }),
+  schema: z.object({
+    title: nonEmpty,
+    slug: z.enum(['cookies-policy', 'privacy-policy', 'terms-and-conditions']),
+    seoTitle: z.string().min(1).max(60),
+    description: z.string().min(1).max(160),
+    updated: z.coerce.date(),
+  }),
+});
+
+export const collections = { blog, projects, services, legal };

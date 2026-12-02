@@ -1,0 +1,320 @@
+---
+/**
+ * Legal page template (block L1; no Figma — our layout in the site's style, tokens only).
+ * Header + full footer (BaseLayout), H1 + "Last updated", contents (long documents), body.
+ * Body = the collection entry's rendered Markdown, post-processed here only:
+ * - `LEGAL_EMAIL` → `SITE.legalEmail` (one place to change the address);
+ * - every external link opens in a new tab (`target="_blank" rel="noopener"`).
+ */
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import WebPageSchema from '../components/seo/WebPageSchema.astro';
+import { SITE } from '../config/site';
+
+export interface Props {
+  entry: CollectionEntry<'legal'>;
+}
+
+const { entry } = Astro.props;
+const { title, seoTitle, description, updated, slug } = entry.data;
+const path = `/${slug}`;
+
+const TOKEN = 'LEGAL_EMAIL';
+const source = entry.rendered?.html ?? '';
+if (!source) throw new Error(`content/legal/${slug}.md: empty body`);
+if (source.includes('@gmail.com') || source.includes(SITE.legalEmail)) {
+  throw new Error(`content/legal/${slug}.md: write the email as ${TOKEN}, not as an address`);
+}
+const html = source
+  .replaceAll(TOKEN, SITE.legalEmail)
+  .replace(/<a href="(https?:\/\/[^"]+)"/g, '<a href="$1" target="_blank" rel="noopener"');
+
+/** Contents on long documents only (Privacy 17 / Terms 16 sections; Cookies 6 → none). */
+const TOC_MIN = 8;
+const sections = (entry.rendered?.metadata?.headings ?? []).filter((h) => h.depth === 2);
+const showToc = sections.length >= TOC_MIN;
+
+const updatedLabel = updated.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const updatedIso = updated.toISOString().slice(0, 10);
+---
+
+<BaseLayout title={seoTitle} description={description}>
+  <WebPageSchema
+    slot="head"
+    title={seoTitle}
+    description={description}
+    path={path}
+    breadcrumbs={[
+      { name: 'Home', path: '/' },
+      { name: title, path },
+    ]}
+  />
+  <main>
+    <article class="legal container">
+      <header class="legal__head">
+        <h1 class="legal__title">{title}</h1>
+        <p class="legal__updated">Last updated: <time datetime={updatedIso}>{updatedLabel}</time></p>
+      </header>
+
+      {
+        showToc && (
+          <nav class="toc" aria-label="Contents">
+            <details class="toc__details" data-legal-toc>
+              <summary class="toc__summary">Contents</summary>
+              <ol class="toc__list">
+                {sections.map((h) => (
+                  <li>
+                    <a href={`#${h.slug}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          </nav>
+        )
+      }
+
+      <div class="legal__body" set:html={html} />
+    </article>
+  </main>
+</BaseLayout>
+
+{
+  showToc && (
+    <script>
+      // From 661px the contents are always expanded (summary hidden); phones keep them collapsed.
+      const mq = window.matchMedia('(min-width: 661px)');
+      const sync = () => {
+        document.querySelectorAll<HTMLDetailsElement>('[data-legal-toc]').forEach((d) => {
+          d.open = mq.matches;
+        });
+      };
+      sync();
+      mq.addEventListener('change', sync);
+    </script>
+  )
+}
+
+<style>
+  .legal {
+    padding-top: 136px; /* as the /blog H1 (header included) */
+    padding-bottom: 56px;
+  }
+
+  .legal__head,
+  .toc,
+  .legal__body {
+    max-width: 800px;
+  }
+
+  .legal__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: var(--fw-extrabold);
+    font-size: var(--text-display-s);
+    line-height: var(--lh-display);
+    color: var(--color-white);
+  }
+
+  .legal__updated {
+    margin: 12px 0 0;
+    font-size: var(--text-body-s);
+    line-height: var(--lh-body-s);
+    color: var(--color-white-60);
+  }
+
+  /* ---- Contents ---- */
+  .toc {
+    margin-top: 32px;
+    background-color: var(--color-grey);
+  }
+
+  .toc__summary {
+    padding: 14px 16px;
+    font-weight: var(--fw-semibold);
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--color-white);
+    cursor: pointer;
+  }
+
+  .toc__list {
+    margin: 0;
+    padding: 0 16px 16px 36px;
+    font-size: var(--text-body-m);
+    line-height: var(--lh-body-m);
+    color: var(--color-white-80);
+  }
+
+  .toc__list li + li {
+    margin-top: 4px;
+  }
+
+  .toc__list a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color var(--duration);
+  }
+
+  .toc__list a:hover,
+  .toc__list a:focus-visible {
+    color: var(--color-orange);
+  }
+
+  /* ---- Body ---- */
+  .legal__body {
+    margin-top: 40px;
+    font-weight: var(--fw-light);
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--color-white-80);
+  }
+
+  .legal__body :global(> :first-child) {
+    margin-top: 0;
+  }
+
+  .legal__body :global(p),
+  .legal__body :global(ul) {
+    margin: 16px 0 0;
+  }
+
+  .legal__body :global(ul) {
+    padding-left: 20px;
+    list-style: disc;
+  }
+
+  .legal__body :global(li + li) {
+    margin-top: 10px;
+  }
+
+  .legal__body :global(h2) {
+    margin: 40px 0 0;
+    scroll-margin-top: calc(var(--header-h) + 24px);
+    font-weight: var(--fw-semibold);
+    font-size: 20px;
+    line-height: 24px;
+    color: var(--color-white);
+  }
+
+  .legal__body :global(h2 + *) {
+    margin-top: 12px;
+  }
+
+  .legal__body :global(a) {
+    color: var(--color-white);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere; /* long URLs (Adobe, Mozilla) never push the column wider */
+    transition: color var(--duration);
+  }
+
+  .legal__body :global(a:hover),
+  .legal__body :global(a:focus-visible) {
+    color: var(--color-orange);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toc__list a,
+    .legal__body :global(a) {
+      transition: none;
+    }
+  }
+
+  /* Tablet + desktop: fluid design px (frozen at 1024 on tablet, as the rest of the site). */
+  @media (min-width: 661px) {
+    .legal {
+      padding-top: calc(200 * var(--px));
+      padding-bottom: calc(120 * var(--px));
+    }
+
+    .legal__head,
+    .toc,
+    .legal__body {
+      max-width: calc(800 * var(--px));
+    }
+
+    .legal__title {
+      font-size: var(--text-display-l);
+    }
+
+    .legal__updated {
+      margin-top: calc(16 * var(--px));
+    }
+
+    .toc {
+      margin-top: calc(48 * var(--px));
+      padding: var(--space-24) var(--space-32);
+    }
+
+    .toc__summary {
+      display: none;
+    }
+
+    .toc__list {
+      columns: 2;
+      column-gap: var(--space-32);
+      padding: 0 0 0 calc(20 * var(--px));
+      font-size: var(--text-body-l);
+      line-height: var(--lh-body-l);
+    }
+
+    .toc__list li {
+      break-inside: avoid;
+    }
+
+    .legal__body {
+      margin-top: calc(56 * var(--px));
+      font-size: var(--text-body-lead);
+      line-height: var(--lh-body-lead);
+    }
+
+    .legal__body :global(p),
+    .legal__body :global(ul) {
+      margin-top: var(--space-24);
+    }
+
+    .legal__body :global(ul) {
+      padding-left: var(--space-24);
+    }
+
+    .legal__body :global(li + li) {
+      margin-top: calc(12 * var(--px));
+    }
+
+    .legal__body :global(h2) {
+      margin-top: calc(56 * var(--px));
+      font-size: var(--text-title-m);
+      line-height: var(--lh-title-m);
+    }
+
+    .legal__body :global(h2 + *) {
+      margin-top: var(--space-24);
+    }
+  }
+
+  /* Tablet: the frozen sizes keep a readable floor (body 16/24, as the article page). */
+  @media (min-width: 661px) and (max-width: 1023.98px) {
+    .legal__body {
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .legal__body :global(h2) {
+      font-size: 20px;
+      line-height: 24px;
+    }
+
+    .legal__head,
+    .toc,
+    .legal__body {
+      max-width: 720px;
+    }
+  }
+
+  @media (max-width: 359.98px) {
+    .legal__title {
+      font-size: 22px;
+    }
+  }
+</style>

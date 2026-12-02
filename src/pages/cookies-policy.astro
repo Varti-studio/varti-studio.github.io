@@ -1,9 +1,10 @@
 ---
-import PlaceholderLayout from '../layouts/PlaceholderLayout.astro';
+/** Legal page (block L1): text = `content/legal/cookies-policy.md`, template = `LegalLayout`. */
+import { getEntry } from 'astro:content';
+import LegalLayout from '../layouts/LegalLayout.astro';
+
+const entry = await getEntry('legal', 'cookies-policy');
+if (!entry) throw new Error('content/legal/cookies-policy.md is missing');
 ---
 
-<PlaceholderLayout
-  title="Cookies Policy - Varti Studio"
-  description="This Cookies Policy explains what Cookies are and how We use them. You should read this policy so You can understand what type of cookies We use, or the information We collect using Cookies and how that information is used. Cookies do not typically contain any information that personally identifies a user, but personal information"
-  h1="Cookies Policy"
-/>
+<LegalLayout entry={entry} />

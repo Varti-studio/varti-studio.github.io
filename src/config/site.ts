@@ -14,6 +14,8 @@ export const SITE = {
   logo: { path: '/logo-512.png', width: 512, height: 512 },
   /** Contacts (footer "Get in touch", Organization JSON-LD) — live site. */
   email: 'info@varti-studio.com',
+  /** Email in the three legal texts (“Contact Us”: link text + mailto, 2× per page). */
+  legalEmail: 'vartistudio2019@gmail.com',
   location: 'Ukraine',
   addressCountry: 'UA',
   /** Footer "Book a call" (owner). TODO: the studio's own Calendly link — generic until then. */
