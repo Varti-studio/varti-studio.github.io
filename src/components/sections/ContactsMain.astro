@@ -22,6 +22,11 @@ import ContactForm from '../ui/ContactForm.astro';
 import SocialIcon from '../ui/SocialIcon.astro';
 import { SITE } from '../../config/site';
 import { CONTACTS_SOCIALS } from '../../data/socials';
+import { TEAM, teamAlt } from '../../data/team';
+import { Image } from 'astro:assets';
+
+// Sales contact shown on the call card (Organization `contactPoint` is sales).
+const manager = TEAM.find((m) => m.name === 'Olga Varava')!;
 
 ---
 
@@ -57,16 +62,34 @@ import { CONTACTS_SOCIALS } from '../../data/socials';
           <li>{SITE.location}</li>
         </ul>
 
-        <p class="contacts__call-text">Prefer to talk? Book a 30-minute call.</p>
-        <Button
-          class="contacts__call-button"
-          variant="primary-border"
-          href={SITE.calendlyUrl}
-          target="_blank"
-          rel="noopener"
-        >
-          Book a call<span class="visually-hidden"> (opens in a new tab)</span>
-        </Button>
+        <aside class="contacts__call" aria-label="Book a call">
+          <div class="contacts__person">
+            <Image
+              class="contacts__person-photo"
+              src={manager.photo}
+              alt={teamAlt(manager)}
+              widths={[72, 144, 216]}
+              sizes="72px"
+              quality={90}
+              loading="lazy"
+              decoding="async"
+            />
+            <div>
+              <p class="contacts__person-name">{manager.name}</p>
+              <p class="contacts__person-role">{manager.role}</p>
+            </div>
+          </div>
+          <p class="contacts__call-text">Prefer to talk? Book a 30-minute call.</p>
+          <Button
+            class="contacts__call-button"
+            variant="primary-border"
+            href={SITE.calendlyUrl}
+            target="_blank"
+            rel="noopener"
+          >
+            Book a call<span class="visually-hidden"> (opens in a new tab)</span>
+          </Button>
+        </aside>
 
         <h2 class="contacts__heading contacts__heading--social">Social</h2>
         <ul class="contacts__socials" role="list">
@@ -179,17 +202,55 @@ import { CONTACTS_SOCIALS } from '../../data/socials';
     color: var(--color-white-80);
   }
 
-  /* Call prompt in the contacts column, between the country and "Social" (owner). */
-  .contacts__call-text {
+  /* Call card (ours, owner's idea): site style = 1px orbit frame, White 3% fill, like the service
+     cards; sales manager + prompt + "Book a call". Sits between the country and "Social". */
+  .contacts__call {
     margin-top: 24px;
+    padding: 24px;
+    max-width: 320px;
+    border: 1px solid var(--color-orbit);
+    background-color: var(--color-white-03);
+  }
+
+  .contacts__person {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .contacts__person-photo {
+    flex: none;
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    object-position: 50% 15%;
+    border: 1px solid var(--color-grey-stroke);
+  }
+
+  .contacts__person-name {
+    font-weight: var(--fw-semibold);
+    font-size: var(--text-title-s);
+    line-height: 1.2;
+  }
+
+  .contacts__person-role {
+    margin-top: 4px;
+    font-weight: var(--fw-light);
+    font-size: var(--text-body-m);
+    line-height: var(--lh-body-m);
+    color: var(--color-white-60);
+  }
+
+  .contacts__call-text {
+    margin-top: 20px;
     font-size: var(--text-body-m);
     line-height: var(--lh-body-m);
     color: var(--color-white);
   }
 
-  .contacts__info :global(.contacts__call-button) {
+  .contacts__call :global(.contacts__call-button) {
     display: flex;
-    margin-top: 12px;
+    margin-top: 16px;
     width: var(--btn-w-contact);
   }
 
@@ -312,13 +373,38 @@ import { CONTACTS_SOCIALS } from '../../data/socials';
       color: var(--color-white);
     }
 
-    .contacts__call-text {
+    .contacts__call {
       margin-top: calc(24 * var(--px));
+      padding: calc(24 * var(--px));
+      max-width: calc(320 * var(--px));
+    }
+
+    .contacts__person {
+      gap: calc(16 * var(--px));
+    }
+
+    .contacts__person-photo {
+      width: calc(72 * var(--px));
+      height: calc(72 * var(--px));
+    }
+
+    .contacts__person-name {
+      font-size: var(--text-title-s);
+    }
+
+    .contacts__person-role {
+      margin-top: calc(4 * var(--px));
       font-size: var(--text-body-l);
       line-height: var(--lh-body-l);
     }
 
-    .contacts__info :global(.contacts__call-button) {
+    .contacts__call-text {
+      margin-top: calc(20 * var(--px));
+      font-size: var(--text-body-l);
+      line-height: var(--lh-body-l);
+    }
+
+    .contacts__call :global(.contacts__call-button) {
       margin-top: calc(16 * var(--px));
     }
 
