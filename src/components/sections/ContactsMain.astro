@@ -4,12 +4,11 @@
  *
  * - H1 "Let’s create" (the page's only H1; uppercase by CSS), Encode Black 50 / 26, centred —
  *   the Projects H1 geometry (top 200 / 112 incl. the header).
- * - Form block: H2 "Have an idea?" + lead (Figma copy) + the phrase "Prefer to talk? Book a
- *   30-minute call." (owner, not in Figma) + the shared `ui/ContactForm` (`theme="dark"`, `layout="page"`, GTM
+ * - Form block: H2 "Have an idea?" + lead (Figma copy) + the shared `ui/ContactForm` (`theme="dark"`, `layout="page"`, GTM
  *   `form_location: contacts_page`).
  * - Contacts block: H2 "Contacts" (email `mailto:` + country from `config/site.ts`) and H2 "Social"
- *   (`CONTACTS_SOCIALS` from `data/socials.ts`: the 7 mockup profiles, new tab), with the "Book a
- *   call" button → `SITE.calendlyUrl` (owner: in the contacts column, new tab, as the footer button).
+ *   (`CONTACTS_SOCIALS` from `data/socials.ts`: the 7 mockup profiles, new tab), with the owner's call
+ *   prompt (not in Figma): "Prefer to talk? Book a 30-minute call." + the "Book a call" button → `SITE.calendlyUrl` (owner: in the contacts column, new tab, as the footer button).
  * - DOM order = form first, contacts second (the mobile order); >= 661 the form moves to the right
  *   column with CSS grid (our decision).
  * - On this page the Contact pop-up is not rendered (BaseLayout `contactModal={false}`): any
@@ -42,7 +41,6 @@ import { CONTACTS_SOCIALS } from '../../data/socials';
           Our services are aimed to realize our mission: to make your business better with visual
           solutions.
         </p>
-        <p class="contacts__call-text">Prefer to talk? Book a 30-minute call.</p>
         <ContactForm
           id="contacts-form"
           class="contacts__contact-form"
@@ -59,6 +57,7 @@ import { CONTACTS_SOCIALS } from '../../data/socials';
           <li>{SITE.location}</li>
         </ul>
 
+        <p class="contacts__call-text">Prefer to talk? Book a 30-minute call.</p>
         <Button
           class="contacts__call-button"
           variant="primary-border"
@@ -180,9 +179,9 @@ import { CONTACTS_SOCIALS } from '../../data/socials';
     color: var(--color-white-80);
   }
 
-  /* Call phrase above the form (owner); the "Book a call" button sits in the contacts column. */
+  /* Call prompt in the contacts column, between the country and "Social" (owner). */
   .contacts__call-text {
-    margin-top: 16px;
+    margin-top: 24px;
     font-size: var(--text-body-m);
     line-height: var(--lh-body-m);
     color: var(--color-white);
@@ -190,12 +189,12 @@ import { CONTACTS_SOCIALS } from '../../data/socials';
 
   .contacts__info :global(.contacts__call-button) {
     display: flex;
-    margin-top: 24px;
+    margin-top: 12px;
     width: var(--btn-w-contact);
   }
 
   .contacts__form :global(.contacts__contact-form) {
-    margin-top: 40px; /* call row → Name wrapper (Figma lead → form gap) */
+    margin-top: 40px; /* lead → Name wrapper (Figma gap) */
   }
 
   .contacts__info {
@@ -314,17 +313,17 @@ import { CONTACTS_SOCIALS } from '../../data/socials';
     }
 
     .contacts__call-text {
-      margin-top: calc(16 * var(--px));
+      margin-top: calc(24 * var(--px));
       font-size: var(--text-body-l);
       line-height: var(--lh-body-l);
     }
 
     .contacts__info :global(.contacts__call-button) {
-      margin-top: calc(32 * var(--px));
+      margin-top: calc(16 * var(--px));
     }
 
     .contacts__form :global(.contacts__contact-form) {
-      margin-top: calc(24 * var(--px)); /* call row → Name wrapper (Figma lead → form gap) */
+      margin-top: calc(24 * var(--px)); /* lead → Name wrapper (Figma gap) */
     }
 
     /* Email 391, Ukraine 423: Light 20, 24 line boxes 8 apart. */
