@@ -8,7 +8,7 @@
  *   30-minute call." (owner, not in Figma) + the shared `ui/ContactForm` (`theme="dark"`, `layout="page"`, GTM
  *   `form_location: contacts_page`).
  * - Contacts block: H2 "Contacts" (email `mailto:` + country from `config/site.ts`) and H2 "Social"
- *   (`CONTACTS_SOCIALS` from `data/socials.ts`: the 7 mockup profiles, new tab), then the "Book a
+ *   (`CONTACTS_SOCIALS` from `data/socials.ts`: the 7 mockup profiles, new tab), with the "Book a
  *   call" button → `SITE.calendlyUrl` (owner: in the contacts column, new tab, as the footer button).
  * - DOM order = form first, contacts second (the mobile order); >= 661 the form moves to the right
  *   column with CSS grid (our decision).
@@ -59,6 +59,16 @@ import { CONTACTS_SOCIALS } from '../../data/socials';
           <li>{SITE.location}</li>
         </ul>
 
+        <Button
+          class="contacts__call-button"
+          variant="primary-border"
+          href={SITE.calendlyUrl}
+          target="_blank"
+          rel="noopener"
+        >
+          Book a call<span class="visually-hidden"> (opens in a new tab)</span>
+        </Button>
+
         <h2 class="contacts__heading contacts__heading--social">Social</h2>
         <ul class="contacts__socials" role="list">
           {
@@ -77,16 +87,6 @@ import { CONTACTS_SOCIALS } from '../../data/socials';
             ))
           }
         </ul>
-
-        <Button
-          class="contacts__call-button"
-          variant="primary-border"
-          href={SITE.calendlyUrl}
-          target="_blank"
-          rel="noopener"
-        >
-          Book a call<span class="visually-hidden"> (opens in a new tab)</span>
-        </Button>
       </div>
     </div>
   </div>
@@ -189,7 +189,8 @@ import { CONTACTS_SOCIALS } from '../../data/socials';
   }
 
   .contacts__info :global(.contacts__call-button) {
-    margin-top: 40px;
+    display: flex;
+    margin-top: 24px;
     width: var(--btn-w-contact);
   }
 
@@ -213,7 +214,7 @@ import { CONTACTS_SOCIALS } from '../../data/socials';
   }
 
   .contacts__heading--social {
-    margin-top: 40px;
+    margin-top: 48px;
   }
 
   .contacts__socials {
@@ -319,7 +320,7 @@ import { CONTACTS_SOCIALS } from '../../data/socials';
     }
 
     .contacts__info :global(.contacts__call-button) {
-      margin-top: calc(48 * var(--px));
+      margin-top: calc(32 * var(--px));
     }
 
     .contacts__form :global(.contacts__contact-form) {
@@ -336,7 +337,7 @@ import { CONTACTS_SOCIALS } from '../../data/socials';
     }
 
     .contacts__heading--social {
-      margin-top: calc(68 * var(--px)); /* Ukraine bottom 447 → "Social" 515 */
+      margin-top: calc(56 * var(--px)); /* button bottom → "Social" (ours; Figma 68 without the button) */
     }
 
     .contacts__socials {
