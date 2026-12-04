@@ -35,22 +35,8 @@ export const SOCIALS: ReadonlyArray<Social> = [
   { id: 'github', name: 'GitHub', url: 'https://github.com/Varti-studio' },
 ];
 
-/** Contacts page "Social" block (Figma 439:1580 / 439:1627): Figma order, no Webflow. */
-const CONTACTS_SOCIAL_IDS: ReadonlyArray<SocialId> = [
-  'behance',
-  'dribbble',
-  'linkedin',
-  'x',
-  'trustpilot',
-  'clutch',
-  'ui8',
-];
-
-export const CONTACTS_SOCIALS: ReadonlyArray<Social> = CONTACTS_SOCIAL_IDS.map((id) => {
-  const social = SOCIALS.find((s) => s.id === id);
-  if (!social) throw new Error(`socials: unknown id "${id}"`);
-  return social;
-});
+/** Contacts page "Social" block (owner, 2026-12-04): the same 9 profiles as the footer. */
+export const CONTACTS_SOCIALS: ReadonlyArray<Social> = SOCIALS;
 
 export const socialUrl = (id: SocialId): string => {
   const social = SOCIALS.find((s) => s.id === id);
