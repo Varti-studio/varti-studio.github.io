@@ -141,22 +141,25 @@ import Button from './ui/Button.astro';
 
   /*
    * Fit the viewport height (owner: the pop-up never scrolls): the dialog gets its own design
-   * pixel = min(page `--px`, available height / 702 design px of content + rounding slack).
+   * pixel = min(page `--px`, 1px, available height / 633 design px of content + rounding slack).
    * Component dimensions follow it automatically; root-level scale tokens used inside are
    * re-declared, because custom properties are resolved where they are declared (:root).
    */
   @media (min-width: 661px) and (max-width: 1023.98px) {
     .contact-modal {
-      --px: min(0.711111px, calc((100dvh - 32px) / 702)); /* tablet floors (14px text) stay */
+      --px: min(0.711111px, calc((100dvh - 32px) / 633)); /* tablet floors (14px text) stay */
     }
   }
 
   @media (min-width: 1024px) {
     .contact-modal {
+      /* Compact (owner): never larger than the 1440 design size, however wide the screen. */
       --px: min(
         calc(0.711111px + 2.844444 * ((100vw - 1024px) / 4096)),
-        calc((100dvh - 32px) / 702)
+        1px,
+        calc((100dvh - 32px) / 633)
       );
+      width: calc(760 * var(--px)); /* Figma 937; narrower, the subtitle still fits one line */
       --text-display-m: calc(40 * var(--px));
       --text-body-l: calc(16 * var(--px));
       --lh-body-l: calc(24 * var(--px));
@@ -176,7 +179,7 @@ import Button from './ui/Button.astro';
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: calc(56 * var(--px)) calc(24 * var(--px));
+    padding: calc(40 * var(--px)) calc(24 * var(--px)); /* Figma 56 — compact (owner) */
     text-align: center;
   }
 
@@ -190,18 +193,22 @@ import Button from './ui/Button.astro';
   }
 
   .contact-modal__text {
-    margin-top: calc(16 * var(--px));
+    margin-top: calc(12 * var(--px)); /* Figma 16 */
     font-size: var(--text-body-l);
     line-height: var(--lh-body-l);
   }
 
   .contact-modal__form {
-    margin-top: calc(32 * var(--px));
+    margin-top: calc(24 * var(--px)); /* Figma 32 */
+  }
+
+  .contact-modal__form :global(.contact-form__submit) {
+    margin-top: calc(24 * var(--px)); /* Figma 32 */
   }
 
   .contact-modal__back {
     height: calc(41 * var(--px));
-    margin-top: calc(41 * var(--px));
+    margin-top: calc(24 * var(--px)); /* Figma 41 */
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -254,6 +261,10 @@ import Button from './ui/Button.astro';
 
     .contact-modal__form {
       margin-top: 40px;
+    }
+
+    .contact-modal__form :global(.contact-form__submit) {
+      margin-top: 24px;
     }
 
     .contact-modal__back {
