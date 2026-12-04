@@ -2,7 +2,7 @@
  * Site navigation — the single source for the header and the footer menus.
  * Labels / order as on the live site; `sub` = the header sub-label (header only).
  */
-import { SERVICE_NAV, serviceLabel, servicePath, type ServiceSlug } from './services';
+import { AI_VISUAL_CONTENT, SERVICE_NAV, serviceLabel, servicePath, type ServiceSlug } from './services';
 
 export interface NavLink {
   label: string;
@@ -16,42 +16,42 @@ export interface NavServiceLink extends NavLink {
   slug?: ServiceSlug;
 }
 
-/** "Services" dropdown (header + footer), order and set = the Home services block (owner's
- *  screenshot, 2026-11-30): full Title Case names for the pages that exist (`SERVICE_NAV`), the
- *  new services without a page link to /contacts. Graphics and Illustration and 2D & 3D Animation
- *  are no longer in the menu (their pages stay; "Our services" cards still list all 8). */
-
-// TODO: Graphics & Motion / AI Design / Webflow have no pages yet → /contacts (as Home services);
-// give them their slugs once the pages exist.
-export const SERVICES_WITHOUT_PAGE = ['Graphics & Motion', 'AI Design', 'Webflow'] as const;
-type ServiceWithoutPage = (typeof SERVICES_WITHOUT_PAGE)[number];
-
+/** "Our services" cards: the 10 services in the Figma "Our services" order (Webflow page
+ *  2026-12-04). AI Visual Content has no page yet → /contacts, never marked current
+ *  (`hasPage: false`). The header / footer dropdown is a separate, shorter list (below). */
 const page = (slug: ServiceSlug): NavServiceLink => ({
   label: serviceLabel(slug),
   href: servicePath(slug),
   hasPage: true,
   slug,
 });
-const noPage = (label: ServiceWithoutPage): NavServiceLink => ({ label, href: '/contacts', hasPage: false });
 
-export const NAV_SERVICES: ReadonlyArray<NavServiceLink> = [
-  page('website-design-services'),
-  page('mobile-application-design'),
-  page('web-application-design'),
-  noPage('Graphics & Motion'),
-  page('white-label'),
-  noPage('AI Design'),
-  page('branding-and-identity'),
-  noPage('Webflow'),
-  page('user-experience-expertise'),
+const bySlug = (slug: ServiceSlug) => page(slug);
+const ai: NavServiceLink = { label: AI_VISUAL_CONTENT.label, href: AI_VISUAL_CONTENT.href, hasPage: false };
+
+export const SERVICE_PAGE_LINKS: ReadonlyArray<NavServiceLink> = [
+  ...SERVICE_NAV.map((s) => bySlug(s.slug)),
+  ai,
 ];
 
-/** All 8 service pages (`SERVICE_NAV` order) — "Our services" cards on the service pages. */
-export const SERVICE_PAGE_LINKS: ReadonlyArray<NavServiceLink> = SERVICE_NAV.map((s) => page(s.slug));
+/** "Services" dropdown (header + footer) — the owner's list, 2026-12-04 (replaces the 10-item
+ *  list). Graphics and Motion / AI Design have no page yet → /contacts, never marked current. */
+const noPage = (label: string): NavServiceLink => ({ label, href: AI_VISUAL_CONTENT.href, hasPage: false });
+
+export const NAV_SERVICES: ReadonlyArray<NavServiceLink> = [
+  { ...page('website-design-services'), label: 'Website Design' },
+  { ...page('mobile-application-design'), label: 'Mobile App Design' },
+  { ...page('web-application-design'), label: 'Web App Design' },
+  noPage('Graphics and Motion'),
+  { ...page('user-experience-expertise'), label: 'UX Expertise' },
+  { ...page('white-label'), label: 'White Label' },
+  { ...page('webflow-development'), label: 'Webflow' },
+  noPage('AI Design'),
+];
 
 /** Any service page is open (marks the "Services" toggle, also for pages not in the menu). */
 export const isServicePath = (path: string) =>
-  SERVICE_PAGE_LINKS.some((s) => isCurrentPath(path, s.href));
+  SERVICE_PAGE_LINKS.some((s) => s.hasPage && isCurrentPath(path, s.href));
 
 /** Top-level "Services" item (a toggle — there is no services index page). */
 export const NAV_SERVICES_ITEM = { label: 'Services', sub: 'What we do' } as const;
