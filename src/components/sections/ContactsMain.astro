@@ -62,24 +62,25 @@ const manager = TEAM.find((m) => m.name === 'Olga Varava')!;
           <li>{SITE.location}</li>
         </ul>
 
-        <aside class="contacts__call" aria-label="Book a call">
+        <aside class="contacts__call" aria-labelledby="contacts-call-title">
           <div class="contacts__person">
             <Image
               class="contacts__person-photo"
               src={manager.photo}
               alt={teamAlt(manager)}
-              widths={[72, 144, 216]}
-              sizes="72px"
-              quality={90}
+              widths={[64, 128, 192, 256, 384, 512]}
+              sizes="(min-width: 1024px) 4.5vw, 64px"
+              quality={95}
               loading="lazy"
               decoding="async"
             />
             <div>
-              <p class="contacts__person-name">{manager.name}</p>
-              <p class="contacts__person-role">{manager.role}</p>
+              <h3 class="contacts__call-title" id="contacts-call-title">Prefer to talk?</h3>
+              <p class="contacts__call-text">
+                A free 30-minute call with {manager.name}, {manager.role}.
+              </p>
             </div>
           </div>
-          <p class="contacts__call-text">Prefer to talk? Book a 30-minute call.</p>
           <Button
             class="contacts__call-button"
             variant="primary-border"
@@ -202,11 +203,12 @@ const manager = TEAM.find((m) => m.name === 'Olga Varava')!;
     color: var(--color-white-80);
   }
 
-  /* Call card (ours, owner's idea): site style = 1px orbit frame, White 3% fill, like the service
-     cards; sales manager + prompt + "Book a call". Sits between the country and "Social". */
+  /* Call card (ours, owner's layout): 1px orbit frame + White 3% fill as the service cards;
+     photo left, title + short text right, full-width "Book a call". Between country and "Social". */
   .contacts__call {
     margin-top: 24px;
-    padding: 24px;
+    padding: 16px;
+    width: 100%;
     max-width: 320px;
     border: 1px solid var(--color-orbit);
     background-color: var(--color-white-03);
@@ -214,44 +216,36 @@ const manager = TEAM.find((m) => m.name === 'Olga Varava')!;
 
   .contacts__person {
     display: flex;
-    align-items: center;
-    gap: 16px;
+    align-items: flex-start;
+    gap: 12px;
   }
 
   .contacts__person-photo {
     flex: none;
-    width: 72px;
-    height: 72px;
+    width: 56px;
+    height: 56px;
     object-fit: cover;
-    object-position: 50% 15%;
-    border: 1px solid var(--color-grey-stroke);
+    object-position: 50% 12%;
   }
 
-  .contacts__person-name {
+  .contacts__call-title {
     font-weight: var(--fw-semibold);
-    font-size: var(--text-title-s);
+    font-size: var(--text-body-l);
     line-height: 1.2;
   }
 
-  .contacts__person-role {
+  .contacts__call-text {
     margin-top: 4px;
     font-weight: var(--fw-light);
-    font-size: var(--text-body-m);
-    line-height: var(--lh-body-m);
+    font-size: var(--text-body-s); /* 14 / 20, tablet floor 14 */
+    line-height: var(--lh-body-s);
     color: var(--color-white-60);
-  }
-
-  .contacts__call-text {
-    margin-top: 20px;
-    font-size: var(--text-body-m);
-    line-height: var(--lh-body-m);
-    color: var(--color-white);
   }
 
   .contacts__call :global(.contacts__call-button) {
     display: flex;
-    margin-top: 16px;
-    width: var(--btn-w-contact);
+    margin-top: 20px;
+    width: 100%;
   }
 
   .contacts__form :global(.contacts__contact-form) {
@@ -375,8 +369,9 @@ const manager = TEAM.find((m) => m.name === 'Olga Varava')!;
 
     .contacts__call {
       margin-top: calc(24 * var(--px));
-      padding: calc(24 * var(--px));
-      max-width: calc(320 * var(--px));
+      padding: calc(20 * var(--px));
+      max-width: none;
+      width: calc(382 * var(--px));
     }
 
     .contacts__person {
@@ -384,28 +379,20 @@ const manager = TEAM.find((m) => m.name === 'Olga Varava')!;
     }
 
     .contacts__person-photo {
-      width: calc(72 * var(--px));
-      height: calc(72 * var(--px));
+      width: calc(64 * var(--px));
+      height: calc(64 * var(--px));
     }
 
-    .contacts__person-name {
+    .contacts__call-title {
       font-size: var(--text-title-s);
     }
 
-    .contacts__person-role {
-      margin-top: calc(4 * var(--px));
-      font-size: var(--text-body-l);
-      line-height: var(--lh-body-l);
-    }
-
     .contacts__call-text {
-      margin-top: calc(20 * var(--px));
-      font-size: var(--text-body-l);
-      line-height: var(--lh-body-l);
+      margin-top: calc(6 * var(--px));
     }
 
     .contacts__call :global(.contacts__call-button) {
-      margin-top: calc(16 * var(--px));
+      margin-top: calc(28 * var(--px));
     }
 
     .contacts__form :global(.contacts__contact-form) {
