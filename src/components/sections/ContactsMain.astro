@@ -208,8 +208,8 @@ const manager = TEAM.find((m) => m.name === 'Olga Varava')!;
   .contacts__call {
     margin-top: 24px;
     padding: 16px;
-    width: 100%;
-    max-width: 320px;
+    width: 288px; /* = the socials block: 5 × 32 + 4 × 32 */
+    max-width: 100%;
     border: 1px solid var(--color-orbit);
     background-color: var(--color-white-03);
   }
@@ -370,8 +370,7 @@ const manager = TEAM.find((m) => m.name === 'Olga Varava')!;
     .contacts__call {
       margin-top: calc(24 * var(--px));
       padding: calc(20 * var(--px));
-      max-width: none;
-      width: calc(382 * var(--px));
+      width: calc(352 * var(--px)); /* = the socials block: 5 × 32 + 4 × 48 (as the footer) */
     }
 
     .contacts__person {
@@ -414,7 +413,7 @@ const manager = TEAM.find((m) => m.name === 'Olga Varava')!;
 
     .contacts__socials {
       grid-template-columns: repeat(5, calc(32 * var(--px)));
-      gap: calc(32 * var(--px));
+      gap: calc(32 * var(--px)) calc(48 * var(--px)); /* as the footer (owner) */
       margin-top: calc(24 * var(--px)); /* "Social" bottom 539 → icons 563 */
     }
 
