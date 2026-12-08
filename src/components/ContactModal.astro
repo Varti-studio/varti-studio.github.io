@@ -141,7 +141,7 @@ import Button from './ui/Button.astro';
 
   /*
    * Fit the viewport height (owner: the pop-up never scrolls): the dialog gets its own design
-   * pixel = min(page `--px`, 1px, available height / 633 design px of content + rounding slack).
+   * pixel = min(page `--px` (×1.12 from 1024), a cap, available height / 633 design px of content + rounding slack).
    * Component dimensions follow it automatically; root-level scale tokens used inside are
    * re-declared, because custom properties are resolved where they are declared (:root).
    */
@@ -153,10 +153,10 @@ import Button from './ui/Button.astro';
 
   @media (min-width: 1024px) {
     .contact-modal {
-      /* Compact (owner): never larger than the 1440 design size, however wide the screen. */
+      /* Compact (owner): 1.12 × the design pixel, never larger than at 1440, however wide. */
       --px: min(
-        calc(0.711111px + 2.844444 * ((100vw - 1024px) / 4096)),
-        1px,
+        calc(1.12 * (0.711111px + 2.844444 * ((100vw - 1024px) / 4096))),
+        1.12px,
         calc((100dvh - 32px) / 633)
       );
       width: calc(760 * var(--px)); /* Figma 937; narrower, the subtitle still fits one line */
