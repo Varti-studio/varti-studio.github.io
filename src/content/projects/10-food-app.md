@@ -1,7 +1,7 @@
 ---
 title: "10 Food App"
 slug: "10-food-app"
-order: 20
+order: 21
 cover: ../../assets/images/projects/list/10-food-app.png
 coverAlt: "10 Food App — mobile app and product design"
 services: ["Mobile App Design"]
