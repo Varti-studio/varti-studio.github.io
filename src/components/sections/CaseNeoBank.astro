@@ -15,7 +15,6 @@ import glow3 from '../../assets/images/fire-neobank-3.svg';
 import glowM1 from '../../assets/images/fire-neobank-m1.svg';
 import glowM2 from '../../assets/images/fire-neobank-m2.svg';
 import glowM3 from '../../assets/images/fire-neobank-m3.svg';
-import quoteMark from '../../assets/images/quote-mark.svg';
 import arrow from '../../assets/images/cases/neobank-2/carbon_arrow-up.svg';
 import persona from '../../assets/images/cases/neobank-2/persona-1-1.png';
 import personaM from '../../assets/images/cases/neobank-2/persona-1-mobile.png';
@@ -151,7 +150,6 @@ const shares = [
   </ol>
 
   <figure class="col quote" style={gap(120, 56)}>
-    <img class="quote__mark" src={quoteMark.src} width="46" height="35" alt="" />
     <blockquote>
       <p>“Banks have a <strong>new image</strong>. Now you have ‘<strong>a friend</strong>,’ your friendly banker. If the banks are so friendly, how come they <strong>chain down</strong> the pens?”</p>
     </blockquote>
@@ -200,7 +198,6 @@ const shares = [
   <CaseShot class="col" style={gap(56, 32)} src={mindmap} shown={944} alt="NeoBank - mind map of the app: Registration and Log In branches with their screens and data fields" />
 
   <figure class="col quote" style={gap(120, 56)}>
-    <img class="quote__mark" src={quoteMark.src} width="46" height="35" alt="" />
     <blockquote>
       <p>“The banking industry is <strong>much more</strong> than just holding, transferring, and lending money; it’s the backbone of any <strong>modern society</strong>.”</p>
     </blockquote>
@@ -453,16 +450,6 @@ const shares = [
   .quote {
     position: relative;
     text-align: center;
-  }
-
-  /* (live) a faint quote mark in the top left corner, not on phones. */
-  .quote__mark {
-    display: none;
-    position: absolute;
-    top: var(--space-24);
-    left: var(--space-24);
-    width: calc(46 * var(--px));
-    height: auto;
   }
 
   .quote strong {
@@ -730,10 +717,6 @@ const shares = [
 
     .wide-break {
       display: inline;
-    }
-
-    .quote__mark {
-      display: block;
     }
 
     .quote blockquote p {
