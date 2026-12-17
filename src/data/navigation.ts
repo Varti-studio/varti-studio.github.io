@@ -2,59 +2,63 @@
  * Site navigation — the single source for the header and the footer menus.
  * Labels / order as on the live site; `sub` = the header sub-label (header only).
  */
-import { AI_VISUAL_CONTENT, SERVICE_NAV, serviceLabel, servicePath, type ServiceSlug } from './services';
+import { SERVICE_NAV, serviceLabel, servicePath, type ServiceSlug } from './services';
 
 export interface NavLink {
   label: string;
   href: string;
 }
 
-/** Service menu link; `hasPage: false` = no page yet (links to /contacts, never marked current).
- *  `slug` = the service page (only with `hasPage`; service cards key their icons by it). */
+/** Service menu link; `slug` = the service page (service cards key their icons by it). */
 export interface NavServiceLink extends NavLink {
-  hasPage: boolean;
-  slug?: ServiceSlug;
+  slug: ServiceSlug;
 }
 
-/** "Our services" cards: the 10 services in the Figma "Our services" order (Webflow page
- *  2026-12-04). AI Visual Content has no page yet → /contacts, never marked current
- *  (`hasPage: false`). The header / footer dropdown is a separate, shorter list (below). */
+/** "Our services" cards: the 9 services in the Figma "Our services" order. The header / footer
+ *  dropdown is a separate list (below). */
 const page = (slug: ServiceSlug): NavServiceLink => ({
   label: serviceLabel(slug),
   href: servicePath(slug),
-  hasPage: true,
   slug,
 });
 
-const bySlug = (slug: ServiceSlug) => page(slug);
-const ai: NavServiceLink = { label: AI_VISUAL_CONTENT.label, href: AI_VISUAL_CONTENT.href, hasPage: false };
+export const SERVICE_PAGE_LINKS: ReadonlyArray<NavServiceLink> = SERVICE_NAV.map((s) => page(s.slug));
 
-export const SERVICE_PAGE_LINKS: ReadonlyArray<NavServiceLink> = [
-  ...SERVICE_NAV.map((s) => bySlug(s.slug)),
-  ai,
+/** /services catalog order (Figma 483:21152): the same order as the dropdown below. */
+const CATALOG_ORDER: ReadonlyArray<ServiceSlug> = [
+  'website-design-services',
+  'mobile-application-design',
+  'web-application-design',
+  'branding-and-identity',
+  'graphics-and-motion',
+  'user-experience-expertise',
+  'white-label',
+  'webflow-development',
+  'ai-design',
 ];
 
-/** "Services" dropdown (header + footer) — the owner's list, 2026-12-04 (replaces the 10-item
- *  list). Graphics and Motion / AI Design have no page yet → /contacts, never marked current. */
-const noPage = (label: string): NavServiceLink => ({ label, href: AI_VISUAL_CONTENT.href, hasPage: false });
+export const SERVICE_CATALOG_LINKS: ReadonlyArray<NavServiceLink> = CATALOG_ORDER.map(page);
 
+/** "Services" dropdown (header + footer) — the owner's list, 2026-12-04 (replaces the 10-item
+ *  list; Branding and Identity added 2026-12-07). */
 export const NAV_SERVICES: ReadonlyArray<NavServiceLink> = [
   { ...page('website-design-services'), label: 'Website Design' },
   { ...page('mobile-application-design'), label: 'Mobile App Design' },
   { ...page('web-application-design'), label: 'Web App Design' },
-  noPage('Graphics and Motion'),
+  { ...page('branding-and-identity'), label: 'Branding and Identity' },
+  { ...page('graphics-and-motion'), label: 'Graphics and Motion' },
   { ...page('user-experience-expertise'), label: 'UX Expertise' },
   { ...page('white-label'), label: 'White Label' },
   { ...page('webflow-development'), label: 'Webflow' },
-  noPage('AI Design'),
+  page('ai-design'),
 ];
 
-/** Any service page is open (marks the "Services" toggle, also for pages not in the menu). */
+/** Any service page is open (marks the "Services" item, also for pages not in the menu). */
 export const isServicePath = (path: string) =>
-  SERVICE_PAGE_LINKS.some((s) => s.hasPage && isCurrentPath(path, s.href));
+  SERVICE_PAGE_LINKS.some((s) => isCurrentPath(path, s.href));
 
-/** Top-level "Services" item (a toggle — there is no services index page). */
-export const NAV_SERVICES_ITEM = { label: 'Services', sub: 'What we do' } as const;
+/** Top-level "Services" item: a link to the catalog page, with the dropdown next to it. */
+export const NAV_SERVICES_ITEM = { label: 'Services', sub: 'What we do', href: '/services' } as const;
 
 /** Top-level links after "Services". */
 export const NAV_LINKS: ReadonlyArray<NavLink & { sub: string }> = [

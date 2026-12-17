@@ -4,8 +4,6 @@
  * collection schema turns them into enums, so a typo fails the build.
  * Order = filter dropdown order.
  */
-import { NAV_SERVICES } from './navigation';
-
 export const INDUSTRIES = [
   'E-commerce',
   'Crypto',
@@ -22,23 +20,20 @@ export const INDUSTRIES = [
   'Agent Studio',
 ] as const;
 
-/** = the header "Services" menu (`NAV_SERVICES`), same labels and order (owner); checked below. */
+/** Project filter values (owner's list of 2026-11-30). Not tied to the header menu any more
+ *  (the menu is the 10 service pages, 2026-12-04); the service pages pick their value via
+ *  `projectsService`. Renaming a value means touching the project files. */
 export const SERVICES = [
   'Website Design',
   'Mobile App Design',
   'Web App Design',
   'Graphics & Motion',
   'White Label',
-  'AI Design',
+  'AI-Powered Design',
   'Branding and Identity',
   'Webflow',
   'UX Expertise',
 ] as const;
-
-// Build check: the filter list and the navigation menu never drift apart.
-if (SERVICES.join('|') !== NAV_SERVICES.map((s) => s.label).join('|')) {
-  throw new Error('taxonomy: SERVICES must match NAV_SERVICES (data/navigation.ts)');
-}
 
 export type Industry = (typeof INDUSTRIES)[number];
 export type Service = (typeof SERVICES)[number];
