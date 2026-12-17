@@ -34,6 +34,7 @@
  */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import linkArrow from '../../assets/images/site-link-arrow.svg';
 
 type DataAttributes = { [key: `data-${string}`]: string | boolean | undefined };
 
@@ -93,6 +94,14 @@ const gridRest = grid ? Object.fromEntries(Object.entries(grid).filter(([key]) =
 const GridBody = grid?.href ? 'a' : 'div';
 const isExternal = (href?: string) => !!href && /^https?:/.test(href);
 const gridExternal = isExternal(grid?.href);
+/* Hover button label (owner, 2026-12-17): the platform the external card opens. */
+const platform = !gridExternal
+  ? null
+  : /(^|\.)webflow\.com$/.test(new URL(grid!.href!).hostname)
+    ? 'Webflow'
+    : /(^|\.)github\.(io|com)$/.test(new URL(grid!.href!).hostname)
+      ? 'GitHub'
+      : null;
 ---
 
 {
@@ -118,6 +127,18 @@ const gridExternal = isExternal(grid?.href);
             fetchpriority={grid.priority ? 'high' : undefined}
             decoding="async"
           />
+          {platform && (
+            <span class="project__site-btn" aria-hidden="true">
+              <span class="project__site-btn-label">{platform}</span>
+              <img
+                class="project__site-btn-arrow"
+                src={linkArrow.src}
+                width={linkArrow.width}
+                height={linkArrow.height}
+                alt=""
+              />
+            </span>
+          )}
         </span>
         <h2 class="project__title" id={grid.titleId}>
           {grid.name}
@@ -276,12 +297,61 @@ const gridExternal = isExternal(grid?.href);
       scale var(--duration) ease;
   }
 
+  /* Hover button (owner, 2026-12-17; the look of the former Figma `behance_btn` 395:9387): 250×72
+     centred in the cover, label "Webflow" / "GitHub" + orange ↗; default Grey, hover #484849,
+     pressed Black. Decorative: the card link does the job. */
+  .project__site-btn {
+    --site-btn-hover: #484849;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(8 * var(--px));
+    width: calc(250 * var(--px));
+    height: calc(72 * var(--px));
+    translate: -50% -50%;
+    background-color: var(--color-grey);
+    box-shadow: 0 calc(12 * var(--px)) calc(45 * var(--px)) calc(-12 * var(--px)) rgb(44 40 40 / 0.7);
+    color: var(--color-white);
+    opacity: 0;
+    transition:
+      opacity var(--duration) ease,
+      background-color var(--duration) ease;
+  }
+
+  .project__site-btn-label {
+    font-size: calc(24 * var(--px));
+    font-weight: var(--fw-bold);
+    line-height: 1;
+  }
+
+  /* Figma: the `carbon:arrow-up` frame is flipped (mirror) → ↗. */
+  .project__site-btn-arrow {
+    width: calc(32 * var(--px));
+    height: calc(32 * var(--px));
+    scale: -1 1;
+  }
+
+  .project__site-btn:active {
+    background-color: var(--color-black);
+  }
+
   /* Active card (live hover): pointer hover, keyboard focus, touch press (owner). Grid only — the
      carousel cards have no hover (owner). */
   @media (hover: hover) {
     .project--grid a.project__link:hover .project__cover {
       filter: grayscale(0);
       scale: 1.03; /* owner (live has no zoom) */
+    }
+
+    .project--grid a.project__link:hover .project__site-btn {
+      opacity: 1;
+    }
+
+    .project__site-btn:hover {
+      background-color: var(--site-btn-hover);
     }
 
     .project--grid a.project__link:hover .project__title {
@@ -296,6 +366,10 @@ const gridExternal = isExternal(grid?.href);
   .project--grid a.project__link:is(:focus-visible, :active) .project__cover {
     filter: grayscale(0);
     scale: 1.03;
+  }
+
+  .project--grid a.project__link:is(:focus-visible, :active) .project__site-btn {
+    opacity: 1;
   }
 
   .project--grid a.project__link:is(:focus-visible, :active) .project__title {
@@ -344,7 +418,8 @@ const gridExternal = isExternal(grid?.href);
     .project--carousel .project__cover,
     .project--grid .project__cover,
     .project__title,
-    .project__tags {
+    .project__tags,
+    .project__site-btn {
       transition: none;
     }
 
