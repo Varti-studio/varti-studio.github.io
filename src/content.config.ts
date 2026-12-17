@@ -93,6 +93,8 @@ const projects = defineCollection({
         hasCaseStudy: z.boolean(),
         /** Card tag line override (/projects); filters still use `services` / `industries`. */
         tags: z.string().min(1).optional(),
+        /** No case study: the card opens this page in a new tab (owner). Without it the card is not a link. */
+        externalUrl: z.string().url().optional(),
         behanceUrl: z
           .string()
           .regex(/^https:\/\/www\.behance\.net\/\S+$/, 'behanceUrl must be a https://www.behance.net/… URL')

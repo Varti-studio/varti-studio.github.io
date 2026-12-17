@@ -93,9 +93,9 @@ export async function getServiceCarousel(
 /** Projects with a case-study page of their own (`/projects/<slug>`). */
 export const getCaseStudies = async () => (await getProjects()).filter((p) => p.data.hasCaseStudy);
 
-/** Card link: the case study; none → the card is not a link (owner: no Behance links on cards). */
+/** Card link: the case study, else `externalUrl` (new tab); none → not a link, no hover (owner). */
 export const projectHref = (p: Project): string | undefined =>
-  p.data.hasCaseStudy ? `/projects/${p.id}` : undefined;
+  p.data.hasCaseStudy ? `/projects/${p.id}` : p.data.externalUrl;
 
 /**
  * Card tag line (block P2, owner): first service → industries → the other services, comma-separated

@@ -7,6 +7,7 @@ coverAlt: "Brandco Studio — website design and AI design"
 services: ["Website Design", "AI Design"]
 industries: ["Agent Studio"]
 hasCaseStudy: false
+externalUrl: "https://varti-studio.github.io/brandco/"
 tags: "Landing, Agent Studio, AI Design"
 featured: true
 pubDate: 2026-12-02T09:00:00+00:00

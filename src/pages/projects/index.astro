@@ -13,7 +13,7 @@ const DESCRIPTION =
 
 const projects = await getProjects();
 
-const absolute = (path: string) => `${SITE.url}${path}`;
+const absolute = (href: string) => (href.startsWith('/') ? `${SITE.url}${href}` : href);
 
 // CollectionPage main entity: every project in display order; `url` only for case study pages.
 const itemList = {

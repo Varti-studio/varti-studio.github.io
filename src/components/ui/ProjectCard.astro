@@ -23,12 +23,13 @@
  * block P2, used by `sections/ProjectsGrid.astro`).
  * - Case study (`href`): ONE link per card: cover → H2 title → tags `<p>`; `aria-labelledby` = the
  *   title, so the link name is the project name (PostCard pattern).
- * - No case study (no `href`): the same card as a plain `<div>`, not clickable (owner, 2026-11-30:
+ * - External (`href` starting with http): opens in a new tab. No `href` at all: the same card as a plain
+ *   `<div>`, not clickable and WITHOUT hover (owner, 2026-12-17; before, 2026-11-30:
  *   no Behance links on the cards; the Figma "Behance ↗" button was removed with them).
  * - Hover = live `.section-allprojects_list-item:hover` (owner: as on the website): cover greyscale →
  *   colour, tags White 20% → White, title gets the `Shadow/Button` glow; plus our cover zoom 1.03
- *   inside the square (owner kept it; live has none), all 0.3s ease (live `transition: .3s`). On
- *   every card, linked or not (owner); also on keyboard focus (links) and touch press (owner).
+ *   inside the square (owner kept it; live has none), all 0.3s ease (live `transition: .3s`). Only
+ *   on cards that are links (owner, 2026-12-17); also on keyboard focus and touch press (owner).
  * - Extra attributes (`data-project`, `data-industries`, `data-services` for the filters) go on the <li>.
  */
 import { Image } from 'astro:assets';
@@ -90,12 +91,21 @@ const carouselWidths =
 const grid = props.variant === 'grid' ? props : null;
 const gridRest = grid ? Object.fromEntries(Object.entries(grid).filter(([key]) => key.startsWith('data-'))) : {};
 const GridBody = grid?.href ? 'a' : 'div';
+const isExternal = (href?: string) => !!href && /^https?:/.test(href);
+const gridExternal = isExternal(grid?.href);
 ---
 
 {
   grid ? (
     <li class="project project--grid" {...gridRest}>
-      <GridBody class="project__link" href={grid.href} aria-labelledby={grid.href ? grid.titleId : undefined}>
+      <GridBody
+        class="project__link"
+        href={grid.href}
+        aria-labelledby={grid.href ? grid.titleId : undefined}
+        aria-describedby={gridExternal ? `${grid.titleId}-note` : undefined}
+        target={gridExternal ? '_blank' : undefined}
+        rel={gridExternal ? 'noopener' : undefined}
+      >
         <span class="project__media">
           <Image
             class="project__cover"
@@ -113,6 +123,11 @@ const GridBody = grid?.href ? 'a' : 'div';
           {grid.name}
         </h2>
         <p class="project__tags">{grid.tags}</p>
+        {gridExternal && (
+          <span class="visually-hidden" id={`${grid.titleId}-note`}>
+            Opens in a new tab
+          </span>
+        )}
       </GridBody>
     </li>
   ) : (
@@ -125,6 +140,8 @@ const GridBody = grid?.href ? 'a' : 'div';
       <a
         class="project__link"
         href={props.href}
+        target={isExternal(props.href) ? '_blank' : undefined}
+        rel={isExternal(props.href) ? 'noopener' : undefined}
         tabindex={props.clone ? -1 : undefined}
         draggable="false"
       >
@@ -262,30 +279,30 @@ const GridBody = grid?.href ? 'a' : 'div';
   /* Active card (live hover): pointer hover, keyboard focus, touch press (owner). Grid only — the
      carousel cards have no hover (owner). */
   @media (hover: hover) {
-    .project--grid .project__link:hover .project__cover {
+    .project--grid a.project__link:hover .project__cover {
       filter: grayscale(0);
       scale: 1.03; /* owner (live has no zoom) */
     }
 
-    .project--grid .project__link:hover .project__title {
+    .project--grid a.project__link:hover .project__title {
       text-shadow: var(--text-shadow-glow);
     }
 
-    .project--grid .project__link:hover .project__tags {
+    .project--grid a.project__link:hover .project__tags {
       color: var(--color-white);
     }
   }
 
-  .project--grid .project__link:is(:focus-visible, :active) .project__cover {
+  .project--grid a.project__link:is(:focus-visible, :active) .project__cover {
     filter: grayscale(0);
     scale: 1.03;
   }
 
-  .project--grid .project__link:is(:focus-visible, :active) .project__title {
+  .project--grid a.project__link:is(:focus-visible, :active) .project__title {
     text-shadow: var(--text-shadow-glow);
   }
 
-  .project--grid .project__link:is(:focus-visible, :active) .project__tags {
+  .project--grid a.project__link:is(:focus-visible, :active) .project__tags {
     color: var(--color-white);
   }
 
