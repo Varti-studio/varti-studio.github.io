@@ -2,7 +2,7 @@
 title: "Verisian"
 slug: "verisian"
 order: 6
-cover: ../../assets/images/projects/list/verisian.png
+cover: ../../assets/images/projects/list/verisian.webp
 coverAlt: "Verisian — website design and Webflow"
 services: ["Website Design", "Webflow"]
 industries: ["Healthcare"]
