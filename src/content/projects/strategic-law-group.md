@@ -1,7 +1,7 @@
 ---
 title: "Strategic Law Group"
 slug: "strategic-law-group"
-order: 13
+order: 14
 cover: ../../assets/images/projects/list/strategic-law-group.webp
 coverAlt: "Strategic Law Group — website design"
 services: ["Website Design"]

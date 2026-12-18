@@ -1,7 +1,7 @@
 ---
 title: "Verisian"
 slug: "verisian"
-order: 20
+order: 21
 cover: ../../assets/images/projects/list/verisian.webp
 coverAlt: "Verisian — website design and Webflow"
 services: ["Website Design", "Webflow"]

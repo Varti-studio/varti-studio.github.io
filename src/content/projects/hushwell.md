@@ -1,7 +1,7 @@
 ---
 title: "Hushwell"
 slug: "hushwell"
-order: 28
+order: 1
 cover: ../../assets/images/projects/list/hushwell.webp
 coverAlt: "Hushwell — website design"
 services: ["Website Design"]

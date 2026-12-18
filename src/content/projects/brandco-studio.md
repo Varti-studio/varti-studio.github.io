@@ -1,7 +1,7 @@
 ---
 title: "Brandco Studio"
 slug: "brandco-studio"
-order: 6
+order: 7
 cover: ../../assets/images/projects/list/brandco-studio.webp
 coverAlt: "Brandco Studio — website design and AI-powered design"
 services: ["Website Design", "AI-Powered Design"]

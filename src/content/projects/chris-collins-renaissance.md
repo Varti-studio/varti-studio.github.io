@@ -1,7 +1,7 @@
 ---
 title: "Chris Collins — Renaissance"
 slug: "chris-collins-renaissance"
-order: 3
+order: 4
 cover: ../../assets/images/projects/list/chris-collins-renaissance.webp
 coverAlt: "Chris Collins — Renaissance — graphics & motion and AI-powered design"
 services: ["Graphics & Motion", "AI-Powered Design"]
