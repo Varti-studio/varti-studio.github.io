@@ -1,7 +1,7 @@
 ---
 title: "Hey Park"
 slug: "hey-park"
-order: 9
+order: 1
 cover: ../../assets/images/projects/list/hey-park.webp
 coverAlt: "Hey Park — mobile app design"
 services: ["Mobile App Design"]

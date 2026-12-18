@@ -1,7 +1,7 @@
 ---
 title: "Solum"
 slug: "solum"
-order: 10
+order: 2
 cover: ../../assets/images/projects/list/solum.webp
 coverAlt: "Solum — website design and AI-powered design"
 services: ["Website Design", "AI-Powered Design"]

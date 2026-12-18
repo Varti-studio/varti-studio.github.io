@@ -1,7 +1,7 @@
 ---
 title: "Nirvana"
 slug: "nirvana"
-order: 3
+order: 8
 cover: ../../assets/images/projects/list/nirvana.webp
 coverAlt: "Nirvana — website design and Webflow"
 services: ["Website Design", "Webflow"]

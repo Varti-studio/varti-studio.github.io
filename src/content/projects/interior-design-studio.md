@@ -1,7 +1,7 @@
 ---
 title: "Interior design studio"
 slug: "interior-design-studio"
-order: 2
+order: 29
 cover: ../../assets/images/projects/list/interior-design-studio.webp
 coverAlt: "Interior design studio — website design and Webflow"
 services: ["Website Design", "Webflow"]

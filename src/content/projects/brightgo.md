@@ -1,7 +1,7 @@
 ---
 title: "BrightGo"
 slug: "brightgo"
-order: 4
+order: 12
 cover: ../../assets/images/projects/list/brightgo.webp
 coverAlt: "BrightGo — website design and Webflow"
 services: ["Website Design", "Webflow"]

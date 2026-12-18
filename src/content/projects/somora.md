@@ -1,7 +1,7 @@
 ---
 title: "Somora"
 slug: "somora"
-order: 17
+order: 11
 cover: ../../assets/images/projects/list/somora.webp
 coverAlt: "Somora — mobile app design"
 services: ["Mobile App Design"]

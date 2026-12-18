@@ -1,7 +1,7 @@
 ---
 title: "Lyzeum"
 slug: "lyzeum"
-order: 5
+order: 16
 cover: ../../assets/images/projects/list/lyzeum.webp
 coverAlt: "Lyzeum — website design and Webflow"
 services: ["Website Design", "Webflow"]

@@ -1,7 +1,7 @@
 ---
 title: "Webflow"
 slug: "webflow"
-order: 12
+order: 5
 cover: ../../assets/images/projects/list/webflow.png
 coverAlt: "Webflow — Webflow and website design"
 services: ["Webflow", "Website Design"]

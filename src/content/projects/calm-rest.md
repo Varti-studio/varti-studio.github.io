@@ -1,7 +1,7 @@
 ---
 title: "Calm Rest"
 slug: "calm-rest"
-order: 19
+order: 14
 cover: ../../assets/images/projects/list/calm-rest.webp
 coverAlt: "Calm Rest — mobile app design"
 services: ["Mobile App Design"]
