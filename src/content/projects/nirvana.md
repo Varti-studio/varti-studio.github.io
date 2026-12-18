@@ -2,7 +2,7 @@
 title: "Nirvana"
 slug: "nirvana"
 order: 5
-cover: ../../assets/images/projects/list/nirvana.png
+cover: ../../assets/images/projects/list/nirvana.webp
 coverAlt: "Nirvana — website design and Webflow"
 services: ["Website Design", "Webflow"]
 industries: ["Healthcare"]

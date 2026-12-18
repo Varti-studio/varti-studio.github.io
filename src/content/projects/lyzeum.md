@@ -2,7 +2,7 @@
 title: "Lyzeum"
 slug: "lyzeum"
 order: 4
-cover: ../../assets/images/projects/list/lyzeum.png
+cover: ../../assets/images/projects/list/lyzeum.webp
 coverAlt: "Lyzeum — website design and Webflow"
 services: ["Website Design", "Webflow"]
 industries: ["Healthcare"]

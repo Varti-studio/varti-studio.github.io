@@ -2,7 +2,7 @@
 title: "Verisoul"
 slug: "verisoul"
 order: 7
-cover: ../../assets/images/projects/list/verisoul.png
+cover: ../../assets/images/projects/list/verisoul.webp
 coverAlt: "Verisoul — website design and Webflow"
 services: ["Website Design", "Webflow"]
 industries: ["SaaS"]
