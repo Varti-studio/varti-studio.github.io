@@ -75,13 +75,13 @@ const props = Astro.props;
 const CAROUSEL_WIDTHS = [204, 264, 408, 528, 960, 1280, 1616];
 
 /* Grid cover: 1x–3x of the mobile (343) and desktop (458) cards, never above the file; the file's
-   own width is always offered. WebP quality 95 and `sizes` 1.5x the layout width, so a 1x screen gets a file larger than the card and
-   never a re-compressed, barely-fitting one (owner: quality was being eaten, 2026-12-18). */
-const GRID_WIDTHS = [343, 458, 652, 686, 916, 1236, 1374, 1616];
+   own width is always offered. WebP quality 100 and many close widths, so the browser picks a file at (almost) the exact device size
+   and barely rescales it (a 1.5x file scaled down in the browser looked soft; owner, 2026-12-18). */
+const GRID_WIDTHS = [326, 343, 400, 458, 520, 600, 686, 800, 916, 1050, 1236, 1374, 1616];
 /* 458/1440 · desktop; tablet 458 × 0.711 (columns shrink with the container below 768);
    481–660 one column, max 458; mobile = container. */
 const GRID_SIZES =
-  '(min-width: 1024px) 47.7083vw, (min-width: 768px) 489px, (min-width: 661px) calc(75vw - 40px), (min-width: 481px) min(687px, calc(150vw - 48px)), calc(150vw - 48px)';
+  '(min-width: 1024px) 31.8056vw, (min-width: 768px) 326px, (min-width: 661px) calc(50vw - 27px), (min-width: 481px) min(458px, calc(100vw - 32px)), calc(100vw - 32px)';
 
 /* Carousel: the steps below the file + the file's own width (e.g. NeoBank 458 for the 480 slot). */
 const carouselWidths =
@@ -122,7 +122,7 @@ const platform = !gridExternal
             src={grid.cover}
             alt={grid.alt}
             widths={[...new Set([...GRID_WIDTHS.filter((w) => w < grid.cover.width), Math.min(grid.cover.width, 1616)])]}
-            quality={95}
+            quality={100}
             sizes={GRID_SIZES}
             loading={grid.loading ?? 'lazy'}
             fetchpriority={grid.priority ? 'high' : undefined}
@@ -172,8 +172,8 @@ const platform = !gridExternal
           src={props.cover}
           alt={props.clone ? '' : props.alt}
           widths={carouselWidths}
-          sizes="(min-width: 1024px) 50vw, (min-width: 661px) 513px, (min-width: 481px) 81.6vw, 306px"
-          quality={95}
+          sizes="(min-width: 1024px) 33.3333vw, (min-width: 661px) 342px, (min-width: 481px) 54.4vw, 204px"
+          quality={100}
           loading="lazy"
           draggable="false"
         />
