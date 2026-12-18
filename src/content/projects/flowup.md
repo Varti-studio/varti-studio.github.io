@@ -1,7 +1,7 @@
 ---
 title: "FlowUp"
 slug: "flowup"
-order: 15
+order: 16
 cover: ../../assets/images/projects/list/flowup.webp
 coverAlt: "FlowUp — web app design"
 services: ["Web App Design"]

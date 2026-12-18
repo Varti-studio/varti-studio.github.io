@@ -1,7 +1,7 @@
 ---
 title: "Gallery of art"
 slug: "gallery-of-art"
-order: 31
+order: 35
 cover: ../../assets/images/projects/list/gallery-of-art.jpg
 coverAlt: "Gallery of art — website & landings and Webflow"
 services: ["Website Design", "Webflow"]

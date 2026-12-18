@@ -1,7 +1,7 @@
 ---
 title: "Sinegrit"
 slug: "sinegrit"
-order: 9
+order: 7
 cover: ../../assets/images/projects/list/sinegrit.png
 coverAlt: "Sinegrit — website design and Webflow"
 services: ["Website Design", "Webflow"]
