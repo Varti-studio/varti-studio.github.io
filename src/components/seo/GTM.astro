@@ -11,10 +11,12 @@ export interface Props {
 
 const { part } = Astro.props;
 const id = SITE.gtmId;
+// Preview builds (GitHub Pages copy, `PUBLIC_PREVIEW=true`) send no analytics.
+const enabled = import.meta.env.PUBLIC_PREVIEW !== 'true';
 ---
 
 {
-  part === 'head' ? (
+  !enabled ? null : part === 'head' ? (
     <script is:inline define:vars={{ id }}>
       (function (w, d, s, l, i) {
         w[l] = w[l] || [];
