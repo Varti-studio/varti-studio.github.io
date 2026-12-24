@@ -13,15 +13,13 @@
  *   reviews title 4340).
  * - Mobile (< 661): wide 343/156, two narrow 165/156 (13 apart), wide; rows 12 apart (Figma,
  *   live 12); 56 below (Team frame end).
- * - Crops = Figma image-fill geometry per breakpoint (rendered width / left / top in % of the
- *   box, height from the file's aspect), so one file serves both layouts exactly as in Figma.
- *   `sizes` = box width × crop width; widths = 1x/2x mobile and 1x–4x of the 1440 size, capped
- *   at the file, WebP quality 90 (owner: sharper). Files: Figma fills downscaled to 4× their 1440
- *   render width, JPEG q95 4:4:4 (no visible loss before the WebP step); team-2 (white
- *   armchairs) is pre-sharpened (unsharp σ 2.8 at 2436px), its original is softer (owner).
- * - Logo on the first photo: separate SVG (Figma `logo` 372:2003, 88×31 / mobile 45×16),
- *   decorative (`aria-hidden`), centred; width / top in % of the box so it follows the photo
- *   (our decision).
+ * - Crops = image geometry per breakpoint (rendered width / left / top in % of the box, height
+ *   from the file's aspect), so one file serves both layouts. Files = the owner's photos
+ *   (2026-12-24), cut to the desktop box ratios → whole file on desktop, centred cover on
+ *   mobile (`data/team.ts`). `sizes` = box width × crop width; widths = 1x/2x mobile and 1x–4x
+ *   of the 1440 size, capped at the file, WebP quality 90 (owner: sharper).
+ * - Logo: baked into the first file; the `logo` flag (separate decorative SVG overlay, Figma
+ *   372:2003) stays available but is unused.
  */
 import { getImage } from 'astro:assets';
 import Logo from '../../assets/images/logo-wordmark.svg';
@@ -102,7 +100,6 @@ const photos = await Promise.all(
      ====================================================================== */
   .gallery {
     position: relative;
-    z-index: 1; /* above the reviews glow (Figma 372:1843 lies under the photos) */
     padding-bottom: 56px;
   }
 
