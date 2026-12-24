@@ -11,6 +11,9 @@
  *   A space before the `<br />` keeps `textContent` clean.
  * - States (owner): hover / `:focus-visible` / current → `--color-white-03`, pressed (`:active`) →
  *   `--color-white-08`; 0.3s (ours).
+ * - >= 661px (2026-12-04, 10 services, Figma Webflow frame 462:23471 `Group 32`): 5 columns, tiles
+ *   ~204 × 262 at 1440, padding 52 / 24, name Medium 24 / 29 (Figma 156-wide text box); phones keep the
+ *   live 2 columns. The measurements below are the earlier live 4-column tiles.
  * - Size = the live tiles (owner; measured at 375 / 661 / 768 / 900 / 1024 / 1440), height from
  *   content, 1px `--color-orbit` frame, centred:
  *   - desktop (`--px`): padding 47 / 40, icon 80 (glyph 64) → 16 + 3 → name Medium 30, 37 per
@@ -126,7 +129,7 @@ const Tag = current ? 'div' : 'a';
   /* Tablet 661–1023: the live tile scales with the viewport (`--vw-px`). */
   @media (min-width: 661px) {
     .service-card {
-      padding: calc(47 * var(--vw-px)) calc(40 * var(--vw-px));
+      padding: calc(52 * var(--vw-px)) calc(24 * var(--vw-px));
     }
 
     .service-card__icon,
@@ -137,8 +140,8 @@ const Tag = current ? 'div' : 'a';
 
     .service-card__name {
       margin-top: calc(16 * var(--px) + 3px);
-      font-size: calc(30 * var(--vw-px));
-      line-height: calc(37 * var(--vw-px));
+      font-size: calc(24 * var(--vw-px));
+      line-height: calc(29 * var(--vw-px));
       color: var(--color-white); /* (live) */
     }
   }
@@ -146,7 +149,7 @@ const Tag = current ? 'div' : 'a';
   /* Desktop >= 1024 (`--px`; = `--vw-px` here, written for the fluid rule). */
   @media (min-width: 1024px) {
     .service-card {
-      padding: calc(47 * var(--px)) calc(40 * var(--px));
+      padding: calc(52 * var(--px)) calc(24 * var(--px));
     }
 
     .service-card__icon,
@@ -156,8 +159,8 @@ const Tag = current ? 'div' : 'a';
     }
 
     .service-card__name {
-      font-size: calc(30 * var(--px));
-      line-height: calc(37 * var(--px));
+      font-size: calc(24 * var(--px));
+      line-height: calc(29 * var(--px));
     }
   }
 </style>

@@ -5,9 +5,10 @@ date: 2025-03-06T10:36:12+00:00
 updated: 2025-03-07T10:06:47+00:00
 excerpt: "Overloaded screens, weak navigation, no feedback: the 10 most common mobile app design mistakes, how they hurt retention and how to avoid them."
 category: Design
-cover: ../../assets/images/blog/live/fp.png
+cover: ../../assets/images/blog/live/top-10-planet.png
+coverFeatured: ../../assets/images/blog/live/fp.png
 coverMobile: ../../assets/images/blog/live/fp-mobile.png
-coverAlt: "Abstract 3D illustration of a white and orange planet with dark glass rings and a small orange sphere"
+coverAlt: "Abstract 3D illustration of a white and orange planet with dark glass rings and two small orange spheres"
 topArticle: false
 seoTitle: "Top 10 Mobile App Design Mistakes | Varti Studio Blog"
 author: Varti Studio

@@ -6,14 +6,13 @@
  * About desktop `reviews` 372:1844, mobile 372:3284).
  *
  * - `variant` (Figma differences, everything else is identical):
- *   `home` — 140 top / 100 bottom, H2 → lead 24, lead 457 wide, lead → badge 40,
- *            glows `fire` 336:250 (right, >= 661) + 339:2040 (mobile);
+ *   `home` — 140 top / 100 bottom, H2 → lead 24, lead 457 wide, lead → badge 40;
  *   `about` — 0 top (the gallery above ends with 140) / 110 bottom (→ footer), H2 → lead 32,
  *            lead 494 wide, lead → badge 34 (Figma: from the 2nd line; its text box is a fixed
- *            72 high), glow `fire` 372:1843 (left, >= 661), no mobile glow; mobile = Home;
+ *            72 high); mobile = Home;
  *   `service` — service pages (block S4, Figma 407:1601 / 1600 / 1587, mobile 407:2050):
  *            180 top (block rhythm) / 0 bottom (the next block sets its own 180), H2 → lead 32,
- *            lead 458 wide, lead → badge 40 (= Home), no glows; mobile = Home without the glow.
+ *            lead 458 wide, lead → badge 40 (= Home); mobile = Home.
  *
  * - H2 + paragraph + Clutch badge on the left, slider on the right (stacked on mobile).
  * - Reviews: `data/reviews.ts` (Clutch, 2025-2026), one per slide, in `ui/ReviewCard.astro`;
@@ -31,15 +30,12 @@
  *   indicator each. The orange part grows over the 6s autoplay interval (live) and doubles
  *   as the autoplay timer. Fixed px like live. Visual only: slides carry "N of M".
  * - From 661px the slider column scales with `--vw-px` (live: 38.54vw), = `--px` from 1024.
- * - Glows: see `variant`; decorative.
+ * - Spot = live: `fire10` (Home, service), `fire6` (About).
  */
 import CarouselArrows from '../ui/CarouselArrows.astro';
 import ClutchBadge from '../ui/ClutchBadge.astro';
 import ReviewCard from '../ui/ReviewCard.astro';
 import { REVIEWS } from '../../data/reviews';
-import fire from '../../assets/images/fire-reviews.svg';
-import fireMobile from '../../assets/images/fire-reviews-mobile.svg';
-import fireAbout from '../../assets/images/fire-about-reviews.svg';
 
 interface Props {
   id?: string;
@@ -60,37 +56,7 @@ const dots = Math.min(count, 5);
   aria-labelledby={titleId}
   data-reviews
 >
-  {
-    variant === 'home' ? (
-      <>
-        <img
-          class="reviews__fire reviews__fire--desktop"
-          src={fire.src}
-          width={fire.width}
-          height={fire.height}
-          alt=""
-          aria-hidden="true"
-        />
-        <img
-          class="reviews__fire reviews__fire--mobile"
-          src={fireMobile.src}
-          width={fireMobile.width}
-          height={fireMobile.height}
-          alt=""
-          aria-hidden="true"
-        />
-      </>
-    ) : variant === 'about' ? (
-      <img
-        class="reviews__fire reviews__fire--about"
-        src={fireAbout.src}
-        width={fireAbout.width}
-        height={fireAbout.height}
-        alt=""
-        aria-hidden="true"
-      />
-    ) : null
-  }
+  <span class={`spot ${variant === 'about' ? 'spot--fire6' : 'spot--fire10'}`} aria-hidden="true"></span>
 
   <div class="container reviews__inner">
     <div class="reviews__intro">
@@ -161,32 +127,12 @@ const dots = Math.min(count, 5);
      ====================================================================== */
   .reviews {
     position: relative;
-    overflow-x: clip; /* the glows bleed past the viewport */
+    overflow-x: clip;
     padding-block: 59px 43px; /* (live) */
   }
 
-  .reviews__fire {
-    position: absolute;
-    max-width: none;
-    pointer-events: none;
-  }
-
-  /* Figma: 305×316 ellipse at (280, 22); blur bleed → 459.853×470.853 SVG at (202.56, -55.42).
-     Anchored to the right edge. */
-  .reviews__fire--mobile {
-    top: -55.42px;
-    right: -287.41px;
-    width: 459.853px;
-    height: 470.853px;
-  }
-
-  .reviews__fire--desktop,
-  .reviews__fire--about {
-    display: none;
-  }
-
   .reviews__inner {
-    position: relative; /* above the glows */
+    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
   }
@@ -302,22 +248,6 @@ const dots = Math.min(count, 5);
       padding-block: calc(197 * var(--px)) calc(47 * var(--px)); /* (live) */
     }
 
-    .reviews__fire--mobile {
-      display: none;
-    }
-
-    /* Figma fire 336:250 as rendered in the 1440 page (the node's metadata box 392.79×390.96
-       does not match its render): the 566.828×562.828 SVG at its own size, left 1138 of the
-       page, top 170 above the reviews frame (= 30 above the section, which starts 140 above
-       the frame). Fitted against the Figma page render. Anchored to the right edge. */
-    .reviews__fire--desktop {
-      display: block;
-      top: calc(-30 * var(--px));
-      right: calc(-264.83 * var(--px));
-      width: calc(566.828 * var(--px));
-      height: calc(562.828 * var(--px));
-    }
-
     .reviews__inner {
       grid-template-columns: minmax(0, 1fr) calc(555 * var(--vw-px));
       column-gap: calc(29 * var(--vw-px)); /* (live) 2.01vw — keeps the tablet heading on 2 lines */
@@ -380,17 +310,6 @@ const dots = Math.min(count, 5);
 
     .reviews--service .reviews__lead {
       max-width: calc(458 * var(--px));
-    }
-
-    /* Figma fire 372:1843: 535.63×290.69 ellipse at (-250, 4239) of the page, the section starts
-       at 4340; blur bleed → the 807.458×562.518 SVG at (-385.914, -236.914). Anchored to the left
-       edge; rises into the gallery, which is layered above it (Figma layer order). */
-    .reviews__fire--about {
-      display: block;
-      top: calc(-236.914 * var(--px));
-      left: calc(-385.914 * var(--px));
-      width: calc(807.458 * var(--px));
-      height: calc(562.518 * var(--px));
     }
   }
 

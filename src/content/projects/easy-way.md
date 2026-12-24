@@ -1,7 +1,7 @@
 ---
 title: "Easy Way"
 slug: "easy-way"
-order: 33
+order: 34
 cover: ../../assets/images/projects/list/easy-way.png
 coverAlt: "Easy Way — mobile app and product design"
 services: ["Mobile App Design"]

@@ -33,15 +33,15 @@ import mapp2 from '../../assets/images/cases/coinex/mapp2-1.png';
 import mapp2M from '../../assets/images/cases/coinex/mapp2-mobile-1.png';
 import mapp3 from '../../assets/images/cases/coinex/mapp3-1.png';
 import mapp3M from '../../assets/images/cases/coinex/mapp3-mobile-1.png';
-import glow1 from '../../assets/images/fire-coinex-1.svg';
-import glow2 from '../../assets/images/fire-coinex-2.svg';
-import glow3 from '../../assets/images/fire-coinex-3.svg';
-import glow4 from '../../assets/images/fire-coinex-4.svg';
-import glow5 from '../../assets/images/fire-coinex-5.svg';
-import glowM1 from '../../assets/images/fire-coinex-m1.svg';
-import glowM2 from '../../assets/images/fire-coinex-m2.svg';
-import glowM3 from '../../assets/images/fire-coinex-m3.svg';
-import glowM4 from '../../assets/images/fire-coinex-m4.svg';
+import glow1 from '../../assets/images/spots/cases/coinex-1.webp';
+import glow2 from '../../assets/images/spots/cases/coinex-2.webp';
+import glow3 from '../../assets/images/spots/cases/coinex-3.webp';
+import glow4 from '../../assets/images/spots/cases/coinex-4.webp';
+import glow5 from '../../assets/images/spots/cases/coinex-5.webp';
+import glowM1 from '../../assets/images/spots/cases/coinex-m1.webp';
+import glowM2 from '../../assets/images/spots/cases/coinex-m2.webp';
+import glowM3 from '../../assets/images/spots/cases/coinex-m3.webp';
+import glowM4 from '../../assets/images/spots/cases/coinex-m4.webp';
 
 /** Space above: desktop design px, phone px. */
 const gap = (d: number, m: number) => `--d:${d};--m:${m}`;
@@ -91,8 +91,8 @@ const notes = [
 
 <div class="cx">
   <div class="cx__fx" aria-hidden="true">
-    {desktopGlows.map(({ src, style }) => <img class="glow glow--d" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
-    {phoneGlows.map(({ src, style }) => <img class="glow glow--m" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
+    {desktopGlows.map(({ src, style }) => <img class="glow glow--d" style={style} src={src.src} width={src.width * 2} height={src.height * 2} alt="" loading="lazy" />)}
+    {phoneGlows.map(({ src, style }) => <img class="glow glow--m" style={style} src={src.src} width={src.width * 2} height={src.height * 2} alt="" loading="lazy" />)}
   </div>
 
   <h2 class="col" style={gap(0, 0)}>Project overview</h2>

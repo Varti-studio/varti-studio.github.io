@@ -11,14 +11,7 @@
  *   container (Figma x 248–1193); 80 below the hero; Figma text box 204 tall (= min-height,
  *   so the 140 to the stats phrase is measured from the box like in Figma). body-l 16/24
  *   (tablet floor 14/21), paragraph gap = one line.
- * - Glow `fire` 372:1861 (>= 661, decorative): 812.6×447.5 ellipse mirrored horizontally
- *   (Figma transform [-1 0; 0 1]), centre (1377.82, 1278.77) of the page frame. It sits
- *   behind the end of this block and the stats phrase, so it lives here (earlier in the DOM:
- *   the stats content paints above it) and spills down; the section clips only horizontally.
- * - "Rectangle 11" (372:1875) is not a glow: a #181818 box that masks the spill of glow
- *   372:1842 below the hero — reproduced by clipping that glow at the hero bottom (AboutHero).
  */
-import fire from '../../assets/images/fire-about-right.svg';
 
 interface Props {
   id?: string;
@@ -28,8 +21,6 @@ const { id = 'intro' } = Astro.props;
 ---
 
 <section class="about-intro" id={id} data-reveal>
-  <img class="about-intro__glow" src={fire.src} width={fire.width} height={fire.height} alt="" aria-hidden="true" />
-
   <div class="container about-intro__inner">
     <div class="about-intro__cols">
       <div class="about-intro__col">
@@ -64,19 +55,12 @@ const { id = 'intro' } = Astro.props;
      ====================================================================== */
   .about-intro {
     position: relative;
-    overflow-x: clip; /* the glow bleeds past the viewport; vertical spill allowed */
+    overflow-x: clip;
     padding-block: 32px 40px; /* (live) */
   }
 
-  .about-intro__glow {
-    display: none;
-    position: absolute;
-    max-width: none;
-    pointer-events: none;
-  }
-
   .about-intro__inner {
-    position: relative; /* above the glow */
+    position: relative;
   }
 
   .about-intro__cols {
@@ -107,17 +91,6 @@ const { id = 'intro' } = Astro.props;
   @media (min-width: 661px) {
     .about-intro {
       padding-block: calc(104 * var(--px)) calc(110 * var(--px)); /* (live) */
-    }
-
-    /* 372:1861: SVG 1084.42×719.369 (blur bleed) centred on (1377.82, 1278.77) →
-       left 835.61, top 919.09 = 59.09 below the block top (860). Right-anchored. */
-    .about-intro__glow {
-      display: block;
-      right: calc(-480.03 * var(--px)); /* 1440 - (835.61 + 1084.42) */
-      top: calc(59.09 * var(--px));
-      width: calc(1084.42 * var(--px));
-      height: calc(719.369 * var(--px));
-      scale: -1 1; /* Figma: mirrored horizontally */
     }
 
     .about-intro__cols {

@@ -33,8 +33,16 @@ export async function getProjects(): Promise<Project[]> {
  * Service page projects carousel: the projects tagged with `service` (taxonomy value), in display
  * order; no service = all projects (White Label, owner).
  */
-export const getServiceProjects = async (service?: Service): Promise<Project[]> =>
-  (await getProjects()).filter((p) => !service || p.data.services.includes(service));
+export const getServiceProjects = async (
+  service?: Service,
+  exclude?: Service,
+  keep: string[] = [],
+): Promise<Project[]> =>
+  (await getProjects()).filter(
+    (p) =>
+      (!service || p.data.services.includes(service)) &&
+      !(exclude && p.data.services.includes(exclude) && !keep.includes(p.id)),
+  );
 
 /** Card picture, the same everywhere: the 1616² art when the entry has it, else the list cover. */
 export const projectCover = (p: Project): ImageMetadata => p.data.carouselCover ?? p.data.cover;
@@ -73,6 +81,9 @@ export const getLatestCarousel = async (currentId: string, count = 6): Promise<C
     .slice(0, count)
     .map(carouselItem);
 
+/** Most cards a service page carousel shows (owner, 2026-12-18). */
+export const SERVICE_CAROUSEL_MAX = 7;
+
 /** Fewer matching projects than this → the service carousel shows the `featured` ones (owner). */
 export const SERVICE_CAROUSEL_MIN = 3;
 
@@ -83,11 +94,13 @@ export const SERVICE_CAROUSEL_MIN = 3;
  */
 export async function getServiceCarousel(
   service?: Service,
+  exclude?: Service,
+  keep: string[] = [],
 ): Promise<{ projects: CarouselProject[]; filtered: boolean }> {
-  const matching = await getServiceProjects(service);
+  const matching = await getServiceProjects(service, exclude, keep);
   const filtered = matching.length >= SERVICE_CAROUSEL_MIN;
   const list = filtered ? matching : await getFeatured();
-  return { filtered, projects: list.map(carouselItem) };
+  return { filtered, projects: list.slice(0, SERVICE_CAROUSEL_MAX).map(carouselItem) };
 }
 
 /** Projects with a case-study page of their own (`/projects/<slug>`). */

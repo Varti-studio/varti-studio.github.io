@@ -24,17 +24,17 @@ import checkout from '../../assets/images/cases/healhub/uiscreen3-1.png';
 import checkoutM from '../../assets/images/cases/healhub/uiscreen3-mobile-1.png';
 import social from '../../assets/images/cases/healhub/socmedia-1.png';
 import socialM from '../../assets/images/cases/healhub/socmedia-mobile-1.png';
-import glow1 from '../../assets/images/fire-healhub-1.svg';
-import glow2 from '../../assets/images/fire-healhub-2.svg';
-import glow3 from '../../assets/images/fire-healhub-3.svg';
-import glow4 from '../../assets/images/fire-healhub-4.svg';
-import glow5 from '../../assets/images/fire-healhub-5.svg';
-import glow6 from '../../assets/images/fire-healhub-6.svg';
-import glowM1 from '../../assets/images/fire-healhub-m1.svg';
-import glowM2 from '../../assets/images/fire-healhub-m2.svg';
-import glowM3 from '../../assets/images/fire-healhub-m3.svg';
-import glowM4 from '../../assets/images/fire-healhub-m4.svg';
-import glowM5 from '../../assets/images/fire-healhub-m5.svg';
+import glow1 from '../../assets/images/spots/cases/healhub-1.webp';
+import glow2 from '../../assets/images/spots/cases/healhub-2.webp';
+import glow3 from '../../assets/images/spots/cases/healhub-3.webp';
+import glow4 from '../../assets/images/spots/cases/healhub-4.webp';
+import glow5 from '../../assets/images/spots/cases/healhub-5.webp';
+import glow6 from '../../assets/images/spots/cases/healhub-6.webp';
+import glowM1 from '../../assets/images/spots/cases/healhub-m1.webp';
+import glowM2 from '../../assets/images/spots/cases/healhub-m2.webp';
+import glowM3 from '../../assets/images/spots/cases/healhub-m3.webp';
+import glowM4 from '../../assets/images/spots/cases/healhub-m4.webp';
+import glowM5 from '../../assets/images/spots/cases/healhub-m5.webp';
 
 /** Space above: desktop design px, phone px. */
 const gap = (d: number, m: number) => `--d:${d};--m:${m}`;
@@ -71,8 +71,8 @@ const steps = ['Scoping &\nGoals', 'Data', 'Research', 'Structure\n& Info\nArchi
 
 <div class="hh">
   <div class="hh__fx" aria-hidden="true">
-    {desktopGlows.map(({ src, style }) => <img class="glow glow--d" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
-    {phoneGlows.map(({ src, style }) => <img class="glow glow--m" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
+    {desktopGlows.map(({ src, style }) => <img class="glow glow--d" style={style} src={src.src} width={src.width * 2} height={src.height * 2} alt="" loading="lazy" />)}
+    {phoneGlows.map(({ src, style }) => <img class="glow glow--m" style={style} src={src.src} width={src.width * 2} height={src.height * 2} alt="" loading="lazy" />)}
   </div>
 
   <h2 class="col" style={gap(0, 0)}>About Project</h2>

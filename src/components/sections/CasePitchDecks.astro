@@ -27,12 +27,12 @@ import img14 from '../../assets/images/cases/pitch-decks/case3-img1-1.png';
 import img15 from '../../assets/images/cases/pitch-decks/case3-img2-1.png';
 import img16 from '../../assets/images/cases/pitch-decks/case3-slides-1.png';
 import img17 from '../../assets/images/cases/pitch-decks/case3-slides-mobile-1.png';
-import glow1 from '../../assets/images/fire-pd-1.svg';
-import glow2 from '../../assets/images/fire-pd-2.svg';
-import glow3 from '../../assets/images/fire-pd-3.svg';
-import glowM1 from '../../assets/images/fire-pd-m1.svg';
-import glowM2 from '../../assets/images/fire-pd-m2.svg';
-import glowM3 from '../../assets/images/fire-pd-m3.svg';
+import glow1 from '../../assets/images/spots/cases/pd-1.webp';
+import glow2 from '../../assets/images/spots/cases/pd-2.webp';
+import glow3 from '../../assets/images/spots/cases/pd-3.webp';
+import glowM1 from '../../assets/images/spots/cases/pd-m1.webp';
+import glowM2 from '../../assets/images/spots/cases/pd-m2.webp';
+import glowM3 from '../../assets/images/spots/cases/pd-m3.webp';
 
 interface Props {
   /** The project's Behance gallery (frontmatter). */
@@ -110,8 +110,8 @@ const cases = [
 
 <div class="pd">
   <div class="pd__fx" aria-hidden="true">
-    {desktopGlows.map(({ src, style }) => <img class="glow glow--d" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
-    {phoneGlows.map(({ src, style }) => <img class="glow glow--m" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
+    {desktopGlows.map(({ src, style }) => <img class="glow glow--d" style={style} src={src.src} width={src.width * 2} height={src.height * 2} alt="" loading="lazy" />)}
+    {phoneGlows.map(({ src, style }) => <img class="glow glow--m" style={style} src={src.src} width={src.width * 2} height={src.height * 2} alt="" loading="lazy" />)}
   </div>
 
   <h2 class="col" style={gap(0, 0)}>Project overview</h2>

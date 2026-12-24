@@ -26,22 +26,15 @@
  *   top). Mobile (fixed px, 375×551): 56 / H2 26 normal → 16 → intro Light 14/18 White 80% → 40
  *   → cards → 32 → description → 56. The Figma mobile text shows step 06 while 01 is selected
  *   (mock-up slip).
- * - Glows (positions from each node's `relativeTransform`, matrix applied about the SVG centre =
- *   ellipse centre): desktop 407:1407 (`fire-service-process.svg`, ellipse 484.85×447, matrix =
- *   rotation −138.12° with a flip, centre (1581.70, 1502.24) → 806.24 below the section top),
- *   >= 661, `--px`, right-anchored; mobile 407:1893 (`fire-service-process-mobile.svg`, 228×196
- *   flipped horizontally, centre (427, 628) of the 375×551 frame), < 661, runs on below the
- *   section. Section `overflow-x: clip`; content `position: relative` so it paints above the
- *   hero's left glow, which runs into this block.
+ * - Spot = live `fire9`.
  */
 import ProcessStep from '../ui/ProcessStep.astro';
-import fireDesktop from '../../assets/images/fire-service-process.svg';
-import fireMobile from '../../assets/images/fire-service-process-mobile.svg';
 
 interface Step {
   number: string;
   title: string;
-  description: string;
+  /** optional in the schema; every page now has one per step */
+  description?: string;
 }
 
 interface Props {
@@ -56,8 +49,7 @@ const panelId = (i: number) => `${id}-panel-${i + 1}`;
 ---
 
 <section class="process" id={id} aria-labelledby={`${id}-title`} data-reveal data-process>
-  <img class="process__glow process__glow--desktop" src={fireDesktop.src} width={fireDesktop.width} height={fireDesktop.height} alt="" aria-hidden="true" />
-  <img class="process__glow process__glow--mobile" src={fireMobile.src} width={fireMobile.width} height={fireMobile.height} alt="" aria-hidden="true" />
+  <span class="spot spot--fire9" aria-hidden="true"></span>
 
   <div class="container process__inner">
     <h2 class="process__title" id={`${id}-title`}>Work process</h2>
@@ -87,11 +79,11 @@ const panelId = (i: number) => `${id}-panel-${i + 1}`;
             role="tabpanel"
             id={panelId(i)}
             aria-labelledby={tabId(i)}
-            tabindex="0"
+            tabindex={step.description ? '0' : undefined}
             hidden={i !== 0}
             data-process-panel
           >
-            <p>{step.description}</p>
+            {step.description && <p>{step.description}</p>}
           </div>
         ))
       }
@@ -105,30 +97,12 @@ const panelId = (i: number) => `${id}-panel-${i + 1}`;
      ====================================================================== */
   .process {
     position: relative;
-    overflow-x: clip; /* glows bleed past the viewport; not clipped vertically */
+    overflow-x: clip;
     padding-block: 56px;
   }
 
-  .process__glow {
-    position: absolute;
-    max-width: none;
-    pointer-events: none;
-  }
-
-  .process__glow--desktop {
-    display: none;
-  }
-
-  /* 407:1893: ellipse 228×196 flipped (matrix [-1 0; 0 1]) at (541, 530) → centre (427, 628);
-     SVG 354.783×322.783. */
-  .process__glow--mobile {
-    left: 249.609px; /* 427 - 177.391 */
-    top: 466.609px; /* 628 - 161.391 */
-    transform: scaleX(-1);
-  }
-
   .process__inner {
-    position: relative; /* above the glows (incl. the hero's left glow) */
+    position: relative;
     color: var(--color-white);
   }
 
@@ -232,22 +206,6 @@ const panelId = (i: number) => `${id}-panel-${i + 1}`;
       padding-block: calc(75 * var(--px)) calc(90 * var(--px)); /* (live) */
     }
 
-    .process__glow--mobile {
-      display: none;
-    }
-
-    /* 407:1407: ellipse 484.85×447, relativeTransform [-0.7445 0.6676; 0.6676 0.7445] at
-       (1612.98, 1174) → centre (1581.70, 1502.24) = 806.24 below the section top (696);
-       SVG 756.677×718.828. */
-    .process__glow--desktop {
-      display: block;
-      right: calc(-520.039 * var(--px)); /* 1440 - (1581.70 + 378.339) */
-      top: calc(446.826 * var(--px)); /* 806.24 - 359.414 */
-      width: calc(756.677 * var(--px));
-      height: calc(718.828 * var(--px));
-      transform: matrix(-0.744524, 0.667596, 0.667596, 0.744524, 0, 0);
-    }
-
     .process__title {
       font-size: var(--text-display-m);
       line-height: var(--lh-display-m); /* live 40 / 40 */
@@ -298,6 +256,13 @@ const panelId = (i: number) => `${id}-panel-${i + 1}`;
       grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: calc(30 * var(--px));
       width: auto;
+    }
+  }
+
+  /* Live spot, 282 under the heading top. */
+  @media (min-width: 661px) {
+    .process .spot {
+      bottom: calc(-379 * var(--vw-px));
     }
   }
 </style>

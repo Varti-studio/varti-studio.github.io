@@ -4,7 +4,7 @@
  *
  * - The fixed site header overlays the top of this section (the Figma frame includes it).
  * - Desktop / tablet: the live planet banner video behind the text.
- * - Mobile: video hidden, two blurred "fire" glows instead (as in the mobile frame).
+ * - Phones (<= 480): video hidden, the live spots `fire2` + `fire1` instead.
  * Breakpoints follow the live site:
  * - Desktop (>= 1024px): every dimension is fluid via `--px` (1440 frame = 1:1).
  * - Tablet (661–1023px): desktop layout frozen at its 1024 size (`--px` = 0.711px) with the
@@ -14,8 +14,7 @@
  * - From 481px: the live banner video (`ui/HeroVideo.astro`, variant `home`: planet, orbit and the
  *   left glow in one transparent loop), full hero width, top 0, height from its 1440×888 aspect
  *   (live `.section-hero_video`). Not clipped at the hero bottom (888 > 800): its glow spills
- *   into Services, as on live (the hero box is shorter than live's 902). No separate CSS glows
- *   from 481px (live hides them). Glows up to 480px (live).
+ *   into Services, as on live (the hero box is shorter than live's 902). Spots up to 480px only (live).
  * - "Scroll down" arrow bobs constantly (live `MoveUpDown`: 4s, up 20% and back).
  */
 import Button from '../ui/Button.astro';
@@ -23,8 +22,6 @@ import HeroVideo from '../ui/HeroVideo.astro';
 
 import scrollBorder from '../../assets/images/scroll-border.svg';
 import scrollArrow from '../../assets/images/scroll-arrow.svg';
-import fire1 from '../../assets/images/fire-1.svg';
-import fire2 from '../../assets/images/fire-2.svg';
 
 interface Props {
   /** Anchor of the next section for the "Scroll down" link. */
@@ -35,25 +32,23 @@ const { nextId = 'next' } = Astro.props;
 ---
 
 <section class="hero">
-  <!-- Outside `.hero__fx`: not clipped at the hero bottom, spills into Services (live). -->
+  <!-- Not clipped at the hero bottom: spills into Services (live). -->
   <HeroVideo variant="home" class="hero__video" />
 
-  <div class="hero__fx" aria-hidden="true">
-    <img class="hero__fire hero__fire--1" src={fire1.src} width={fire1.width} height={fire1.height} alt="" />
-    <img class="hero__fire hero__fire--2" src={fire2.src} width={fire2.width} height={fire2.height} alt="" />
-  </div>
+  <span class="spot spot--fire2" aria-hidden="true"></span>
+  <span class="spot spot--fire1" aria-hidden="true"></span>
 
   <div class="container hero__content">
     <h1 class="hero__title">
       <span class="hero__eyebrow">Creative UI/UX design studio</span>{' '}
-      <span class="hero__heading">We are worthy <br />of your <br /><span class="hero__attention">attention</span></span>
+      <span class="hero__heading">From websites to <br class="hero__br" /><span class="hero__attention">digital products and</span> <br class="hero__br" />AI content. Built for startups, <br class="hero__br" /><span class="hero__tail">delivered in weeks.</span></span>
     </h1>
 
     <div class="hero__body">
       <p class="hero__text">
-        You’ve got to the space of a creative Ukrainian design studio with an authentic title.
-        “Varti” in Ukrainian means “Worthy.” We are putting all our efforts into living up to our
-        name, so we create only the best design solutions for businesses of any type.
+        Welcome to the space of a creative Ukrainian design studio with a meaningful name.
+        “Varti” means “worthy” in Ukrainian. For us, this word stands for the quality, creativity,
+        and attention to detail we bring to every design solution for businesses of all kinds.
       </p>
       <Button variant="secondary" href="/contacts" class="hero__cta" data-contact-modal>Contact us</Button>
     </div>
@@ -77,35 +72,7 @@ const { nextId = 'next' } = Astro.props;
   .hero {
     position: relative;
     height: 637px; /* (live) */
-    /* Horizontal clip only: the `fire-left` glow may run on below the hero (owner). */
     overflow-x: clip;
-    background-color: var(--color-black);
-  }
-
-  /* Planet + mobile glows stay clipped to the hero box. */
-  .hero__fx {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-  }
-
-  /* ---------- Fire glows (mobile only) ---------- */
-  .hero__fire {
-    position: absolute;
-    max-width: none;
-  }
-
-  .hero__fire--1 {
-    left: -202px;
-    top: 51px;
-    rotate: -166deg;
-  }
-
-  .hero__fire--2 {
-    right: -328px;
-    top: 152px;
-    rotate: -19deg;
   }
 
   /* ---------- Banner video (>= 481px, `ui/HeroVideo.astro`) ----------
@@ -157,10 +124,13 @@ const { nextId = 'next' } = Astro.props;
     text-align: left;
   }
 
-  /* Last line indented like the paragraph (live). */
+  /* Second line indented like the paragraph (live); forced breaks only from 661px. */
+  .hero__br {
+    display: none;
+  }
+
   .hero__attention {
-    display: inline-block;
-    margin-left: var(--hero-indent);
+    display: inline;
   }
 
   .hero__body {
@@ -241,13 +211,9 @@ const { nextId = 'next' } = Astro.props;
   }
 
   /* ======================================================================
-     Video instead of glows from 481px (live)
+     Video instead of spots from 481px (live)
      ====================================================================== */
   @media (min-width: 481px) {
-    .hero__fire {
-      display: none;
-    }
-
     .hero :global(.hero__video) {
       display: block;
     }
@@ -282,10 +248,25 @@ const { nextId = 'next' } = Astro.props;
       --hero-indent: calc(105 * var(--px)); /* (live) 7.2918vw */
     }
 
+    .hero__br {
+      display: inline;
+    }
+
+    .hero__attention {
+      display: inline-block;
+      margin-left: var(--hero-indent);
+    }
+
+    /* Last line: smaller indent than the second (owner's mock-up, 2026-12-18). */
+    .hero__tail {
+      display: inline-block;
+      margin-left: calc(var(--hero-indent) * 0.6);
+    }
+
     .hero__heading {
       margin-top: calc(28 * var(--px)); /* (live) */
-      max-width: calc(750 * var(--px));
-      font-size: var(--text-display-l);
+      max-width: calc(900 * var(--px));
+      font-size: calc(40 * var(--px)); /* longer H1 (owner, 2026-12-18); was --text-display-l 50 */
     }
 
     .hero__body {
@@ -341,6 +322,13 @@ const { nextId = 'next' } = Astro.props;
 
     .hero__body {
       margin-top: 16px; /* (live) */
+    }
+  }
+
+  /* Live draws the hero spots only where there is no video. */
+  @media (min-width: 481px) {
+    .hero .spot {
+      display: none;
     }
   }
 </style>

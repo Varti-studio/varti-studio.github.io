@@ -1,0 +1,255 @@
+/*
+ * Background spots = the live site's (owner, 2026-12-01): its images, sizes, positions and
+ * `plus-lighter` blend, taken from the theme CSS of varti-studio.com. Usage, as a direct child
+ * of a full-width positioned block:
+ *
+ *   <span class="spot spot--fire6" aria-hidden="true"></span>
+ *
+ * Below 661px sizes are fixed px; from 661px they follow the viewport (`--vw-px`, as live).
+ * The offsets here are live's, measured from the live host block. Where our block is built
+ * differently, the component overrides `top` / `bottom` with its own scoped class.
+ * `background-image` is set per breakpoint, so a spot that is not drawn is never downloaded.
+ *
+ * No rings and no visible grain (owner). Picture spots = live’s own 2x art, WebP q92, no
+ * processing (never a 1x lossy export: it showed rings). Vector art (here and in `spots/cases/`,
+ * live draws it with an SVG blur, which rings) goes through `scripts/deband-spot.mjs`.
+ */
+.spot {
+  display: none;
+  position: absolute;
+  z-index: -1; /* under all content, above the page background */
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+  mix-blend-mode: plus-lighter;
+  pointer-events: none;
+}
+
+/* ---------- Phones (< 661px) ---------- */
+@media (max-width: 660px) {
+  /* fire2: top left of a page hero */
+  .spot--fire2 {
+    display: block;
+    top: 10px;
+    left: 0;
+    width: 142px;
+    height: 288px;
+    background-image: url('../assets/images/spots/fire2-mobile.webp');
+    background-position: left center;
+  }
+
+  /* fire6: left edge of Projects / Reviews */
+  .spot--fire6 {
+    display: block;
+    top: 0;
+    left: 0;
+    width: 154px;
+    height: 235px;
+    background-image: url('../assets/images/spots/fire6.webp');
+    background-position: left center;
+  }
+
+  /* fire6 on the service "Our expertise" block: turned to the right edge */
+  .spot--fire6-features {
+    top: -70px;
+    right: 0;
+    left: auto;
+    rotate: 180deg;
+  }
+
+  .spot--fire7 {
+    display: block;
+    top: 232vw;
+    right: 0;
+    width: 236px;
+    height: 336px;
+    background-image: url('../assets/images/spots/fire7.webp');
+    background-position: right center;
+  }
+
+  .spot--fire9 {
+    display: block;
+    right: 0;
+    bottom: -200px;
+    width: 126px;
+    height: 324px;
+    background-image: url('../assets/images/spots/fire9.webp');
+    background-position: right center;
+  }
+
+  .spot--fire10 {
+    display: block;
+    top: -100px;
+    right: -30px;
+    width: 126px;
+    height: 324px;
+    background-image: url('../assets/images/spots/fire10.webp');
+    background-size: contain;
+    background-position: right center;
+  }
+
+  .spot--fire12 {
+    display: block;
+    bottom: -101px;
+    left: 0;
+    width: 162px;
+    height: 257px;
+    background-image: url('../assets/images/spots/fire12.webp');
+    background-size: contain;
+    background-position: left center;
+  }
+
+  /* Footer: top left of "Get in touch" */
+  .spot--footer {
+    display: block;
+    top: -70px;
+    left: 0;
+    width: 198px;
+    height: 389px;
+    background-image: url('../assets/images/spots/footer-mobile-top.webp');
+    background-position: center;
+  }
+
+  /* Footer: bottom right corner of the page */
+  .spot--footer-end {
+    display: block;
+    right: 0;
+    bottom: 0;
+    width: 206px;
+    height: 289px;
+    background-image: url('../assets/images/spots/footer-mobile-bottom.webp');
+    background-position: right bottom;
+  }
+}
+
+/* Top right of the home / About hero, narrow phones only */
+@media (max-width: 569px) {
+  .spot--fire1 {
+    display: block;
+    top: 0;
+    right: 0;
+    width: 186px;
+    height: 534px;
+    background-image: url('../assets/images/spots/fire1-mobile.webp');
+    background-position: right top;
+  }
+}
+
+/* ---------- Tablet and desktop (>= 661px) ---------- */
+@media (min-width: 661px) {
+  .spot--fire2 {
+    display: block;
+    /* Live box 384×870 at 195; the art is 677 high, centred. Sized to the art, so the empty
+       margins never lengthen a short page (live clips them with its page wrapper). */
+    top: calc(291 * var(--vw-px));
+    left: 0;
+    width: calc(384 * var(--vw-px));
+    height: calc(677 * var(--vw-px));
+    background-image: url('../assets/images/spots/fire2.webp');
+    background-position: left center;
+  }
+
+  /* fire3: under the "View all" of Recent posts */
+  .spot--fire3 {
+    display: block;
+    width: calc(440 * var(--vw-px));
+    height: calc(406 * var(--vw-px));
+    background-image: url('../assets/images/spots/fire3.webp');
+    background-position: center;
+  }
+
+  /* fire4: bottom left of the footer */
+  .spot--footer {
+    display: block;
+    top: calc(240 * var(--vw-px));
+    left: 0;
+    width: calc(851 * var(--vw-px));
+    height: calc(712 * var(--vw-px));
+    background-image: url('../assets/images/spots/fire4.webp');
+    background-position: center;
+  }
+
+  .spot--fire5 {
+    display: block;
+    top: calc(90 * var(--vw-px));
+    right: 0;
+    width: calc(277 * var(--vw-px));
+    height: calc(460 * var(--vw-px));
+    background-image: url('../assets/images/spots/fire5.webp');
+    background-position: left center;
+  }
+
+  .spot--fire6 {
+    display: block;
+    top: 0;
+    left: 0;
+    width: calc(420 * var(--vw-px));
+    height: calc(562 * var(--vw-px));
+    background-image: url('../assets/images/spots/fire6.webp');
+    background-position: left center;
+  }
+
+  .spot--fire6-features {
+    top: calc(-120 * var(--vw-px));
+  }
+
+  .spot--fire7 {
+    display: block;
+    top: calc(1320 * var(--vw-px));
+    right: 0;
+    width: calc(605 * var(--vw-px));
+    height: calc(720 * var(--vw-px));
+    background-image: url('../assets/images/spots/fire7.webp');
+    background-position: right center;
+  }
+
+  .spot--fire9 {
+    display: block;
+    right: 0;
+    bottom: calc(-360 * var(--vw-px));
+    width: calc(229 * var(--vw-px));
+    height: calc(737 * var(--vw-px));
+    background-image: url('../assets/images/spots/fire9.webp');
+    background-position: right center;
+  }
+
+  .spot--fire10 {
+    display: block;
+    top: calc(-160 * var(--vw-px));
+    right: 0;
+    width: calc(321 * var(--vw-px));
+    height: calc(728 * var(--vw-px));
+    background-image: url('../assets/images/spots/fire10.webp');
+    background-size: contain;
+    background-position: right center;
+  }
+
+  /* Live hangs it 180 under its FAQ; ours is held from the top (open answers change the height). */
+  .spot--fire11 {
+    display: block;
+    top: calc(3 * var(--vw-px));
+    right: 0;
+    width: calc(270 * var(--vw-px));
+    height: calc(762 * var(--vw-px));
+    background-image: url('../assets/images/spots/fire11.webp');
+    background-size: contain;
+    background-position: right center;
+  }
+
+  .spot--fire12 {
+    display: block;
+    bottom: calc(-220 * var(--vw-px));
+    left: 0;
+    width: calc(354 * var(--vw-px));
+    height: calc(561 * var(--vw-px));
+    background-image: url('../assets/images/spots/fire12.webp');
+    background-size: contain;
+    background-position: left center;
+  }
+}
+
+/* Live pins the footer spot lower on narrow tablets */
+@media (min-width: 661px) and (max-width: 820px) {
+  .spot--footer {
+    top: 200px;
+  }
+}

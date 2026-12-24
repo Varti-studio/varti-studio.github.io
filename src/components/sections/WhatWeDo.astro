@@ -1,0 +1,572 @@
+---
+/**
+ * "What we do" expandable cards (AI Design; replaces the work process). Figma `Services_desktop_8`
+ * collapsed 487:22048 / expanded 487:21483, mobile 462:20184 (Pro file qwFb1FZdeyem4FdRrPxkGT).
+ *
+ * - Every card has the button (owner: as the mockup). It expands the card when something is
+ *   hidden (`howItWorks` / `bestFor`, or list items past `collapsedItems`); otherwise it opens
+ *   the Contact pop-up (our decision: nothing to expand).
+ * - `collapsedItems` and `wideBreak` apply from 661 only: the mobile frame shows every item.
+ * - Cards open independently. The extra content is always in the HTML; collapsed it is
+ *   `inert` + `visibility: hidden`. Without JS everything is open and there is no button.
+ * - >= 661: number | title | text column; collapsed, the button sits beside the list.
+ * - Phones: no numbers, one column, full-width button; the expanded layout (not in the mobile
+ *   frame) stacks the sub-blocks with one step per row (our decision).
+ * - Height: `grid-template-rows` 0fr ↔ 1fr; none under reduced motion.
+ * - Spots = the mockup's own (owner), 487:22251 right of the cards and 487:22344 under them
+ *   (>= 661; phones: one by card 01); they replace the live spots here and the carousel's on this page).
+ */
+import Button from '../ui/Button.astro';
+
+interface Item {
+  number: string;
+  title: string;
+  text: string;
+  list: string[];
+  howItWorks?: string[];
+  bestFor?: string;
+  collapsedItems?: number;
+  wideBreak?: boolean;
+}
+
+interface Props {
+  id: string;
+  title: string;
+  intro: string;
+  items: Item[];
+}
+
+const { id, title, intro, items } = Astro.props;
+---
+
+<section class="wwd" id={id} aria-labelledby={`${id}-title`} data-reveal>
+  <span class="spot wwd__spot wwd__spot--right" aria-hidden="true"></span>
+  <span class="spot wwd__spot wwd__spot--left" aria-hidden="true"></span>
+  <div class="container wwd__content">
+    <h2 class="wwd__title" id={`${id}-title`}>{title}</h2>
+    <p class="wwd__intro">{intro}</p>
+
+    <ul class="wwd__list" role="list">
+      {
+        items.map((item) => {
+          const shown = item.list.slice(0, item.collapsedItems);
+          const rest = item.list.slice(shown.length);
+          const details = Boolean(item.howItWorks || item.bestFor);
+          const more = details || rest.length > 0;
+          const restId = `${id}-rest-${item.number}`;
+          const controls = [rest.length > 0 && restId, details && `${id}-more-${item.number}`]
+            .filter(Boolean)
+            .join(' ');
+          const moreId = `${id}-more-${item.number}`;
+          const titleId = `${id}-name-${item.number}`;
+          return (
+            <li
+              class:list={[
+                'wwd__card',
+                {
+                  'wwd__card--more': more,
+                  'wwd__card--wide-only': more && !details,
+                  'wwd__card--clip': item.collapsedItems === 1,
+                },
+              ]}
+            >
+              <span class="wwd__number" aria-hidden="true">{item.number}</span>
+              <h3 class="wwd__name" id={titleId}>
+                {item.title.split('\n').map((line, i) => (
+                  <>
+                    {i > 0 && ' '}
+                    {i > 0 && <br class={item.wideBreak ? 'wwd__break--wide' : undefined} />}
+                    {line}
+                  </>
+                ))}
+              </h3>
+              <div class="wwd__body">
+                <div class="wwd__text">
+                  {item.text.split('\n').map((p) => (
+                    <p>{p}</p>
+                  ))}
+                </div>
+                <ul class="wwd__points" role="list">
+                  {shown.map((point) => (
+                    <li>- {point}</li>
+                  ))}
+                </ul>
+                {rest.length > 0 && (
+                  <div class="wwd__rest" id={restId} data-wwd-rest>
+                    <div class="wwd__clip">
+                      <ul class="wwd__points wwd__points--rest" role="list">
+                        {rest.map((point) => (
+                          <li>- {point}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                )}
+                {!details && (
+                  <Button
+                    variant="primary-border"
+                    class="wwd__toggle wwd__toggle--contact"
+                    href="/contacts"
+                    aria-describedby={titleId}
+                    data-contact-modal
+                  >
+                    Learn more
+                  </Button>
+                )}
+                {details && (
+                    <div class="wwd__more" id={moreId} data-wwd-more>
+                      <div class="wwd__clip">
+                        {item.howItWorks && (
+                          <div class="wwd__block">
+                            <h4 class="wwd__label">How it works</h4>
+                            <ol class="wwd__steps" role="list">
+                              {item.howItWorks.map((step, i) => (
+                                <li>
+                                  <span class="wwd__step-number" aria-hidden="true">
+                                    {String(i + 1).padStart(2, '0')}
+                                  </span>{' '}
+                                  {step}
+                                </li>
+                              ))}
+                            </ol>
+                          </div>
+                        )}
+                        {item.bestFor && (
+                          <div class="wwd__block">
+                            <h4 class="wwd__label wwd__label--best">Best for</h4>
+                            <p class="wwd__best">{item.bestFor}</p>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                )}
+                {more && (
+                  <Button
+                    variant="primary-border"
+                    class="wwd__toggle wwd__toggle--expand"
+                    aria-expanded="false"
+                    aria-controls={controls}
+                    aria-describedby={titleId}
+                    data-wwd-toggle
+                  >
+                    Learn more
+                  </Button>
+                )}
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>
+
+<script>
+  const wide = window.matchMedia('(min-width: 661px)');
+
+  document.querySelectorAll<HTMLButtonElement>('[data-wwd-toggle]').forEach((button) => {
+    const card = button.closest<HTMLElement>('.wwd__card')!;
+    const more = card.querySelector<HTMLElement>('[data-wwd-more]');
+    const rest = card.querySelector<HTMLElement>('[data-wwd-rest]');
+    const label = button.querySelector('.btn__label')!;
+
+    // The hidden items are collapsed from 661px only.
+    const sync = () => {
+      const open = card.classList.contains('is-open');
+      if (more) more.inert = !open;
+      if (rest) rest.inert = wide.matches && !open;
+    };
+
+    sync();
+    wide.addEventListener('change', sync);
+    button.addEventListener('click', () => {
+      const open = card.classList.toggle('is-open');
+      sync();
+      button.setAttribute('aria-expanded', String(open));
+      label.textContent = open ? 'Learn less' : 'Learn more';
+    });
+  });
+</script>
+
+<style>
+  /* ======================================================================
+     Base = mobile (Figma 462:20184)
+     ====================================================================== */
+  .wwd {
+    position: relative;
+    overflow-x: clip;
+    padding-block: 56px;
+  }
+
+  /* Phones: the mobile frame's spot by card 01 (462:20187), drawn with the left art mirrored. */
+  @media (max-width: 660.98px) {
+    .wwd__spot--right {
+      display: block;
+      top: 487px;
+      left: 250px;
+      width: 220px;
+      height: 282px;
+      background-image: url('../../assets/images/spots/ai-left.webp');
+      background-size: 100% 100%;
+      mix-blend-mode: normal;
+      scale: -1 1;
+    }
+  }
+
+  .wwd__content {
+    position: relative;
+  }
+
+  .wwd__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: var(--fw-extrabold); /* live ExtraBold */
+    font-size: var(--text-display-s);
+    line-height: normal;
+    text-transform: uppercase;
+  }
+
+  .wwd__intro {
+    margin: 16px 0 0;
+    max-width: 520px;
+    font-weight: var(--fw-light);
+    font-size: 14px;
+    line-height: 18px;
+    color: var(--color-white-80);
+  }
+
+  .wwd__list {
+    display: grid;
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  /* 2px stroke as an inset shadow: fractional borders get floored. */
+  .wwd__card {
+    padding: 26px;
+    background-color: var(--color-white-03);
+    box-shadow: inset 0 0 0 2px var(--color-orbit);
+  }
+
+  .wwd__number {
+    display: none;
+  }
+
+  .wwd__name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: var(--fw-semibold);
+    font-size: 22px;
+    line-height: normal;
+  }
+
+  .wwd__body {
+    display: flex;
+    flex-direction: column;
+    margin-top: 16px;
+  }
+
+  .wwd__text {
+    font-weight: var(--fw-light);
+    font-size: 16px;
+    line-height: normal;
+  }
+
+  .wwd__points {
+    display: grid;
+    gap: 6px;
+    margin-top: 24px;
+    font-size: 14px;
+    line-height: normal;
+    color: var(--color-white-80);
+  }
+
+  .wwd__more,
+  .wwd__rest {
+    display: grid;
+    grid-template-rows: 1fr;
+  }
+
+  .wwd__points--rest {
+    margin-top: 0;
+    padding-top: 6px;
+  }
+
+  .wwd__break--wide {
+    display: none;
+  }
+
+  .wwd__clip {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .wwd__block {
+    padding-top: 24px;
+  }
+
+  .wwd__label {
+    margin: 0 0 16px;
+    font-weight: var(--fw-semibold);
+    font-size: 16px;
+    line-height: normal;
+    text-transform: uppercase;
+  }
+
+  .wwd__label--best {
+    font-weight: var(--fw-medium);
+    font-size: 18px;
+  }
+
+  .wwd__steps {
+    display: grid;
+    gap: 8px;
+  }
+
+  .wwd__steps li {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    box-shadow: inset 0 0 0 1px var(--color-grey);
+    font-weight: var(--fw-light);
+    font-size: 14px;
+    line-height: normal;
+    color: var(--color-white-80);
+  }
+
+  .wwd__step-number {
+    color: var(--color-orange);
+  }
+
+  .wwd__best {
+    margin: 0;
+    font-weight: var(--fw-light);
+    font-size: 14px;
+    line-height: normal;
+    color: var(--color-white-80);
+  }
+
+  .wwd__body :global(.wwd__toggle) {
+    display: none;
+    width: 100%;
+    margin-top: 24px;
+    font-weight: var(--fw-semibold); /* mockup (owner) */
+  }
+
+  /* ---------- Collapsed state (JS only) ---------- */
+  :global(.js) .wwd__body :global(.wwd__toggle),
+  .wwd__body :global(.wwd__toggle--contact) {
+    display: inline-flex;
+  }
+
+  /* Nothing hidden on phones: the Contact button stands in for the toggle. */
+  @media (max-width: 660.98px) {
+    .wwd__card--wide-only .wwd__body :global(.wwd__toggle--expand) {
+      display: none;
+    }
+  }
+
+  :global(.js) .wwd__more {
+    grid-template-rows: 0fr;
+    visibility: hidden;
+  }
+
+  :global(.js) .wwd__card.is-open .wwd__more {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wwd__more,
+    .wwd__rest {
+      transition:
+        grid-template-rows var(--duration) ease,
+        visibility var(--duration);
+    }
+  }
+
+  /* ======================================================================
+     Tablet + desktop >= 661px (Figma 1440 frame)
+     ====================================================================== */
+  @media (min-width: 661px) {
+    .wwd {
+      padding-block: calc(75 * var(--px)) calc(90 * var(--px)); /* as the work process (live) */
+    }
+
+    /* Mockup spots, design px: right one 234 under the heading top, left one from 9 above the
+       cards' end (Figma 1124 / 2064). */
+    .wwd__spot {
+      display: block;
+      mix-blend-mode: normal;
+      background-size: 100% 100%;
+    }
+
+    .wwd__spot--right {
+      top: calc(309 * var(--px));
+      right: 0;
+      width: calc(367 * var(--vw-px));
+      height: calc(737 * var(--vw-px));
+      background-image: url('../../assets/images/spots/ai-right.webp');
+    }
+
+    .wwd__spot--left {
+      bottom: calc(-464 * var(--px));
+      left: 0;
+      width: calc(440 * var(--vw-px));
+      height: calc(563 * var(--vw-px));
+      background-image: url('../../assets/images/spots/ai-left.webp');
+    }
+
+    /* The left spot takes the place of the carousel's own on this page. */
+    :global(.wwd ~ .projects > .spot) {
+      display: none;
+    }
+
+    .wwd__title {
+      font-size: var(--text-display-m);
+      line-height: calc(44 * var(--px));
+    }
+
+    .wwd__intro {
+      max-width: calc(748 * var(--px));
+      margin-top: var(--space-32);
+      font-size: var(--text-body-l);
+      line-height: var(--lh-body-l);
+      color: var(--color-white);
+    }
+
+    .wwd__list {
+      gap: calc(30 * var(--px));
+      margin-top: calc(64 * var(--px));
+    }
+
+    /* 1140 card: 40 | number 217 | title 394 | text 449 | 40 */
+    .wwd__card {
+      display: grid;
+      grid-template-columns: 217fr 394fr 449fr;
+      align-items: start;
+      padding: calc(40 * var(--px));
+    }
+
+    .wwd__number {
+      display: block;
+      margin-top: calc(35 * var(--px));
+      font-weight: var(--fw-semibold);
+      font-size: calc(140 * var(--px));
+      line-height: 1.2;
+      color: var(--color-orange);
+    }
+
+    .wwd__name {
+      max-width: calc(354 * var(--px));
+      padding-right: calc(16 * var(--px));
+      font-size: calc(32 * var(--px));
+    }
+
+    .wwd__body {
+      margin-top: 0;
+    }
+
+    .wwd__text {
+      font-size: var(--text-body-l);
+      line-height: var(--lh-body-l);
+    }
+
+    .wwd__text p + p {
+      margin-top: calc(12 * var(--px));
+    }
+
+    .wwd__points {
+      gap: calc(8 * var(--px));
+      margin-top: calc(40 * var(--px));
+      font-weight: var(--fw-light);
+      font-size: max(12px, calc(14 * var(--px)));
+    }
+
+    .wwd__points--rest {
+      margin-top: 0;
+      padding-top: calc(8 * var(--px));
+    }
+
+    .wwd__break--wide {
+      display: inline;
+    }
+
+    :global(.js) .wwd__rest {
+      grid-template-rows: 0fr;
+      visibility: hidden;
+    }
+
+    :global(.js) .wwd__card.is-open .wwd__rest {
+      grid-template-rows: 1fr;
+      visibility: visible;
+    }
+
+    :global(.js) .wwd__card--wide-only .wwd__body :global(.wwd__toggle--contact) {
+      display: none;
+    }
+
+    /* A single collapsed item is one clipped line (mockup); open, it wraps in full. */
+    :global(.js) .wwd__card--clip:not(.is-open) .wwd__points li {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    /* Collapsed: room for the button beside the list. */
+    .wwd__card:not(.wwd__card--more) .wwd__points,
+    :global(.js) .wwd__card--more:not(.is-open) .wwd__points {
+      max-width: calc(280 * var(--px));
+    }
+
+    .wwd__block {
+      padding-top: calc(40 * var(--px));
+    }
+
+    .wwd__label {
+      margin-bottom: calc(16 * var(--px));
+      font-size: var(--text-body-l);
+    }
+
+    .wwd__label--best {
+      font-size: max(14px, calc(18 * var(--px)));
+    }
+
+    .wwd__steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: calc(8 * var(--px));
+    }
+
+    .wwd__steps li {
+      gap: calc(8 * var(--px));
+      padding: calc(12 * var(--px));
+      font-size: max(12px, calc(14 * var(--px)));
+    }
+
+    .wwd__best {
+      font-size: max(12px, calc(14 * var(--px)));
+    }
+
+    .wwd__body :global(.wwd__toggle) {
+      align-self: flex-end;
+      width: var(--btn-w-contact);
+      margin-top: calc(40 * var(--px));
+      font-weight: var(--fw-semibold); /* mockup (owner) */
+    }
+
+    .wwd__body :global(.wwd__toggle--contact),
+    :global(.js) .wwd__card:not(.is-open) .wwd__body :global(.wwd__toggle) {
+      margin-top: calc(-1 * var(--btn-h));
+    }
+  }
+
+  @media (min-width: 661px) and (prefers-reduced-motion: no-preference) {
+    .wwd__body :global(.wwd__toggle) {
+      transition:
+        margin-top var(--duration) ease,
+        background-color var(--duration),
+        color var(--duration);
+    }
+  }
+</style>

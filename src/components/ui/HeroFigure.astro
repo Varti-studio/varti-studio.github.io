@@ -1,0 +1,287 @@
+---
+/**
+ * Service hero figure: a square canvas of picture layers (data `data/hero-figures.ts`; a still
+ * figure is just a `body`). Our own motion — the live figures are static: the body (with the ring)
+ * drifts up and down, the free shapes drift on their own. Only `transform`, and every animation
+ * starts at the rest position, so the first frame is the Figma composition.
+ * `prefers-reduced-motion: reduce` → still.
+ *
+ * A part with `inside` lives in the body group, so it moves with the body and its own drift is relative
+ * to it: `front` = above the body (a sphere resting on the disc), `behind` = below it (a sphere hidden
+ * behind the disc, which may only move towards the disc, see `scripts/split-hero-figure.mjs`).
+ *
+ * The parent sizes and positions the root (`class`) and shows it from 661px: below it every layer
+ * resolves to a 1×1 data URI, so phones download nothing. No `decoding="async"`: with the data-URI
+ * `<source>` Chrome then decodes the image but never paints it.
+ */
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { HTMLAttributes } from 'astro/types';
+import type { HeroFigureData } from '../../data/hero-figures';
+
+type Props = { figure: HeroFigureData; alt: string; class?: string } & Omit<HTMLAttributes<'div'>, 'class'>;
+
+const { figure, alt, class: className, ...rest } = Astro.props;
+
+/** The canvas: 600 design px of the 1440 frame. */
+const CANVAS = 600;
+/** 1×1 transparent GIF. */
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+
+/** One layer, srcset 1x–4x of its design width, capped at the file. */
+const layer = async (src: ImageMetadata, percent = 100) => {
+  const width = Math.round((CANVAS * percent) / 100);
+  const sizes = `${((width / 1440) * 100).toFixed(4)}vw`;
+  const image = await getImage({
+    src,
+    width,
+    widths: [...new Set([1, 2, 3, 4].map((k) => Math.min(width * k, src.width)))],
+    sizes,
+    format: 'webp',
+  });
+  return {
+    src: image.src,
+    srcset: image.srcSet.attribute,
+    sizes,
+    width,
+    height: Math.round((width * src.height) / src.width),
+  };
+};
+
+const body = await layer(figure.body);
+const parts = await Promise.all(
+  figure.parts.map(async (part) => ({ ...part, img: await layer(part.src, part.width) })),
+);
+const free = parts.filter((part) => !part.inside);
+const behind = parts.filter((part) => part.inside === 'behind');
+const front = parts.filter((part) => part.inside === 'front');
+
+const box = ({ x, y, width }: { x: number; y: number; width: number }) =>
+  `left: ${x}%; top: ${y}%; width: ${width}%;`;
+/** Drift in % of the layer's own size (design px in the data): plain numbers in the keyframes. */
+const percent = (value: number, size: number) => `${((value / size) * 100).toFixed(3)}%`;
+const drift = (float: { x: number; y: number; seconds: number; r?: number; arc?: boolean }, width: number, height: number) =>
+  `--float-x: ${percent(float.x, width)}; --float-y: ${percent(float.y, height)}; --float-time: ${float.seconds}s; --float-r: ${(float.r ?? 0) + 0.05}deg; --float-ease: ${float.arc ? 'cubic-bezier(0.25, 0.6, 0.45, 1)' : 'cubic-bezier(0.37, 0, 0.63, 1)'};`;
+/** A ring turning about its centre: scaled along the rod axis (the ellipse opens and closes), so it reads as a spin / tilt. */
+const tilt = (t: { axis: number; scale: number; seconds: number; origin: { x: number; y: number }; delay?: number }) =>
+  `--tilt-axis: ${t.axis}deg; --tilt-axis-inv: ${-t.axis}deg; --tilt-scale: ${t.scale}; --float-time: ${t.seconds}s; transform-origin: ${t.origin.x}% ${t.origin.y}%; animation-delay: ${t.delay ?? 0}s;`;
+---
+
+<div class:list={['hero-figure', className]} {...rest}>
+  <div class="hero-figure__canvas">
+    <div
+      class:list={['hero-figure__body', { 'hero-figure__float': figure.float }]}
+      style={figure.float && drift(figure.float, body.width, body.height)}
+    >
+      {
+        behind.map((part) => (
+          <picture>
+            <source media="(max-width: 660.98px)" srcset={BLANK} />
+            <img
+              class:list={['hero-figure__part', 'hero-figure__part--behind', part.tilt ? 'hero-figure__tilt' : 'hero-figure__float']}
+              {...part.img}
+              style={`${box(part)} ${part.tilt ? tilt(part.tilt) : drift(part.float!, part.img.width, part.img.height)}`}
+              alt=""
+              aria-hidden="true"
+              loading="eager"
+            />
+          </picture>
+        ))
+      }
+      <picture>
+        <source media="(max-width: 660.98px)" srcset={BLANK} />
+        <img {...body} alt={alt} loading="eager" fetchpriority="high" />
+      </picture>
+      {
+        figure.rings?.map((ring) => (
+          <span class="hero-figure__ring" style={`mask-image: url(${ring.mask.src});`} aria-hidden="true">
+            <span
+              class="hero-figure__face"
+              style={`left: ${ring.x}%; top: ${ring.y}%; width: ${ring.radius * 2}%; transform: translate(-50%, -50%) rotate(${ring.angle}deg) scaleY(${ring.flatten});`}
+            >
+              <span style={`--spin-time: ${ring.seconds}s;`} />
+            </span>
+          </span>
+        ))
+      }
+      {
+        front.map((part) => (
+          <>
+          <picture>
+            <source media="(max-width: 660.98px)" srcset={BLANK} />
+            <img
+              class:list={['hero-figure__part', { 'hero-figure__float': part.float }]}
+              {...part.img}
+              style={`${box(part)} ${part.float ? drift(part.float, part.img.width, part.img.height) : ''}`}
+              alt=""
+              aria-hidden="true"
+              loading="eager"
+            />
+          </picture>
+          {part.spin && (
+            <span
+              class="hero-figure__face"
+              style={`left: ${part.spin.x}%; top: ${part.spin.y}%; width: ${part.spin.radius * 2}%; transform: translate(-50%, -50%) rotate(${part.spin.angle}deg) scaleY(${part.spin.flatten});`}
+              aria-hidden="true"
+            >
+              <span style={`--spin-time: ${part.spin.seconds}s;`} />
+            </span>
+          )}
+          </>
+        ))
+      }
+    </div>
+
+    {
+      free.map((part) => (
+        <picture>
+          <source media="(max-width: 660.98px)" srcset={BLANK} />
+          <img
+            class="hero-figure__part hero-figure__float"
+            {...part.img}
+            style={`${box(part)} ${drift(part.float, part.img.width, part.img.height)}`}
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+          />
+        </picture>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .hero-figure__canvas {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  picture {
+    display: contents;
+  }
+
+  .hero-figure__body,
+  .hero-figure__body img:not(.hero-figure__part) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+  }
+
+  .hero-figure__body {
+    position: relative;
+    isolation: isolate; /* its own stacking context, so a part behind the body stays inside it */
+  }
+
+  .hero-figure__part {
+    position: absolute;
+    height: auto;
+    max-width: none;
+  }
+
+  .hero-figure__part--behind {
+    z-index: -1;
+  }
+
+  /* A spinning face: light and shade turning in the plane of the disc (round, then flattened by the parent). */
+  .hero-figure__face {
+    display: none;
+    position: absolute;
+    aspect-ratio: 1;
+  }
+
+  .hero-figure__face > span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: conic-gradient(
+      rgb(90 70 65 / 0),
+      rgb(90 70 65 / 0.2) 70deg,
+      rgb(90 70 65 / 0) 130deg,
+      rgb(255 255 255 / 0.45) 180deg,
+      rgb(90 70 65 / 0) 230deg,
+      rgb(90 70 65 / 0.2) 290deg,
+      rgb(90 70 65 / 0)
+    );
+    mask-image: radial-gradient(closest-side, transparent 4%, #000 45%, #000 94%, transparent);
+  }
+
+  @media (min-width: 661px) and (prefers-reduced-motion: no-preference) {
+    .hero-figure__face {
+      display: block;
+    }
+
+    .hero-figure__face > span {
+      will-change: transform;
+      animation: hero-spin var(--spin-time) linear infinite;
+    }
+  }
+
+  @keyframes hero-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  .hero-figure__ring {
+    position: absolute;
+    inset: 0;
+    mask-size: 100% 100%;
+  }
+
+  .hero-figure__ring .hero-figure__face > span {
+    background: conic-gradient(
+      rgb(255 255 255 / 0),
+      rgb(255 255 255 / 0.02) 40deg,
+      rgb(255 255 255 / 0.2) 90deg,
+      rgb(255 255 255 / 0) 120deg,
+      rgb(255 255 255 / 0) 220deg,
+      rgb(255 255 255 / 0.12) 270deg,
+      rgb(255 255 255 / 0) 300deg,
+      rgb(255 255 255 / 0)
+    );
+    mask-image: none;
+  }
+
+  /* Smooth on every machine: only `transform` (run by the compositor, not the page's script
+     thread), layers promoted up front so sub-pixel steps are filtered, not snapped to whole
+     pixels, a sine curve (no hard stop at the ends), no blend modes. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-figure__float {
+      will-change: transform;
+      animation: hero-float var(--float-time) var(--float-ease, cubic-bezier(0.37, 0, 0.63, 1)) infinite alternate;
+    }
+  }
+
+  /* `rotate(0.05deg)` (≈ 0.3px at the figure's edge, invisible) is deliberate: Firefox draws a
+     plain translation snapped to whole device pixels, so a slow drift ticks in 1px steps. A rotation
+     in the transform makes it draw the image filtered at the real fractional position. Measured on
+     screen in Firefox 161 (Windows): 0.002deg is still treated as a pure translation (the small
+     spheres kept stepping, ~7 updates per second), 0.05deg moves every captured frame; `scale()`
+     does not help. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-figure__tilt {
+      will-change: transform;
+      animation: hero-tilt var(--float-time) cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+    }
+  }
+  @keyframes hero-tilt {
+    from {
+      transform: rotate(var(--tilt-axis)) scaleY(1) rotate(var(--tilt-axis-inv));
+    }
+    to {
+      transform: rotate(var(--tilt-axis)) scaleY(var(--tilt-scale)) rotate(var(--tilt-axis-inv));
+    }
+  }
+  @keyframes hero-float {
+    from {
+      transform: translate3d(0, 0, 0) rotate(0.05deg);
+    }
+
+    to {
+      transform: translate3d(var(--float-x), var(--float-y), 0) rotate(var(--float-r, 0.05deg));
+    }
+  }
+</style>

@@ -78,22 +78,39 @@ html.is-modal-open .site-header {
  * enter the viewport. Hidden only when JS runs (`.js` on <html>, set inline in BaseLayout) and
  * motion is allowed — without JS / with reduced motion everything is simply visible.
  * The observer lives in BaseLayout.
+ *
+ * The block’s CHILDREN fade, never the block itself, and never its spot: a spot drawn through a
+ * group with opacity < 1 loses colour steps and shows rings while it appears. Keep spots (and the
+ * layers that hold them) direct children of the `[data-reveal]` element.
  */
 @media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal] {
+  .js [data-reveal] > :not(.spot, .site-footer__fx, .outro__glow) {
     transition:
-      opacity var(--duration-slow) var(--ease-out),
-      transform var(--duration-slow) var(--ease-out);
+      opacity var(--reveal-duration) var(--ease-out),
+      transform var(--reveal-duration) var(--ease-out);
   }
 
-  .js [data-reveal]:not(.is-revealed) {
+  .js [data-reveal]:not(.is-revealed) > :not(.spot, .site-footer__fx, .outro__glow) {
     opacity: 0;
     transform: translateY(var(--reveal-shift));
+  }
+
+  /* Single blocks: case study, article, legal text, grids (`scripts/case-reveal.ts` adds and removes the classes). */
+  .case-reveal:not(.is-revealed) {
+    opacity: 0;
+    transform: translateY(var(--reveal-shift));
+  }
+
+  .case-reveal.is-revealed {
+    transition:
+      opacity var(--reveal-duration) var(--ease-out),
+      transform var(--reveal-duration) var(--ease-out);
   }
 }
 
 @media print {
-  [data-reveal] {
+  [data-reveal] > *,
+  .case-reveal {
     opacity: 1 !important;
     transform: none !important;
   }
@@ -133,3 +150,5 @@ html.is-modal-open .site-header {
     content: attr(data-count) / '';
   }
 }
+
+

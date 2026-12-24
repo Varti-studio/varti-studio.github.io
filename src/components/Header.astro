@@ -21,8 +21,9 @@ import {
   normalizePath,
 } from '../data/navigation';
 
-// Current item from the URL: links get `aria-current` (also the styling hook); the Services
-// toggle is a button, not a page link, so it only gets `data-current` for the same bar.
+// Current item from the URL: links get `aria-current` (also the styling hook). "Services" links to
+// /services; on a service page (a root URL) it gets `data-current` for the same bar. The chevron
+// next to it is the dropdown / accordion toggle.
 const path = normalizePath(Astro.url.pathname);
 const current = (href: string) => ariaCurrent(path, href);
 const servicesCurrent = isServicePath(path);
@@ -54,20 +55,27 @@ const servicesCurrent = isServicePath(path);
     <nav id="site-nav" class="site-nav" aria-label="Main" data-nav>
       <ul class="site-nav__list" role="list">
         <li class="site-nav__item site-nav__item--has-sub" data-dropdown>
-          <button
-            type="button"
-            class="site-nav__link"
-            aria-expanded="false"
-            aria-controls="site-nav-services"
-            data-current={servicesCurrent ? '' : undefined}
-            data-dropdown-toggle
-          >
-            <span class="site-nav__label">
-              {NAV_SERVICES_ITEM.label}
+          <div class="site-nav__head">
+            <a
+              class="site-nav__link"
+              href={NAV_SERVICES_ITEM.href}
+              aria-current={current(NAV_SERVICES_ITEM.href)}
+              data-current={servicesCurrent ? '' : undefined}
+            >
+              <span class="site-nav__label">{NAV_SERVICES_ITEM.label}</span>
+              <span class="site-nav__sub">{NAV_SERVICES_ITEM.sub}</span>
+            </a>
+            <button
+              type="button"
+              class="site-nav__toggle"
+              aria-expanded="false"
+              aria-controls="site-nav-services"
+              aria-label="Show services menu"
+              data-dropdown-toggle
+            >
               <Chevron class="site-nav__chevron" aria-hidden="true" />
-            </span>
-            <span class="site-nav__sub">{NAV_SERVICES_ITEM.sub}</span>
-          </button>
+            </button>
+          </div>
           <ul id="site-nav-services" class="site-nav__dropdown" role="list">
             {
               services.map((s) => (
@@ -75,7 +83,7 @@ const servicesCurrent = isServicePath(path);
                   <a
                     class="site-nav__dropdown-link"
                     href={s.href}
-                    aria-current={s.hasPage ? current(s.href) : undefined}
+                    aria-current={current(s.href)}
                   >
                     {s.label}
                   </a>
@@ -340,10 +348,22 @@ const servicesCurrent = isServicePath(path);
     box-shadow: var(--shadow-orange);
   }
 
-  .site-nav__chevron {
+  .site-nav__head {
+    position: relative;
+  }
+
+  /* A 32px hit area centred where the chevron sits: 8px gap + 16px icon right of the label. */
+  .site-nav__toggle {
     position: absolute;
-    top: calc(2 * var(--px));
-    right: calc(-24 * var(--px)); /* 8px gap + 16px icon */
+    top: calc(var(--space-2) + 10 * var(--px) - 16px);
+    left: calc(100% + 16 * var(--px) - 16px);
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+  }
+
+  .site-nav__chevron {
     width: calc(16 * var(--px));
     height: calc(16 * var(--px));
     transition: rotate var(--duration);
@@ -448,8 +468,13 @@ const servicesCurrent = isServicePath(path);
       color: transparent;
     }
 
-    .site-nav__chevron {
-      top: 10px;
+    .site-nav__head {
+      width: max-content;
+      margin-inline: auto;
+    }
+
+    .site-nav__toggle {
+      top: calc(var(--space-2) + 2px);
     }
 
     .site-nav__item--has-sub {
@@ -514,7 +539,7 @@ const servicesCurrent = isServicePath(path);
     }
 
     /* (live) the Services tab sits 1.5px above the other four. */
-    .site-nav__item--has-sub .site-nav__link {
+    .site-nav__item--has-sub .site-nav__head {
       translate: 0 -1.5px;
     }
 

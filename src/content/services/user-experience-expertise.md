@@ -3,6 +3,8 @@
 slug: "user-experience-expertise"
 title: "User experience expertise"
 heroText: "Improve your product's user experience by utilizing our expertise in customer research, information architecture, usability issues detection and creating intuitive interfaces."
+heroImage: "../../assets/images/services/user-experience-expertise.png"
+heroImageAlt: "Abstract 3D illustration: two white half-spheres with a glass ring and an orange ring between them, and two small orange spheres floating nearby"
 workProcess:
   intro: "Our team is eager to examine your project, identify weaknesses, pinpoint issues and provide our recommendations on how to optimize user experience."
   steps:
@@ -53,6 +55,15 @@ faq:
     answer: "We typically charge on an hourly basis and bill either once or twice a month, as we’ve agreed upon. For our services, we accept payments through bank transfers, PayPal, Payoneer, and Wise."
   - question: "Can you accommodate small businesses with a limited budget?"
     answer: "Certainly! We handle a wide range of projects, from logo creation to custom web design. Reach out to us today to chat about your specific needs!"
+# /services card: Figma Services_desktop_new (479:20823).
+cardDescription: "Improve your product’s user experience by utilizing our expertise in customer research, information architecture, and creating intuitive interfaces."
+cardList:
+  - "UX Audit"
+  - "User Flow"
+  - "Mind Maps"
+cardImage: "../../assets/images/services/cards/user-experience-expertise.png"
+cardImageX: -141
+cardImageY: -115
 seoTitle: "UX Audit & UX Expertise Services | Varti Studio"
 seoDescription: "UX audit and expert review of your website or app: we find usability issues, explain their impact and deliver clear recommendations to boost conversions."
 ---

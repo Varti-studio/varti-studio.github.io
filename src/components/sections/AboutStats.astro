@@ -19,11 +19,7 @@
  *   vertically), 10 frame rest + 120 to the next block (`best_fit`). Each number starts at its
  *   item's left edge (Figma's −1 / 0 / −7 offsets = slip, our decision). Tablet label 14/18
  *   (floor, our decision).
- * - Mobile glow `fire` 372:3320 (< 661, decorative): ellipse 305×165 at (-217, 829) of the
- *   mobile page, i.e. centre (-64.5, 581.5) of the About frame = 167.5 below this block's top
- *   (the intro ends at 414). Desktop glow 372:1861 lives in AboutIntro.
  */
-import fireMobile from '../../assets/images/fire-about-mobile.svg';
 
 interface Props {
   id?: string;
@@ -39,15 +35,6 @@ const STATS = [
 ---
 
 <section class="about-stats" id={id} data-reveal>
-  <img
-    class="about-stats__glow"
-    src={fireMobile.src}
-    width={fireMobile.width}
-    height={fireMobile.height}
-    alt=""
-    aria-hidden="true"
-  />
-
   <div class="container">
     <div class="about-stats__inner">
       <p class="about-stats__lead">
@@ -82,23 +69,12 @@ const STATS = [
      ====================================================================== */
   .about-stats {
     position: relative;
-    overflow-x: clip; /* the glow bleeds past the viewport */
+    overflow-x: clip;
     padding-block: 40px 32px; /* (live) */
   }
 
-  /* 372:3320: SVG 459.853×319.853 (blur bleed) centred on (-64.5, 167.5) of this block. */
-  .about-stats__glow {
-    position: absolute;
-    left: -294.427px; /* -64.5 - 229.927 */
-    top: 7.573px; /* 167.5 - 159.927 */
-    width: 459.853px;
-    height: 319.853px;
-    max-width: none;
-    pointer-events: none;
-  }
-
   .about-stats__inner {
-    position: relative; /* above the glows */
+    position: relative;
     color: var(--color-white);
   }
 
@@ -161,10 +137,6 @@ const STATS = [
     .about-stats {
       /* 140 from the intro text boxes; 10 frame rest + 120 to `best_fit` below the row. */
       padding-block: calc(110 * var(--px)) calc(102 * var(--px)); /* (live) */
-    }
-
-    .about-stats__glow {
-      display: none;
     }
 
     .about-stats__inner {

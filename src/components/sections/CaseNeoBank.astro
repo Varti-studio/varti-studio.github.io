@@ -9,12 +9,12 @@
  * The live ending ("thank you for attention") is not repeated: `CaseOutro` follows.
  */
 import CaseShot from '../ui/CaseShot.astro';
-import glow1 from '../../assets/images/fire-neobank-1.svg';
-import glow2 from '../../assets/images/fire-neobank-2.svg';
-import glow3 from '../../assets/images/fire-neobank-3.svg';
-import glowM1 from '../../assets/images/fire-neobank-m1.svg';
-import glowM2 from '../../assets/images/fire-neobank-m2.svg';
-import glowM3 from '../../assets/images/fire-neobank-m3.svg';
+import glow1 from '../../assets/images/spots/cases/neobank-1.webp';
+import glow2 from '../../assets/images/spots/cases/neobank-2.webp';
+import glow3 from '../../assets/images/spots/cases/neobank-3.webp';
+import glowM1 from '../../assets/images/spots/cases/neobank-m1.webp';
+import glowM2 from '../../assets/images/spots/cases/neobank-m2.webp';
+import glowM3 from '../../assets/images/spots/cases/neobank-m3.webp';
 import arrow from '../../assets/images/cases/neobank-2/carbon_arrow-up.svg';
 import persona from '../../assets/images/cases/neobank-2/persona-1-1.png';
 import personaM from '../../assets/images/cases/neobank-2/persona-1-mobile.png';
@@ -97,7 +97,7 @@ const shares = [
 
 <div class="nb">
   <div class="nb__fx" aria-hidden="true">
-    {glows.map(({ src, name }) => <img class={`glow ${name}`} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
+    {glows.map(({ src, name }) => <img class={`glow ${name}`} src={src.src} width={src.width * 2} height={src.height * 2} alt="" loading="lazy" />)}
   </div>
 
   <h2 class="col" style={gap(0, 0)}>Project overview</h2>

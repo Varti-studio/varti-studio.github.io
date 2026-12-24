@@ -50,6 +50,8 @@ const og = await getImage({
     ]}
   />
   <main class="about">
+    <!-- Live page spot (`fire7`), right edge -->
+    <span class="spot spot--fire7" aria-hidden="true"></span>
     <!-- A1 · Main banner (Figma 372:1877) -->
     <AboutHero id="hero" />
     <!-- A2 · Intro text, two columns (372:1874 / 372:1873) -->
@@ -66,3 +68,9 @@ const og = await getImage({
     <Reviews id="reviews" variant="about" />
   </main>
 </BaseLayout>
+
+<style>
+  .about {
+    position: relative;
+  }
+</style>

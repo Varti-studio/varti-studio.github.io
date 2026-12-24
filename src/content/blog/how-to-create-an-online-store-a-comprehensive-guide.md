@@ -10,6 +10,7 @@ coverAlt: "Abstract 3D illustration of a white disc balanced between two orange 
 topArticle: false
 seoTitle: "How to Create an Online Store | Varti Studio Blog"
 author: Varti Studio
+readingMinutes: 2
 ---
 
 Creating an online shop offers businesses a chance to expand their reach and attract more customers. However, launching a successful e-commerce site involves more than just listing products. From analyzing the target audience to choosing the right platform and optimizing website performance, each step plays a vital role. This guide will show the key stages of building an online store that [website design services](/website-design-services) usually use, providing actionable insights and practical tips.
@@ -148,15 +149,17 @@ How fast a website loads, how the elements are arranged, and whether the pages a
 
 ## Ways to Improve Speed
 
--    **Image Optimization.** Images are often the most “heavy” content on a website. Reducing their size can significantly speed up loading.
+-   **Image Optimization.** Images are often the most “heavy” content on a website. Reducing their size can significantly speed up loading.
+
+<!-- -->
 
 -   Using modern formats: JPEG, PNG, or WebP.
 -   Files can be compressed with tools such as **TinyPNG** or **ImageOptim**.
 -   Lazy loading can be used to load images only when they are visible.
 -   **Reliable Hosting.** A fast and dependable hosting service secure consistent performance, even under heavy traffic.
 -   **Caching.** Caching stores certain website data in the browser, enabling faster loading for returning visitors.
--    **Reducing the number of HTTP requests.** Combining CSS and JavaScript files to reduce the number of requests to the server.
--   **SSL certificates..** Installing an SSL certificate improves website security and builds trust among users. 
+-   **Reducing the number of HTTP requests.** Combining CSS and JavaScript files to reduce the number of requests to the server.
+-   **SSL certificates..** Installing an SSL certificate improves website security and builds trust among users.
 
 Adapting the website for mobile devices is essential. The following practices can build up mobile compatibility:
 

@@ -1,13 +1,13 @@
 ---
-title: "Chris Collins — Renaissance"
+title: "World of Chris Collins: Holidays"
 slug: "chris-collins-renaissance"
-order: 4
+order: 5
 cover: ../../assets/images/projects/list/chris-collins-renaissance.webp
-coverAlt: "Chris Collins — Renaissance — graphics & motion and AI-powered design"
+coverAlt: "World of Chris Collins: Holidays — graphics & motion and AI-powered design"
 services: ["Graphics & Motion", "AI-Powered Design"]
-industries: []
+industries: ["Beauty"]
 hasCaseStudy: false
-tags: "AI-Powered Design, AI-assisted visuals and video"
+tags: "AI-Powered Design, Beauty"
 featured: false
 pubDate: 2026-12-18T09:00:00+00:00
 ---

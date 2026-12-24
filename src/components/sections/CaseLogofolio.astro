@@ -28,11 +28,11 @@ import img15 from '../../assets/images/cases/logofolio-2/05_yummi_presentation-p
 import video16 from '../../assets/video/cases/logofolio-2/06_solactivy_presentation.webm?url';
 import video17 from '../../assets/video/cases/logofolio-2/06_solactivy_presentation.mp4?url';
 import img18 from '../../assets/images/cases/logofolio-2/06_solactivy_presentation-poster.jpg';
-import glow1 from '../../assets/images/fire-lf-1.svg';
-import glow2 from '../../assets/images/fire-lf-2.svg';
-import glow3 from '../../assets/images/fire-lf-3.svg';
-import glowM1 from '../../assets/images/fire-lf-m1.svg';
-import glowM2 from '../../assets/images/fire-lf-m2.svg';
+import glow1 from '../../assets/images/spots/cases/lf-1.webp';
+import glow2 from '../../assets/images/spots/cases/lf-2.webp';
+import glow3 from '../../assets/images/spots/cases/lf-3.webp';
+import glowM1 from '../../assets/images/spots/cases/lf-m1.webp';
+import glowM2 from '../../assets/images/spots/cases/lf-m2.webp';
 
 interface Props {
   /** The project's Behance gallery (frontmatter). */
@@ -113,8 +113,8 @@ const logos = [
 
 <div class="lf">
   <div class="lf__fx" aria-hidden="true">
-    {desktopGlows.map(({ src, style }) => <img class="glow glow--d" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
-    {phoneGlows.map(({ src, style }) => <img class="glow glow--m" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
+    {desktopGlows.map(({ src, style }) => <img class="glow glow--d" style={style} src={src.src} width={src.width * 2} height={src.height * 2} alt="" loading="lazy" />)}
+    {phoneGlows.map(({ src, style }) => <img class="glow glow--m" style={style} src={src.src} width={src.width * 2} height={src.height * 2} alt="" loading="lazy" />)}
   </div>
 
   {

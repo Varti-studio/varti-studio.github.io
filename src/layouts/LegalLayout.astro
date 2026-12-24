@@ -58,10 +58,14 @@ const updatedIso = updated.toISOString().slice(0, 10);
         {lead && <p class="legal__lead">{lead}</p>}
       </header>
 
-      <div class="legal__body" set:html={html} />
+      <div class="legal__body" set:html={html} data-reveal-flow />
     </article>
   </main>
 </BaseLayout>
+
+<script>
+  import '../scripts/case-reveal';
+</script>
 
 <style>
   /* Values = live `.section-textpage` at 375 (phones) and 1440 (design px from 661). */

@@ -14,7 +14,8 @@
  *   height (its own `--px`). Mobile keeps fixed px; only phones shorter than ~676px fall back to
  *   scrolling inside.
  * - Entry: fade + scale, 0.2s (no Figma motion; our decision), off under reduced motion.
- * - Form values are kept between openings (our decision).
+ * - Form values are kept between openings (our decision). After a send the pop-up shows only the
+ *   form's thanks message (title + intro hidden, owner); closing it brings the empty form back.
  */
 import ContactForm from './ui/ContactForm.astro';
 import Button from './ui/Button.astro';
@@ -204,6 +205,20 @@ import Button from './ui/Button.astro';
 
   .contact-modal__form :global(.contact-form__submit) {
     margin-top: calc(24 * var(--px)); /* Figma 32 */
+  }
+
+  /* Sent: only the thanks message and what follows it (owner) — title + intro hidden. */
+  .contact-modal__panel:has(:global(.contact-form.is-sent)) .contact-modal__title,
+  .contact-modal__panel:has(:global(.contact-form.is-sent)) .contact-modal__text {
+    display: none;
+  }
+
+  .contact-modal__panel:has(:global(.contact-form.is-sent)) .contact-modal__form {
+    margin-top: 0;
+  }
+
+  .contact-modal__form :global(.contact-form__thanks) {
+    padding-top: 0;
   }
 
   .contact-modal__back {

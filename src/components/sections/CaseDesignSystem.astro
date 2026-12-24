@@ -53,21 +53,21 @@ import variability from '../../assets/images/cases/design-system/variability-new
 import variabilityM from '../../assets/images/cases/design-system/variability1-mobile-1.png';
 import darkTheme from '../../assets/images/cases/design-system/variability2-mobile-1.png';
 import customTheme from '../../assets/images/cases/design-system/variability3-mobile-1.png';
-import glow1 from '../../assets/images/fire-ds-1.svg';
-import glow2 from '../../assets/images/fire-ds-2.svg';
-import glow3 from '../../assets/images/fire-ds-3.svg';
-import glow4 from '../../assets/images/fire-ds-4.svg';
-import glow5 from '../../assets/images/fire-ds-5.svg';
-import glow6 from '../../assets/images/fire-ds-6.svg';
-import glow7 from '../../assets/images/fire-ds-7.svg';
-import glow8 from '../../assets/images/fire-ds-8.svg';
-import glowM1 from '../../assets/images/fire-ds-m1.svg';
-import glowM2 from '../../assets/images/fire-ds-m2.svg';
-import glowM3 from '../../assets/images/fire-ds-m3.svg';
-import glowM4 from '../../assets/images/fire-ds-m4.svg';
-import glowM5 from '../../assets/images/fire-ds-m5.svg';
-import glowM6 from '../../assets/images/fire-ds-m6.svg';
-import glowM7 from '../../assets/images/fire-ds-m7.svg';
+import glow1 from '../../assets/images/spots/cases/ds-1.webp';
+import glow2 from '../../assets/images/spots/cases/ds-2.webp';
+import glow3 from '../../assets/images/spots/cases/ds-3.webp';
+import glow4 from '../../assets/images/spots/cases/ds-4.webp';
+import glow5 from '../../assets/images/spots/cases/ds-5.webp';
+import glow6 from '../../assets/images/spots/cases/ds-6.webp';
+import glow7 from '../../assets/images/spots/cases/ds-7.webp';
+import glow8 from '../../assets/images/spots/cases/ds-8.webp';
+import glowM1 from '../../assets/images/spots/cases/ds-m1.webp';
+import glowM2 from '../../assets/images/spots/cases/ds-m2.webp';
+import glowM3 from '../../assets/images/spots/cases/ds-m3.webp';
+import glowM4 from '../../assets/images/spots/cases/ds-m4.webp';
+import glowM5 from '../../assets/images/spots/cases/ds-m5.webp';
+import glowM6 from '../../assets/images/spots/cases/ds-m6.webp';
+import glowM7 from '../../assets/images/spots/cases/ds-m7.webp';
 
 interface Props {
   /** The project's Behance gallery (frontmatter). */
@@ -125,8 +125,8 @@ const levels = [
 
 <div class="ds">
   <div class="ds__fx" aria-hidden="true">
-    {desktopGlows.map(({ src, style }) => <img class="glow glow--d" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
-    {phoneGlows.map(({ src, style }) => <img class="glow glow--m" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
+    {desktopGlows.map(({ src, style }) => <img class="glow glow--d" style={style} src={src.src} width={src.width * 2} height={src.height * 2} alt="" loading="lazy" />)}
+    {phoneGlows.map(({ src, style }) => <img class="glow glow--m" style={style} src={src.src} width={src.width * 2} height={src.height * 2} alt="" loading="lazy" />)}
   </div>
 
   <h2 class="col" style={gap(0, 0)}>About Project</h2>

@@ -3,19 +3,13 @@
  * Service pages "Our expertise" (block S5, Figma `Services_desktop_1` 407:1370: H2 407:1765, lead
  * 407:1766, items 407:1767 / 1772 / 1777 / 1782; mobile `our_expertise` 407:2162) = the shared
  * `FeatureColumns.astro` (`variant="service"`; layout notes there) + the page's `expertise` data
- * (`content/services/<slug>.md`: lead + exactly 4 items) + this block's glows.
+ * (`content/services/<slug>.md`: lead + exactly 4 items) + this block's spot.
  *
  * - `\n` in an item title = a desktop-only break (`breaks="desktop"`; Figma mobile titles are one
  *   line, live `hide-mobile`).
- * - Glows (decorative): desktop `fire` 407:1586 (−250, 4936, 535.63×290.69) = the S4 carousel
- *   spot 407:1562 (same ellipse → `fire-projects.svg`, 135.914 blur bleed), 104 above the H2 =
- *   76 below the section top (Our services ends 4860), >= 661, `--px`, left-anchored; mobile
- *   `fire` 407:2163 (305×165 at 233 / 10 of the 375 frame → `fire-about-mobile.svg`, identical
- *   export), right-anchored, < 661. Section `overflow-x: clip`.
+ * - Spot = live (`spot--fire6-features`, `styles/spots.css`).
  */
 import FeatureColumns from './FeatureColumns.astro';
-import spot from '../../assets/images/fire-projects.svg';
-import fireMobile from '../../assets/images/fire-about-mobile.svg';
 
 interface Props {
   id?: string;
@@ -27,49 +21,5 @@ const { id = 'expertise', lead, items } = Astro.props;
 ---
 
 <FeatureColumns id={id} variant="service" title="Our expertise" lead={lead} items={items} breaks="desktop">
-  <div slot="fx" class="expertise__fx" aria-hidden="true">
-    <img class="expertise__spot" src={spot.src} width={spot.width} height={spot.height} alt="" />
-    <img class="expertise__fire" src={fireMobile.src} width={fireMobile.width} height={fireMobile.height} alt="" />
-  </div>
+  <span slot="fx" class="spot spot--fire6 spot--fire6-features" aria-hidden="true"></span>
 </FeatureColumns>
-
-<style>
-  .expertise__fx {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-
-  .expertise__spot,
-  .expertise__fire {
-    position: absolute;
-    max-width: none;
-  }
-
-  .expertise__spot {
-    display: none;
-  }
-
-  /* 407:2163: SVG 459.853×319.853 (bleed 77.427); left 233 − 77.427 = 155.573 → right −240.426. */
-  .expertise__fire {
-    right: -240.426px;
-    top: -67.427px; /* 10 - 77.427 */
-    width: 459.853px;
-    height: 319.853px;
-  }
-
-  @media (min-width: 661px) {
-    .expertise__fire {
-      display: none;
-    }
-
-    /* 407:1586: ellipse at x −250 / 76 below the section top; SVG bleed 135.914. */
-    .expertise__spot {
-      display: block;
-      left: calc(-385.914 * var(--px));
-      top: calc(-59.914 * var(--px));
-      width: calc(806.828 * var(--px));
-      height: calc(561.828 * var(--px));
-    }
-  }
-</style>

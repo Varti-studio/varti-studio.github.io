@@ -9,15 +9,11 @@
  * - Mobile (< 661px): one column, every item at least 170px tall, 40px apart (Figma boxes,
  *   owner's choice). From 661px: 4 columns in design px (`--px`), tablet frozen at the
  *   1024 size; description 14/21 on tablet (live).
- * - Glows (decorative): desktop `fire-left` 336:316 (>= 661px) = the hero `fire-left`
- *   ellipse/asset, not clipped at the section bottom (owner) — the section clips only
- *   horizontally. Mobile `fire` 339:2040 (< 661px) = the reviews mobile glow asset.
+ * - Spot = live `fire12`.
  * - Values are static (owner removed the count-up animation here). The H3 reads
  *   "7 years of experience".
  */
 import { HOME_ADVANTAGES } from '../../data/advantages';
-import fire from '../../assets/images/fire-left.svg';
-import fireMobile from '../../assets/images/fire-reviews-mobile.svg';
 
 interface Props {
   id?: string;
@@ -27,22 +23,7 @@ const { id = 'advantages' } = Astro.props;
 ---
 
 <section class="advantages" id={id} data-reveal aria-labelledby="home-advantages-title">
-  <img
-    class="advantages__fire advantages__fire--desktop"
-    src={fire.src}
-    width={fire.width}
-    height={fire.height}
-    alt=""
-    aria-hidden="true"
-  />
-  <img
-    class="advantages__fire advantages__fire--mobile"
-    src={fireMobile.src}
-    width={fireMobile.width}
-    height={fireMobile.height}
-    alt=""
-    aria-hidden="true"
-  />
+  <span class="spot spot--fire12" aria-hidden="true"></span>
 
   <div class="container advantages__inner">
     <h2 class="advantages__title" id="home-advantages-title">Partner With <br />Varti Studio Today</h2>
@@ -69,31 +50,12 @@ const { id = 'advantages' } = Astro.props;
      ====================================================================== */
   .advantages {
     position: relative;
-    overflow-x: clip; /* glows bleed past the viewport; vertical spill allowed (owner) */
+    overflow-x: clip;
     padding-block: 56px;
   }
 
-  .advantages__fire {
-    position: absolute;
-    max-width: none;
-    pointer-events: none;
-  }
-
-  /* Figma fire 339:2040: 305×316 ellipse at (280, 22); blur bleed → 459.853×470.853 SVG at
-     (202.56, -55.42) — same geometry and asset as the reviews mobile glow. Right-anchored. */
-  .advantages__fire--mobile {
-    top: -55.42px;
-    right: -287.41px;
-    width: 459.853px;
-    height: 470.853px;
-  }
-
-  .advantages__fire--desktop {
-    display: none;
-  }
-
   .advantages__inner {
-    position: relative; /* above the glows */
+    position: relative;
   }
 
   .advantages__title {
@@ -175,22 +137,6 @@ const { id = 'advantages' } = Astro.props;
       padding-block: calc(100 * var(--px));
     }
 
-    .advantages__fire--mobile {
-      display: none;
-    }
-
-    /* Figma fire-left 336:316 = the hero `fire-left` (336:198): ellipse 403.667×359.102,
-       rotation 166.016° (CSS -166.016deg), centre (46.714, 637.552) of the frame; SVG
-       616.897×556.005 with opacity/blur inside. Runs ~250 below the section (owner). */
-    .advantages__fire--desktop {
-      display: block;
-      left: calc(-261.734 * var(--px)); /* 46.714 - 308.448 */
-      top: calc(359.549 * var(--px)); /* 637.552 - 278.003 */
-      width: calc(616.897 * var(--px));
-      height: calc(556.005 * var(--px));
-      rotate: -166.016deg;
-    }
-
     .advantages__title {
       font-size: var(--text-display-m);
       line-height: var(--lh-display-m); /* live 40 / 40 */
@@ -239,6 +185,13 @@ const { id = 'advantages' } = Astro.props;
 
     .advantages__text {
       max-width: 340px;
+    }
+  }
+
+  /* Live spot, 167 under the heading top. */
+  @media (min-width: 661px) {
+    .advantages .spot {
+      bottom: calc(-206 * var(--vw-px));
     }
   }
 </style>

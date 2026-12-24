@@ -1,14 +1,14 @@
 ---
 /**
  * Case study shell (block P5) — everything the 10 case pages share: <head> SEO + JSON-LD (block
- * P4), header block (`sections/CaseHero.astro`), glows, ending (`sections/CaseOutro.astro`),
+ * P4), header block (`sections/CaseHero.astro`), ending (`sections/CaseOutro.astro`),
  * "Our latest projects" carousel and, through BaseLayout, the header / footer / Contact pop-up.
  * The slot is the middle of the page (the entry's MDX body, styled by `sections/CaseContent`).
  *
  * - <title> / description / og:image come from the entry. No dates anywhere: the WP dates of all
  *   cases are the import date (block P4b).
  * - JSON-LD: WebPage + BreadcrumbList (Home → Projects → case) + CreativeWork.
- * - Glows (Figma 460:50672 / 50661, mobile 460:73753 / 73762): decorative, under all content.
+ * - Spots: each case body carries its own (live); the CTA box has one (`CaseOutro`).
  */
 import { getImage } from 'astro:assets';
 import BaseLayout from './BaseLayout.astro';
@@ -19,11 +19,6 @@ import CaseContent from '../components/sections/CaseContent.astro';
 import ProjectsCarousel from '../components/sections/ProjectsCarousel.astro';
 import { SITE } from '../config/site';
 import { CAROUSEL_INITIAL, getLatestCarousel, projectHref, type Project } from '../data/projects';
-
-import glowRight from '../assets/images/fire-service-hero.svg';
-import glowLeft from '../assets/images/fire-about-left.svg';
-import glowMobileRight from '../assets/images/fire-case-hero-mobile.svg';
-import glowMobileLeft from '../assets/images/fire-case-hero-mobile-left.svg';
 
 interface Props {
   project: Project;
@@ -87,12 +82,6 @@ const work = {
     extraNodes={[work]}
   />
   <main class="case">
-    <div class="case__fx" aria-hidden="true">
-      <img class="case__glow case__glow--right" src={glowRight.src} width={glowRight.width} height={glowRight.height} alt="" />
-      <img class="case__glow case__glow--left" src={glowLeft.src} width={glowLeft.width} height={glowLeft.height} alt="" />
-      <img class="case__glow case__glow--m-right" src={glowMobileRight.src} width={glowMobileRight.width} height={glowMobileRight.height} alt="" />
-      <img class="case__glow case__glow--m-left" src={glowMobileLeft.src} width={glowMobileLeft.width} height={glowMobileLeft.height} alt="" />
-    </div>
 
     <article>
       <CaseHero
@@ -125,64 +114,7 @@ const work = {
 <style>
   .case {
     position: relative;
-    isolation: isolate; /* the glows sit under all content, above the page background */
+    isolation: isolate; /* the spots sit under all content, above the page background */
     overflow-x: clip;
-  }
-
-  .case__fx {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-  }
-
-  .case__glow {
-    position: absolute;
-    max-width: none;
-    height: auto;
-  }
-
-  .case__glow--right,
-  .case__glow--left {
-    display: none;
-  }
-
-  /* 460:73753: centre (383, 222.5) of the 375 frame. */
-  .case__glow--m-right {
-    top: 33.09px;
-    right: -226.9px;
-    width: 437.828px;
-  }
-
-  /* 460:73762: centre (-55.9, 329.45), rotated -166°. */
-  .case__glow--m-left {
-    top: 219.3px;
-    left: -180.6px;
-    width: 249.408px;
-    rotate: -166deg;
-  }
-
-  @media (min-width: 661px) {
-    .case__glow--m-right,
-    .case__glow--m-left {
-      display: none;
-    }
-
-    /* 460:50672 (= service hero right spot): centre (1405, 263). */
-    .case__glow--right {
-      display: block;
-      top: calc(33.086 * var(--px));
-      right: calc(-193.914 * var(--vw-px));
-      width: calc(457.828 * var(--px));
-    }
-
-    /* 460:50661 (= About left spot): centre (-113.52, 582.18), rotated -166°. */
-    .case__glow--left {
-      display: block;
-      top: calc(223.27 * var(--px));
-      left: calc(-519.93 * var(--px));
-      width: calc(812.828 * var(--px));
-      rotate: -166deg;
-    }
   }
 </style>

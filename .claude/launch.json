@@ -1,0 +1,66 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
+      "port": 4321
+    },
+    {
+      "name": "preview",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "preview",
+        "--",
+        "--port",
+        "4330"
+      ],
+      "port": 4330
+    },
+    {
+      "name": "dist-static",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "C:/Users/Yana/AppData/Local/Temp/claude/2d873500a1d7b66f/8f3cd2e3-13b6-43ef-8d24-53916cb36c27/scratchpad/serve-dist.mjs",
+        "dist",
+        "4345"
+      ],
+      "port": 4345
+    },
+    {
+      "name": "p2-static",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "C:/Users/Yana/AppData/Local/Temp/claude/6716d827d0871c8e/9a7daae2-61d7-41da-a723-94fd0685aab6/scratchpad/serve.mjs",
+        "C:/Users/Yana/AppData/Local/Temp/claude/6716d827d0871c8e/9a7daae2-61d7-41da-a723-94fd0685aab6/scratchpad/dist-p2",
+        "4350"
+      ],
+      "port": 4350
+    },
+    {
+      "name": "s3-static",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "C:/Users/Yana/AppData/Local/Temp/claude/61c6aba069377e10/a43e6af0-7e85-4246-a81b-fc8e933a32b5/scratchpad/serve.mjs",
+        "dist",
+        "4362"
+      ],
+      "port": 4362
+    },
+    {
+      "name": "s4-static",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "C:/Users/Yana/AppData/Local/Temp/claude/107d5a52e9c33955/1ef3eb48-2177-440c-880b-5c9894cc9f58/scratchpad/serve.mjs",
+        "dist",
+        "4371"
+      ],
+      "port": 4371
+    }
+  ]
+}

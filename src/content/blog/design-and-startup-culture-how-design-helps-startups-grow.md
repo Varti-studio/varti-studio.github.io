@@ -55,12 +55,10 @@ Consider this: When we talk about symbolism, we are referring to certain visuals
 Here is another example: Many people know that in India, a cow is considered a sacred animal. So, there is no point in organizing a startup (and spending money on creating a brand book) selling fresh beef in Delhi. This is a slightly exaggerated but powerful example of how cultural differences influence web design for startups.
 
 ![MAYBELLINE US Website](../../assets/images/blog/design-and-startup-culture-how-design-helps-startups-grow/frame-288703.png)
-
-*The US version of the website*
+*_The US version of the website_*
 
 ![MAYBELLINE South Korean Website](../../assets/images/blog/design-and-startup-culture-how-design-helps-startups-grow/frame-288704.png)
-
-*South Korean version of the same website*
+*_South Korean version of the same website_*
 
 As a result, it is critical to grasp the significance of various symbols to individuals while constructing any design. Consequently, there is the notion of [cross-cultural design](https://medium.com/demagsign/a-guide-to-cross-cultural-design-by-senongo-apkem-368c90de1b76), which is a method of making the meaning of the logo apparent to any audience. This is equally true for UX design for startups.
 
@@ -102,11 +100,9 @@ Let’s be honest, not all people have good taste. Look at the advertisements ar
 The same applies to your business page on social media. After all, it is through a well-developed user interface design and/or packaging that you can convey your philosophy to potential customers. Good design is not just a cover; it is a way of communicating. Look at these examples:
 
 ![Brands that care about you want to convey the maximum amount of useful information, doing it concisely and creatively](../../assets/images/blog/design-and-startup-culture-how-design-helps-startups-grow/varti-studio-designs.png)
-
 *Varti Studio Designs*
 
 ![The fact is that most brands care only about profits and not about customers](../../assets/images/blog/design-and-startup-culture-how-design-helps-startups-grow/halo-lab-designs.png)
-
 *HALO Lab Designs*
 
 Even without professional experience, you can understand which design was made without any effort. And you can see the complete opposite in another example. The fact is that most brands care only about profits and not about customers. For them, even the cover is an unnecessary expense. Conversely, brands that care about you want to convey the maximum amount of useful information, doing it concisely and creatively.

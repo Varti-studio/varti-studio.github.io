@@ -1,0 +1,140 @@
+---
+/**
+ * /services catalog (Figma `Services` 483:21152 / mobile 479:19413): heading + one card
+ * per service. The set, order and names come from `SERVICE_CATALOG_LINKS` (data/navigation.ts), the
+ * card content from the `services` collection.
+ * The mobile frame still shows the old services; only its card look is used.
+ * Spots = the shared `styles/spots.css` (there is no live /services page; placed after the frame).
+ */
+import { getCollection } from 'astro:content';
+import ServiceCatalogCard from '../ui/ServiceCatalogCard.astro';
+import { SERVICE_CATALOG_LINKS } from '../../data/navigation';
+
+const entries = new Map((await getCollection('services')).map((e) => [e.data.slug, e.data]));
+
+const cards = SERVICE_CATALOG_LINKS.map(({ label, href, slug }) => {
+  const data = entries.get(slug)!;
+  return {
+    name: label,
+    href,
+    description: data.cardDescription ?? data.heroText,
+    list: data.cardList ?? data.expertise?.items.map((i) => i.title.replace(/\n/g, ' ')),
+    image: data.cardImage ?? data.heroImage,
+    imageX: data.cardImageX,
+    imageY: data.cardImageY,
+  };
+});
+---
+
+<section class="catalog" aria-labelledby="catalog-title">
+  <span class="spot spot--fire2" aria-hidden="true"></span>
+  <span class="spot spot--fire5" aria-hidden="true"></span>
+  <span class="spot spot--fire7" aria-hidden="true"></span>
+  <span class="spot spot--fire6" aria-hidden="true"></span>
+
+  <div class="container">
+    <h1 class="catalog__title" id="catalog-title">Our services</h1>
+    <p class="catalog__lead">
+      Our goal is to improve your business through visual solutions. Wide range of our services can
+      cover all the core needs of your product. We are also committed to supporting each project
+      after its launch.
+    </p>
+
+    <ul class="catalog__list" role="list">
+      {
+        cards.map((card, i) => (
+          <li class="catalog__item">
+            <ServiceCatalogCard {...card} eager={i === 0} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .catalog {
+    position: relative;
+    overflow-x: clip;
+    padding: 112px 0 56px;
+  }
+
+  .catalog__title {
+    font-family: var(--font-display);
+    font-size: var(--text-display-s);
+    font-weight: var(--fw-black);
+    line-height: normal;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .catalog__lead {
+    margin: 24px auto 0;
+    max-width: 520px;
+    font-size: 14px;
+    font-weight: var(--fw-light);
+    line-height: 18px;
+    text-align: center;
+  }
+
+  .catalog__list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 54px;
+  }
+
+  .catalog__item {
+    container-type: inline-size;
+  }
+
+  .catalog .spot--fire6 {
+    top: 2100px;
+  }
+
+  @media (max-width: 359px) {
+    .catalog__title {
+      font-size: 22px;
+    }
+  }
+
+  @media (min-width: 661px) {
+    .catalog {
+      padding: calc(200 * var(--px)) 0 calc(130 * var(--px));
+    }
+
+    .catalog__title {
+      font-size: calc(65 * var(--px));
+      font-weight: var(--fw-extrabold);
+      line-height: calc(80 * var(--px));
+    }
+
+    .catalog__lead {
+      margin-top: calc(32 * var(--px));
+      max-width: calc(749 * var(--px));
+      font-size: var(--text-body-l);
+      font-weight: var(--fw-regular);
+      line-height: var(--lh-body-l);
+    }
+
+    .catalog__list {
+      gap: calc(48 * var(--px));
+      margin-top: calc(120 * var(--px));
+    }
+
+    .catalog .spot--fire6 {
+      top: calc(2150 * var(--vw-px));
+    }
+  }
+
+  /* The header is taller than the frozen 200 leaves room for on narrow tablets. */
+  @media (min-width: 661px) and (max-width: 1023.98px) {
+    .catalog {
+      padding-top: 160px;
+    }
+
+    .catalog__lead {
+      max-width: 560px;
+    }
+  }
+</style>

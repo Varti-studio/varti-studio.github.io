@@ -14,13 +14,9 @@
  *   `linear-gradient(0deg, #181818 40%, transparent)`. No separate CSS glows (live has none
  *   here). Clipped at the hero bottom. Mobile (< 661px): no video (mobile frame; live hides it).
  * - Text: `--px` (fluid from 1024, frozen at the 1024 size on tablet, tablet type floors).
- * - Mobile glows 372:3423 (= `fire-1`) + 372:3424 (= `fire-2`), < 661 only. Not clipped
- *   vertically: they run on into the next block, as in the page frame.
+ * - Spots = live `fire2` + `fire1`, phones only.
  */
 import HeroVideo from '../ui/HeroVideo.astro';
-
-import fire1 from '../../assets/images/fire-1.svg';
-import fire2 from '../../assets/images/fire-2.svg';
 
 interface Props {
   id?: string;
@@ -30,8 +26,8 @@ const { id } = Astro.props;
 ---
 
 <section class="about-hero" id={id}>
-  <img class="about-hero__glow about-hero__glow--m1" src={fire1.src} width={fire1.width} height={fire1.height} alt="" aria-hidden="true" />
-  <img class="about-hero__glow about-hero__glow--m2" src={fire2.src} width={fire2.width} height={fire2.height} alt="" aria-hidden="true" />
+  <span class="spot spot--fire2" aria-hidden="true"></span>
+  <span class="spot spot--fire1" aria-hidden="true"></span>
 
   <div class="about-hero__fx" aria-hidden="true">
     <div class="about-hero__video-box">
@@ -55,7 +51,6 @@ const { id } = Astro.props;
      ====================================================================== */
   .about-hero {
     position: relative;
-    /* Horizontal clip only: the glows may run on below the hero (as in the page frame). */
     overflow-x: clip;
   }
 
@@ -66,30 +61,6 @@ const { id } = Astro.props;
     inset: 0;
     overflow: hidden;
     pointer-events: none;
-  }
-
-  /* ---------- Glows ---------- */
-  .about-hero__glow {
-    position: absolute;
-    max-width: none;
-    pointer-events: none;
-  }
-
-  /* Figma x / y of a rotated layer = its rotated origin corner; centres below are derived from
-     origin + rotation. 372:3423: ellipse 215×177, origin (44, 274.756), rotated 166° →
-     centre (-38.897, 162.878) of the mobile frame. */
-  .about-hero__glow--m1 {
-    left: -200.506px; /* -38.897 - 161.609 */
-    top: 20.269px; /* 162.878 - 142.609 */
-    rotate: -166deg;
-  }
-
-  /* 372:3424: ellipse 371.67×441.93, origin (210.817, 191.004), rotated 19° →
-     centre (458.467, 339.427); right-anchored. */
-  .about-hero__glow--m2 {
-    right: -328.246px; /* 375 - (458.467 + 244.779) */
-    top: 59.52px; /* 339.427 - 279.907 */
-    rotate: -19deg;
   }
 
   /* ---------- Content ---------- */
@@ -125,11 +96,6 @@ const { id } = Astro.props;
   @media (min-width: 661px) {
     .about-hero {
       height: calc(860 * var(--px));
-    }
-
-    .about-hero__glow--m1,
-    .about-hero__glow--m2 {
-      display: none;
     }
 
     .about-hero__fx {
@@ -213,6 +179,13 @@ const { id } = Astro.props;
   @media (max-width: 359px) {
     .about-hero__title {
       font-size: 22px; /* (live) */
+    }
+  }
+
+  /* Live: the hero spots are phone-only (from 661 the glow is part of the video). */
+  @media (min-width: 661px) {
+    .about-hero .spot {
+      display: none;
     }
   }
 </style>

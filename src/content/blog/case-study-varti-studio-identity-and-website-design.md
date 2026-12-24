@@ -10,6 +10,7 @@ coverAlt: "Abstract 3D illustration of a split white sphere with an orange ring 
 topArticle: false
 seoTitle: "Website Redesign Case Study: UX/UI | Varti Studio Blog"
 author: Varti Studio
+readingMinutes: 6
 ---
 
 ![Varti Design Studio in Ukraine title slide with an orange planet](../../assets/images/blog/case-study-varti-studio-identity-and-website-design/image_1-2-1.jpg)
@@ -17,8 +18,7 @@ author: Varti Studio
 Welcome to explore our digital agency’s website redesign, a strategic decision driven by the ever-changing dynamics of the online space. As technology evolves, user expectations and our professional skills develop, adapting our digital presence becomes truly important. Join us as we uncover the key motivations driving this transformative journey and why staying digitally current is not just a choice, but a necessity for thriving businesses. Additionally, we’ll look at how expanding our skill set has led to the integration of new services, ensuring the website redesign reflects our growth and experience.
 
 ![Redesigned Varti Studio hero on an orange background next to a planet render](../../assets/images/blog/case-study-varti-studio-identity-and-website-design/image_2.jpg)
-
-*Website redesign*
+*[Website redesign](https://www.behance.net/gallery/159590809/VARTI-STUDIO-WEBSITE-REDESIGN)*
 
 **Table of Contents**
 
@@ -49,9 +49,15 @@ However, the style of minimalism is not only inherent in our logo. The whole des
 
 The first sketches of the design were made in blue and yellow colors — the colors of the Ukrainian flag. It’s a symbol of our identity and solidarity that represents our national affiliation.
 
-![Previous Varti Studio V logo in grey and in a blue gradient](../../assets/images/blog/case-study-varti-studio-identity-and-website-design/old_logo-1.jpg)![New Varti Studio VA wordmark in grey and orange](../../assets/images/blog/case-study-varti-studio-identity-and-website-design/new_logo-1.jpg)
+<div class="logo-pair">
 
-*Old logoNew logo*
+![Previous Varti Studio V logo in grey and in a blue gradient](../../assets/images/blog/case-study-varti-studio-identity-and-website-design/old_logo-1.jpg)
+*Old logo*
+
+![New Varti Studio VA wordmark in grey and orange](../../assets/images/blog/case-study-varti-studio-identity-and-website-design/new_logo-1.jpg)
+*New logo*
+
+</div>
 
 ### First step
 
@@ -62,8 +68,7 @@ As we progressed and developed more complex design solutions, our website design
 A redesign can differ, from changing the color or elements to renovating the concept. We stopped at the second option. But before the actual redesigning phase, we had to analyze what areas needed improvement, what style we should focus on, and what elements had to be removed.
 
 ![Earlier Varti Studio website concept with the headline “Let’s turn your ideas into art”](../../assets/images/blog/case-study-varti-studio-identity-and-website-design/image_4-1.jpg)
-
-*First design — Presentation. New design — Presentation.*
+*First design — [Presentation](https://www.behance.net/gallery/139468523/VARTI-STUDIO-website). <br class="caption-break" />New design — [Presentation](https://www.behance.net/gallery/159590809/VARTI-STUDIO-WEBSITE-REDESIGN).*
 
 ## Redesigning Stage
 
@@ -108,12 +113,10 @@ Our team successfully implemented all design solutions using WordPress, allowing
 As part of a complex approach, we extend a new style not only to the website but also to our social media posts. It is important to maintain a consistent style as it underscores integrity and strengthens brand awareness.
 
 ![Team portrait and fonts article card designs for the new website](../../assets/images/blog/case-study-varti-studio-identity-and-website-design/image_13.1-1.jpg)
-
-*Twitter*
+*[Twitter](https://twitter.com/VartiStudio)*
 
 ![Mobile blog card and social media post designs for the new website](../../assets/images/blog/case-study-varti-studio-identity-and-website-design/image_13.2.jpg)
-
-*Instagram*
+*[Instagram](https://www.instagram.com/varti.studio/)*
 
 ## Final Words
 

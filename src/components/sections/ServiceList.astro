@@ -1,10 +1,11 @@
 ---
 /**
  * Service pages "Our services" (block S5, Figma `Services_desktop_1` 407:1370: `Group 32` 407:1787;
- * mobile `our_services` 407:2086). The same 8 cards on every service page.
+ * mobile `our_services` 407:2086). The same 9 cards + a CTA tile ("Not sure which service you need?" +
+ * Contact us → pop-up, Figma `Services_desktop_5` 462:22180) on every service page.
  *
  * - H2 "Our services" (uppercase by CSS) + lead `<p>` (Figma copy, single use → inline) + one `<ul>`
- *   of `ui/ServiceCard.astro`. Items = all 8 service pages (`SERVICE_PAGE_LINKS` in
+ *   of `ui/ServiceCard.astro`. Items = the 10 services (`SERVICE_PAGE_LINKS` in
  *   data/navigation.ts, `SERVICE_NAV` order and labels = Figma) — not the header menu, which
  *   dropped two of them (owner, 2026-11-30).
  * - The current service (`current` = its slug) has no link to itself: `aria-current="page"`,
@@ -17,14 +18,12 @@
  *   white max 748 → 80 → 4 columns (263, gap 30; live tiles 268.9 high, rows 30 apart); 0 bottom (expertise
  *   keeps its own 180). Tablet: 4 columns (live), tiles and gaps scale with `--vw-px` (live).
  * - Mobile (375): 56 top, H2 26 / normal (22 at <=359) → 16 → lead Light 14/18 white → 48 → 2 columns
- *   (live tiles 163.5 × 127, gaps 16 / 16) → 56. Glows: `fire` 407:2087 + 407:2089 (same 305×165 ellipse, the
- *   `fire-about-mobile.svg` export, twice as in Figma) at (−236, −65) / (−225, −62), < 661, run
- *   into the reviews block above (section `overflow-x: clip` only).
+ *   (live tiles 163.5 × 127, gaps 16 / 16) → 56. No spot (live has none).
  */
+import Button from '../ui/Button.astro';
 import ServiceCard from '../ui/ServiceCard.astro';
 import { SERVICE_PAGE_LINKS } from '../../data/navigation';
 import type { ServiceSlug } from '../../data/services';
-import fire from '../../assets/images/fire-about-mobile.svg';
 
 const RAW = import.meta.glob<string>('../../assets/images/services/icons/*.svg', {
   query: '?raw',
@@ -57,10 +56,11 @@ const LINE_BREAK: Record<ServiceSlug, number> = {
   'mobile-application-design': 2,
   'web-application-design': 2,
   'branding-and-identity': 2,
-  'graphics-and-illustration': 2,
   'user-experience-expertise': 1,
-  '2d-3d-animation': 3,
+  'graphics-and-motion': 2,
   'white-label': 1,
+  'webflow-development': 1,
+  'ai-design': 1,
 };
 
 interface Props {
@@ -75,11 +75,6 @@ const titleId = `${id}-title`;
 ---
 
 <section class="services" id={id} aria-labelledby={titleId} data-reveal>
-  <div class="services__fx" aria-hidden="true">
-    <img class="services__fire services__fire--1" src={fire.src} width={fire.width} height={fire.height} alt="" />
-    <img class="services__fire services__fire--2" src={fire.src} width={fire.width} height={fire.height} alt="" />
-  </div>
-
   <div class="container services__inner">
     <h2 class="services__title" id={titleId}>Our services</h2>
     <p class="services__lead">
@@ -95,13 +90,17 @@ const titleId = `${id}-title`;
             <ServiceCard
               label={s.label}
               href={s.href}
-              icon={icon(s.slug!)}
-              lineBreak={LINE_BREAK[s.slug!]}
+              icon={icon(s.slug)}
+              lineBreak={LINE_BREAK[s.slug]}
               current={s.slug === current}
             />
           </li>
         ))
       }
+      <li class="services__cta">
+        <p class="services__cta-text">Not sure which service you need?</p>
+        <Button variant="accent-border" href="/contacts" class="services__cta-btn" data-contact-modal>Contact us</Button>
+      </li>
     </ul>
   </div>
 </section>
@@ -112,36 +111,12 @@ const titleId = `${id}-title`;
      ====================================================================== */
   .services {
     position: relative;
-    overflow-x: clip; /* the glows bleed past the viewport */
+    overflow-x: clip;
     padding-block: 56px;
   }
 
-  .services__fx {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-
-  /* SVG 459.853×319.853 = the 305×165 ellipse + 77.427 blur bleed. */
-  .services__fire {
-    position: absolute;
-    width: 459.853px;
-    height: 319.853px;
-    max-width: none;
-  }
-
-  .services__fire--1 {
-    left: -313.427px; /* -236 - 77.427 */
-    top: -142.427px; /* -65 - 77.427 */
-  }
-
-  .services__fire--2 {
-    left: -302.427px; /* -225 - 77.427 */
-    top: -139.427px; /* -62 - 77.427 */
-  }
-
   .services__inner {
-    position: relative; /* above the glows */
+    position: relative;
     color: var(--color-white);
   }
 
@@ -170,6 +145,30 @@ const titleId = `${id}-title`;
     list-style: none;
   }
 
+  /* Tenth tile (Figma 462:22180): no frame, text on top, button on the bottom (accent-border = the
+     Figma orange `Button/Primary/Border`), column stretches to the row. Mobile: our adaptation. */
+  .services__cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 16px;
+  }
+
+  .services__cta-text {
+    margin: 0;
+    font-weight: var(--fw-regular);
+    font-size: 14px;
+    line-height: 18px;
+    text-align: center;
+  }
+
+  .services__cta :global(.services__cta-btn) {
+    width: 100%;
+    padding-inline: 0;
+  }
+
   @media (max-width: 359.98px) {
     .services__title {
       font-size: 22px;
@@ -191,10 +190,6 @@ const titleId = `${id}-title`;
       padding-block: calc(120 * var(--px)) calc(80 * var(--px)); /* (live) */
     }
 
-    .services__fx {
-      display: none;
-    }
-
     .services__title {
       font-size: var(--text-display-m);
       line-height: var(--lh-display-m); /* live 40 / 40 */
@@ -208,15 +203,32 @@ const titleId = `${id}-title`;
     }
 
     .services__list {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr)); /* 10 services = 5 × 2 (Figma Webflow frame) */
       gap: calc(30 * var(--vw-px)); /* live: scales with the viewport on tablet */
       margin-top: calc(80 * var(--px)); /* lead ends 4226, cards 4306 */
+    }
+
+    .services__cta {
+      padding: calc(54 * var(--vw-px)) calc(24 * var(--vw-px));
+    }
+
+    .services__cta-text {
+      font-size: calc(18 * var(--vw-px));
+      line-height: normal;
     }
   }
 
   @media (min-width: 1024px) {
     .services__list {
       gap: calc(30 * var(--px));
+    }
+
+    .services__cta {
+      padding: calc(54 * var(--px)) calc(24 * var(--px));
+    }
+
+    .services__cta-text {
+      font-size: calc(18 * var(--px));
     }
   }
 </style>

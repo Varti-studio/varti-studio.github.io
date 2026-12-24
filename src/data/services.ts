@@ -41,8 +41,8 @@ export const HOME_SERVICES: ReadonlyArray<{ label: string; href: string; rowEnd?
   { label: 'Web App', href: servicePath('web-application-design'), rowEnd: true },
   { label: 'Graphics & Motion', href: servicePath('graphics-and-motion') },
   { label: 'White Label', href: servicePath('white-label') },
-  { label: 'AI-Powered Design', href: servicePath('ai-design'), rowEnd: true },
+  { label: 'UX Expertise', href: servicePath('user-experience-expertise'), rowEnd: true },
   { label: 'Branding', href: servicePath('branding-and-identity') },
   { label: 'Webflow', href: servicePath('webflow-development') },
-  { label: 'UX Expertise', href: servicePath('user-experience-expertise'), rowEnd: true },
+  { label: 'AI-Powered Design', href: servicePath('ai-design'), rowEnd: true },
 ];

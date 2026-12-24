@@ -31,6 +31,18 @@ import powerpoint from '../assets/images/tools/powerpoint.svg?raw';
 import notion from '../assets/images/tools/notion.svg?raw';
 import dropboxPaper from '../assets/images/tools/dropbox-paper.svg?raw';
 import creativeCloud from '../assets/images/tools/creative-cloud.svg?raw';
+import blender from '../assets/images/tools/blender.svg?raw';
+import protopie from '../assets/images/tools/protopie.svg?raw';
+import lottie from '../assets/images/tools/lottie.svg?raw';
+import principle from '../assets/images/tools/principle.svg?raw';
+import openai from '../assets/images/tools/openai.svg?raw';
+import midjourney from '../assets/images/tools/midjourney.svg?raw';
+import nanoBanana from '../assets/images/tools/nano-banana.svg?raw';
+import shopify from '../assets/images/tools/shopify.svg?raw';
+import instant from '../assets/images/tools/instant.svg?raw';
+import claude from '../assets/images/tools/claude.svg?raw';
+import seedance from '../assets/images/tools/seedance.svg?raw';
+import kling from '../assets/images/tools/kling.svg?raw';
 
 export type ToolIcon =
   /** Inline SVG markup (ids prefixed, decorative attributes added). */
@@ -40,10 +52,13 @@ export type ToolIcon =
 
 /** Drop unreferenced ids, prefix referenced ones (several icons share one page), mark decorative. */
 function prepare(raw: string, prefix: string): string {
-  const referenced = new Set([...raw.matchAll(/url\(#([^)]+)\)/g)].map((m) => m[1]));
+  const referenced = new Set(
+    [...raw.matchAll(/url\(#([^)]+)\)|href="#([^"]+)"/g)].map((m) => m[1] ?? m[2]),
+  );
   return raw
     .replace(/\s+id="([^"]*)"/g, (_, id: string) => (referenced.has(id) ? ` id="${prefix}-${id}"` : ''))
     .replace(/url\(#([^)]+)\)/g, (_, id: string) => `url(#${prefix}-${id})`)
+    .replace(/href="#([^"]+)"/g, (_, id: string) => `href="#${prefix}-${id}"`)
     .replace('<svg ', '<svg aria-hidden="true" focusable="false" ')
     .trim();
 }
@@ -74,6 +89,20 @@ const ICONS: Record<string, ToolIcon> = {
   Notion: inline(notion, 'notion'),
   'Dropbox Paper': inline(dropboxPaper, 'dropbox-paper'),
   'Creative Cloud': inline(creativeCloud, 'creative-cloud'),
+  // Figma Services_desktop_5 (462:21775 / 22044 / 22062 / 22071), glyph placed in the 64×64 box
+  Blender: inline(blender, 'blender'),
+  Protopie: inline(protopie, 'protopie'),
+  Lottie: inline(lottie, 'lottie'),
+  Principle: inline(principle, 'principle'),
+  // Figma Services_desktop_8 (487:21931, AI Design)
+  OpenAI: inline(openai, 'openai'),
+  Midjourney: inline(midjourney, 'midjourney'),
+  'Nano Banana': inline(nanoBanana, 'nano-banana'),
+  Claude: inline(claude, 'claude'),
+  Shopify: inline(shopify, 'shopify'),
+  Instant: inline(instant, 'instant'),
+  Seedance: inline(seedance, 'seedance'),
+  Kling: inline(kling, 'kling'),
 };
 
 const warned = new Set<string>();

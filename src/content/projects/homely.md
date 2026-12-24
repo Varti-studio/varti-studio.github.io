@@ -1,7 +1,7 @@
 ---
 title: "Homely"
 slug: "homely"
-order: 8
+order: 9
 cover: ../../assets/images/projects/list/homely.webp
 coverAlt: "Homely — mobile app design"
 services: ["Mobile App Design"]

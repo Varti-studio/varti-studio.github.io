@@ -10,6 +10,7 @@ coverAlt: "Abstract 3D illustration of white and black discs with an orange sphe
 topArticle: false
 seoTitle: "How to Design a Logo: Complete Guide | Varti Studio Blog"
 author: Varti Studio
+readingMinutes: 5
 ---
 
 Designing a logo is one of the most important steps in building a brand. A logo is not just a symbol; it represents the company’s identity and helps connect with the target audience. This guide provides a detailed overview of the entire logo design process — from initial brainstorming to final touches — offering insights into creating a professional and unique logo.

@@ -14,13 +14,9 @@
  * - Mobile (< 661): 56 top, H2 26 (22 at <=359) → 16 → paragraph Light 14/18 White 80% → 32 →
  *   2 columns 15 apart, rows 26 apart (Figma 251 step with the 40 text block) → 66 to the
  *   gallery (text bottom 1151 → 1217). 2 columns below 661 = live.
- * - Glow `fire` 372:1917 (305×309 ellipse at page x 1290 / y 2331; SVG 576.828×580.828 with the
- *   blur bleed): >= 661, `--px`, right-anchored, spills 139 design px into the best-fit block
- *   (above it in Figma's layer order too); section clips only sideways. Mobile frame: no glow.
  */
 import TeamCard from '../ui/TeamCard.astro';
 import { TEAM, TEAM_PLACEHOLDERS } from '../../data/team';
-import fire from '../../assets/images/fire-about-team.svg';
 
 interface Props {
   id?: string;
@@ -30,15 +26,6 @@ const { id = 'team' } = Astro.props;
 ---
 
 <section class="team" id={id} data-reveal aria-labelledby={`${id}-title`}>
-  <img
-    class="team__glow"
-    src={fire.src}
-    width={fire.width}
-    height={fire.height}
-    alt=""
-    aria-hidden="true"
-  />
-
   <div class="container team__inner">
     <h2 class="team__title" id={`${id}-title`}>Meet our team</h2>
     <p class="team__lead">
@@ -70,16 +57,12 @@ const { id = 'team' } = Astro.props;
      ====================================================================== */
   .team {
     position: relative;
-    overflow-x: clip; /* the glow bleeds past the viewport */
+    overflow-x: clip;
     padding: 38px 0 66px; /* (live) */
   }
 
-  .team__glow {
-    display: none;
-  }
-
   .team__inner {
-    position: relative; /* above the glow */
+    position: relative;
     color: var(--color-white);
   }
 
@@ -122,18 +105,6 @@ const { id = 'team' } = Astro.props;
   @media (min-width: 661px) {
     .team {
       padding: calc(120 * var(--px)) 0 calc(80 * var(--px));
-    }
-
-    /* 372:1917: ellipse right edge at 1595 → SVG right edge 1730.914 (bleed 135.914 / 135.914). */
-    .team__glow {
-      position: absolute;
-      top: calc(-138.914 * var(--px)); /* SVG top 2195.086 − section top 2334 */
-      right: calc(-290.914 * var(--px));
-      display: block;
-      width: calc(576.828 * var(--px));
-      height: calc(580.828 * var(--px));
-      max-width: none;
-      pointer-events: none;
     }
 
     .team__title {

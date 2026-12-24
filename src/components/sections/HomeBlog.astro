@@ -9,15 +9,14 @@
  *   at the screen edge), bleeds to the viewport's right edge like Home industries; no glow.
  * - >= 661px: 3-column grid in design px (tablet frozen at the 1024 size). "View all" = the
  *   shared 107 width, as in Home projects (owner; Figma desktop 148 treated as a slip).
- * - Glow (decorative): `fire` 336:346 (Starter 5126-32460) under the button, >= 661px only
- *   (owner). Not clipped vertically — the section clips only horizontally.
+ * - Spot (decorative) under the button, >= 661px only
+ *   (live `fire3`, `styles/spots.css`). Not clipped vertically — the section clips only sideways.
  * - Category "Design" is static text for now; categories come with the blog page.
  */
 import { getCollection } from 'astro:content';
 import type { ImageMetadata } from 'astro';
 import Button from '../ui/Button.astro';
 import PostCard from '../ui/PostCard.astro';
-import fire from '../../assets/images/fire-blog.svg';
 import imgStartups from '../../assets/images/blog/design-and-startup-culture-how-design-helps-startups-grow.png';
 import imgResponsive from '../../assets/images/blog/responsive-design-vs-adaptive-design-whats-the-difference.png';
 import imgColor from '../../assets/images/blog/color-in-web-design-psychology-of-color-and-its-impact-on-consumer-behavior.png';
@@ -81,19 +80,6 @@ const article = variant === 'article';
 ---
 
 <section class:list={['blog', { 'blog--article': article }]} id={id} data-reveal aria-labelledby={`${id}-title`}>
-  {
-    !article && (
-      <img
-        class="blog__fire"
-        src={fire.src}
-        width={fire.width}
-        height={fire.height}
-        alt=""
-        aria-hidden="true"
-      />
-    )
-  }
-
   <div class="container blog__inner">
     <h2 class="blog__title" id={`${id}-title`}>{title}</h2>
 
@@ -103,6 +89,7 @@ const article = variant === 'article';
           list.map((post) => (
             <li class="blog__item">
               <PostCard
+                wide={article}
                 href={`/${post.slug}`}
                 title={post.title}
                 category={post.category}
@@ -117,6 +104,7 @@ const article = variant === 'article';
 
     {!article && <Button class="blog__all" variant="primary-border" href="/blog">View all</Button>}
   </div>
+  {!article && <span class="spot spot--fire3 blog__spot" aria-hidden="true" />}
 </section>
 
 <style>
@@ -125,16 +113,12 @@ const article = variant === 'article';
      ====================================================================== */
   .blog {
     position: relative;
-    overflow-x: clip; /* the scroller and the glow bleed past the viewport */
+    overflow-x: clip;
     padding-block: 56px;
   }
 
-  .blog__fire {
-    display: none;
-  }
-
   .blog__inner {
-    position: relative; /* above the glow */
+    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
   }
@@ -260,19 +244,13 @@ const article = variant === 'article';
         width: 280px;
       }
     }
+  }
 
-    /* Figma 336:346: 148×148 ellipse at page (706, 5938); blur bleed 135.914 → 419.828 SVG at
-       page (570.086, 5802.086) = 770.086 below the section top (incl. the 200 padding),
-       149.914 left of the page centre. Centre-anchored, like the button above it. */
-    .blog__fire {
-      display: block;
-      position: absolute;
-      top: calc(770.086 * var(--px));
-      left: calc(50% - 149.914 * var(--px));
-      width: calc(419.828 * var(--px));
-      height: calc(419.828 * var(--px));
-      max-width: none;
-      pointer-events: none;
+  /* Live `fire3`: centred 42px right of and 28px below the "View all" centre. */
+  @media (min-width: 661px) {
+    .blog__spot {
+      left: calc(50% + 42px - 220 * var(--vw-px));
+      bottom: calc(120 * var(--px) - 8px - 203 * var(--vw-px)); /* 120 = block padding */
     }
   }
 </style>

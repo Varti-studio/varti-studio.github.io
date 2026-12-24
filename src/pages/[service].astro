@@ -21,7 +21,9 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WebPageSchema from '../components/seo/WebPageSchema.astro';
 import ServiceHero from '../components/sections/ServiceHero.astro';
+import { HERO_FIGURES } from '../data/hero-figures';
 import ServiceProcess from '../components/sections/ServiceProcess.astro';
+import WhatWeDo from '../components/sections/WhatWeDo.astro';
 import ServiceTools from '../components/sections/ServiceTools.astro';
 import ServiceTechStack from '../components/sections/ServiceTechStack.astro';
 import ProjectsCarousel from '../components/sections/ProjectsCarousel.astro';
@@ -71,7 +73,7 @@ if (data.seoDescription.length < 140 || data.seoDescription.length > 160) {
 // Projects carousel (block S4): the service's projects, or the featured ones when fewer than 3
 // match (owner). Mobile "View all" opens /projects with that service filter — unfiltered when the
 // carousel shows featured projects or the page has no service (White Label), owner.
-const carousel = data.projectsTitle ? await getServiceCarousel(data.projectsService) : null;
+const carousel = data.projectsTitle ? await getServiceCarousel(data.projectsService, data.projectsExclude, data.projectsKeep) : null;
 const viewAllHref =
   carousel?.filtered && data.projectsService
     ? `/projects?service=${filterSlug(data.projectsService)}`
@@ -81,11 +83,21 @@ const serviceNode = {
   '@type': 'Service',
   '@id': `${url}#service`,
   name: label,
-  serviceType: label,
+  serviceType: data.serviceType ?? label,
   description: data.seoDescription,
   url,
   provider: { '@id': SITE.schemaIds.organization },
   areaServed: { '@type': 'Place', name: 'Worldwide' },
+  ...(data.whatWeDo && {
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: data.whatWeDo.title,
+      itemListElement: data.whatWeDo.items.map((item) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: item.title.replace(/\n/g, ' ') },
+      })),
+    },
+  }),
 };
 // Same array as the visible FAQ block below → schema and page text never diverge.
 const faqNode = data.faq && faqPageNode({ url, items: data.faq });
@@ -111,12 +123,14 @@ const faqNode = data.faq && faqPageNode({ url, items: data.faq });
       text={data.heroText}
       image={data.heroImage}
       imageAlt={data.heroImageAlt}
+      figure={HERO_FIGURES[data.slug]}
     />
     {
       data.workProcess && (
         <ServiceProcess id="work-process" intro={data.workProcess.intro} steps={data.workProcess.steps} />
       )
     }
+    {data.whatWeDo && <WhatWeDo id="what-we-do" {...data.whatWeDo} />}
     {data.tools && <ServiceTools id="tools" title={data.tools.title} items={data.tools.items} />}
     {
       carousel && data.projectsTitle && (

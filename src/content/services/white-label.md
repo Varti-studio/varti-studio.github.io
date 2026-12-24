@@ -3,6 +3,8 @@
 slug: "white-label"
 title: "White label"
 heroText: "Easily combine our design expertise with your current team. Our experienced designers are ready to support your project, so you won't have to search for and evaluate new talents. We're here to assist right away."
+heroImage: "../../assets/images/services/white-label.png"
+heroImageAlt: "Abstract 3D illustration: a white bowl with a trumpet-shaped stem, an orange sphere resting inside it and a glass bubble floating above"
 workProcess:
   intro: "Varti Studio's white label services are based on a proven method for creating not only appealing designs but also tailored to the specific needs and goals of your business."
   steps:
@@ -59,6 +61,15 @@ faq:
     answer: "White label design goes a step further by eliminating any visible connection to the outsourcing provider. The end product appears as if it were created entirely by the client, maintaining a seamless brand image."
   - question: "When and how do I pay for your services?"
     answer: "We typically charge on an hourly basis and bill either once or twice a month, as we’ve agreed upon. For our services, we accept payments through bank transfers, PayPal, Payoneer, and Wise."
+# /services card: Figma Services_desktop_new (479:20823).
+cardDescription: "Easily combine our design expertise with your current team. Our experienced designers are available and ready to support your team, so you won’t have to search for and evaluate new talents."
+cardList:
+  - "Graphics, illustrations, animation, branding"
+  - "UX / UI design, full stack"
+  - "UX Audit"
+cardImage: "../../assets/images/services/cards/white-label.png"
+cardImageX: -124
+cardImageY: -108
 seoTitle: "White Label UI/UX Design for Agencies | Varti Studio"
 seoDescription: "White-label UI/UX design for agencies: we design websites and apps under your brand, meet your deadlines, and remain invisible to your clients."
 ---

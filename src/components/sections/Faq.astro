@@ -20,7 +20,7 @@
  * - Mobile (fixed px): 56 / 56, H2 26 (22 at <=359) → 40 → items 0 apart; row padding 24 / 16,
  *   question 18 / 20, icon 24 centred to the question (Figma open row 4px higher = slip), 16 gap;
  *   open: question → 20 → answer Light 14 / 18 → 24.
- * - No glows in either frame.
+ * - Spot = live `fire11` (right, >= 661; `styles/spots.css`).
  */
 import type { FaqItem } from '../../data/faq';
 import plus from '../../assets/images/faq/plus.svg?raw';
@@ -47,6 +47,7 @@ const minusIcon = icon(minus, 'faq__icon--minus');
 ---
 
 <section class="faq" id={id} aria-labelledby={titleId} data-reveal>
+  <span class="spot spot--fire11" aria-hidden="true"></span>
   <div class="container">
     <h2 class="faq__title" id={titleId}>{title}</h2>
 
@@ -123,6 +124,7 @@ const minusIcon = icon(minus, 'faq__icon--minus');
      Base = mobile (Figma 407:2187, fixed px)
      ====================================================================== */
   .faq {
+    position: relative;
     padding-block: 40px 56px; /* (live) */
     color: var(--color-white);
   }
@@ -240,6 +242,7 @@ const minusIcon = icon(minus, 'faq__icon--minus');
      ====================================================================== */
   @media (min-width: 661px) {
     .faq {
+    position: relative;
       padding-block: calc(100 * var(--px)); /* (live) */
     }
 

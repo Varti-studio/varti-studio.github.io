@@ -33,18 +33,15 @@
  *   `home` — 100 / 100 design px, View all under the title, cards 54 above its bottom;
  *   `service` — 180 above (block rhythm) / 0 below (the next block sets its own 180), selected
  *   cover 74 below the title top (= Home), whatever the title height, View all 38 under
- *   the title (left of the small covers, which start 216 lower), spot 53 above the title;
- *   `case` (case study "Our latest projects", block P5) — as `service`, no glows of its own (the case
- *   shell draws them), 120 below on desktop (footer).
- * - Glows (decorative): mobile `fire` (339:1989 / 407:1966, same geometry) < 661px; desktop/tablet
- *   `fire` (Home 336:142 / service 407:1562, same ellipse) >= 661px, behind the title.
+ *   the title (left of the small covers, which start 216 lower);
+ *   `case` (case study "Our latest projects", block P5) — as `service`, no spot (live),
+ *   120 below on desktop (footer).
+ * - Spot = live `fire6` (not on `case`).
  */
 import Button from '../ui/Button.astro';
 import CarouselArrows from '../ui/CarouselArrows.astro';
 import ProjectCard from '../ui/ProjectCard.astro';
 import type { CarouselProject } from '../../data/projects';
-import fire from '../../assets/images/fire-projects-mobile.svg';
-import spot from '../../assets/images/fire-projects.svg';
 
 interface Props {
   id?: string;
@@ -86,22 +83,7 @@ const initial = count + Math.min(Math.max(initialProp, 0), count - 1);
   aria-labelledby={titleId}
   data-projects
 >
-  <img
-    class="projects__fire"
-    src={fire.src}
-    width={fire.width}
-    height={fire.height}
-    alt=""
-    aria-hidden="true"
-  />
-  <img
-    class="projects__spot"
-    src={spot.src}
-    width={spot.width}
-    height={spot.height}
-    alt=""
-    aria-hidden="true"
-  />
+  {variant !== 'case' && <span class="spot spot--fire6" aria-hidden="true" />}
 
   <div class="container projects__inner">
     <h2 class="projects__title" id={titleId}>
@@ -149,27 +131,12 @@ const initial = count + Math.min(Math.max(initialProp, 0), count - 1);
      ====================================================================== */
   .projects {
     position: relative;
-    overflow-x: clip; /* the track and the glow bleed past the viewport */
+    overflow-x: clip;
     padding-block: 40px 56px; /* (live) */
   }
 
-  /* Figma: 223×121 ellipse at (-146, 2); blur bleed → 336.418×234.418 SVG at (-202.709, -54.709). */
-  .projects__fire {
-    position: absolute;
-    top: -54.709px;
-    left: -202.709px;
-    width: 336.418px;
-    height: 234.418px;
-    max-width: none;
-    pointer-events: none;
-  }
-
-  .projects__spot {
-    display: none;
-  }
-
   .projects__inner {
-    position: relative; /* above the glow */
+    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
   }
@@ -250,23 +217,6 @@ const initial = count + Math.min(Math.max(initialProp, 0), count - 1);
       padding-block: calc(170 * var(--px)) calc(100 * var(--px)); /* (live) */
     }
 
-    .projects__fire {
-      display: none;
-    }
-
-    /* Figma 336:142: 535×290 ellipse at (-250, -28) relative to the block; blur bleed
-       135.914 → 806.828×561.828 SVG at (-385.914, -163.914). Left-anchored like the frame. */
-    .projects__spot {
-      display: block;
-      position: absolute;
-      top: calc(-163.914 * var(--px));
-      left: calc(-385.914 * var(--px));
-      width: calc(806.828 * var(--px));
-      height: calc(561.828 * var(--px));
-      max-width: none;
-      pointer-events: none;
-    }
-
     .projects__inner {
       grid-template-columns: minmax(0, 1fr) auto;
     }
@@ -314,12 +264,6 @@ const initial = count + Math.min(Math.max(initialProp, 0), count - 1);
       padding-block: calc(170 * var(--px)) calc(100 * var(--px)); /* (live) */
     }
 
-    /* Figma 407:1562: the Home ellipse 53 above the title (section top = title − 180);
-       blur bleed 135.914 → top 127 − 135.914. */
-    .projects--service .projects__spot {
-      top: calc(-8.914 * var(--px));
-    }
-
     /* Selected cover 74 below the title top (Figma 2114 → 2188) whatever the title height: the
        stage starts in the title row and spans the title + View all rows; the trailing 1fr row takes
        its height, so the title / button rows keep their own sizes. View all (live site, owner; the
@@ -337,12 +281,6 @@ const initial = count + Math.min(Math.max(initialProp, 0), count - 1);
       position: relative;
       z-index: 1; /* above the stage box */
     }
-  }
-
-  /* ---------- Case study (block P5): service layout, no own glows ---------- */
-  .projects--case .projects__fire,
-  .projects--case .projects__spot {
-    display: none;
   }
 
   @media (min-width: 661px) {

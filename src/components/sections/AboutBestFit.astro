@@ -8,12 +8,8 @@
  *   (owner); apostrophes curly. H3 line breaks as Figma, the same in both frames (live: from 661px only, `breaks="desktop"`).
  * - No hover (owner): the Figma `service_hover` layers are plain frames without a hover variant,
  *   the live site has none, the columns are not links.
- * - Mobile glow `fire` 372:3322 (< 661, decorative) = the Home reviews mobile asset (identical
- *   export): ellipse 305×316 at `right: -210px; top: 82px` of the block. Desktop has no glow in
- *   this group; page glow 372:1917 (x 1290, y 2331) belongs to the team block below.
  */
 import FeatureColumns from './FeatureColumns.astro';
-import fireMobile from '../../assets/images/fire-reviews-mobile.svg';
 
 interface Props {
   id?: string;
@@ -38,34 +34,4 @@ const ITEMS = [
 ];
 ---
 
-<FeatureColumns id={id} variant="about" breaks="desktop" title="When Varti Studio is the best fit" items={ITEMS}>
-  <img
-    slot="fx"
-    class="best-fit__glow"
-    src={fireMobile.src}
-    width={fireMobile.width}
-    height={fireMobile.height}
-    alt=""
-    aria-hidden="true"
-  />
-</FeatureColumns>
-
-<style>
-  /* 372:3322: SVG 459.853×470.853 (blur bleed 77.427) around the 305×316 ellipse at
-     right -210 / top 82. */
-  .best-fit__glow {
-    position: absolute;
-    right: -287.427px; /* -210 - 77.427 */
-    top: 4.573px; /* 82 - 77.427 */
-    width: 459.853px;
-    height: 470.853px;
-    max-width: none;
-    pointer-events: none;
-  }
-
-  @media (min-width: 661px) {
-    .best-fit__glow {
-      display: none;
-    }
-  }
-</style>
+<FeatureColumns id={id} variant="about" breaks="desktop" title="When Varti Studio is the best fit" items={ITEMS} />

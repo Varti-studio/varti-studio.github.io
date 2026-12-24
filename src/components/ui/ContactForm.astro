@@ -11,10 +11,14 @@
  *   user typed into (our decision: autofocus / tabbing through is not "interaction"), and update
  *   live while typing. Error = red centred text under the field (owner screenshot), `aria-invalid`
  *   + `aria-describedby`. A failed submit focuses the first invalid field.
- * - Submit: TODO — service (`PUBLIC_FORM_ENDPOINT`) and the "Thanks" state are not decided yet.
- *   A valid submit dispatches `contact-form:valid` (bubbles, `detail` = FormData without the
- *   honeypot) and pushes the GTM event `{ event: 'form_submit', form_location }` to `dataLayer`
- *   (move it after a successful send once the service is wired).
+ * - Submit (our decision, owner to confirm texts): a valid submit disables SEND ("Sending…",
+ *   `aria-busy`) and POSTs the FormData (without the honeypot) to `PUBLIC_FORM_ENDPOINT`
+ *   (`Accept: application/json`; any 2xx = sent). **Demo mode** while the endpoint is empty:
+ *   a 1.2s fake send that always succeeds; add `?form-demo=error` to the page URL to see the
+ *   failure. Sent → the fields and SEND are replaced by the thanks message (focused, `role=status`),
+ *   the form is reset, GTM `{ event: 'form_submit', form_location }` is pushed and
+ *   `contact-form:sent` (bubbles, `detail` = FormData) is dispatched; "Send another message"
+ *   brings the empty form back. Failed → red message above SEND with the studio email, values kept.
  * - Honeypot: a visually hidden `botcheck` field (off screen, `aria-hidden`, `tabindex=-1`).
  *   Filled → the submit is dropped silently (no event, no GTM push).
  * - Props: `formLocation` (GTM parameter: `contact_modal`, `contacts_page`, …);
@@ -27,6 +31,7 @@
  * - Slot `after`: extra controls under SEND (the pop-up's "Back to the site").
  */
 import Button from './Button.astro';
+import { SITE } from '../../config/site';
 
 type Props = {
   id?: string;
@@ -48,6 +53,7 @@ const {
 } = Astro.props;
 
 const trapId = `${id}-botcheck`;
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
 
 const fields = [
   {
@@ -80,6 +86,7 @@ const fields = [
   novalidate
   data-contact-form
   data-form-location={formLocation}
+  data-endpoint={endpoint}
   {...rest}
 >
   <div class="contact-form__fields">
@@ -119,6 +126,11 @@ const fields = [
     <input id={trapId} name="botcheck" type="text" tabindex="-1" autocomplete="off" />
   </div>
 
+  <p class="contact-form__fail" role="alert" hidden>
+    Something went wrong and your message was not sent. Please try again or email us at{' '}
+    <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+  </p>
+
   <Button
     class="contact-form__submit"
     variant={layout === 'page' ? 'primary-border' : 'accent-border'}
@@ -126,6 +138,16 @@ const fields = [
   >
     Send
   </Button>
+
+  <div class="contact-form__thanks" role="status" tabindex="-1" hidden>
+    <p class="contact-form__thanks-title">Thank you!</p>
+    <p class="contact-form__thanks-text">
+      Your message has been sent. We will get back to you soon.
+    </p>
+    <Button variant="text" class="contact-form__again" data-contact-form-again>
+      Send another message
+    </Button>
+  </div>
   <slot name="after" />
 </form>
 
@@ -188,8 +210,57 @@ const fields = [
       });
     }
 
-    form.addEventListener('submit', (event) => {
+    const submit = form.querySelector<HTMLButtonElement>('.contact-form__submit')!;
+    const submitLabel = submit.querySelector<HTMLElement>('.btn__label') ?? submit;
+    const sendText = submitLabel.textContent ?? 'Send';
+    const fail = form.querySelector<HTMLElement>('.contact-form__fail')!;
+    const thanks = form.querySelector<HTMLElement>('.contact-form__thanks')!;
+    const endpoint = form.dataset.endpoint ?? '';
+    let sending = false;
+
+    const setSending = (on: boolean) => {
+      sending = on;
+      submit.disabled = on;
+      submit.setAttribute('aria-busy', String(on));
+      submitLabel.textContent = on ? 'Sending…' : sendText;
+      form.classList.toggle('is-sending', on);
+    };
+
+    // Demo mode (no endpoint yet): fake network delay; `?form-demo=error` simulates a failure.
+    const send = async (data: FormData) => {
+      if (!endpoint) {
+        await new Promise((r) => setTimeout(r, 1200));
+        if (new URLSearchParams(location.search).get('form-demo') === 'error') {
+          throw new Error('demo failure');
+        }
+        return;
+      }
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        body: data,
+        headers: { Accept: 'application/json' },
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    };
+
+    const showThanks = (on: boolean) => {
+      form.classList.toggle('is-sent', on);
+      thanks.hidden = !on;
+      if (on) thanks.focus();
+    };
+
+    // Pop-up: closing it after a send brings the empty form back for the next opening.
+    form.closest('dialog')?.addEventListener('close', () => showThanks(false));
+
+    form.querySelector('[data-contact-form-again]')?.addEventListener('click', () => {
+      showThanks(false);
+      controls[0]?.focus();
+    });
+
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
+      if (sending) return;
+      fail.hidden = true;
       // Honeypot filled → a bot: drop silently.
       const trap = form.elements.namedItem(TRAP) as HTMLInputElement | null;
       if (trap?.value) return;
@@ -199,16 +270,25 @@ const fields = [
         invalid[0].focus();
         return;
       }
-      // TODO: send to PUBLIC_FORM_ENDPOINT and show the "Thanks for your application" state
-      // (service and design pending); push the GTM event after a successful send then.
       const data = new FormData(form);
       data.delete(TRAP);
+      setSending(true);
+      try {
+        await send(data);
+      } catch {
+        setSending(false);
+        fail.hidden = false;
+        return;
+      }
+      setSending(false);
       const w = window as Window & { dataLayer?: unknown[] };
       (w.dataLayer = w.dataLayer || []).push({
         event: 'form_submit',
         form_location: form.dataset.formLocation,
       });
-      form.dispatchEvent(new CustomEvent('contact-form:valid', { bubbles: true, detail: data }));
+      form.dispatchEvent(new CustomEvent('contact-form:sent', { bubbles: true, detail: data }));
+      form.reset();
+      showThanks(true);
     });
 
     // Native reset (e.g. after a future successful send): clear states once values are reset.
@@ -264,6 +344,12 @@ const fields = [
     --box-h: calc(128 * var(--px));
     --err-zone: 0px; /* the error sits in the gap above SEND */
     --label-y: calc(var(--zone) + var(--inset) + 0.6 * var(--text-body-l)); /* first text line */
+  }
+
+  /* A shown textarea error needs its own room above SEND (4 + 12 + 4, then SEND's own margin),
+     else it touches the button frame (our decision). */
+  .field--multiline.has-error {
+    --err-zone: calc(20 * var(--px));
   }
 
   .field__control {
@@ -357,6 +443,95 @@ const fields = [
   .contact-form__submit {
     width: calc(170 * var(--px));
     margin-top: calc(32 * var(--px));
+  }
+
+  .contact-form__submit:disabled {
+    cursor: progress;
+    opacity: 0.6;
+  }
+
+  /* Send failed: red, centred above SEND (our decision). */
+  .contact-form__fail {
+    margin-top: calc(16 * var(--px));
+    color: var(--color-red);
+    font-size: var(--text-caption);
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .contact-form__fail a {
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  .contact-form__fail + .contact-form__submit {
+    margin-top: calc(16 * var(--px));
+  }
+
+  /* Sent: the thanks message replaces fields + SEND (our decision, no Figma state). */
+  .contact-form.is-sent .contact-form__fields,
+  .contact-form.is-sent .contact-form__submit,
+  .contact-form.is-sent .contact-form__fail {
+    display: none;
+  }
+
+  .contact-form__thanks {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(12 * var(--px));
+    width: 100%;
+    padding-block: calc(40 * var(--px)) calc(16 * var(--px));
+    text-align: center;
+    animation: contact-form-in var(--duration-fast, 0.3s) var(--ease, ease);
+  }
+
+  .contact-form__thanks[hidden] {
+    display: none;
+  }
+
+  .contact-form__thanks:focus {
+    outline: none;
+  }
+
+  .contact-form__thanks-title {
+    color: var(--color-orange);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--text-title-m);
+    line-height: var(--lh-title-m);
+    text-transform: uppercase;
+  }
+
+  .contact-form__thanks-text {
+    font-size: var(--text-body-l);
+    line-height: var(--lh-body-l);
+  }
+
+  .contact-form--dark .contact-form__again {
+    color: var(--color-white);
+  }
+
+  .contact-form--page .contact-form__thanks {
+    align-items: flex-start;
+    text-align: start;
+  }
+
+  .contact-form--page .contact-form__again {
+    padding-inline: 0;
+  }
+
+  @keyframes contact-form-in {
+    from {
+      opacity: 0;
+      translate: 0 calc(8 * var(--px));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact-form__thanks {
+      animation: none;
+    }
   }
 
   /* Honeypot: off screen (not `display: none`, which some bots skip). */

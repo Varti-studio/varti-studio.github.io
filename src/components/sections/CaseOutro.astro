@@ -10,8 +10,6 @@
 import Button from '../ui/Button.astro';
 import ShareLinks from '../ui/ShareLinks.astro';
 import arrow from '../../assets/images/cta-arrow.svg';
-import glow from '../../assets/images/fire-case-end.svg';
-import glowMobile from '../../assets/images/fire-case-cta-mobile.svg';
 
 interface Props {
   share: { url: string; text: string; media: string };
@@ -20,15 +18,14 @@ interface Props {
 const { share } = Astro.props;
 ---
 
-<div class="outro" data-reveal>
+<div class="outro">
   <div class="container">
     <div class="outro__share">
       <ShareLinks variant="row" {...share} />
     </div>
 
-    <section class="outro__cta" aria-labelledby="case-cta-title">
-      <img class="outro__glow outro__glow--d" src={glow.src} width={glow.width} height={glow.height} alt="" aria-hidden="true" loading="lazy" />
-      <img class="outro__glow outro__glow--m" src={glowMobile.src} width={glowMobile.width} height={glowMobile.height} alt="" aria-hidden="true" loading="lazy" />
+    <section class="outro__cta" aria-labelledby="case-cta-title" data-reveal>
+      <span class="outro__glow" aria-hidden="true"></span>
       <div class="outro__box">
         <h2 class="outro__cta-title" id="case-cta-title">Feel like this is what you’ve been looking for?</h2>
         <p class="outro__cta-text">
@@ -56,24 +53,16 @@ const { share } = Astro.props;
     padding-bottom: 56px; /* + the carousel's own 56 → its title 112 below the box (Figma) */
   }
 
+  /* Live `.section-contact-us::before`: full page width, normal blend. Phones: 375×200 art. */
   .outro__glow {
     position: absolute;
     z-index: -1; /* under every block of the page (`.case` isolates) */
-    max-width: none;
-    height: auto;
+    top: -56px;
+    left: calc(50% - 50vw);
+    width: 100vw;
+    height: 200px;
+    background: url('../../assets/images/spots/case-cta-mobile.webp') left top no-repeat;
     pointer-events: none;
-  }
-
-  .outro__glow--d {
-    display: none;
-  }
-
-  /* 460:74032: centre (-14.2, 25.1) from the box's top / the viewport's left, rotated -168.8°. */
-  .outro__glow--m {
-    top: -80.2px;
-    left: -158px; /* -14.2 - 127.8 - the 16 gutter */
-    width: 255.596px;
-    rotate: -168.8deg;
   }
 
   .outro__box {
@@ -132,17 +121,11 @@ const { share } = Astro.props;
       padding-bottom: 0; /* the carousel brings its own 180 */
     }
 
-    .outro__glow--m {
-      display: none;
-    }
-
-    /* 460:51092: 908.759×737.521 SVG, centre (-130.5, CTA top + 28) from the page's left edge. */
-    .outro__glow--d {
-      display: block;
-      top: calc(-340.76 * var(--px));
-      left: calc(50% - 720 * var(--vw-px) - 584.88 * var(--px));
-      width: calc(908.759 * var(--px));
-      rotate: -168.8deg;
+    .outro__glow {
+      top: auto;
+      bottom: calc(-60 * var(--vw-px));
+      height: calc(788 * var(--vw-px));
+      background: url('../../assets/images/spots/case-cta.webp') left bottom / 100% auto no-repeat;
     }
 
     .outro__box {

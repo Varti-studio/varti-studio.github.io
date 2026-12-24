@@ -42,15 +42,15 @@ import img28 from '../../assets/images/cases/watch-store-2/shopping-d-1-1.png';
 import img29 from '../../assets/images/cases/watch-store-2/shopping-1-mobile-1.png';
 import img30 from '../../assets/images/cases/watch-store-2/shopping-d-2-1.png';
 import img31 from '../../assets/images/cases/watch-store-2/shopping-2-mobile-1.png';
-import glow1 from '../../assets/images/fire-ws-1.svg';
-import glow2 from '../../assets/images/fire-ws-2.svg';
-import glow3 from '../../assets/images/fire-ws-3.svg';
-import glow4 from '../../assets/images/fire-ws-4.svg';
-import glow5 from '../../assets/images/fire-ws-5.svg';
-import glowM1 from '../../assets/images/fire-ws-m1.svg';
-import glowM2 from '../../assets/images/fire-ws-m2.svg';
-import glowM3 from '../../assets/images/fire-ws-m3.svg';
-import glowM4 from '../../assets/images/fire-ws-m4.svg';
+import glow1 from '../../assets/images/spots/cases/ws-1.webp';
+import glow2 from '../../assets/images/spots/cases/ws-2.webp';
+import glow3 from '../../assets/images/spots/cases/ws-3.webp';
+import glow4 from '../../assets/images/spots/cases/ws-4.webp';
+import glow5 from '../../assets/images/spots/cases/ws-5.webp';
+import glowM1 from '../../assets/images/spots/cases/ws-m1.webp';
+import glowM2 from '../../assets/images/spots/cases/ws-m2.webp';
+import glowM3 from '../../assets/images/spots/cases/ws-m3.webp';
+import glowM4 from '../../assets/images/spots/cases/ws-m4.webp';
 
 interface Props {
   /** The project's Behance gallery (frontmatter). */
@@ -118,8 +118,8 @@ const personas = [
 
 <div class="ws">
   <div class="ws__fx" aria-hidden="true">
-    {desktopGlows.map(({ src, style }) => <img class="glow glow--d" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
-    {phoneGlows.map(({ src, style }) => <img class="glow glow--m" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
+    {desktopGlows.map(({ src, style }) => <img class="glow glow--d" style={style} src={src.src} width={src.width * 2} height={src.height * 2} alt="" loading="lazy" />)}
+    {phoneGlows.map(({ src, style }) => <img class="glow glow--m" style={style} src={src.src} width={src.width * 2} height={src.height * 2} alt="" loading="lazy" />)}
   </div>
 
   <h2 class="col" style={gap(0, 0)}>About Project</h2>

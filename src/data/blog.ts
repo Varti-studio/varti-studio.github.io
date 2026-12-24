@@ -105,6 +105,7 @@ export function relatedPosts(post: Post, all: Post[], count = 2): Post[] {
  */
 export const RESERVED_SLUGS: ReadonlyArray<string> = [
   ...SERVICE_NAV.map((s) => s.slug),
+  'services',
   'about-us',
   'contacts',
   'projects',

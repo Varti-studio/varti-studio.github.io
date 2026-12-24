@@ -39,6 +39,9 @@ interface Props {
 
 const { id, title, text, image, imageAlt, figure } = Astro.props;
 
+// A line feed in the title = a line break of the Figma H1 (Graphics and Motion: "Graphics and / Motion").
+const titleLines = title.split('\n');
+
 const art: HeroFigureData | undefined = figure ?? (image && { body: image, parts: [] });
 ---
 
@@ -48,7 +51,17 @@ const art: HeroFigureData | undefined = figure ?? (image && { body: image, parts
 
   <div class="container service-hero__content">
     <div class="service-hero__text">
-      <h1 class="service-hero__title">{title}</h1>
+      <h1 class="service-hero__title">
+        {
+          titleLines.map((line, i) => (
+            <>
+              {i > 0 && ' '}
+              {i > 0 && <br />}
+              {line}
+            </>
+          ))
+        }
+      </h1>
       <p class="service-hero__lead">{text}</p>
       <Button variant="secondary" href="/contacts" class="service-hero__cta" data-contact-modal>Contact us</Button>
     </div>
@@ -139,6 +152,9 @@ const art: HeroFigureData | undefined = figure ?? (image && { body: image, parts
       /* 3 lines like Figma (owner): measured at 1440: a 380–400 box gives 3 lines for Website, Web app, Branding and UX titles;
          Graphics and illustration then takes 4. */
       max-width: calc(390 * var(--px));
+      /* A word wider than the 390 box (DEVELOPMENT, ILLUSTRATION) overflows it, up to the column,
+         instead of breaking mid-word (reset.css has `overflow-wrap: break-word`). */
+      overflow-wrap: normal;
       font-size: min(var(--text-display-l), 11.5cqi);
       line-height: 1.2;
     }

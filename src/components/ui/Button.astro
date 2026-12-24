@@ -12,8 +12,8 @@
  *   frame (top + right full, bottom from 50%, no left) is exactly the shared `.btn` lines at rest;
  *   hover completes the frame with the same animation (live behaviour reused, no fill).
  * - accent-border: `Button/Primary/Border` as used in the Contact us pop-up (SEND): orange Bold
- *   label and orange frame (Figma 1.5px desktop; 1px below 661, Figma 0.6 can't render crisply —
- *   our decision). Same frame shape and hover animation as primary-border. Width set by the caller.
+ *   label and orange frame, 1px at every width like the white buttons (owner, 2026-12-18: the
+ *   former Figma 1.5px looked heavier than the rest). Same frame shape and hover animation as primary-border. Width set by the caller.
  * - text: `Button/Primary/Text` (BACK TO THE SITE): black SemiBold label, no frame;
  *   hover orange (our decision, as footer links).
  */
@@ -161,12 +161,6 @@ const classes = ['btn', `btn--${variant}`, className];
     background-color: transparent;
     color: var(--color-orange);
     font-weight: var(--fw-bold);
-  }
-
-  @media (min-width: 661px) {
-    .btn--accent-border {
-      --btn-line-w: calc(1.5 * var(--px));
-    }
   }
 
   /* ---------- Variant: text (Button/Primary/Text) ---------- */

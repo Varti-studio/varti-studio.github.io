@@ -115,6 +115,11 @@ const textId = `industry-${id}-text`;
       flex: none;
       height: calc(16 * var(--px));
       margin-top: auto;
+      /* A 2-line name grows upwards, so its last line sits where a 1-line name does
+         (owner, 2026-12-18). */
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
     }
 
     .industry__name {
@@ -165,6 +170,7 @@ const textId = `industry-${id}-text`;
     /* (live) grows to the full content height: the auto margin collapses and the name rises */
     .industry[data-open] .industry__body {
       height: 100%;
+      display: block;
       transition: height var(--duration);
     }
 

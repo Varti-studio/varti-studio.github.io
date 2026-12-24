@@ -17,7 +17,6 @@ export const INDUSTRIES = [
   'Corporate Website',
   'Education',
   'Real Estate',
-  'Agent Studio',
 ] as const;
 
 /** Project filter values (owner's list of 2026-11-30). Not tied to the header menu any more

@@ -15,11 +15,11 @@ export const SITE = {
   /** Contacts (footer "Get in touch", Organization JSON-LD) — live site. */
   email: 'info@varti-studio.com',
   /** Email in the three legal texts (“Contact Us”: link text + mailto, 2× per page). */
-  legalEmail: 'vartistudio2019@gmail.com',
+  legalEmail: 'info@varti-studio.com',
   location: 'Ukraine',
   addressCountry: 'UA',
-  /** Footer "Book a call" (owner). TODO: the studio's own Calendly link — generic until then. */
-  calendlyUrl: 'https://calendly.com/',
+  /** "Book a call" buttons (footer, Contacts): the studio's 30-min Calendly event (owner). */
+  calendlyUrl: 'https://calendly.com/vartistudio/30min',
   /** Organization `contactPoint` (owner). */
   contactPoint: {
     contactType: 'sales',

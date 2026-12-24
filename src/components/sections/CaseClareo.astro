@@ -23,10 +23,10 @@ import img10 from '../../assets/images/cases/clareo/img3-3.png';
 import img11 from '../../assets/images/cases/clareo/img4-1.png';
 import img12 from '../../assets/images/cases/clareo/img5-1.png';
 import img13 from '../../assets/images/cases/clareo/vimeo-1035660102.jpg';
-import glow1 from '../../assets/images/fire-cl-1.svg';
-import glow2 from '../../assets/images/fire-cl-2.svg';
-import glowM1 from '../../assets/images/fire-cl-m1.svg';
-import glowM2 from '../../assets/images/fire-cl-m2.svg';
+import glow1 from '../../assets/images/spots/cases/cl-1.webp';
+import glow2 from '../../assets/images/spots/cases/cl-2.webp';
+import glowM1 from '../../assets/images/spots/cases/cl-m1.webp';
+import glowM2 from '../../assets/images/spots/cases/cl-m2.webp';
 
 interface Props {
   /** The project's Behance gallery (frontmatter). */
@@ -71,8 +71,8 @@ const boards = [
 
 <div class="cl">
   <div class="cl__fx" aria-hidden="true">
-    {desktopGlows.map(({ src, style }) => <img class="glow glow--d" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
-    {phoneGlows.map(({ src, style }) => <img class="glow glow--m" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
+    {desktopGlows.map(({ src, style }) => <img class="glow glow--d" style={style} src={src.src} width={src.width * 2} height={src.height * 2} alt="" loading="lazy" />)}
+    {phoneGlows.map(({ src, style }) => <img class="glow glow--m" style={style} src={src.src} width={src.width * 2} height={src.height * 2} alt="" loading="lazy" />)}
   </div>
 
   <h2 class="col" style={gap(0, 0)}>About Project</h2>

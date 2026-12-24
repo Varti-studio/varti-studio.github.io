@@ -1,9 +1,9 @@
 ---
-title: "Hey Park"
+title: "HeyPark"
 slug: "hey-park"
-order: 2
+order: 3
 cover: ../../assets/images/projects/list/hey-park.webp
-coverAlt: "Hey Park — mobile app design"
+coverAlt: "HeyPark — mobile app design"
 services: ["Mobile App Design"]
 industries: []
 hasCaseStudy: false

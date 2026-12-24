@@ -164,8 +164,31 @@ const services = defineCollection({
           .object({
             intro: nonEmpty,
             steps: z
-              .array(z.object({ number: z.string().regex(/^\d{2}$/), title: nonEmpty, description: nonEmpty }))
+              .array(z.object({ number: z.string().regex(/^\d{2}$/), title: nonEmpty, description: nonEmpty.optional() }))
               .length(6),
+          })
+          .optional(),
+        /** Expandable cards (AI Design, instead of `workProcess`). `\n` in `title` = line break,
+         *  in `text` = new paragraph. "Learn more" expands a card with `howItWorks` / `bestFor` / hidden items. */
+        whatWeDo: z
+          .object({
+            title: nonEmpty,
+            intro: nonEmpty,
+            items: z
+              .array(
+                z.object({
+                  number: z.string().regex(/^\d{2}$/),
+                  title: nonEmpty,
+                  text: nonEmpty,
+                  list: z.array(nonEmpty).min(1),
+                  howItWorks: z.array(nonEmpty).min(1).optional(),
+                  bestFor: nonEmpty.optional(),
+                  // From 661px: list items shown while collapsed; `\n` in the title breaks there only.
+                  collapsedItems: z.number().int().positive().optional(),
+                  wideBreak: z.boolean().optional(),
+                }),
+              )
+              .min(1),
           })
           .optional(),
         /** "We also work with tools such as …" (Website Design, White Label). */
@@ -174,6 +197,10 @@ const services = defineCollection({
         projectsTitle: nonEmpty.optional(),
         /** Filters the carousel (taxonomy value); none = latest projects unfiltered (White Label). */
         projectsService: z.enum(SERVICES).optional(),
+        /** Leaves out projects that also carry this service tag (Website Design: no Webflow sites, owner). */
+        projectsExclude: z.enum(SERVICES).optional(),
+        /** Project ids kept even though `projectsExclude` would drop them. */
+        projectsKeep: z.array(nonEmpty).optional(),
         /** Tool names; icons by name in `data/tools.ts` (no icon → placeholder). */
         techStack: z.array(nonEmpty).min(1).optional(),
         expertise: z
@@ -183,6 +210,15 @@ const services = defineCollection({
           })
           .optional(),
         faq: z.array(z.object({ question: nonEmpty, answer: nonEmpty })).min(1).optional(),
+        /** /services catalog card. Without them: heroText, the expertise titles and heroImage. */
+        cardDescription: nonEmpty.optional(),
+        cardList: z.array(nonEmpty).min(1).max(5).optional(),
+        cardImage: image().optional(),
+        /** Top-left of the 500×500 image box, design px of the 1140 card (Figma `img` nodes). */
+        cardImageX: z.number().optional(),
+        cardImageY: z.number().optional(),
+        /** JSON-LD Service.serviceType when it differs from the menu label. */
+        serviceType: nonEmpty.optional(),
         seoTitle: nonEmpty,
         seoDescription: nonEmpty,
       })

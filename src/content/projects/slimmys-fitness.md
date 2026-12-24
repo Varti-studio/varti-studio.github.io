@@ -1,7 +1,7 @@
 ---
 title: "Slimmy’s fitness"
 slug: "slimmys-fitness"
-order: 30
+order: 31
 cover: ../../assets/images/projects/list/slimmys-fitness.jpg
 coverAlt: "Slimmy’s fitness — mobile app and product design"
 services: ["Mobile App Design"]

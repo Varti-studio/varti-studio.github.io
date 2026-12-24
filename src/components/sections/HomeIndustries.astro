@@ -14,12 +14,10 @@
  *   default; click / Enter / Space opens another (live, Figma). A newly opened card that is
  *   partly off-screen is scrolled into view, horizontally only (our decision).
  * - < 661px: every card open, no arrows (mobile frame, live).
- * - `fire` glow (336:226) on the right, desktop/tablet only, decorative.
  */
 import IndustryCard from '../ui/IndustryCard.astro';
 import { HOME_INDUSTRIES } from '../../data/industries';
 import CarouselArrows from '../ui/CarouselArrows.astro';
-import fire from '../../assets/images/fire-industries.svg';
 
 interface Props {
   id?: string;
@@ -29,22 +27,13 @@ const { id = 'industries' } = Astro.props;
 ---
 
 <section class="industries" id={id} data-reveal aria-labelledby="home-industries-title" data-industries>
-  <img
-    class="industries__fire"
-    src={fire.src}
-    width={fire.width}
-    height={fire.height}
-    alt=""
-    aria-hidden="true"
-  />
-
   <div class="container industries__inner">
     <h2 class="industries__title" id="home-industries-title">Our expertise extends across industries</h2>
     <p class="industries__lead">
-      Our UI/UX design agency has a wealth of experience with UI/UX design across numerous
-      industries. Whatever your niche, by working with our digital product design company you will
-      get a highly functional and engaging design that will make customers choose you over the
-      competitors. Varti Studio gives great care and attention to each project, putting our heart
+      Our UI/UX design agency has extensive experience creating digital products across a wide
+      range of industries. Whatever your niche, by working with our digital product design company
+      you will get a highly functional and engaging design that sets your business apart from the
+      competition. Varti Studio gives great care and attention to each project, putting our heart
       and soul into every pixel and interface element.
     </p>
 
@@ -72,12 +61,12 @@ const { id = 'industries' } = Astro.props;
   .industries {
     --side: var(--gutter); /* (live) side margin of the text and the card row */
     position: relative;
-    overflow-x: clip; /* the track and the glow bleed past the right edge */
+    overflow-x: clip;
     padding-block: 48px 56px; /* (live) */
   }
 
   .industries__inner {
-    position: relative; /* above the glow */
+    position: relative;
   }
 
   .industries__title {
@@ -98,8 +87,7 @@ const { id = 'industries' } = Astro.props;
     line-height: var(--lh-body-m);
   }
 
-  .industries__nav,
-  .industries__fire {
+  .industries__nav {
     display: none;
   }
 
@@ -174,19 +162,6 @@ const { id = 'industries' } = Astro.props;
     .industries__list {
       gap: var(--space-32); /* (live) */
       align-items: flex-start;
-    }
-
-    /* Figma: 168×168 ellipse at (1290, 177), blur bleeds 80.9% → 439.828 SVG at (1154.086, 41.086).
-       Anchored to the right edge so tablet keeps it in the corner. */
-    .industries__fire {
-      display: block;
-      position: absolute;
-      top: calc(41.086 * var(--px));
-      right: calc(-153.914 * var(--px));
-      width: calc(439.828 * var(--px));
-      height: calc(439.828 * var(--px));
-      max-width: none;
-      pointer-events: none;
     }
   }
 

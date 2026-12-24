@@ -52,3 +52,31 @@ const itemList = {
   </main>
 </BaseLayout>
 
+<style>
+  /* Live `/projects` page spots: SVG layers on the page wrapper, under the PNG spots. */
+  .projects {
+    position: relative;
+  }
+
+  .projects::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: url('../../assets/images/spots/projects-mobile.webp') left top / 100% auto no-repeat;
+    pointer-events: none;
+  }
+
+  @media (min-width: 661px) {
+    .projects::before {
+      background-image:
+        url('../../assets/images/spots/projects-1.webp'),
+        url('../../assets/images/spots/projects-2.webp'),
+        url('../../assets/images/spots/projects-3.webp');
+      background-position:
+        left 0,
+        left 276vw,
+        left 414vw;
+    }
+  }
+</style>

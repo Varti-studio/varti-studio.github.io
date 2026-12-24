@@ -1,10 +1,10 @@
 ---
 title: "Gallery of art"
 slug: "gallery-of-art"
-order: 35
+order: 36
 cover: ../../assets/images/projects/list/gallery-of-art.jpg
-coverAlt: "Gallery of art — website & landings and Webflow"
-services: ["Website Design", "Webflow"]
+coverAlt: "Gallery of art — website & landings"
+services: ["Website Design"]
 industries: ["Entertainment"]
 hasCaseStudy: false
 behanceUrl: "https://www.behance.net/gallery/130896977/Museum-Gallery-of-Art"

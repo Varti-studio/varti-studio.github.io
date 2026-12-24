@@ -35,15 +35,14 @@ tools:
     - "Google sites"
 projectsTitle: "Our latest website design projects"
 projectsService: "Website Design"
+projectsExclude: "Webflow"
+projectsKeep: ["sinegrit"]
 techStack:
   - "Figma"
-  - "Photoshop"
-  - "Sketch"
-  - "Balsamiq"
-  - "Miro"
-  - "InVision"
-  - "After Effects"
   - "Accessibility tools"
+  - "Miro"
+  - "Shopify"
+  - "Instant"
 expertise:
   text: "Whether you need a redesign for your website or you are looking for someone to create a design from scratch, we’re here to help you. We have a strong digital experience and B2B expertise."
   items:
@@ -62,6 +61,17 @@ faq:
     answer: "We typically charge on an hourly basis and bill either once or twice a month, as we’ve agreed upon. For our services, we accept payments through bank transfers, PayPal, Payoneer, and Wise."
   - question: "Can you accommodate small businesses with a limited budget?"
     answer: "Certainly! We handle a wide range of projects, from logo creation to custom web design. Reach out to us today to chat about your specific needs!"
+# /services card: Figma Services_desktop_new (479:20823).
+cardDescription: "Whether you need a redesign for your website, web application, and even software or you are looking for someone to create a design from scratch, we’re here for you."
+cardList:
+  - "Audit"
+  - "Research, UX, Wireframes"
+  - "Concept, UI"
+  - "Styleguide, design system"
+  - "Support"
+cardImage: "../../assets/images/services/cards/website-design-services.png"
+cardImageX: -124
+cardImageY: -56
 seoTitle: "Website Design Services - Custom Web Design | Varti Studio"
 seoDescription: "Custom website design that builds trust and drives conversions. Varti Studio designs landing pages and corporate websites, from UX wireframes to UI."
 ---

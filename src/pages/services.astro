@@ -1,0 +1,47 @@
+---
+/**
+ * /services — catalog of all services (Figma 483:21152 / mobile 479:19413). A standalone page, not
+ * the service template (`[service].astro`); data = `services` collection + data/navigation.ts.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WebPageSchema from '../components/seo/WebPageSchema.astro';
+import ServiceCatalog from '../components/sections/ServiceCatalog.astro';
+import { SITE } from '../config/site';
+import { SERVICE_CATALOG_LINKS } from '../data/navigation';
+
+// Meta = owner's copy.
+const TITLE = 'Our Services: UI/UX, Web & Branding Design | Varti Studio';
+const DESCRIPTION =
+  'Explore Varti Studio services: website, mobile and web app design, branding, UX, graphics and motion, Webflow development and white label teams.';
+
+// Every service in display order.
+const itemList = {
+  '@type': 'ItemList',
+  numberOfItems: SERVICE_CATALOG_LINKS.length,
+  itemListOrder: 'https://schema.org/ItemListOrderAscending',
+  itemListElement: SERVICE_CATALOG_LINKS.map((s, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: s.label,
+    url: `${SITE.url}${s.href}`,
+  })),
+};
+---
+
+<BaseLayout title={TITLE} description={DESCRIPTION}>
+  <WebPageSchema
+    slot="head"
+    type="CollectionPage"
+    title={TITLE}
+    description={DESCRIPTION}
+    path="/services"
+    breadcrumbs={[
+      { name: 'Home', path: '/' },
+      { name: 'Services', path: '/services' },
+    ]}
+    mainEntity={itemList}
+  />
+  <main>
+    <ServiceCatalog />
+  </main>
+</BaseLayout>

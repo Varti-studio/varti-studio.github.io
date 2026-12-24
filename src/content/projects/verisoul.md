@@ -1,7 +1,7 @@
 ---
 title: "Verisoul"
 slug: "verisoul"
-order: 5
+order: 6
 cover: ../../assets/images/projects/list/verisoul.webp
 coverAlt: "Verisoul — website design and Webflow"
 services: ["Website Design", "Webflow"]

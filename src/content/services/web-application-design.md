@@ -3,6 +3,8 @@
 slug: "web-application-design"
 title: "Web Application Design"
 heroText: "Our team of experienced designers is dedicated to creating attractive and responsive web application interfaces that enhance the user experience and fully align with your brand identity."
+heroImage: "../../assets/images/services/web-application-design.png"
+heroImageAlt: "Abstract 3D illustration: a white half-sphere on a thin rod that runs through two dark rings, with an orange sphere at each end"
 workProcess:
   intro: "Varti Studio's custom web app services are based on a proven method for creating not only appealing designs but also tailored to the specific needs and goals of your business."
   steps:
@@ -28,13 +30,8 @@ projectsTitle: "Our latest web app design projects"
 projectsService: "Web App Design"
 techStack:
   - "Figma"
-  - "Photoshop"
-  - "Sketch"
-  - "Balsamiq"
-  - "Miro"
-  - "InVision"
-  - "After Effects"
   - "Accessibility tools"
+  - "Miro"
 expertise:
   text: "Whether you need a redesign for your web application or you are looking for someone to create a design from scratch, we’re here to help you. We have a strong digital experience and B2B expertise."
   items:
@@ -53,6 +50,17 @@ faq:
     answer: "Absolutely! Collaboration is key to creating the design you want to achieve. Your input and feedback are critical at various stages of the design process to ensure the end result matches your vision and goals."
   - question: "When and how do I pay for your services?"
     answer: "We typically charge on an hourly basis and bill either once or twice a month, as we’ve agreed upon. For our services, we accept payments through bank transfers, PayPal, Payoneer, and Wise."
+# /services card: Figma Services_desktop_new (479:20823).
+cardDescription: "Create attractive and easy-to-use web applications that grab your audience’s attention and raise your online presence."
+cardList:
+  - "Audit"
+  - "Research, UX, Wireframes"
+  - "Concept, UI"
+  - "Styleguide, design system"
+  - "Support"
+cardImage: "../../assets/images/services/cards/web-application-design.png"
+cardImageX: -98
+cardImageY: -166
 seoTitle: "Web App Design Services - SaaS & Dashboards | Varti Studio"
 seoDescription: "Web application design for SaaS, fintech and CRM products: clear dashboards, intuitive user flows and design systems that scale with your product."
 ---

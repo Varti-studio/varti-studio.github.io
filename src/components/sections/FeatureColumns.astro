@@ -12,7 +12,7 @@
  * - Arrow = Figma `carbon:arrow-up` (frame 180° + vector −40° = the arrow turned 140° clockwise
  *   about its centre), 40 desktop / 32 mobile box, `currentColor` = Color/Primary/Orange. The same
  *   vector in both blocks (About 372:1898, service 407:1769 …).
- * - Glows: slot `fx` (each caller places its own spots, styled in the caller).
+ * - Spot: slot `fx` (the service expertise block places the live one).
  *
  * `about` (Figma `Group 37` 372:1898 / mobile `Fit` 372:3321) — unchanged from block A3:
  * - Mobile: 56 / 56, H2 26 (22 at <=359), 48 to the list, items 32 apart: arrow 32 → 8 → H3
@@ -98,12 +98,12 @@ const titleId = `${id}-title`;
      ====================================================================== */
   .features {
     position: relative;
-    overflow-x: clip; /* the glows bleed past the viewport */
+    overflow-x: clip;
     padding-block: 48px 74px; /* (live) */
   }
 
   .features__inner {
-    position: relative; /* above the glows */
+    position: relative;
     color: var(--color-white);
   }
 

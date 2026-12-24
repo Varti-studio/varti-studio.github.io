@@ -89,7 +89,7 @@ const toMarkdown = (html) => {
 const pages = await (await fetch(API)).json();
 
 if (process.argv.includes('--check')) {
-  const { SITE_LEGAL_EMAIL = OLD_EMAIL } = process.env;
+  const { SITE_LEGAL_EMAIL = 'info@varti-studio.com' } = process.env;
   let ok = true;
   for (const p of pages) {
     const src = source(p).replaceAll(OLD_EMAIL, SITE_LEGAL_EMAIL);

@@ -29,11 +29,11 @@ import img14 from '../../assets/images/cases/brandbook/img3-mobile-1.png';
 import img15 from '../../assets/images/cases/brandbook/brandbook-1.png';
 import img16 from '../../assets/images/cases/brandbook/brandbook-mobile-1.png';
 import img17 from '../../assets/images/cases/brandbook/vimeo-781598402.jpg';
-import glow1 from '../../assets/images/fire-bb-1.svg';
-import glow2 from '../../assets/images/fire-bb-2.svg';
-import glow3 from '../../assets/images/fire-bb-3.svg';
-import glowM1 from '../../assets/images/fire-bb-m1.svg';
-import glowM2 from '../../assets/images/fire-bb-m2.svg';
+import glow1 from '../../assets/images/spots/cases/bb-1.webp';
+import glow2 from '../../assets/images/spots/cases/bb-2.webp';
+import glow3 from '../../assets/images/spots/cases/bb-3.webp';
+import glowM1 from '../../assets/images/spots/cases/bb-m1.webp';
+import glowM2 from '../../assets/images/spots/cases/bb-m2.webp';
 
 interface Props {
   /** The project's Behance gallery (frontmatter). */
@@ -68,8 +68,8 @@ const phoneGlows = spots(PHONE, [
 
 <div class="bb">
   <div class="bb__fx" aria-hidden="true">
-    {desktopGlows.map(({ src, style }) => <img class="glow glow--d" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
-    {phoneGlows.map(({ src, style }) => <img class="glow glow--m" style={style} src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />)}
+    {desktopGlows.map(({ src, style }) => <img class="glow glow--d" style={style} src={src.src} width={src.width * 2} height={src.height * 2} alt="" loading="lazy" />)}
+    {phoneGlows.map(({ src, style }) => <img class="glow glow--m" style={style} src={src.src} width={src.width * 2} height={src.height * 2} alt="" loading="lazy" />)}
   </div>
 
   <h2 class="col" style={gap(0, 0)}>About Project</h2>
@@ -205,14 +205,18 @@ const phoneGlows = spots(PHONE, [
     font-weight: var(--fw-semibold); /* (live) */
   }
 
-  /* The shared ending continues the black ground; no reveal fade (it would show a hole). */
+  /* The shared ending continues the black ground. */
   :global(main:has(.bb) .outro) {
     position: relative;
     margin-top: 0;
     padding-top: 40px;
     background: rgb(0 1 1);
-    opacity: 1;
-    transform: none;
+  }
+
+  /* No reveal fade on this ending. */
+  :global(main:has(.bb) .outro__cta > *) {
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   :global(main:has(.bb) .outro::after) {

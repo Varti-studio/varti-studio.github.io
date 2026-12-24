@@ -21,6 +21,10 @@
 /projects/logofolio            /projects            301
 /projects/nft-digital-gallery  /projects            301
 
+# Graphics and Illustration + 2D & 3D Animation merged into one service page (2026-12-04)
+/graphics-and-illustration  /graphics-and-motion  301
+/2d-3d-animation             /graphics-and-motion  301
+
 # Old sitemap locations (AIOSEO) -> Astro sitemap
 /sitemap.xml         /sitemap-index.xml   301
 /sitemap_index.xml   /sitemap-index.xml   301

@@ -12,11 +12,11 @@
  * - Services dropdown (our decision): the header's white panel, opens downward on hover / click,
  *   closes on Esc / outside click / focus leaving.
  * - Hover / focus (our decision, Figma has no states): orange, 0.3s.
- * - Glows (decorative): desktop `fire` 336:348 (>= 661), mobile 339:2326 + 339:3566 (< 661).
+ * - Spots = live (`styles/spots.css`): `spot--footer` (full footer only), phones also `spot--footer-end`.
  *   Positions = each ellipse's centre from its Figma transform; the SVG (incl. blur bleed) is
  *   centred there and gets the same rotation / flip. Clipped at the page bottom only.
  * - `variant="compact"` (Contacts page, Figma 439:1571 / 439:1650): only the bottom row
- *   (copyright + legal links) and the mobile bottom glow (439:1649); everything else is omitted.
+ *   (copyright + legal links) and the phone bottom spot; everything else is omitted.
  *   No scroll reveal: a page that fits the viewport never scrolls, so it would never show.
  *   Every other page uses the default `full`.
  */
@@ -25,9 +25,6 @@ import Button from './ui/Button.astro';
 import Chevron from '../assets/images/icon-chevron-down-footer.svg';
 import Heart from '../assets/images/icon-heart.svg';
 import vaLogo from '../assets/images/footer-va.png';
-import fire from '../assets/images/fire-footer.svg';
-import fireMobileTop from '../assets/images/fire-footer-mobile-top.svg';
-import fireMobileBottom from '../assets/images/fire-footer-mobile-bottom.svg';
 import SocialIcon from './ui/SocialIcon.astro';
 import { SITE } from '../config/site';
 import { SOCIALS } from '../data/socials';
@@ -61,28 +58,10 @@ const vaWidths = [82, 125, 164, 250, 376, 501].filter((w) => w <= vaLogo.width);
 ---
 
 <footer class:list={['site-footer', `site-footer--${variant}`]} data-reveal={full ? '' : undefined}>
+  <!-- Live spots; the layer clips them at the page bottom and lets them rise above the footer. -->
   <div class="site-footer__fx" aria-hidden="true">
-    {
-      full && (
-        <>
-          <img class="site-footer__fire" src={fire.src} width={fire.width} height={fire.height} alt="" />
-          <img
-            class="site-footer__fire-m site-footer__fire-m--top"
-            src={fireMobileTop.src}
-            width={fireMobileTop.width}
-            height={fireMobileTop.height}
-            alt=""
-          />
-        </>
-      )
-    }
-    <img
-      class="site-footer__fire-m site-footer__fire-m--bottom"
-      src={fireMobileBottom.src}
-      width={fireMobileBottom.width}
-      height={fireMobileBottom.height}
-      alt=""
-    />
+    {full && <span class="spot spot--footer" />}
+    <span class="spot spot--footer-end" />
   </div>
 
   <div class="container site-footer__inner">
@@ -138,15 +117,22 @@ const vaWidths = [82, 125, 164, 250, 376, 501].filter((w) => w <= vaLogo.width);
         <nav class="site-footer__nav" aria-label="Footer">
           <ul class="site-footer__nav-list" role="list">
             <li class="site-footer__nav-item site-footer__nav-item--has-sub" data-footer-dropdown>
-              <button
-                type="button"
+              <a
                 class="site-footer__nav-link"
-                aria-expanded="false"
-                aria-controls="site-footer-services"
+                href={NAV_SERVICES_ITEM.href}
+                aria-current={isCurrent(NAV_SERVICES_ITEM.href) ? 'page' : undefined}
                 data-current={servicesCurrent ? '' : undefined}
-                data-footer-dropdown-toggle
               >
                 {NAV_SERVICES_ITEM.label}
+              </a>
+              <button
+                type="button"
+                class="site-footer__toggle"
+                aria-expanded="false"
+                aria-controls="site-footer-services"
+                aria-label="Show services menu"
+                data-footer-dropdown-toggle
+              >
                 <Chevron class="site-footer__chevron" aria-hidden="true" />
               </button>
               <ul id="site-footer-services" class="site-footer__dropdown" role="list">
@@ -156,7 +142,7 @@ const vaWidths = [82, 125, 164, 250, 376, 501].filter((w) => w <= vaLogo.width);
                       <a
                         class="site-footer__dropdown-link"
                         href={s.href}
-                        aria-current={s.hasPage && isCurrent(s.href) ? 'page' : undefined}
+                        aria-current={isCurrent(s.href) ? 'page' : undefined}
                       >
                         {s.label}
                       </a>
@@ -295,46 +281,19 @@ const vaWidths = [82, 125, 164, 250, 376, 501].filter((w) => w <= vaLogo.width);
     position: relative;
   }
 
-  /* Glow layer: may spill 100px above the footer (Figma frames don't clip), clipped at the
-     page bottom. */
   .site-footer__fx {
     position: absolute;
-    inset: -100px 0 0;
+    inset: -100px 0 0; /* the offsets below add these 100px back */
     overflow: hidden;
     pointer-events: none;
   }
 
-  .site-footer__fx img {
-    position: absolute;
-    max-width: none;
-  }
-
-  .site-footer__fire {
-    display: none;
-  }
-
-  /* 339:2326: 289.19×270.73 ellipse, centre (-5.298, 115.199), rotate 14° + flip (Figma matrix
-     [-0.9703 -0.2419; -0.2419 0.9703]); SVG 405.627×387.167 incl. blur bleed. */
-  .site-footer__fire-m--top {
-    top: calc(100px - 78.385px);
-    left: -208.112px;
-    width: 405.627px;
-    height: 387.167px;
-    transform: rotate(14deg) scaleX(-1);
-  }
-
-  /* 339:3566: 232.91×322.39 ellipse, centre (373.409, 1060.389), rotate 50.505°;
-     SVG 350.8×440.281. Right-anchored. */
-  .site-footer__fire-m--bottom {
-    top: calc(100px + 840.248px);
-    right: -173.809px;
-    width: 350.8px;
-    height: 440.281px;
-    transform: rotate(50.505deg);
+  .site-footer__fx .spot--footer {
+    top: 12px; /* 144 above the heading top (live) */
   }
 
   .site-footer__inner {
-    position: relative; /* above the glows */
+    position: relative;
     padding-top: 56px;
     padding-bottom: 24px; /* copyright bottom 176 → frame 200 */
   }
@@ -448,8 +407,7 @@ const vaWidths = [82, 125, 164, 250, 376, 501].filter((w) => w <= vaLogo.width);
     width: 200px;
     height: 200px;
     margin: 80px auto 0; /* button bottom 538 → circle 618 */
-    border-radius: 50%;
-    background-color: var(--color-silver-02);
+    /* No grey disc (owner, 2026-12-17: live has none) — the box only holds the logo + particles. */
   }
 
   .site-footer__circle :global(.site-footer__va) {
@@ -576,21 +534,6 @@ const vaWidths = [82, 125, 164, 250, 376, 501].filter((w) => w <= vaLogo.width);
      Tablet + desktop >= 661px (Figma footer 1440×819, design px)
      ====================================================================== */
   @media (min-width: 661px) {
-    .site-footer__fire-m {
-      display: none;
-    }
-
-    /* 336:348: 809×632 ellipse, centre (232.932, 511.471) from the page's left edge, rotate 14°
-       + flip; SVG 1080.83×903.828 incl. the 135.914 blur bleed. */
-    .site-footer__fire {
-      display: block;
-      top: calc(100px + 59.557 * var(--px));
-      left: calc(-307.482 * var(--px));
-      width: calc(1080.83 * var(--px));
-      height: calc(903.828 * var(--px));
-      transform: rotate(14deg) scaleX(-1);
-    }
-
     .site-footer__inner {
       padding-top: calc(80 * var(--px));
       padding-bottom: calc(60 * var(--px)); /* links bottom 759 → footer 819 */
@@ -652,10 +595,27 @@ const vaWidths = [82, 125, 164, 250, 376, 501].filter((w) => w <= vaLogo.width);
       position: relative;
     }
 
-    .site-footer__nav-link {
+    /* "Services" link + the chevron that toggles the dropdown. */
+    .site-footer__nav-item--has-sub {
       display: flex;
       align-items: center;
       gap: var(--space-8);
+    }
+
+    .site-footer__toggle {
+      position: relative;
+      display: flex;
+    }
+
+    .site-footer__toggle::after {
+      content: '';
+      position: absolute;
+      inset: -8px;
+    }
+
+    .site-footer__nav-link {
+      display: flex;
+      align-items: center;
       font-weight: var(--fw-semibold);
       font-size: var(--text-menu-item);
       line-height: var(--lh-body-l);
@@ -818,16 +778,24 @@ const vaWidths = [82, 125, 164, 250, 376, 501].filter((w) => w <= vaLogo.width);
     margin-top: 0;
   }
 
-  /* 439:1649: same ellipse as 339:3566, centre (373.409, 164.5) of the compact footer. */
-  .site-footer--compact .site-footer__fire-m--bottom {
-    top: calc(100px - 55.641px); /* 164.5 - 220.141 */
-  }
-
   /* Desktop Master/Nav/Footer/Desktop 439:1571 (81 high): link boxes 24 from the top. */
   @media (min-width: 661px) {
     .site-footer--compact .site-footer__inner {
       padding-top: calc(24 * var(--px));
       padding-bottom: calc(28 * var(--px));
+    }
+  }
+
+  /* ---------- Spot offsets inside the raised layer (live: 240 / 200) ---------- */
+  @media (min-width: 661px) {
+    .site-footer__fx .spot--footer {
+      top: calc(100px + 240 * var(--vw-px));
+    }
+  }
+
+  @media (min-width: 661px) and (max-width: 820px) {
+    .site-footer__fx .spot--footer {
+      top: 300px;
     }
   }
 </style>

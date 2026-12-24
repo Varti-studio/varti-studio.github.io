@@ -20,13 +20,11 @@
  *   (first change pushes, later ones replace), one per chip removal / reset; Back / Forward
  *   re-apply. The canonical stays the bare path (SEO.astro).
  * - Without JS the filter bar is hidden and every project shows.
- * - Glow: desktop `fire` 396:14640 (>= 661, design px, right-anchored).
+ * - Spots = live `fire2` + `fire5`.
  */
 import FilterDropdown from '../ui/FilterDropdown.astro';
 import FilterChip from '../ui/FilterChip.astro';
 import { INDUSTRY_OPTIONS, SERVICE_OPTIONS } from '../../data/taxonomy';
-
-import fire from '../../assets/images/fire-projects-head.svg';
 
 const GROUPS = [
   { group: 'industry', label: 'Industries', options: INDUSTRY_OPTIONS },
@@ -35,7 +33,8 @@ const GROUPS = [
 ---
 
 <section class="projects-head">
-  <img class="projects-head__glow" src={fire.src} width={fire.width} height={fire.height} alt="" aria-hidden="true" />
+  <span class="spot spot--fire2" aria-hidden="true"></span>
+  <span class="spot spot--fire5" aria-hidden="true"></span>
 
   <div class="container projects-head__inner">
     <h1 class="projects-head__title">Our projects</h1>
@@ -244,16 +243,9 @@ const GROUPS = [
      ====================================================================== */
   .projects-head {
     position: relative;
-    overflow-x: clip; /* the glow runs past the right edge */
+    overflow-x: clip;
     padding-top: 136px; /* (live) */
     padding-bottom: 40px;
-  }
-
-  .projects-head__glow {
-    display: none;
-    position: absolute;
-    max-width: none;
-    pointer-events: none;
   }
 
   /* Above the project list, so an open drop-down panel lies over the cards. */
@@ -302,16 +294,6 @@ const GROUPS = [
     .projects-head {
       padding-top: calc(200 * var(--px));
       padding-bottom: calc(80 * var(--px));
-    }
-
-    /* Figma 396:14640: ellipse 186×188 at (1299, 217), blur bleed 135.914 each side →
-       SVG 457.828×459.828 at (1163.086, 81.086); right-anchored. */
-    .projects-head__glow {
-      display: block;
-      top: calc(81.086 * var(--px));
-      right: calc(-180.914 * var(--px));
-      width: calc(457.828 * var(--px));
-      height: auto;
     }
 
     .projects-head__title {

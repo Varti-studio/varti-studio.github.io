@@ -14,16 +14,11 @@
  * - Spacing (design px): H1 176 from the top (mobile 112), H1 → content 80 (mobile 40), top block →
  *   grid 120 (mobile 112), grid → pagination 80 (mobile 48), pagination → footer 120 (ours, Figma
  *   ≈ 124) / mobile 56. Pages >= 2 have no Figma frame: H1 → grid 80 / 40 (ours).
- * - Glows (decorative, `aria-hidden`): desktop 444:3157 (= `fire-about-left`, −166°) + 444:3158
- *   (= `fire-projects-head`), >= 661, design px; mobile 444:1737 (`fire-blog-mobile`), < 661.
- *   `main` clips horizontally only.
+ * - Spots = live `fire2` + `fire5`.
  */
 import PostCard from '../ui/PostCard.astro';
 import Pagination from '../ui/Pagination.astro';
 import { blogPagePath, postHref, type Post } from '../../data/blog';
-import fireLeft from '../../assets/images/fire-about-left.svg';
-import fireRight from '../../assets/images/fire-projects-head.svg';
-import fireMobile from '../../assets/images/fire-blog-mobile.svg';
 
 interface Props {
   /** Current page, 1-based. */
@@ -42,9 +37,8 @@ const showTop = page === 1 && latest !== undefined;
 ---
 
 <main class="blog-list">
-  <img class="blog-list__glow blog-list__glow--left" src={fireLeft.src} width={fireLeft.width} height={fireLeft.height} alt="" aria-hidden="true" />
-  <img class="blog-list__glow blog-list__glow--right" src={fireRight.src} width={fireRight.width} height={fireRight.height} alt="" aria-hidden="true" />
-  <img class="blog-list__glow blog-list__glow--mobile" src={fireMobile.src} width={fireMobile.width} height={fireMobile.height} alt="" aria-hidden="true" />
+  <span class="spot spot--fire2" aria-hidden="true"></span>
+  <span class="spot spot--fire5" aria-hidden="true"></span>
 
   <div class="container blog-list__inner">
     <h1 class="blog-list__title">Our blog</h1>
@@ -59,7 +53,7 @@ const showTop = page === 1 && latest !== undefined;
               href={postHref(latest)}
               title={latest.data.title}
               category={latest.data.category}
-              image={latest.data.cover}
+              image={latest.data.coverFeatured ?? latest.data.cover}
               imageMobile={latest.data.coverMobile}
               alt={latest.data.coverAlt}
               badge="Recent post"
@@ -95,7 +89,7 @@ const showTop = page === 1 && latest !== undefined;
 
     <section class:list={['blog-grid', { 'blog-grid--after-top': showTop }]} aria-labelledby="blog-grid-title">
       <h2 class="visually-hidden" id="blog-grid-title">All articles</h2>
-      <ul class="blog-grid__list">
+      <ul class="blog-grid__list" data-reveal-flow>
         {
           posts.map((post) => (
             <li class="blog-grid__item">
@@ -117,36 +111,23 @@ const showTop = page === 1 && latest !== undefined;
   </div>
 </main>
 
+<script>
+  import '../../scripts/case-reveal';
+</script>
+
 <style>
   /* ======================================================================
      Base = mobile (Figma Blog_mobile 375, fixed px)
      ====================================================================== */
   .blog-list {
     position: relative;
-    overflow-x: clip; /* the glows run past the viewport edge */
+    overflow-x: clip;
     padding-top: 136px; /* H1 box top, header included (live; Figma 112) */
     padding-bottom: 56px;
   }
 
   .blog-list__inner {
-    position: relative; /* above the glows */
-  }
-
-  .blog-list__glow {
-    display: none;
-    position: absolute;
-    max-width: none;
-    pointer-events: none;
-  }
-
-  /* 444:1737: ellipse 166×124 at page (304, 576), blur bleed 135.914 → SVG 437.828×395.828
-     at (168.086, 440.086); right-anchored. */
-  .blog-list__glow--mobile {
-    display: block;
-    top: 440.086px;
-    right: -230.914px; /* 375 − (168.086 + 437.828) */
-    width: 437.828px;
-    height: auto;
+    position: relative;
   }
 
   .blog-list__title {
@@ -280,31 +261,6 @@ const showTop = page === 1 && latest !== undefined;
     .blog-list__title {
       font-size: var(--text-display-l);
       text-align: left;
-    }
-
-    .blog-list__glow--mobile {
-      display: none;
-    }
-
-    /* 444:3157 = fire-about-left: 541×446 rotated −166°, centre (−113.52, 572.82) → SVG
-       812.828 wide at (−519.93, 213.91). Left-anchored. */
-    .blog-list__glow--left {
-      display: block;
-      top: calc(213.906 * var(--px));
-      left: calc(-519.934 * var(--px));
-      width: calc(812.828 * var(--px));
-      height: auto;
-      rotate: -166deg;
-    }
-
-    /* 444:3158 = fire-projects-head: ellipse 186×188 at (1299, 208), blur bleed 135.914 →
-       SVG 457.828×459.828 at (1163.086, 72.086); right-anchored. */
-    .blog-list__glow--right {
-      display: block;
-      top: calc(72.086 * var(--px));
-      right: calc(-180.914 * var(--px));
-      width: calc(457.828 * var(--px));
-      height: auto;
     }
 
     .blog-top {

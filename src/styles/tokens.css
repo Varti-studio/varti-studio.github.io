@@ -76,7 +76,8 @@
   --duration-card: 0.5s; /* (live) projects carousel: card grow + colour */
   --ease: ease-in-out;
   --ease-out: ease-out; /* scroll reveal (our decision) */
-  --reveal-shift: 40px; /* scroll reveal: sections rise by this much (our decision) */
+  --reveal-shift: 56px; /* scroll reveal: sections rise by this much (our decision) */
+  --reveal-duration: 0.8s; /* scroll reveal (our decision) */
 }
 
 /*
@@ -215,3 +216,4 @@
  *                                extra live tweaks at <= 768px)
  * - desktop: >= 1024px          (Figma frame 1440 = 1:1, fluid-scaled with 100vw)
  */
+

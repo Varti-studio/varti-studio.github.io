@@ -1,11 +1,11 @@
 ---
-title: "Strategic Law Group"
+title: "Law Firm"
 slug: "strategic-law-group"
-order: 14
+order: 15
 cover: ../../assets/images/projects/list/strategic-law-group.webp
-coverAlt: "Strategic Law Group — website design"
+coverAlt: "Law Firm — website design"
 services: ["Website Design"]
-industries: []
+industries: ["Corporate Website"]
 hasCaseStudy: false
 featured: false
 pubDate: 2026-12-18T09:00:00+00:00

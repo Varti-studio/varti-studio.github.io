@@ -20,6 +20,7 @@ import '../styles/fonts.css';
 import '../styles/reset.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
+import '../styles/spots.css';
 
 export type Props = SEOProps & {
   footer?: 'full' | 'compact';
@@ -66,12 +67,15 @@ const { footer = 'full', contactModal = true, ...seo } = Astro.props;
         const io = new IntersectionObserver(
           (entries) => {
             for (const entry of entries) {
-              if (!entry.isIntersecting) continue;
+              // A block already scrolled past (fast scroll, anchor jump, restored scroll position)
+              // never "enters": reveal it too, or it would stay invisible when scrolling back.
+              const passed = entry.boundingClientRect.bottom <= (entry.rootBounds?.top ?? 0);
+              if (!entry.isIntersecting && !passed) continue;
               reveal(entry.target);
               io.unobserve(entry.target);
             }
           },
-          { rootMargin: '0px 0px -10% 0px' },
+          { rootMargin: '0px 0px -25% 0px' },
         );
         blocks.forEach((el) => io.observe(el));
       }

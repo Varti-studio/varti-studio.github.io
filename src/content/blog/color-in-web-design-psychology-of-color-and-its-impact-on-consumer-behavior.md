@@ -40,6 +40,8 @@ Throughout history, we can trace the paramount meaning of the color, not only fo
 -   Cool colors like green, blue, and purple serve for calm, relaxation, and creativity.
 -   Neutral colors that include white, black, and grey usually create a background in design, but separately can bear other meanings.
 
+<!-- -->
+
 -   Thus, consideration of color in web design is an essential part of the desig process. 
 
 ## Color in Website Design
@@ -49,10 +51,9 @@ When it comes to the effect of color on websites, the subject of aesthetics is u
 To identify what color scheme will suit your brand best, designers use [the color wheel](https://www.britannica.com/science/color-wheel). It is a diagram on which different colors are displayed with the purpose of seeing how they interact with each other.
 
 ![Color wheel demonstrating color theory for web design use](../../assets/images/blog/color-in-web-design-psychology-of-color-and-its-impact-on-consumer-behavior/color-wheel.png)
-
 *Color wheel, RYB color model (from Encyclopedia Britannica)*
 
-The color wheel tool can be used to identify primary, secondary, and tertiary colors. Therefore, it is possible to see how the colors play with each other and whether there is harmony in that combination.  
+The color wheel tool can be used to identify primary, secondary, and tertiary colors. Therefore, it is possible to see how the colors play with each other and whether there is harmony in that combination.\
 After deciding on the main color scheme, it is essential to apply color to user interface (UI) elements like text, buttons, and widgets. The main principle of color psychology in UI design is that it should help users focus on the platform. That is to say, when designing website elements, the color has to differentiate the features so that the end user easily copes with them. 
 
 ## Trending Website Color Schemes

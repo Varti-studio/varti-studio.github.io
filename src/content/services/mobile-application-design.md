@@ -3,6 +3,8 @@
 slug: "mobile-application-design"
 title: "Mobile Application Design"
 heroText: "You can achieve a distinctive, forward-thinking, and user-centric layout with our mobile app design services. Our focus on human-centric design not only enhances user engagement but also reinforces your brand identity."
+heroImage: "../../assets/images/services/mobile-application-design.png"
+heroImageAlt: "Abstract 3D illustration: a white disc pierced by a thin rod, with an orange sphere resting above it and another orange sphere behind it"
 workProcess:
   intro: "Varti Studio's custom mobile app design services are based on a proven method for creating not only appealing designs but also tailored to the specific needs and goals of your business."
   steps:
@@ -28,13 +30,8 @@ projectsTitle: "Our latest mobile app design projects"
 projectsService: "Mobile App Design"
 techStack:
   - "Figma"
-  - "Photoshop"
-  - "Sketch"
-  - "Balsamiq"
-  - "Miro"
-  - "InVision"
-  - "After Effects"
   - "Accessibility tools"
+  - "Miro"
 expertise:
   text: "Whether you need a redesign for your mobile application or you are looking for someone to create a design from scratch, we’re here to help you. We have a strong digital experience and B2B expertise."
   items:
@@ -53,6 +50,17 @@ faq:
     answer: "As a trusted app design agency, we know how to take your ideas from simple concepts to actual designs. Our team specializes in creating projects from scratch, which guarantees individual and unique app design."
   - question: "When and how do I pay for your services?"
     answer: "We typically charge on an hourly basis and bill either once or twice a month, as we’ve agreed upon. For our services, we accept payments through bank transfers, PayPal, Payoneer, and Wise."
+# /services card: Figma Services_desktop_new (479:20823).
+cardDescription: "Create engaging and user-friendly mobile apps that draw users in by providing seamless navigation across a variety of devices."
+cardList:
+  - "Audit"
+  - "Research, UX, Wireframes"
+  - "Concept, UI"
+  - "Styleguide, design system"
+  - "Support"
+cardImage: "../../assets/images/services/cards/mobile-application-design.png"
+cardImageX: -124
+cardImageY: -130
 seoTitle: "Mobile App Design Services - iOS & Android | Varti Studio"
 seoDescription: "UI/UX design for iOS and Android apps: research, user flows, wireframes and polished interfaces your users enjoy. 200+ projects delivered by Varti Studio."
 ---

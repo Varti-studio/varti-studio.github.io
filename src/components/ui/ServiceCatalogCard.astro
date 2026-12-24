@@ -1,0 +1,275 @@
+---
+/**
+ * One card of the /services catalog (Figma 479:20844 … / mobile 479:19425). The same markup for
+ * every service; a missing block (description, list, image) is simply not rendered.
+ *
+ * The parent `<li>` is the size container: `--u` = one design px of the 1140 card, so the image
+ * keeps its Figma crop at every card width. Layouts:
+ * - >= 1024: Figma columns (art 376 / name 275 / text 449 / 40).
+ * - 661–1023 (our decision): art 34% of the card, name + text in one column next to it.
+ * - < 661: one column, no image (and none is downloaded).
+ * The art is decorative (abstract 3D shapes next to the service name) → `alt=""`.
+ */
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import Button from './Button.astro';
+
+interface Props {
+  name: string;
+  href: string;
+  description?: string;
+  list?: ReadonlyArray<string>;
+  image?: ImageMetadata;
+  /** Top-left of the 500×500 image box, design px of the card. */
+  imageX?: number;
+  imageY?: number;
+  eager?: boolean;
+}
+
+const { name, href, description, list, image, imageX = -124, imageY = -108, eager = false } = Astro.props;
+
+const titleId = `service-card-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+
+// Figma breaks every name before its last word (from 661px; phones keep one line).
+const words = name.split(' ');
+const lastWord = words.pop();
+
+const art =
+  image &&
+  (await getImage({
+    src: image,
+    format: 'webp',
+    quality: 90,
+    width: 1000,
+    widths: [500, 750, 1000, 1500].filter((w) => w <= image.width),
+  }));
+const SIZES = '(min-width: 1441px) 36vw, (min-width: 1024px) 39vw, 40vw';
+// Phones get an empty pixel instead of the render (never `decoding="async"` with this source).
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+---
+
+<article class="card" aria-labelledby={titleId} style={`--img-x: ${imageX}; --img-y: ${imageY};`}>
+  {
+    art && (
+      <picture>
+        <source media="(max-width: 660px)" srcset={BLANK} />
+        <img
+          class="card__art"
+          src={art.src}
+          srcset={art.srcSet.attribute}
+          sizes={SIZES}
+          width="500"
+          height="500"
+          alt=""
+          loading={eager ? 'eager' : 'lazy'}
+          fetchpriority={eager ? 'high' : undefined}
+        />
+      </picture>
+    )
+  }
+
+  <h2 class="card__title" id={titleId}>
+    <a href={href}>{words.join(' ')} <br />{lastWord}</a>
+  </h2>
+
+  <div class="card__body">
+    {description && <p class="card__text">{description}</p>}
+    <div class="card__foot">
+      {
+        list && (
+          <ul class="card__list" role="list">
+            {list.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        )
+      }
+      <Button variant="primary-border" href={href} class="card__button" aria-label={`Learn more about ${name}`}>
+        Learn more
+      </Button>
+    </div>
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    overflow: hidden;
+    background-color: var(--color-white-03);
+  }
+
+  /* 2px stroke above the art. A shadow, not a border: fractional borders get floored. */
+  .card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    box-shadow: inset 0 0 0 2px var(--color-orbit);
+    pointer-events: none;
+  }
+
+  .card__art {
+    display: none;
+  }
+
+  .card__title {
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: var(--fw-semibold);
+    line-height: normal;
+  }
+
+  .card__title a {
+    transition: color var(--duration);
+  }
+
+  .card__title a:hover {
+    color: var(--color-orange);
+  }
+
+  .card__title br {
+    display: none;
+  }
+
+  .card__body {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card__text {
+    margin-top: 16px;
+    font-size: 16px;
+    font-weight: var(--fw-light);
+    line-height: normal;
+  }
+
+  .card__foot {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .card__list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    line-height: normal;
+    color: var(--color-white-80);
+  }
+
+  .card__list li::before {
+    content: '– ' / '';
+  }
+
+  .card__foot :global(.card__button) {
+    width: 100%;
+  }
+
+  /* ---------- Tablet and desktop ---------- */
+  @media (min-width: 661px) {
+    .card {
+      --u: calc(34cqi / 376);
+      display: grid;
+      grid-template-columns: 34cqi minmax(0, 1fr) 24px;
+      grid-template-rows: auto 1fr;
+      row-gap: 16px;
+      padding: 28px 0;
+    }
+
+    .card__art {
+      display: block;
+      position: absolute;
+      /* Figma crop around the middle of a ~270-high card, kept centred in taller ones. */
+      top: calc(50% + (var(--img-y) - 135) * var(--u));
+      left: calc(var(--img-x) * var(--u));
+      width: calc(500 * var(--u));
+      max-width: none;
+      height: calc(500 * var(--u));
+      pointer-events: none;
+    }
+
+    .card__title {
+      grid-column: 2;
+      font-size: max(22px, calc(32 * var(--px)));
+    }
+
+    .card__title br {
+      display: inline;
+    }
+
+    .card__body {
+      grid-column: 2;
+    }
+
+    .card__text {
+      margin-top: 0;
+      font-size: var(--text-body-l);
+      line-height: var(--lh-body-l);
+    }
+
+    .card__foot {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 16px;
+      margin-top: auto;
+    }
+
+    .card__text + .card__foot {
+      padding-top: 24px;
+    }
+
+    .card__list {
+      flex: 1 1 200px;
+      gap: calc(8 * var(--px));
+      font-size: var(--text-body-s);
+      font-weight: var(--fw-light);
+    }
+
+    .card__foot :global(.card__button) {
+      width: var(--btn-w-contact);
+      margin-left: auto;
+    }
+  }
+
+  /* ---------- Desktop: the Figma columns ---------- */
+  @media (min-width: 1024px) {
+    .card {
+      --u: calc(100cqi / 1140);
+      grid-template-columns: minmax(0, 376fr) minmax(0, 275fr) minmax(0, 449fr) minmax(0, 40fr);
+      grid-template-rows: auto;
+      padding: calc(40 * var(--px)) 0;
+    }
+
+    .card__art {
+      top: calc(var(--img-y) * var(--u));
+    }
+
+    .card__body {
+      grid-column: 3;
+    }
+
+    .card__foot {
+      flex-wrap: nowrap;
+      gap: calc(8 * var(--px));
+    }
+
+    .card__text + .card__foot {
+      padding-top: calc(40 * var(--px));
+    }
+
+    .card__list {
+      /* All the room next to the button: the longest Figma item stays on one line. */
+      flex: 1 1 0;
+    }
+  }
+</style>

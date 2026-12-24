@@ -102,7 +102,10 @@ const phone = cover && coverMobile && (await srcset(coverMobile, [343, 686, 1029
       for (const el of body.querySelectorAll('img, video, iframe, h2, h3, p, ul, ol, .light-band')) {
         if (el.closest('[aria-hidden="true"]')) continue; // glow spots
         const rect = el.getBoundingClientRect();
-        if (rect.width && rect.right > left - 8) stop = Math.min(stop, rect.top);
+        /* A block still waiting to be revealed sits lower than its real place. */
+        const waiting = el.closest('.case-reveal:not(.is-revealed)');
+        const lift = waiting ? new DOMMatrix(getComputedStyle(waiting).transform).m42 : 0;
+        if (rect.width && rect.right > left - 8) stop = Math.min(stop, rect.top - lift);
       }
       box.style.height = `${Math.max(0, Math.round(stop - top - 24))}px`;
     };

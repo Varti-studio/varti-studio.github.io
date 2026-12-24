@@ -22,11 +22,6 @@
  *   No JS → all cards visible, no Load more.
  * - Spacing: list → button 80 / mobile 49 (Figma box 413 incl. 9 below the tags → 40), buttons →
  *   footer 80 / 54 (Figma).
- * - Glows (Figma page spots, positions relative to the first card row; each shows only once enough
- *   cards are shown to reach it): desktop 396:14561 (= `fire-about-left`, rotated 166°) and 396:14562
- *   (= `fire-about-right`, mirrored, 812×447 → 1083.83 wide), >= 661, design px; mobile 396:14861
- *   (= `fire-1`, rotated 166°) and 396:14857–14860 / 14862 (`fire-projects-grid-mobile`, mirrored),
- *   < 661, fixed px.
  */
 import ProjectCard from '../ui/ProjectCard.astro';
 import Button from '../ui/Button.astro';
@@ -34,38 +29,14 @@ import FilterEmpty from '../ui/FilterEmpty.astro';
 import { getProjects, projectCover, projectHref, projectTags } from '../../data/projects';
 import { filterSlug } from '../../data/taxonomy';
 
-import fireLeft from '../../assets/images/fire-about-left.svg';
-import fireRight from '../../assets/images/fire-about-right.svg';
-import fireMobileTop from '../../assets/images/fire-1.svg';
-import fireMobile from '../../assets/images/fire-projects-grid-mobile.svg';
-
 const projects = await getProjects();
 const slugs = (values: readonly string[]) => values.map(filterSlug).join(' ');
 
-/** Mobile spots 396:14862 / 14857 / 14860 / 14858 / 14859 (in page order). */
-const MOBILE_GLOWS = [1, 2, 3, 4, 5];
 ---
 
 <div class="projects-grid" data-projects-grid>
-  <div class="projects-grid__fx" aria-hidden="true">
-    <img class="projects-grid__glow projects-grid__glow--d1" src={fireLeft.src} width={fireLeft.width} height={fireLeft.height} alt="" />
-    <img class="projects-grid__glow projects-grid__glow--d2" src={fireRight.src} width={fireRight.width} height={fireRight.height} alt="" />
-    <img class="projects-grid__glow projects-grid__glow--m0" src={fireMobileTop.src} width={fireMobileTop.width} height={fireMobileTop.height} alt="" />
-    {
-      MOBILE_GLOWS.map((n) => (
-        <img
-          class={`projects-grid__glow projects-grid__glow--m${n}`}
-          src={fireMobile.src}
-          width={fireMobile.width}
-          height={fireMobile.height}
-          alt=""
-        />
-      ))
-    }
-  </div>
-
   <div class="container projects-grid__wrap">
-    <ul class="projects-grid__list" role="list">
+    <ul class="projects-grid__list" role="list" data-reveal-flow>
       {
         projects.map((p, i) => (
           <ProjectCard
@@ -95,6 +66,10 @@ const MOBILE_GLOWS = [1, 2, 3, 4, 5];
 
   <p class="visually-hidden" role="status" data-projects-more-status></p>
 </div>
+
+<script>
+  import '../../scripts/case-reveal';
+</script>
 
 <script>
   const PAGE = 6; // live: 6 per load
@@ -163,25 +138,12 @@ const MOBILE_GLOWS = [1, 2, 3, 4, 5];
      ====================================================================== */
   .projects-grid {
     position: relative;
-    overflow-x: clip; /* glows run past the viewport edges */
+    overflow-x: clip;
     padding-bottom: 54px; /* button bottom 7241 → footer 7295 */
   }
 
-  .projects-grid__fx {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-
-  .projects-grid__glow {
-    display: none;
-    position: absolute;
-    max-width: none;
-    height: auto;
-  }
-
   .projects-grid__wrap {
-    position: relative; /* above the glows */
+    position: relative;
   }
 
   .projects-grid__list {
@@ -217,62 +179,6 @@ const MOBILE_GLOWS = [1, 2, 3, 4, 5];
 
   .projects-grid :global(.projects-grid__more[hidden]) {
     display: none;
-  }
-
-  /* ---------- Mobile glows (< 661, px; centres from Figma, relative to the first card) ---------- */
-  @media (max-width: 660.98px) {
-    /* 396:14861 = fire-1: 215×177 rotated 166°, centre (-18.897, -86.122). Always. */
-    .projects-grid__glow--m0 {
-      display: block;
-      left: -180.506px; /* -18.897 - 161.609 */
-      top: -228.731px; /* -86.122 - 142.609 */
-      width: 323.217px;
-      rotate: -166deg;
-    }
-
-    /* 379×208 mirrored, SVG 505.783×334.783 (centre 252.891 / 167.391); right-anchored to 375. */
-    .projects-grid__glow--m1,
-    .projects-grid__glow--m2,
-    .projects-grid__glow--m3,
-    .projects-grid__glow--m4,
-    .projects-grid__glow--m5 {
-      width: 505.783px;
-      scale: -1 1;
-    }
-
-    .projects-grid__glow--m1 {
-      right: -270.391px; /* 375 - (392.5 + 252.891) */
-      top: 822.609px; /* 990 - 167.391 */
-    }
-
-    .projects-grid__glow--m2 {
-      right: -300.391px; /* 375 - (422.5 + 252.891) */
-      top: 1094.609px; /* 1262 - 167.391 */
-    }
-
-    .projects-grid__glow--m3 {
-      right: -309.391px; /* 375 - (431.5 + 252.891) */
-      top: 2149.609px; /* 2317 - 167.391 */
-    }
-
-    .projects-grid__glow--m4 {
-      left: -300.391px; /* -47.5 - 252.891 */
-      top: 3436.609px; /* 3604 - 167.391 */
-    }
-
-    .projects-grid__glow--m5 {
-      right: -342.391px; /* 375 - (464.5 + 252.891) */
-      top: 4715.609px; /* 4883 - 167.391 */
-    }
-
-    /* Each spot only once enough cards are shown to reach it (429 per card). */
-    .projects-grid:has(:global(li:nth-child(3 of :not([hidden], [data-paged-out])))) .projects-grid__glow--m1,
-    .projects-grid:has(:global(li:nth-child(4 of :not([hidden], [data-paged-out])))) .projects-grid__glow--m2,
-    .projects-grid:has(:global(li:nth-child(6 of :not([hidden], [data-paged-out])))) .projects-grid__glow--m3,
-    .projects-grid:has(:global(li:nth-child(9 of :not([hidden], [data-paged-out])))) .projects-grid__glow--m4,
-    .projects-grid:has(:global(li:nth-child(12 of :not([hidden], [data-paged-out])))) .projects-grid__glow--m5 {
-      display: block;
-    }
   }
 
   /* Large phones 481–660: one column, max 458 (our decision). */
@@ -311,28 +217,6 @@ const MOBILE_GLOWS = [1, 2, 3, 4, 5];
     .projects-grid__actions {
       gap: calc(32 * var(--px)); /* our decision */
       margin-top: calc(80 * var(--px));
-    }
-
-    /* 396:14561 = fire-about-left: 541×446 rotated 166°, centre (6.484, 252.817). Left-anchored. */
-    .projects-grid__glow--d1 {
-      display: block;
-      left: calc(-399.93 * var(--px)); /* 6.484 - 406.414 */
-      top: calc(-106.097 * var(--px)); /* 252.817 - 358.914 */
-      width: calc(812.828 * var(--px));
-      rotate: -166deg;
-    }
-
-    /* 396:14562 = fire-about-right (812×447 here → 1083.83×718.828), mirrored, centre (1378, 1145.133).
-       Right-anchored; shown from 5 cards (3 rows). */
-    .projects-grid__glow--d2 {
-      right: calc(-479.914 * var(--px)); /* 1440 - (1378 + 541.914) */
-      top: calc(785.719 * var(--px)); /* 1145.133 - 359.414 */
-      width: calc(1083.83 * var(--px));
-      scale: -1 1;
-    }
-
-    .projects-grid:has(:global(li:nth-child(5 of :not([hidden], [data-paged-out])))) .projects-grid__glow--d2 {
-      display: block;
     }
   }
 </style>
